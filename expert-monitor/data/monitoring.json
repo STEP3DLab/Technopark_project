@@ -922,33 +922,86 @@
       "resultMessage": "РосТендер и КомТендер: открытый тендер, срок 06.12 23:00 МСК; Tender.Pro недоступен.",
       "lastSuccessAt": "2026-11-27T07:48:51+03:00",
       "region": "Красноярский край"
+    },
+    {
+      "id": "research-20261129-proc-SBR031-2611270007",
+      "name": "29.11 — закупка SBR031-2611270007",
+      "url": "https://rostender.info/region/sankt-peterburg-gorod/96949139-tender-vypolnenie-rabot-po-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-osnovnyh-konstrukcij-podvalnyh-i-cokolnyh-etajej-zdanij-a-takje",
+      "automatic": false,
+      "type": "secondary_procurement",
+      "status": "manual_required",
+      "checkedAt": null,
+      "httpStatus": null,
+      "error": "",
+      "resultMessage": "РосТендер и КомТендер: запрос котировок, прием с 01.12 09:00 до 07.12; агрегаторы показывают 23:59, первичный час не подтвержден. Сбер А недоступен после перенаправления. Цена округлена.",
+      "lastSuccessAt": "2026-11-29T08:23:10+03:00",
+      "region": "Санкт-Петербург"
+    },
+    {
+      "id": "research-20261129-proc-2000529761",
+      "name": "29.11 — закупка 2000529761",
+      "url": "https://rostender.info/region/vologodskaya-oblast/cherepovec/96847412-tender-godovoj-obsled-zdaniya-i-sooruj2-229115",
+      "automatic": false,
+      "type": "secondary_procurement",
+      "status": "manual_required",
+      "checkedAt": null,
+      "httpStatus": null,
+      "error": "",
+      "resultMessage": "РосТендер показывает прием до 07.12 11:00 МСК, Energybase подтверждает дату и час без явно указанной зоны. Первичная ЭТП недоступна. Объем и цена не опубликованы.",
+      "lastSuccessAt": "2026-11-29T08:23:10+03:00",
+      "region": "Вологодская область"
+    },
+    {
+      "id": "research-20261129-proc-0819600010926000353",
+      "name": "29.11 — закупка 0819600010926000353",
+      "url": "https://rostender.info/region/krasnoyarskij-kraj/bogotol/96912202-tender-uslugi-po-obsledovaniyu-tehnicheskogo-sostoyaniya-jilogo-zdaniya",
+      "automatic": false,
+      "type": "secondary_procurement",
+      "status": "manual_required",
+      "checkedAt": null,
+      "httpStatus": null,
+      "error": "",
+      "resultMessage": "РосТендер: запрос котировок 44-ФЗ, прием до 04.12 04:00 МСК, НМЦК 50000, исполнение до 31.12. В карточке ограничение СМП и преимущество СМП/СОНКО; первичная РТС недоступна.",
+      "lastSuccessAt": "2026-11-29T08:23:10+03:00",
+      "region": "Красноярский край"
+    },
+    {
+      "id": "research-20261129-proc-20061969-1",
+      "name": "29.11 — закупка 20061969/1",
+      "url": "https://rostender.info/region/krasnoyarskij-kraj/norilsk/96916531-tender-obsledovanie-mostov",
+      "automatic": false,
+      "type": "secondary_procurement",
+      "status": "manual_required",
+      "checkedAt": null,
+      "httpStatus": null,
+      "error": "",
+      "resultMessage": "РосТендер: анонс ТЭК-Торг 20061969/1, до 07.12 08:00 МСК, цена не задана; первичная карточка недоступна. Анонс не подтверждает конкурс или контракт.",
+      "lastSuccessAt": "2026-11-29T08:23:10+03:00",
+      "region": "Красноярский край"
     }
   ],
   "newCandidates": [],
-  "registryRecords": 230,
+  "registryRecords": 234,
   "automaticSources": 9,
   "successfulSources": 8,
   "manualSources": 55,
   "automaticSending": false,
   "research": {
-    "date": "2026-11-28",
-    "completedAt": "2026-11-28T07:42:19+03:00",
+    "date": "2026-11-29",
+    "completedAt": "2026-11-29T08:23:10+03:00",
     "status": "partial",
-    "summary": "3 новых закупочных сигналов, 6 истекших сроков, новый срок 32616549115; 24 индивидуальных карточек/индексов; 12 региональных попыток 69→81; судебные запросы не подтверждены.",
+    "summary": "4 новых смежных сигналов, 22 ранее зарегистрированных карточек/индексов перепроверено, 1 истекший срок закрыт, 12 региональных попыток, 0 подтвержденных судебных запросов.",
     "newIds": [
-      "proc-0190600005226000723",
-      "proc-32616623703",
-      "proc-10905263"
+      "proc-SBR031-2611270007",
+      "proc-2000529761",
+      "proc-0819600010926000353",
+      "proc-20061969-1"
     ],
     "changedIds": [
       "proc-32616549115",
       "proc-0173200001326000031",
-      "proc-4681481",
-      "proc-32616585560",
       "proc-32616584330",
       "proc-0348200012426000090",
-      "proc-4687732",
-      "proc-145345-ТТ",
       "proc-0124200000626008284",
       "proc-32616548327",
       "proc-206320000012600274",
@@ -958,41 +1011,34 @@
       "proc-32616600261",
       "proc-32616588564",
       "proc-4696408",
-      "proc-0002718",
       "proc-0813500000126023014",
       "proc-32616621725",
       "proc-1273283",
-      "proc-4695317",
       "proc-0829600008426000262",
-      "proc-0813500000126023153"
+      "proc-0813500000126023153",
+      "proc-1272366",
+      "proc-0190600005226000723",
+      "proc-32616623703",
+      "proc-10905263"
     ],
     "closedIds": [
-      "proc-4681481",
-      "proc-32616585560",
-      "proc-4687732",
-      "proc-145345-ТТ",
-      "proc-0002718",
-      "proc-4695317"
+      "proc-10905263"
     ],
     "excludedIds": [
-      "346218156 — Гатчина: только ID агрегатора, заказчик и номер первичной процедуры не установлены; срок без часа 30.11.",
-      "050070000012600130 — строительный контроль, не профильная экспертиза.",
-      "202450000012600246, 202450000012600247 — капремонт в составе комплексного заказа, не самостоятельная экспертиза.",
-      "011820000452600030 — предварительный отбор 615-ПП, не заказ на экспертизу.",
-      "0161200000226000022 — крупный комплекс со строительством, не отдельная экспертиза.",
-      "А19-23152/2024, А51-8232/2025, А51-4470/2025 — старые акты о назначении/приостановлении, открытый запрос не подтвержден."
+      "proc-0190600005226000716",
+      "proc-100091988126100225",
+      "proc-ИМЗ-2026-009216"
     ],
     "errors": [
-      "КАД/Банк решений: формы доступны, актуальные процессуальные цепочки не извлечены.",
-      "ГАС Правосудие и ЕИС: timeout; прямое извещение 0190600005226000723 недоступно.",
-      "4689140, 206320000012600274, 4687732: прямые карточки недоступны/оболочка; использованы вторичные индексы.",
-      "10905263: доступен только индекс агрегатора, первичный РТС не установлен.",
-      "Публичный JSON Pages: URL недоступен при предварительном чтении."
+      "ГАС Правосудие timeout",
+      "ЕИС timeout",
+      "Первичные ЭТП Сбер А/ТЭК-Торг/Северсталь/РТС/ГПБ недоступны"
     ],
     "limitations": [
-      "12 регионов — попытки, не завершенные проверки; открытых судебных запросов не подтверждено.",
-      "Все новые записи needs_review; по одной малой закупке запрос цен, не подтвержден договор.",
-      "Закрытие по сроку не подтверждает завершение процедуры; снимки некоторых карточек до истечения срока."
+      "КАД/Банк решений: доступна форма, действующие запросы и последующие акты не извлечены. ГАС и ЕИС timeout.",
+      "В 12 регионах открыты сайты арбитражных судов, тематические поиски выполнены; 0 успешных проверок процессуальных цепочек.",
+      "Первичные площадки по новым записям не прочитаны; вторичные сигналы needs_review; анонс отдельно. Срок Банка России date_only, 23:59 не подтвержден.",
+      "Публичный JSON не читается веб-инструментом; публикация и сборка будут проверяться по workflow, пока не подтверждены."
     ],
     "searchedDistricts": [
       "central",
@@ -1005,37 +1051,37 @@
       "fareast"
     ],
     "districtsCompleted": [],
-    "rotationStart": 69,
-    "rotationEnd": 81,
+    "rotationStart": 81,
+    "rotationEnd": 8,
     "rotationAttemptCount": 12,
     "regionsAttempted": [
-      "Иркутская область",
-      "Кемеровская область",
-      "Новосибирская область",
-      "Омская область",
-      "Томская область",
-      "Республика Бурятия",
-      "Республика Саха (Якутия)",
-      "Забайкальский край",
-      "Камчатский край",
-      "Приморский край",
-      "Хабаровский край",
-      "Амурская область"
+      "Магаданская область",
+      "Сахалинская область",
+      "Еврейская автономная область",
+      "Чукотский автономный округ",
+      "Москва",
+      "Московская область",
+      "Белгородская область",
+      "Брянская область",
+      "Владимирская область",
+      "Воронежская область",
+      "Ивановская область",
+      "Калужская область"
     ],
     "regionsSuccessful": [],
     "regionsBlocked": [
-      "Иркутская область",
-      "Кемеровская область",
-      "Новосибирская область",
-      "Омская область",
-      "Томская область",
-      "Республика Бурятия",
-      "Республика Саха (Якутия)",
-      "Забайкальский край",
-      "Камчатский край",
-      "Приморский край",
-      "Хабаровский край",
-      "Амурская область"
+      "Магаданская область",
+      "Сахалинская область",
+      "Еврейская автономная область",
+      "Чукотский автономный округ",
+      "Москва",
+      "Московская область",
+      "Белгородская область",
+      "Брянская область",
+      "Владимирская область",
+      "Воронежская область",
+      "Ивановская область",
+      "Калужская область"
     ],
     "retryRegions": [
       "Москва",
@@ -1130,86 +1176,11 @@
     ],
     "regionalResults": [
       {
-        "region": "Иркутская область",
-        "districtId": "siberia",
-        "sourceUrl": "https://irkutsk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Иркутская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "officialHomepageStatus": "official_homepage_read",
-        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
-      },
-      {
-        "region": "Кемеровская область",
-        "districtId": "siberia",
-        "sourceUrl": "https://kemerovo.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Кемеровская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "officialHomepageStatus": "official_homepage_read",
-        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
-      },
-      {
-        "region": "Новосибирская область",
-        "districtId": "siberia",
-        "sourceUrl": "https://novosib.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Новосибирская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "officialHomepageStatus": "official_homepage_read",
-        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
-      },
-      {
-        "region": "Омская область",
-        "districtId": "siberia",
-        "sourceUrl": "https://omsk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Омская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "officialHomepageStatus": "official_homepage_read",
-        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
-      },
-      {
-        "region": "Томская область",
-        "districtId": "siberia",
-        "sourceUrl": "https://tomsk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Томская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "officialHomepageStatus": "official_homepage_read",
-        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
-      },
-      {
-        "region": "Республика Бурятия",
+        "region": "Магаданская область",
         "districtId": "fareast",
-        "sourceUrl": "https://buryatia.arbitr.ru/",
+        "sourceUrl": "https://magadan.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Бурятия арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
+        "query": "Магаданская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
         "officialHomepageStatus": "official_homepage_read",
         "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
         "caseCardsVerified": 0,
@@ -1217,14 +1188,14 @@
         "blocked": true,
         "retryNeeded": true,
         "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
       },
       {
-        "region": "Республика Саха (Якутия)",
+        "region": "Сахалинская область",
         "districtId": "fareast",
-        "sourceUrl": "https://yakutsk.arbitr.ru/",
+        "sourceUrl": "https://sakhalin.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Якутия арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
+        "query": "Сахалинская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
         "officialHomepageStatus": "official_homepage_read",
         "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
         "caseCardsVerified": 0,
@@ -1232,14 +1203,14 @@
         "blocked": true,
         "retryNeeded": true,
         "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
       },
       {
-        "region": "Забайкальский край",
+        "region": "Еврейская автономная область",
         "districtId": "fareast",
-        "sourceUrl": "https://chita.arbitr.ru/",
+        "sourceUrl": "https://eao.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Забайкальский край арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
+        "query": "Еврейская автономная область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
         "officialHomepageStatus": "official_homepage_read",
         "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
         "caseCardsVerified": 0,
@@ -1247,14 +1218,14 @@
         "blocked": true,
         "retryNeeded": true,
         "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
       },
       {
-        "region": "Камчатский край",
+        "region": "Чукотский автономный округ",
         "districtId": "fareast",
-        "sourceUrl": "https://kamchatka.arbitr.ru/",
+        "sourceUrl": "https://chukotka.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Камчатский край арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
+        "query": "Чукотский автономный округ арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
         "officialHomepageStatus": "official_homepage_read",
         "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
         "caseCardsVerified": 0,
@@ -1262,14 +1233,14 @@
         "blocked": true,
         "retryNeeded": true,
         "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
       },
       {
-        "region": "Приморский край",
-        "districtId": "fareast",
-        "sourceUrl": "https://primkray.arbitr.ru/",
+        "region": "Москва",
+        "districtId": "central",
+        "sourceUrl": "https://msk.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Приморский край арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
+        "query": "Москва арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
         "officialHomepageStatus": "official_homepage_read",
         "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
         "caseCardsVerified": 0,
@@ -1277,14 +1248,14 @@
         "blocked": true,
         "retryNeeded": true,
         "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
       },
       {
-        "region": "Хабаровский край",
-        "districtId": "fareast",
-        "sourceUrl": "https://khabarovsk.arbitr.ru/",
+        "region": "Московская область",
+        "districtId": "central",
+        "sourceUrl": "https://asmo.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Хабаровский край арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
+        "query": "Московская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
         "officialHomepageStatus": "official_homepage_read",
         "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
         "caseCardsVerified": 0,
@@ -1292,14 +1263,14 @@
         "blocked": true,
         "retryNeeded": true,
         "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
       },
       {
-        "region": "Амурская область",
-        "districtId": "fareast",
-        "sourceUrl": "https://amuras.arbitr.ru/",
+        "region": "Белгородская область",
+        "districtId": "central",
+        "sourceUrl": "https://belgorod.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "Амурская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
+        "query": "Белгородская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
         "officialHomepageStatus": "official_homepage_read",
         "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
         "caseCardsVerified": 0,
@@ -1307,367 +1278,529 @@
         "blocked": true,
         "retryNeeded": true,
         "secondarySearchAttempted": true,
-        "notes": "Официальный сайт открыт, адресный поиск выполнен; актуальный запрос и последующие акты не извлечены."
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
+      },
+      {
+        "region": "Брянская область",
+        "districtId": "central",
+        "sourceUrl": "https://bryansk.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Брянская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "officialHomepageStatus": "official_homepage_read",
+        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": true,
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
+      },
+      {
+        "region": "Владимирская область",
+        "districtId": "central",
+        "sourceUrl": "https://vladimir.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Владимирская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "officialHomepageStatus": "official_homepage_read",
+        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": true,
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
+      },
+      {
+        "region": "Воронежская область",
+        "districtId": "central",
+        "sourceUrl": "https://voronej.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Воронежская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "officialHomepageStatus": "official_homepage_read",
+        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": true,
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
+      },
+      {
+        "region": "Ивановская область",
+        "districtId": "central",
+        "sourceUrl": "https://ivanovo.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Ивановская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "officialHomepageStatus": "official_homepage_read",
+        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": true,
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
+      },
+      {
+        "region": "Калужская область",
+        "districtId": "central",
+        "sourceUrl": "https://kaluga.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Калужская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "officialHomepageStatus": "official_homepage_read",
+        "officialActsStatus": "case_documents_and_subsequent_acts_not_verified",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": true,
+        "notes": "Официальный сайт открыт, тематический адресный поиск выполнен; актуальные запросы и последующие акты не извлечены."
       }
     ],
     "sourceAudit": [
       {
+        "url": "https://rostender.info/region/sankt-peterburg-gorod/96949139-tender-vypolnenie-rabot-po-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-osnovnyh-konstrukcij-podvalnyh-i-cokolnyh-etajej-zdanij-a-takje",
+        "sourceUrl": "https://rostender.info/region/sankt-peterburg-gorod/96949139-tender-vypolnenie-rabot-po-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-osnovnyh-konstrukcij-podvalnyh-i-cokolnyh-etajej-zdanij-a-takje",
+        "query": "обследование конструкций зданий ноябрь декабрь 2026 SBR031-2611270007",
+        "status": "secondary_card_read_primary_unavailable",
+        "date": "2026-11-29",
+        "id": "proc-SBR031-2611270007"
+      },
+      {
+        "url": "https://rostender.info/region/vologodskaya-oblast/cherepovec/96847412-tender-godovoj-obsled-zdaniya-i-sooruj2-229115",
+        "sourceUrl": "https://rostender.info/region/vologodskaya-oblast/cherepovec/96847412-tender-godovoj-obsled-zdaniya-i-sooruj2-229115",
+        "query": "обследование конструкций зданий ноябрь декабрь 2026 2000529761",
+        "status": "secondary_card_read_primary_unavailable",
+        "date": "2026-11-29",
+        "id": "proc-2000529761"
+      },
+      {
+        "url": "https://rostender.info/region/krasnoyarskij-kraj/bogotol/96912202-tender-uslugi-po-obsledovaniyu-tehnicheskogo-sostoyaniya-jilogo-zdaniya",
+        "sourceUrl": "https://rostender.info/region/krasnoyarskij-kraj/bogotol/96912202-tender-uslugi-po-obsledovaniyu-tehnicheskogo-sostoyaniya-jilogo-zdaniya",
+        "query": "обследование конструкций зданий ноябрь декабрь 2026 0819600010926000353",
+        "status": "secondary_card_read_primary_unavailable",
+        "date": "2026-11-29",
+        "id": "proc-0819600010926000353"
+      },
+      {
+        "url": "https://rostender.info/region/krasnoyarskij-kraj/norilsk/96916531-tender-obsledovanie-mostov",
+        "sourceUrl": "https://rostender.info/region/krasnoyarskij-kraj/norilsk/96916531-tender-obsledovanie-mostov",
+        "query": "обследование конструкций зданий ноябрь декабрь 2026 20061969/1",
+        "status": "secondary_card_read_primary_unavailable",
+        "date": "2026-11-29",
+        "id": "proc-20061969-1"
+      },
+      {
         "url": "https://zakupki.kontur.ru/32616549115",
-        "query": "32616549115 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур (снимок 28.11) показывает новый срок 02.12 03:00 МСК; предыдущие индексы 30.11 03:00. Тендер Медиа отражает изменение 26.11, но другой час без явной зоны. Первичный срок не подтверждён; ориентир по свежей карточке, только МСП."
+        "sourceUrl": "https://zakupki.kontur.ru/32616549115",
+        "query": "32616549115",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-32616549115",
+        "notes": "Контур: 02.12 03:00 МСК, только МСП, первичный источник не подтвержден."
       },
       {
         "url": "https://zakupki.kontur.ru/0173200001326000031",
-        "query": "0173200001326000031 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур: 01.12 23:00 МСК; первичное извещение не подтверждено."
-      },
-      {
-        "url": "https://www.b2b-center.ru/app/market-next/tekhnicheskoe-obsledovanie-zdaniia/tender-4681481/",
-        "query": "4681481 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "B2B-Center: 27.11 15:00 МСК, автопродление 15 мин; снимок до окончания, продление не подтверждено."
-      },
-      {
-        "url": "https://zakupki.kontur.ru/32616585560",
-        "query": "32616585560 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур: 27.11 09:00 МСК; продление не подтверждено."
+        "sourceUrl": "https://zakupki.kontur.ru/0173200001326000031",
+        "query": "0173200001326000031",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-0173200001326000031",
+        "notes": "Контур: 01.12 23:00 МСК, изменений срока не обнаружено."
       },
       {
         "url": "https://zakupki.kontur.ru/32616584330",
-        "query": "32616584330 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
+        "sourceUrl": "https://zakupki.kontur.ru/32616584330",
+        "query": "32616584330",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-32616584330",
         "notes": "Контур: 03.12 08:00 МСК; первичное извещение не подтверждено."
       },
       {
         "url": "https://zakupki.kontur.ru/0348200012426000090",
-        "query": "0348200012426000090 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур: 30.11 10:00 МСК; первичное извещение не подтверждено."
-      },
-      {
-        "url": "https://www.b2b-center.ru/app/market-next/uslugi-obsledovanie-i-otsenka-tekhnicheskogo-sostoianiia-stroitelnykh/tender-4687732/",
-        "query": "4687732 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "B2B-Center, позиции и Контур: 27.11 12:00 МСК; основной URL отдал оболочку; продление не подтверждено."
-      },
-      {
-        "url": "https://zakupki.kontur.ru/IS89201914",
-        "query": "145345-ТТ срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур: 27.11 10:00 МСК; продление не подтверждено."
+        "sourceUrl": "https://zakupki.kontur.ru/0348200012426000090",
+        "query": "0348200012426000090",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-0348200012426000090",
+        "notes": "Контур: 30.11 10:00 МСК, срок без изменений."
       },
       {
         "url": "https://zakupki.kontur.ru/0124200000626008284",
-        "query": "0124200000626008284 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур: 02.12 07:00 МСК; первичное извещение не подтверждено."
+        "sourceUrl": "https://zakupki.kontur.ru/0124200000626008284",
+        "query": "0124200000626008284",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-0124200000626008284",
+        "notes": "Контур: 02.12 07:00 МСК, срок без изменений."
       },
       {
         "url": "https://zakupki.kontur.ru/32616548327",
-        "query": "32616548327 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур подробная карточка старого снимка 23.11, свежий индекс Контур 30.11 09:00 МСК и СпросРадар 30.11 09:00 без зоны; сохраняется более свежая дата, только МСП."
+        "sourceUrl": "https://zakupki.kontur.ru/32616548327",
+        "query": "32616548327",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-32616548327",
+        "notes": "Контур: прямое открытие старого снимка 23.11 09:00; более свежий индекс Контур и СпросРадар указывают 30.11 09:00, последний без зоны. Срок сохранен как вторичный, только МСП, первичная редакция не подтверждена."
       },
       {
         "url": "https://zakupki.kontur.ru/206320000012600274",
-        "query": "206320000012600274 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Прямой URL Контур cache miss; индекс Контур: 30.11 11:00 МСК, 615-ПП; первоисточник не подтвержден."
+        "sourceUrl": "https://zakupki.kontur.ru/206320000012600274",
+        "query": "206320000012600274",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-206320000012600274",
+        "notes": "Прямой Контур cache miss; индекс Контур и РосТендер: 30.11 11:00 МСК, ПП 615."
       },
       {
         "url": "https://www.b2b-center.ru/market/vypolnenie-kompleksnogo-obsledovaniia-osnovanii-i-chash-ulichnykh-fontanov/tender-4689140/",
-        "query": "4689140 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Первичная B2B-Center недоступна; Контур и КомТендер: 30.11 17:00 МСК; продление не подтверждено."
+        "sourceUrl": "https://www.b2b-center.ru/market/vypolnenie-kompleksnogo-obsledovaniia-osnovanii-i-chash-ulichnykh-fontanov/tender-4689140/",
+        "query": "4689140",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-4689140",
+        "notes": "Первичная B2B-Center недоступна; индекс Контур 4689140_4: 30.11 17:00 МСК; первичное продление не проверено."
       },
       {
         "url": "https://zakupki.kontur.ru/0172100008126000104",
-        "query": "0172100008126000104 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур: 02.12 10:00 МСК; первичное извещение не подтверждено."
+        "sourceUrl": "https://zakupki.kontur.ru/0172100008126000104",
+        "query": "0172100008126000104",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-0172100008126000104",
+        "notes": "Контур: 02.12 10:00 МСК, срок без изменений."
       },
       {
         "url": "https://zakupki.kontur.ru/0172100008126000105",
-        "query": "0172100008126000105 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур: 03.12 10:00 МСК; первичное извещение не подтверждено."
+        "sourceUrl": "https://zakupki.kontur.ru/0172100008126000105",
+        "query": "0172100008126000105",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-0172100008126000105",
+        "notes": "Контур: 03.12 10:00 МСК, срок без изменений."
       },
       {
         "url": "https://zakupki.kontur.ru/32616600261",
-        "query": "32616600261 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур: 02.12 09:00 МСК; первичное извещение не подтверждено."
+        "sourceUrl": "https://zakupki.kontur.ru/32616600261",
+        "query": "32616600261",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-32616600261",
+        "notes": "Контур: 02.12 09:00 МСК, срок без изменений."
       },
       {
         "url": "https://zakupki.kontur.ru/32616588564",
-        "query": "32616588564 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "Контур: 04.12 06:00 МСК; только МСП."
+        "sourceUrl": "https://zakupki.kontur.ru/32616588564",
+        "query": "32616588564",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-32616588564",
+        "notes": "Контур: 04.12 06:00 МСК, срок без изменений."
       },
       {
         "url": "https://rostender.info/region/ulyanovskaya-oblast/ulyanovsk/96844735-tender-obsledovanie-stroitelnyh-konstrukcij-vysokoj-chasti-ramnogo-korpusa",
-        "query": "4696408 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "РосТендер: 01.12 12:45 МСК; первичная стадия не подтверждена."
-      },
-      {
-        "url": "https://rostender.info/region/hanty-mansijskij-avtonomnyj-okrug---yugra-avtonomnyj-okrug/nijnevartovsk/96847941-tender-obsledovanie-zdaniya-i-stroitelnyh-konstrukcij-razrabotka-proektno-smetnoj",
-        "query": "0002718 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "РосТендер: 27.11 15:00 МСК; продление не подтверждено."
+        "sourceUrl": "https://rostender.info/region/ulyanovskaya-oblast/ulyanovsk/96844735-tender-obsledovanie-stroitelnyh-konstrukcij-vysokoj-chasti-ramnogo-korpusa",
+        "query": "4696408",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-4696408",
+        "notes": "РосТендер: 01.12 12:45 МСК, прием по вторичной карточке."
       },
       {
         "url": "https://rostender.info/region/udmurtskaya-respublika/96844066-tender-zz-0017-53175-2026-okazanie-uslug-po-opredeleniyu-ocenki-i-kategorii-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-opredelenie",
-        "query": "0813500000126023014 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "РосТендер: 02.12 06:00 МСК; первичная стадия не подтверждена."
+        "sourceUrl": "https://rostender.info/region/udmurtskaya-respublika/96844066-tender-zz-0017-53175-2026-okazanie-uslug-po-opredeleniyu-ocenki-i-kategorii-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-opredelenie",
+        "query": "0813500000126023014",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-0813500000126023014",
+        "notes": "РосТендер: 02.12 06:00 МСК, прием по вторичной карточке."
       },
       {
         "url": "https://rostender.info/region/sverdlovskaya-oblast/ekaterinburg/96845455-tender-vypolnenie-rabot-po-kompleksnomu-obsledovaniyu-stroitelnyh-konstrukcij-zdanij-i-soorujenij-elektricheskih-podstancij-ao",
-        "query": "32616621725 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "РосТендер: 03.12 09:00 МСК; первичная стадия не подтверждена."
+        "sourceUrl": "https://rostender.info/region/sverdlovskaya-oblast/ekaterinburg/96845455-tender-vypolnenie-rabot-po-kompleksnomu-obsledovaniyu-stroitelnyh-konstrukcij-zdanij-i-soorujenij-elektricheskih-podstancij-ao",
+        "query": "32616621725",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-32616621725",
+        "notes": "РосТендер: 03.12 09:00 МСК, прием по вторичной карточке."
       },
       {
         "url": "https://rostender.info/region/novosibirskaya-oblast/96849354-tender-okazanie-uslug-po-kompleksnomu-obsledovaniyu-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-i-oborudovaniya-zdanij-i-soorujenij",
-        "query": "1273283 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "РосТендер: 04.12 14:00 МСК; первичная стадия не подтверждена."
-      },
-      {
-        "url": "https://www.b2b-center.ru/market/vizualnoe-i-instrumentalnoe-obsledovanie-konstruktsii-sushchestvuiushchikh/tender-4695317/",
-        "query": "4695317 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "B2B-Center: 27.11 18:00, снимок до окончания; продление не подтверждено."
+        "sourceUrl": "https://rostender.info/region/novosibirskaya-oblast/96849354-tender-okazanie-uslug-po-kompleksnomu-obsledovaniyu-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-i-oborudovaniya-zdanij-i-soorujenij",
+        "query": "1273283",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-1273283",
+        "notes": "РосТендер: 04.12 14:00 МСК, прием по вторичной карточке."
       },
       {
         "url": "https://rostender.info/region/volgogradskaya-oblast/voljskij/96797627-tender-obsledovanie-stroitelnyh-konstrukcij-mnogokvartirnogo-doma",
-        "query": "0829600008426000262 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "РосТендер: 01.12 10:00 МСК; первичная стадия не подтверждена."
+        "sourceUrl": "https://rostender.info/region/volgogradskaya-oblast/voljskij/96797627-tender-obsledovanie-stroitelnyh-konstrukcij-mnogokvartirnogo-doma",
+        "query": "0829600008426000262",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-0829600008426000262",
+        "notes": "РосТендер: 01.12 10:00 МСК, прием по вторичной карточке."
       },
       {
         "url": "https://rostender.info/region/udmurtskaya-respublika/96891538-tender-zz-0017-53137-2026-okazanie-uslug-po-opredeleniyu-ocenki-i-kategorii-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-opredelenie",
-        "query": "0813500000126023153 срок закупки",
-        "status": "card_or_index_read",
-        "date": "2026-11-28",
-        "notes": "РосТендер: 03.12 06:00 МСК; первичная стадия не подтверждена."
+        "sourceUrl": "https://rostender.info/region/udmurtskaya-respublika/96891538-tender-zz-0017-53137-2026-okazanie-uslug-po-opredeleniyu-ocenki-i-kategorii-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-opredelenie",
+        "query": "0813500000126023153",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-0813500000126023153",
+        "notes": "РосТендер: 03.12 06:00 МСК, прием по вторичной карточке."
+      },
+      {
+        "url": "https://rostender.info/region/krasnoyarskij-kraj/krasnoyarsk/96799992-tender-vypolnenie-rabot-na-proektirovanie-i-detalnoe-instrumentalnoe-obsledovanie-tehnicheskogo-sostoyaniya-stroitelnyh",
+        "sourceUrl": "https://rostender.info/region/krasnoyarskij-kraj/krasnoyarsk/96799992-tender-vypolnenie-rabot-na-proektirovanie-i-detalnoe-instrumentalnoe-obsledovanie-tehnicheskogo-sostoyaniya-stroitelnyh",
+        "query": "1272366",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-1272366",
+        "notes": "РосТендер: 06.12 23:00 МСК, прием по вторичной карточке."
       },
       {
         "url": "https://rostender.info/region/yamalo-neneckij-avtonomnyj-okrug/labytnangi/96786190-tender-provedenie-stroitelno-tehnicheskoj-ekspertizy-o-priznanii-avarijnymi-i-podlejashchimi-snosu-ili-rekonstrukcii",
-        "query": "0190600005226000723 обследование строительных конструкций ноябрь 2026",
-        "status": "secondary_card_or_index",
-        "date": "2026-11-28",
-        "notes": "РосТендер и Синапс: 02.12 06:00 МСК, НМЦК 320000, семь позиций; первичное ЕИС недоступно."
+        "sourceUrl": "https://rostender.info/region/yamalo-neneckij-avtonomnyj-okrug/labytnangi/96786190-tender-provedenie-stroitelno-tehnicheskoj-ekspertizy-o-priznanii-avarijnymi-i-podlejashchimi-snosu-ili-rekonstrukcii",
+        "query": "0190600005226000723",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-0190600005226000723",
+        "notes": "Индекс РосТендер: 02.12 06:00 МСК; первичная карточка не проверена. Предыдущая процедура 0190600005226000716 отменена."
       },
       {
         "url": "https://www.b2b-center.ru/search/number/l32616623703-1/",
-        "query": "32616623703 обследование строительных конструкций ноябрь 2026",
-        "status": "secondary_card_or_index",
-        "date": "2026-11-28",
-        "notes": "Агрегатор B2B-Center, РосТендер и Синапс: 03.12 10:00 МСК; B2B-Center 7910613,82. Тендер Медиа показывает иной срок 09.12 без явной зоны, тип предварительный отбор; первичная редакция не проверена."
+        "sourceUrl": "https://www.b2b-center.ru/search/number/l32616623703-1/",
+        "query": "32616623703",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-32616623703",
+        "notes": "Агрегатор B2B-Center: 03.12 10:00 МСК и 7 910 613,82 руб.; первичная ЭТП ГПБ timeout. Ранее отмеченное расхождение со сроком 09.12 остается неподтвержденным."
       },
       {
         "url": "https://www.b2b-center.ru/search/number/l15453810-3-9-1/",
-        "query": "10905263 обследование строительных конструкций ноябрь 2026",
-        "status": "secondary_card_or_index",
-        "date": "2026-11-28",
-        "notes": "Индекс агрегатора B2B-Center: РТС-тендер, малая закупка, запрос цен, 28.11 19:00 МСК, 306255; прямой URL cache miss, первичная карточка не извлечена. Не подтверждено, что запрос ведет к заключению договора."
+        "sourceUrl": "https://www.b2b-center.ru/search/number/l15453810-3-9-1/",
+        "query": "10905263",
+        "status": "secondary_rechecked",
+        "date": "2026-11-29",
+        "id": "proc-10905263",
+        "notes": "Агрегатор B2B-Center: 28.11 19:00 МСК, устаревший снимок со статусом приема; первичная РТС cache miss, подтвержденного продления не найдено."
       },
       {
-        "url": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%22%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%22%20%22%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%22%20%22%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%22%202026%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8C",
-        "query": "закупка \"обследование\" \"строительных конструкций\" \"декабря\" 2026 Москва Владимир ноябрь",
+        "url": "https://magadan.arbitr.ru/",
+        "sourceUrl": "https://magadan.arbitr.ru/",
+        "query": "Магаданская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://sakhalin.arbitr.ru/",
+        "sourceUrl": "https://sakhalin.arbitr.ru/",
+        "query": "Сахалинская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://eao.arbitr.ru/",
+        "sourceUrl": "https://eao.arbitr.ru/",
+        "query": "Еврейская автономная область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://chukotka.arbitr.ru/",
+        "sourceUrl": "https://chukotka.arbitr.ru/",
+        "query": "Чукотский автономный округ арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://msk.arbitr.ru/",
+        "sourceUrl": "https://msk.arbitr.ru/",
+        "query": "Москва арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://asmo.arbitr.ru/",
+        "sourceUrl": "https://asmo.arbitr.ru/",
+        "query": "Московская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://belgorod.arbitr.ru/",
+        "sourceUrl": "https://belgorod.arbitr.ru/",
+        "query": "Белгородская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://bryansk.arbitr.ru/",
+        "sourceUrl": "https://bryansk.arbitr.ru/",
+        "query": "Брянская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://vladimir.arbitr.ru/",
+        "sourceUrl": "https://vladimir.arbitr.ru/",
+        "query": "Владимирская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://voronej.arbitr.ru/",
+        "sourceUrl": "https://voronej.arbitr.ru/",
+        "query": "Воронежская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://ivanovo.arbitr.ru/",
+        "sourceUrl": "https://ivanovo.arbitr.ru/",
+        "query": "Ивановская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://kaluga.arbitr.ru/",
+        "sourceUrl": "https://kaluga.arbitr.ru/",
+        "query": "Калужская область арбитражный суд \"экспертным организациям\" строительно-техническая экспертиза ноябрь 2026",
+        "status": "homepage_read_acts_unverified",
+        "date": "2026-11-29"
+      },
+      {
+        "url": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2027%2028%20%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F",
+        "sourceUrl": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2027%2028%20%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F",
+        "query": "закупка обследование строительных конструкций зданий декабрь 2026 Москва Московская область 27 28 ноября",
         "districtId": "central",
         "status": "thematic_web_search",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
-        "url": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%20%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%20%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8C",
-        "query": "закупка обследование зданий конструкций декабрь 2026 Санкт-Петербург Архангельск ноябрь",
+        "url": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%20%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%20%D0%9F%D1%81%D0%BA%D0%BE%D0%B2",
+        "sourceUrl": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%20%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%20%D0%9F%D1%81%D0%BA%D0%BE%D0%B2",
+        "query": "закупка обследование зданий строительная экспертиза декабрь 2026 Санкт-Петербург Архангельск Псков",
         "districtId": "northwest",
         "status": "thematic_web_search",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
-        "url": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%20%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4",
-        "query": "тендер строительно техническая экспертиза обследование зданий декабрь 2026 Ростов Краснодар Волгоград",
+        "url": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4",
+        "sourceUrl": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4",
+        "query": "тендер обследование зданий строительная экспертиза декабрь 2026 Краснодар Ростов Волгоград",
         "districtId": "south",
         "status": "thematic_web_search",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
-        "url": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C",
-        "query": "закупка обследование зданий строительная экспертиза декабрь 2026 Дагестан Ставрополь",
+        "url": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%20%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD%20%D0%A7%D0%B5%D1%87%D0%BD%D1%8F",
+        "sourceUrl": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%20%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD%20%D0%A7%D0%B5%D1%87%D0%BD%D1%8F",
+        "query": "закупка обследование зданий строительная экспертиза декабрь 2026 Ставрополь Дагестан Чечня",
         "districtId": "caucasus",
         "status": "thematic_web_search",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
-        "url": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A2%D0%B0%D1%82%D0%B0%D1%80%D1%81%D1%82%D0%B0%D0%BD%20%D0%91%D0%B0%D1%88%D0%BA%D0%BE%D1%80%D1%82%D0%BE%D1%81%D1%82%D0%B0%D0%BD%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0",
-        "query": "тендер обследование строительных конструкций декабрь 2026 Татарстан Башкортостан Самара",
+        "url": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A2%D0%B0%D1%82%D0%B0%D1%80%D1%81%D1%82%D0%B0%D0%BD%20%D0%91%D0%B0%D1%88%D0%BA%D0%BE%D1%80%D1%82%D0%BE%D1%81%D1%82%D0%B0%D0%BD%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%20%D0%9F%D0%B5%D1%80%D0%BC%D1%8C",
+        "sourceUrl": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A2%D0%B0%D1%82%D0%B0%D1%80%D1%81%D1%82%D0%B0%D0%BD%20%D0%91%D0%B0%D1%88%D0%BA%D0%BE%D1%80%D1%82%D0%BE%D1%81%D1%82%D0%B0%D0%BD%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%20%D0%9F%D0%B5%D1%80%D0%BC%D1%8C",
+        "query": "тендер обследование строительных конструкций декабрь 2026 Татарстан Башкортостан Самара Пермь",
         "districtId": "volga",
         "status": "thematic_web_search",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
-        "url": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D0%B2%D0%B5%D1%80%D0%B4%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA",
-        "query": "закупка обследование строительных конструкций декабрь 2026 Свердловская Тюмень Челябинск",
+        "url": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA",
+        "sourceUrl": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA",
+        "query": "закупка обследование строительных конструкций декабрь 2026 Екатеринбург Тюмень Челябинск",
         "districtId": "ural",
         "status": "thematic_web_search",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
-        "url": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%20%D0%9A%D0%B5%D0%BC%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%20%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA",
-        "query": "тендер обследование конструкций зданий декабрь 2026 Иркутск Кемерово Новосибирск",
+        "url": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%20%D0%9E%D0%BC%D1%81%D0%BA",
+        "sourceUrl": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%20%D0%9E%D0%BC%D1%81%D0%BA",
+        "query": "тендер обследование конструкций зданий декабрь 2026 Новосибирск Красноярск Омск",
         "districtId": "siberia",
         "status": "thematic_web_search",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
-        "url": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%20%D0%AF%D0%BA%D1%83%D1%82%D1%81%D0%BA%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA",
-        "query": "тендер обследование конструкций зданий декабрь 2026 Хабаровск Якутск Владивосток",
+        "url": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9C%D0%B0%D0%B3%D0%B0%D0%B4%D0%B0%D0%BD%20%D0%A1%D0%B0%D1%85%D0%B0%D0%BB%D0%B8%D0%BD%20%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA",
+        "sourceUrl": "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9C%D0%B0%D0%B3%D0%B0%D0%B4%D0%B0%D0%BD%20%D0%A1%D0%B0%D1%85%D0%B0%D0%BB%D0%B8%D0%BD%20%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA",
+        "query": "тендер обследование конструкций зданий декабрь 2026 Магадан Сахалин Хабаровск Владивосток",
         "districtId": "fareast",
         "status": "thematic_web_search",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
         "url": "https://kad.arbitr.ru/",
-        "query": "site:kad.arbitr.ru экспертным организациям строительно ноябрь 2026",
+        "sourceUrl": "https://kad.arbitr.ru/",
+        "query": "site:kad.arbitr.ru экспертным организациям строительно-технической ноябрь 2026",
         "status": "form_only",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
         "url": "https://ras.arbitr.ru/",
+        "sourceUrl": "https://ras.arbitr.ru/",
         "query": "site:ras.arbitr.ru строительно-технической представить ноябрь 2026",
         "status": "form_only",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
         "url": "https://sudrf.ru/index.php?id=300",
-        "query": "site:sudrf.ru экспертным организациям строительно ноябрь 2026",
+        "sourceUrl": "https://sudrf.ru/index.php?id=300",
+        "query": "site:sudrf.ru экспертным организациям строительная экспертиза ноябрь 2026",
         "status": "timeout",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
         "url": "https://zakupki.gov.ru/epz/order/extendedsearch/results.html",
+        "sourceUrl": "https://zakupki.gov.ru/epz/order/extendedsearch/results.html",
         "query": "site:zakupki.gov.ru обследование строительных конструкций декабрь 2026",
         "status": "timeout",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
         "url": "https://arbitr.ru/materials/as/subj",
+        "sourceUrl": "https://arbitr.ru/materials/as/subj",
         "query": "официальный каталог арбитражных судов субъектов",
         "status": "directory_read",
-        "date": "2026-11-28"
+        "date": "2026-11-29"
       },
       {
-        "url": "https://irkutsk.arbitr.ru/",
-        "query": "Иркутская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
+        "url": "https://rostender.info/region/yamalo-neneckij-avtonomnyj-okrug/labytnangi/96763239-tender-provedenie-stroitelno-tehnicheskoj-ekspertizy-o-priznanii-avarijnymi-i-podlejashchimi-snosu-ili-rekonstrukcii",
+        "sourceUrl": "https://rostender.info/region/yamalo-neneckij-avtonomnyj-okrug/labytnangi/96763239-tender-provedenie-stroitelno-tehnicheskoj-ekspertizy-o-priznanii-avarijnymi-i-podlejashchimi-snosu-ili-rekonstrukcii",
+        "query": "0190600005226000716",
+        "status": "excluded_cancelled",
+        "date": "2026-11-29"
       },
       {
-        "url": "https://kemerovo.arbitr.ru/",
-        "query": "Кемеровская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
+        "url": "https://rostender.info/region/omskaya-oblast/omsk/96820994-tender-uslugi-po-provedeniyu-stroitelno-tehnicheskoj-ekspertizy-nejilogo-zdaniya",
+        "sourceUrl": "https://rostender.info/region/omskaya-oblast/omsk/96820994-tender-uslugi-po-provedeniyu-stroitelno-tehnicheskoj-ekspertizy-nejilogo-zdaniya",
+        "query": "строительно-техническая экспертиза декабрь 2026",
+        "status": "excluded_deadline_elapsed",
+        "date": "2026-11-29"
       },
       {
-        "url": "https://novosib.arbitr.ru/",
-        "query": "Новосибирская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
-      },
-      {
-        "url": "https://omsk.arbitr.ru/",
-        "query": "Омская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
-      },
-      {
-        "url": "https://tomsk.arbitr.ru/",
-        "query": "Томская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
-      },
-      {
-        "url": "https://buryatia.arbitr.ru/",
-        "query": "Бурятия арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
-      },
-      {
-        "url": "https://yakutsk.arbitr.ru/",
-        "query": "Якутия арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
-      },
-      {
-        "url": "https://chita.arbitr.ru/",
-        "query": "Забайкальский край арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
-      },
-      {
-        "url": "https://kamchatka.arbitr.ru/",
-        "query": "Камчатский край арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
-      },
-      {
-        "url": "https://primkray.arbitr.ru/",
-        "query": "Приморский край арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
-      },
-      {
-        "url": "https://khabarovsk.arbitr.ru/",
-        "query": "Хабаровский край арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
-      },
-      {
-        "url": "https://amuras.arbitr.ru/",
-        "query": "Амурская область арбитражный суд \"экспертным организациям\" строительная экспертиза ноябрь 2026",
-        "status": "homepage_read_acts_unverified",
-        "date": "2026-11-28"
+        "url": "https://rostender.info/region/krym-respublika/sudak/96851093-tender-okazanie-uslug-po-provedeniyu-nezavisimoj-stroitelno-tehnicheskoj-ekspertizy-rezultatov-vypolnennyh-rabot",
+        "sourceUrl": "https://rostender.info/region/krym-respublika/sudak/96851093-tender-okazanie-uslug-po-provedeniyu-nezavisimoj-stroitelno-tehnicheskoj-ekspertizy-rezultatov-vypolnennyh-rabot",
+        "query": "строительно-техническая экспертиза декабрь 2026",
+        "status": "excluded_completed",
+        "date": "2026-11-29"
       }
     ],
     "checkedUrls": [
+      "https://rostender.info/region/sankt-peterburg-gorod/96949139-tender-vypolnenie-rabot-po-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-osnovnyh-konstrukcij-podvalnyh-i-cokolnyh-etajej-zdanij-a-takje",
+      "https://rostender.info/region/vologodskaya-oblast/cherepovec/96847412-tender-godovoj-obsled-zdaniya-i-sooruj2-229115",
+      "https://rostender.info/region/krasnoyarskij-kraj/bogotol/96912202-tender-uslugi-po-obsledovaniyu-tehnicheskogo-sostoyaniya-jilogo-zdaniya",
+      "https://rostender.info/region/krasnoyarskij-kraj/norilsk/96916531-tender-obsledovanie-mostov",
       "https://zakupki.kontur.ru/32616549115",
       "https://zakupki.kontur.ru/0173200001326000031",
-      "https://www.b2b-center.ru/app/market-next/tekhnicheskoe-obsledovanie-zdaniia/tender-4681481/",
-      "https://zakupki.kontur.ru/32616585560",
       "https://zakupki.kontur.ru/32616584330",
       "https://zakupki.kontur.ru/0348200012426000090",
-      "https://www.b2b-center.ru/app/market-next/uslugi-obsledovanie-i-otsenka-tekhnicheskogo-sostoianiia-stroitelnykh/tender-4687732/",
-      "https://zakupki.kontur.ru/IS89201914",
       "https://zakupki.kontur.ru/0124200000626008284",
       "https://zakupki.kontur.ru/32616548327",
       "https://zakupki.kontur.ru/206320000012600274",
@@ -1677,41 +1810,43 @@
       "https://zakupki.kontur.ru/32616600261",
       "https://zakupki.kontur.ru/32616588564",
       "https://rostender.info/region/ulyanovskaya-oblast/ulyanovsk/96844735-tender-obsledovanie-stroitelnyh-konstrukcij-vysokoj-chasti-ramnogo-korpusa",
-      "https://rostender.info/region/hanty-mansijskij-avtonomnyj-okrug---yugra-avtonomnyj-okrug/nijnevartovsk/96847941-tender-obsledovanie-zdaniya-i-stroitelnyh-konstrukcij-razrabotka-proektno-smetnoj",
       "https://rostender.info/region/udmurtskaya-respublika/96844066-tender-zz-0017-53175-2026-okazanie-uslug-po-opredeleniyu-ocenki-i-kategorii-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-opredelenie",
       "https://rostender.info/region/sverdlovskaya-oblast/ekaterinburg/96845455-tender-vypolnenie-rabot-po-kompleksnomu-obsledovaniyu-stroitelnyh-konstrukcij-zdanij-i-soorujenij-elektricheskih-podstancij-ao",
       "https://rostender.info/region/novosibirskaya-oblast/96849354-tender-okazanie-uslug-po-kompleksnomu-obsledovaniyu-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-i-oborudovaniya-zdanij-i-soorujenij",
-      "https://www.b2b-center.ru/market/vizualnoe-i-instrumentalnoe-obsledovanie-konstruktsii-sushchestvuiushchikh/tender-4695317/",
       "https://rostender.info/region/volgogradskaya-oblast/voljskij/96797627-tender-obsledovanie-stroitelnyh-konstrukcij-mnogokvartirnogo-doma",
       "https://rostender.info/region/udmurtskaya-respublika/96891538-tender-zz-0017-53137-2026-okazanie-uslug-po-opredeleniyu-ocenki-i-kategorii-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-opredelenie",
+      "https://rostender.info/region/krasnoyarskij-kraj/krasnoyarsk/96799992-tender-vypolnenie-rabot-na-proektirovanie-i-detalnoe-instrumentalnoe-obsledovanie-tehnicheskogo-sostoyaniya-stroitelnyh",
       "https://rostender.info/region/yamalo-neneckij-avtonomnyj-okrug/labytnangi/96786190-tender-provedenie-stroitelno-tehnicheskoj-ekspertizy-o-priznanii-avarijnymi-i-podlejashchimi-snosu-ili-rekonstrukcii",
       "https://www.b2b-center.ru/search/number/l32616623703-1/",
       "https://www.b2b-center.ru/search/number/l15453810-3-9-1/",
-      "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%22%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%22%20%22%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%22%20%22%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%22%202026%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8C",
-      "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%20%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%20%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8C",
-      "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%20%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4",
-      "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C",
-      "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A2%D0%B0%D1%82%D0%B0%D1%80%D1%81%D1%82%D0%B0%D0%BD%20%D0%91%D0%B0%D1%88%D0%BA%D0%BE%D1%80%D1%82%D0%BE%D1%81%D1%82%D0%B0%D0%BD%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0",
-      "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D0%B2%D0%B5%D1%80%D0%B4%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA",
-      "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%20%D0%9A%D0%B5%D0%BC%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%20%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA",
-      "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%20%D0%AF%D0%BA%D1%83%D1%82%D1%81%D0%BA%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA",
+      "https://magadan.arbitr.ru/",
+      "https://sakhalin.arbitr.ru/",
+      "https://eao.arbitr.ru/",
+      "https://chukotka.arbitr.ru/",
+      "https://msk.arbitr.ru/",
+      "https://asmo.arbitr.ru/",
+      "https://belgorod.arbitr.ru/",
+      "https://bryansk.arbitr.ru/",
+      "https://vladimir.arbitr.ru/",
+      "https://voronej.arbitr.ru/",
+      "https://ivanovo.arbitr.ru/",
+      "https://kaluga.arbitr.ru/",
+      "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2027%2028%20%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F",
+      "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%20%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%20%D0%9F%D1%81%D0%BA%D0%BE%D0%B2",
+      "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4",
+      "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%20%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD%20%D0%A7%D0%B5%D1%87%D0%BD%D1%8F",
+      "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%A2%D0%B0%D1%82%D0%B0%D1%80%D1%81%D1%82%D0%B0%D0%BD%20%D0%91%D0%B0%D1%88%D0%BA%D0%BE%D1%80%D1%82%D0%BE%D1%81%D1%82%D0%B0%D0%BD%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%20%D0%9F%D0%B5%D1%80%D0%BC%D1%8C",
+      "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA",
+      "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%20%D0%9E%D0%BC%D1%81%D0%BA",
+      "https://www.google.com/search?q=%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026%20%D0%9C%D0%B0%D0%B3%D0%B0%D0%B4%D0%B0%D0%BD%20%D0%A1%D0%B0%D1%85%D0%B0%D0%BB%D0%B8%D0%BD%20%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA",
       "https://kad.arbitr.ru/",
       "https://ras.arbitr.ru/",
       "https://sudrf.ru/index.php?id=300",
       "https://zakupki.gov.ru/epz/order/extendedsearch/results.html",
       "https://arbitr.ru/materials/as/subj",
-      "https://irkutsk.arbitr.ru/",
-      "https://kemerovo.arbitr.ru/",
-      "https://novosib.arbitr.ru/",
-      "https://omsk.arbitr.ru/",
-      "https://tomsk.arbitr.ru/",
-      "https://buryatia.arbitr.ru/",
-      "https://yakutsk.arbitr.ru/",
-      "https://chita.arbitr.ru/",
-      "https://kamchatka.arbitr.ru/",
-      "https://primkray.arbitr.ru/",
-      "https://khabarovsk.arbitr.ru/",
-      "https://amuras.arbitr.ru/"
+      "https://rostender.info/region/yamalo-neneckij-avtonomnyj-okrug/labytnangi/96763239-tender-provedenie-stroitelno-tehnicheskoj-ekspertizy-o-priznanii-avarijnymi-i-podlejashchimi-snosu-ili-rekonstrukcii",
+      "https://rostender.info/region/omskaya-oblast/omsk/96820994-tender-uslugi-po-provedeniyu-stroitelno-tehnicheskoj-ekspertizy-nejilogo-zdaniya",
+      "https://rostender.info/region/krym-respublika/sudak/96851093-tender-okazanie-uslug-po-provedeniyu-nezavisimoj-stroitelno-tehnicheskoj-ekspertizy-rezultatov-vypolnennyh-rabot"
     ],
     "sheetSyncStatus": "partial"
   },

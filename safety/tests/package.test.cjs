@@ -149,12 +149,13 @@ test('standalone builder preserves script order and portable exporter file names
     assert.ok(!/<script\b[^>]*\bsrc=/i.test(html), 'Standalone must not require external scripts');
     assert.ok(!/<link\b[^>]*rel="stylesheet"/i.test(html), 'CSS must be embedded');
     const scripts = Array.from(html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi), match => match[1]);
-    assert.equal(scripts.length, 6, 'Payload, content, assessment, LMS, package and app');
+    assert.equal(scripts.length, 7, 'Payload, content, assessment, LMS, package, privacy lab and app');
     assert.match(scripts[0], /SAFETY_PACKAGED_FILES/);
     assert.match(scripts[1], /COURSE_DATA/);
     assert.match(scripts[2], /SafetyAssessment/);
     assert.match(scripts[3], /SafetyLMS/);
     assert.match(scripts[4], /SafetyPackage/);
+    assert.match(scripts[5], /PrivacyLab/);
     scripts.forEach((script, i) => assert.doesNotThrow(() => new vm.Script(script, { filename: 'inline-' + i + '.js' })));
     const context = { window: {}, TextEncoder, Uint8Array, DataView, Blob, Date, atob, URL,
       fetch: () => { throw new Error('Standalone SCORM export must not fetch'); } };

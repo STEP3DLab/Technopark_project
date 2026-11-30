@@ -27,3 +27,54 @@ img{height:auto}.hero-art>img{height:auto;max-height:520px;object-fit:contain}.s
 /* Keep profile choices readable on narrow phones. */
 .profile-option{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){.profile-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Version 3: applied digital safety, data practice and explanatory assessment. */
+.hero-copy h1{font-size:clamp(2.7rem,4.25vw,4.25rem)}
+.decision-frame{display:grid;grid-template-columns:.8fr 1.7fr;gap:38px;padding:52px 0 20px;align-items:start}
+.decision-frame h2{font-size:clamp(1.65rem,2.6vw,2.25rem);margin-top:13px;line-height:1.18}
+.decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.decision-grid article{border-left:2px solid #c6d8ed;padding-left:18px}
+.decision-grid article>span{display:block;color:var(--green);margin-bottom:9px}
+.decision-grid h3{font-size:1.07rem;margin-bottom:8px}
+.decision-grid p{font-size:.94rem;line-height:1.55;color:var(--muted)}
+.lab-preview{margin:46px 0 36px;padding:34px;border-radius:24px;background:#edf5fa;border:1px solid #d4e4ed}
+.lab-preview .section-heading h2{font-size:2.1rem}
+.lab-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:25px 0}
+.lab-preview-grid article{background:white;border:1px solid #d9e5ed;border-radius:18px;padding:24px}
+.lab-preview-icon{display:flex;width:48px;height:48px;background:var(--mint);color:var(--green);align-items:center;justify-content:center;border-radius:14px;margin-bottom:20px}
+.lab-preview-grid h3{font-size:1.2rem;line-height:1.3;margin-bottom:12px}
+.lab-preview-grid p{font-size:1rem;color:var(--muted)}
+.lab-preview-grid article>span:last-child{display:block;margin-top:20px;color:var(--blue);font-size:.875rem;font-weight:650}
+.exam-preview{display:flex;gap:32px;justify-content:space-between;align-items:center;padding:36px 0 8px}
+.exam-preview .eyebrow{margin-bottom:14px}.exam-preview h2{font-size:2rem;margin-bottom:18px}.exam-preview p{max-width:660px;color:var(--muted)}.exam-preview>.button{flex-shrink:0}
+.red-lines{margin:26px 0;background:#fff8f5;border:1px solid #efd8cf;border-radius:20px;padding:28px}
+.red-lines>.eyebrow{color:#99402e}.red-lines>h2{font-size:1.45rem;margin-top:9px}
+.red-lines-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.red-lines-grid article:last-child:nth-child(odd){grid-column:1/-1}
+.red-lines-grid h3{font-size:1.04rem;line-height:1.4;margin:9px 0;color:#723526}
+.red-lines-grid p{font-size:.95rem;color:#684e47;line-height:1.6}
+.rule-mark{color:#aa503c}
+.myth-card{margin:24px 0;border:1px solid #cbd9ef;background:white;border-radius:17px;padding:20px 24px}
+.myth-card summary{font-weight:650;color:var(--navy);line-height:1.5;cursor:pointer}
+.myth-card p{margin-top:15px;color:var(--muted)}
+.transfer-card{display:grid;grid-template-columns:auto 1fr;gap:20px;margin:24px 0;padding:26px;background:#eaf5f0;border:1px solid #c8e3d7;border-radius:20px}
+.transfer-card h2{font-size:1.35rem;margin:9px 0 13px;line-height:1.3}.transfer-card p{line-height:1.65}.transfer-card .small{margin-top:12px}.transfer-card .button{margin-top:18px}
+[data-action="toggle-plan"][aria-pressed="true"]{background:#17664e;color:white;border-color:#17664e}
+.option-review{margin-top:18px;border-top:1px solid #bdd6c8;padding-top:14px}
+.option-review summary{font-weight:650;cursor:pointer}.option-review>div{margin-top:15px;font-size:.94rem}.option-review strong{display:block;line-height:1.5}.option-review p{margin-top:4px!important;font-size:.94rem}
+.lab-banner{display:flex;align-items:center;justify-content:space-between;gap:32px;background:#eaf3fb;border:1px solid #d0e0f0;border-radius:24px;padding:34px;margin-top:32px}
+.lab-banner h2{font-size:2rem;margin:12px 0 16px}.lab-banner p{max-width:650px;color:var(--muted)}.lab-banner .button{flex-shrink:0}
+.question-meta{display:flex;gap:10px;flex-wrap:wrap}.question-instruction{padding:14px 17px;border-left:3px solid var(--blue);background:#eff4fb;color:#405575;font-size:1rem;margin:18px 0 24px}
+.order-builder{margin-top:22px}.order-builder>h3{font-size:1rem;margin-bottom:16px}.order-empty{padding:22px;border:1px dashed #a9bedc;border-radius:15px;color:var(--muted)}
+.order-answer{padding:0;list-style:none;display:grid;gap:12px;margin:0 0 24px}.order-answer li{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:12px;background:#eef4fc;border:1px solid #bdcfe7;border-radius:15px;padding:18px}
+.step-number{display:flex;align-items:center;justify-content:center;background:var(--navy);color:white;font-size:.9rem;font-weight:700;border-radius:50%;width:30px;height:30px;flex-shrink:0}.order-text{font-size:1rem;line-height:1.6}.order-controls{grid-column:2;display:flex;gap:10px;flex-wrap:wrap}.order-controls .button{font-size:.875rem;min-height:40px;padding:7px 14px}.order-controls .button-link{padding:7px 5px}
+.order-pool{display:grid;gap:12px}.order-pool>.small{margin-bottom:3px}.order-pool .choice{width:100%;text-align:left}.order-pool .choice-letter{font-size:1.25rem}
+.answer-comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.answer-comparison>div{border:1px solid var(--line);border-radius:14px;padding:18px;background:#f8fafc}.answer-comparison .expected-answer{border-color:#bddbce;background:#eff8f3}.answer-comparison ul,.answer-comparison ol{padding-left:22px;font-size:.95rem;line-height:1.6;margin:10px 0 0}.answer-comparison li+li{margin-top:10px}.answer-reasons{font-size:.95rem;color:#4d607a}.answer-reasons p{padding:13px 0;border-top:1px solid var(--line)}
+.result-skills,.next-actions{margin-top:24px}.result-skills h2,.next-actions h2{margin:10px 0 16px}.competency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.competency-card{display:grid;gap:7px;padding:18px;border-radius:15px;border:1px solid #bdd8cd;background:#f1f8f4;color:var(--navy)}.competency-card>span{font-weight:650;font-size:.95rem}.competency-card>strong{font-size:1.4rem}.competency-card>small{font-size:.875rem;color:#426455}.competency-card.skill-review{background:#fff6ec;border-color:#ecd3b5}.competency-card.skill-review>small{color:#805b2c}
+.next-actions ol{padding-left:24px;margin:22px 0}.next-actions li+li{margin-top:18px}.next-actions li>p{margin-top:5px;color:var(--muted)}
+.personal-plan{display:grid;gap:18px;margin:25px 0}.personal-plan section{border:1px solid var(--line);border-radius:16px;padding:22px;background:#f9fbfd}.personal-plan h3{font-size:1.15rem;margin-bottom:13px;line-height:1.35}.personal-plan p{font-size:1rem}.personal-plan .small{font-size:.9rem;color:var(--muted);margin-top:12px}.personal-plan .actions{margin-top:18px}
+@media(max-width:1050px){.decision-frame{grid-template-columns:1fr}.decision-frame h2 br{display:none}.lab-preview{padding:26px}.lab-preview-grid{gap:12px}.lab-preview-grid article{padding:20px}.exam-preview,.lab-banner{align-items:flex-start;flex-direction:column}.competency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.decision-frame{padding-top:34px;gap:24px}.decision-grid{gap:24px 18px}.decision-grid article{padding-left:12px}.decision-grid p{font-size:.94rem}.lab-preview{padding:24px 18px;margin:30px 0;border-radius:19px}.lab-preview-grid{grid-template-columns:1fr}.lab-preview-grid article{padding:22px}.lab-preview .section-heading h2{font-size:1.8rem}.lab-preview .actions>.button{width:100%}.exam-preview h2,.lab-banner h2{font-size:1.75rem}.red-lines{padding:22px}.red-lines-grid{grid-template-columns:1fr;gap:20px}.red-lines-grid article:last-child:nth-child(odd){grid-column:auto}.transfer-card{grid-template-columns:1fr;padding:22px}.myth-card{padding:18px 21px}.lab-banner{padding:25px 22px}.lab-banner>.button{width:100%}.answer-comparison{grid-template-columns:1fr}.order-answer li{padding:15px;gap:10px}.order-controls{grid-column:1/-1}.order-controls .button{min-height:44px}.order-text{font-size:.96rem}.question-instruction{font-size:.95rem}.competency-grid{grid-template-columns:1fr 1fr}.competency-card{padding:15px}.personal-plan section{padding:20px}.result-skills h2,.next-actions h2{font-size:1.6rem}}
+@media(max-width:370px){.decision-grid,.competency-grid{grid-template-columns:1fr}.hero-copy h1{font-size:2.5rem}.hero-stats{gap:0}.hero-stat{padding:0 9px}}
+
+.order-answer li:focus-visible{outline:3px solid #e79e25;outline-offset:3px}

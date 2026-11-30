@@ -10,17 +10,21 @@ function seeded(seed) {
   let state = seed >>> 0;
   return () => ((state = (1664525 * state + 1013904223) >>> 0) / 4294967296);
 }
-function answersFor(exam) { return Object.fromEntries(exam.map(q => [q.id, q.correctId])); }
-function wrongAnswer(q) { return q.options.find(o => o.id !== q.correctId).id; }
+function answersFor(exam) { return Object.fromEntries(exam.map(q => [q.id, assessment.correctAnswer(q)])); }
+function wrongAnswer(q) {
+  if (q.type === 'single') return q.options.find(o => o.id !== q.correctId).id;
+  if (q.type === 'order') return assessment.correctAnswer(q).reverse();
+  return [q.options.find(o => !q.correctIds.includes(o.id)).id];
+}
 
-test('bank v2: 60 unique questions, 36 cyber, four onsite and five per specialist profile', () => {
+test('bank v3: 72 contextual questions with complete four-option feedback and valid keys', () => {
   const bank = assessment.questionBank;
-  assert.equal(bank.length, 60);
-  assert.equal(assessment.version, '2.0.0');
-  assert.equal(new Set(bank.map(q => q.id)).size, 60);
-  assert.equal(bank.filter(q => q.profile === 'common').length, 40);
+  assert.equal(bank.length, 72);
+  assert.equal(assessment.version, '3.0.0');
+  assert.equal(new Set(bank.map(q => q.id)).size, 72);
+  assert.equal(bank.filter(q => q.profile === 'common').length, 52);
   for (const moduleId of assessment.cyberModules) {
-    assert.equal(bank.filter(q => q.moduleId === moduleId && q.profile === 'common').length, 6);
+    assert.equal(bank.filter(q => q.moduleId === moduleId && q.profile === 'common').length, 8);
   }
   assert.deepEqual(assessment.cyberModules, ['accounts', 'phishing', 'data', 'devices', 'ai', 'incident']);
   assert.equal(bank.filter(q => q.moduleId === 'onsite').length, 4);
@@ -28,18 +32,26 @@ test('bank v2: 60 unique questions, 36 cyber, four onsite and five per specialis
   for (const profile of assessment.profiles.filter(p => p !== 'general')) {
     assert.equal(bank.filter(q => q.profile === profile).length, 5);
   }
+  assert.ok(bank.some(q => q.type === 'multi' && q.correctIds.length === 3));
   for (const q of bank) {
-    assert.equal(q.options.length, 3);
-    assert.equal(new Set(q.options.map(o => o.id)).size, 3);
-    assert.ok(q.options.some(o => o.id === q.correctId));
-    assert.ok(q.explanation.length > 30);
+    assert.equal(q.options.length, 4, q.id);
+    assert.equal(new Set(q.options.map(o => o.id)).size, 4, q.id);
+    assert.equal(new Set(q.options.map(o => o.text)).size, 4, q.id);
+    assert.ok(['single', 'multi', 'order'].includes(q.type), q.id);
+    assert.ok(q.prompt.length > 50 && q.explanation.length > 50 && q.skill.length > 5, q.id);
+    for (const option of q.options) {
+      assert.ok(option.text.length > 20 && option.feedback.length > 30, q.id + '/' + option.id);
+    }
+    assert.equal(assessment.isAnswered(q, assessment.correctAnswer(q)), true, q.id);
+    assert.equal(assessment.isCorrect(q, assessment.correctAnswer(q)), true, q.id);
+    assert.deepEqual(assessment.explainAnswer(q, assessment.correctAnswer(q)), [], q.id);
   }
 });
 
-test('every variant has 12 questions, all six cyber topics, two onsite and five or six required critical scenarios', () => {
+test('200 variants per profile preserve cyber coverage, first-response scenario and answer formats', () => {
   const modules = [...assessment.cyberModules, 'onsite'];
   for (const profile of assessment.profiles) {
-    for (let attempt = 1; attempt <= 40; attempt++) {
+    for (let attempt = 1; attempt <= 200; attempt++) {
       const exam = assessment.buildExam(profile, attempt, seeded(attempt * 31));
       assert.equal(exam.length, 12);
       assert.equal(new Set(exam.map(q => q.id)).size, 12);
@@ -47,12 +59,16 @@ test('every variant has 12 questions, all six cyber topics, two onsite and five 
       if (profile !== 'general') expectedCritical.push(assessment.profileCriticalIds[profile]);
       assert.deepEqual(exam.filter(q => q.critical).map(q => q.id).sort(), expectedCritical.sort());
       for (const moduleId of modules) assert.ok(exam.some(q => q.moduleId === moduleId));
+      assert.ok(exam.some(q => ['in02','in03','in04','in05'].includes(q.id)), 'First response missing');
+      assert.ok(exam.filter(q => q.type === 'multi').length >= 2);
+      assert.ok(exam.filter(q => q.type === 'order').length >= 1);
       assert.equal(exam.filter(q => q.profile === 'common').length, profile === 'general' ? 12 : 10);
       assert.equal(exam.filter(q => assessment.cyberModules.includes(q.moduleId)).length, profile === 'general' ? 10 : 8);
       assert.equal(exam.filter(q => q.moduleId === 'onsite').length, 2);
       assert.equal(exam.filter(q => q.moduleId === 'profile').length, profile === 'general' ? 0 : 2);
       assert.equal(exam.filter(q => q.critical).length, profile === 'general' ? 5 : 6);
       assert.ok(exam.every(q => q.profile === 'common' || q.profile === profile));
+      assert.equal(assessment.gradeExam(exam, answersFor(exam)).passed, true);
     }
   }
 });
@@ -141,6 +157,82 @@ test('missing or invalid answers never pass, even if the score is high', () => {
   assert.equal(assessment.gradeExam(exam, {}).correct, 0);
 });
 
+test('multi-select requires the exact set, rejects duplicate and unknown IDs without mutation', () => {
+  const q = assessment.questionBank.find(q => q.id === 'ac01');
+  const key = assessment.correctAnswer(q);
+  const before = JSON.stringify(q);
+  const reversed = key.slice().reverse();
+  assert.equal(assessment.isCorrect(q, reversed), true);
+  assert.deepEqual(reversed, key.slice().reverse());
+  const extra = q.options.find(o => !key.includes(o.id)).id;
+  for (const wrong of [key.slice(0, 1), [...key, extra], [extra], q.options.map(o => o.id)]) {
+    assert.equal(assessment.isAnswered(q, wrong), true);
+    assert.equal(assessment.isCorrect(q, wrong), false);
+  }
+  for (const invalid of [undefined, null, '', key[0], [], [...key, key[0]], [...key, 'unknown'], [42]]) {
+    assert.equal(assessment.isAnswered(q, invalid), false);
+    assert.equal(assessment.isCorrect(q, invalid), false);
+  }
+  const missing = assessment.explainAnswer(q, key.slice(0, 1));
+  assert.equal(missing.length, 1);
+  assert.equal(missing[0].kind, 'missed');
+  const over = assessment.explainAnswer(q, [...key, extra]);
+  assert.equal(over.length, 1);
+  assert.equal(over[0].kind, 'extra');
+  assert.equal(over[0].reason, q.options.find(o => o.id === extra).feedback);
+  assert.equal(JSON.stringify(q), before);
+  key.reverse().push('locally-mutated');
+  assert.equal(JSON.stringify(q), before);
+});
+
+test('ordered answers require a complete unique sequence and explain misplaced or missing steps', () => {
+  const q = assessment.questionBank.find(q => q.id === 'in01');
+  const key = assessment.correctAnswer(q);
+  const before = JSON.stringify(q);
+  const wrongOrder = [key[1], key[0], key[2], key[3]];
+  assert.equal(assessment.isAnswered(q, wrongOrder), true);
+  assert.equal(assessment.isCorrect(q, wrongOrder), false);
+  const reasons = assessment.explainAnswer(q, wrongOrder);
+  assert.equal(reasons.length, 2);
+  assert.ok(reasons.every(r => r.kind === 'wrong-order' && r.reason.length > 20));
+  for (const invalid of [undefined, key[0], [], key.slice(0, 3), [...key, key[0]], [key[0], key[0], key[2], key[3]], [...key.slice(0, 3), 'unknown']]) {
+    assert.equal(assessment.isAnswered(q, invalid), false);
+    assert.equal(assessment.isCorrect(q, invalid), false);
+  }
+  assert.ok(assessment.explainAnswer(q, key.slice(0, 3)).some(r => r.kind === 'missed'));
+  const shuffled = assessment.shuffledOptions(q, seeded(22));
+  assert.equal(assessment.isCorrect(shuffled, key), true);
+  shuffled.correctIds.reverse();
+  shuffled.options[0].text = 'Changed clone';
+  assert.equal(JSON.stringify(q), before);
+});
+
+test('single choices reject array coercion; feedback explains the selected distractor and correct action', () => {
+  const q = assessment.questionBank.find(q => q.id === 'ph01');
+  const wrong = wrongAnswer(q);
+  assert.equal(assessment.isAnswered(q, q.correctId), true);
+  assert.equal(assessment.isAnswered(q, [q.correctId]), false);
+  assert.equal(assessment.isCorrect(q, [q.correctId]), false);
+  const reasons = assessment.explainAnswer(q, wrong);
+  assert.deepEqual(reasons.map(r => r.kind), ['incorrect', 'missed']);
+  assert.equal(reasons[0].reason, q.options.find(o => o.id === wrong).feedback);
+});
+
+test('malformed questions, inherited answers and duplicate questions cannot yield a pass', () => {
+  const q = assessment.questionBank.find(q => q.type === 'single');
+  const inherited = Object.create({ [q.id]: q.correctId });
+  assert.equal(assessment.gradeExam([q], inherited).answered, 0);
+  assert.equal(assessment.gradeExam([q, q], { [q.id]: q.correctId }).passed, false);
+  assert.equal(assessment.isCorrect({ ...q, options: [q.options[0], q.options[0], q.options[2], q.options[3]] }, q.correctId), false);
+  const multi = assessment.questionBank.find(q => q.type === 'multi');
+  assert.equal(assessment.isCorrect({ ...multi, correctIds: [...multi.correctIds, multi.correctIds[0]] }, multi.correctIds), false);
+  const exam = assessment.buildExam('general', 1, seeded(24));
+  const answerSet = answersFor(exam);
+  const snapshot = JSON.stringify(answerSet);
+  assessment.gradeExam(exam, answerSet);
+  assert.equal(JSON.stringify(answerSet), snapshot);
+});
+
 function scormHarness(version = 'scorm12', initial = {}) {
   const values = { ...initial }, writes = [], calls = [];
   let failCommit = false;
@@ -171,7 +263,7 @@ test('SCORM 1.2: initialize, store and restore compact progress, record pass, cl
   assert.equal(h.lms.getLearnerName(), 'Иванов, Иван');
   assert.equal(h.lms.mode(), 'scorm12');
   assert.equal(h.values['cmi.core.lesson_status'], 'incomplete');
-  const state = { v: '2.0.0', profile: 'general', completed: ['accounts'], location: 'learn/phishing' };
+  const state = { v: '3.0.0', profile: 'general', completed: ['accounts'], location: 'learn/phishing' };
   assert.equal(h.lms.saveProgress(state), true);
   assert.equal(JSON.stringify(h.lms.loadProgress()), JSON.stringify(state));
   assert.equal(h.values['cmi.core.lesson_location'], 'learn/phishing');

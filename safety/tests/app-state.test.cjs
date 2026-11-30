@@ -20,6 +20,13 @@ function functionSource(name, nextName) {
   return app.slice(start, end);
 }
 
+function validWrongAnswer(q) {
+  const answer = assessment.correctAnswer(q);
+  if (q.type === 'order') return answer.slice().reverse();
+  if (q.type === 'multi') return [q.options.find(o => !answer.includes(o.id)).id];
+  return q.options.find(o => o.id !== answer).id;
+}
+
 function createHarness(profile) {
   const staged = {}, persisted = {}, observations = [], resetErrors = [];
   let failCommit = false, localReads = 0, localWrites = 0;
@@ -44,8 +51,8 @@ function createHarness(profile) {
   assert.equal(lms.init(), true);
   const hazardDeclaration = app.slice(app.indexOf('  const HAZARDS = ['), app.indexOf('  const DIAG = ['));
   const context = {
-    D: course, A: assessment, LMS: lms, VERSION: course.version, KEY: 'rgsu-safety-v2',
-    REQUIRED: course.modules.map(m => m.id).concat('profile'),
+    D: course, A: assessment, LMS: lms, VERSION: course.version, KEY: 'rgsu-safety-v3',
+    REQUIRED: course.modules.map(m => m.id).concat('profile'), LAB_IDS: ['screenshot','sharing','incident'],
     localStorage: { getItem() { localReads++; return null; }, setItem() { localWrites++; } },
     renderExamQuestion: () => {}, toast: () => {}, Date,
     closeModal: () => {}, renderDiagnostic: () => {}, profile: () => ({ title: 'Test profile' }),
@@ -70,8 +77,8 @@ function createHarness(profile) {
     profile, started: true,
     completed: course.modules.map(m => m.id).concat('profile'),
     scenarios: course.scenarios.map(s => s.id),
-    hazards: Array.from(context.hooks.hazards, h => h.id),
-    diagnostic: { answers: { d1: 1, d2: 2, d3: 0 }, done: true },
+    hazards: Array.from(context.hooks.hazards, h => h.id), labs: ['screenshot','sharing','incident'], plan: ['accounts','phishing','data','devices','ai','incident'],
+    diagnostic: { answers: { d1: 1, d2: 2, d3: 0, d4: 3, d5: 1, d6: 2 }, done: true },
     name: 'Я'.repeat(120), location: 'learn/profile'
   });
   function observe(stage) {
@@ -85,7 +92,7 @@ function createHarness(profile) {
   }
   function answer(allCorrect = true) {
     const exam = context.hooks.examQuestions();
-    state.exam.answers = Object.fromEntries(exam.map(q => [q.id, allCorrect ? q.correctId : q.options.find(o => o.id !== q.correctId).id]));
+    state.exam.answers = Object.fromEntries(exam.map(q => [q.id, allCorrect ? assessment.correctAnswer(q) : validWrongAnswer(q)]));
     state.exam.index = 11;
   }
   return {
@@ -190,7 +197,7 @@ test('real startup restores only the current LMS state and never another browser
     let reads = 0;
     const saved = situation === 'lms-saved' ? { v: course.version, profile: 'printing', name: 'Текущий слушатель' } : null;
     const context = {
-      VERSION: course.version, KEY: 'rgsu-safety-v2',
+      VERSION: course.version, KEY: 'rgsu-safety-v3',
       LMS: { init() {}, isConnected: () => situation !== 'lms-init-failed', loadProgress: () => saved,
         lastError: () => situation === 'lms-init-failed' ? 'Initialization failed' : '' },
       localStorage: { getItem() { reads++; return JSON.stringify({ v: course.version, name: 'Другой слушатель', result: { passed: true } }); } }
@@ -203,7 +210,7 @@ test('real startup restores only the current LMS state and never another browser
 });
 
 
-test('version migration: failed reset preserves v1 marker, blocks save/exam and retries safely into v2', () => {
+test('version migration: failed reset preserves v1 marker, blocks save/exam and retries safely into v3', () => {
   const previousState = { v: '1.0.0', profile: 'general', started: true, completed: ['start', 'space', 'electric', 'fire', 'help', 'finish', 'profile'], result: { passed: true, score: 100 } };
   const previousSuspend = JSON.stringify({ schema: 1, state: previousState });
   const staged = { 'cmi.core.lesson_status': 'passed', 'cmi.core.score.raw': '100', 'cmi.suspend_data': previousSuspend };
@@ -222,8 +229,8 @@ test('version migration: failed reset preserves v1 marker, blocks save/exam and 
   const startupEnd = app.indexOf('  function normalize()', startupStart);
   const hazardDeclaration = app.slice(app.indexOf('  const HAZARDS = ['), app.indexOf('  const DIAG = ['));
   const context = {
-    D: course, A: assessment, LMS: win.SafetyLMS, VERSION: course.version, KEY: 'rgsu-safety-v2',
-    REQUIRED: course.modules.map(m => m.id).concat('profile'),
+    D: course, A: assessment, LMS: win.SafetyLMS, VERSION: course.version, KEY: 'rgsu-safety-v3',
+    REQUIRED: course.modules.map(m => m.id).concat('profile'), LAB_IDS: ['screenshot','sharing','incident'],
     localStorage: { getItem() { localReads++; return null; }, setItem() { localWrites++; } },
     render: () => {}, renderExamQuestion: () => {}, toast: text => notices.push(text),
     go: route => { context.hooks.state().location = route; }, Date
@@ -238,10 +245,10 @@ test('version migration: failed reset preserves v1 marker, blocks save/exam and 
     globalThis.hooks = { state: () => state, pending: () => lmsVersionPending, saved: () => lmsSaved, save, canExam, startExam, examQuestions, submitExam, retryVersion, hazards: HAZARDS };
   `, context);
   const h = context.hooks, state = h.state();
-  assert.equal(course.version, '2.0.0');
+  assert.equal(course.version, '3.0.0');
   assert.equal(h.pending(), true);
   assert.equal(h.saved(), false);
-  assert.equal(state.v, '2.0.0');
+  assert.equal(state.v, '3.0.0');
   assert.equal(state.result, null, 'The previous version pass must never appear in the new course');
   assert.equal(state.profile, null);
   assert.equal(persisted['cmi.core.lesson_status'], 'passed', 'Unconfirmed reset may leave the external old status; app must not reuse it');
@@ -253,7 +260,7 @@ test('version migration: failed reset preserves v1 marker, blocks save/exam and 
   // must block the exam until the old external pass is explicitly reset.
   Object.assign(state, {
     profile: 'general', started: true, completed: [...context.REQUIRED],
-    hazards: Array.from(h.hazards, hazard => hazard.id), scenarios: course.scenarios.map(s => s.id)
+    hazards: Array.from(h.hazards, hazard => hazard.id), scenarios: course.scenarios.map(s => s.id), labs: ['screenshot','sharing','incident']
   });
   assert.equal(h.canExam(), false);
   h.startExam();
@@ -271,15 +278,41 @@ test('version migration: failed reset preserves v1 marker, blocks save/exam and 
   assert.equal(h.saved(), true);
   assert.equal(persisted['cmi.core.lesson_status'], 'incomplete');
   assert.equal(persisted['cmi.core.score.raw'], '0');
-  assert.equal(JSON.parse(persisted['cmi.suspend_data']).state.v, '2.0.0');
+  assert.equal(JSON.parse(persisted['cmi.suspend_data']).state.v, '3.0.0');
   assert.equal(h.canExam(), true);
   h.startExam();
   const exam = h.examQuestions();
   assert.equal(exam.length, 12);
-  state.exam.answers = Object.fromEntries(exam.map(q => [q.id, q.options.find(o => o.id !== q.correctId).id]));
+  state.exam.answers = Object.fromEntries(exam.map(q => [q.id, validWrongAnswer(q)]));
   h.submitExam();
   assert.equal(state.result.passed, false);
-  assert.equal(persisted['cmi.core.lesson_status'], 'failed', 'The old version pass must not be preserved on a failed v2 exam');
+  assert.equal(persisted['cmi.core.lesson_status'], 'failed', 'The old version pass must not be preserved on a failed v3 exam');
   assert.equal(localReads, 0);
   assert.equal(localWrites, 0);
+});
+
+
+test('all three data labs are required and a partial ordered answer cannot finish the exam', () => {
+  const h = createHarness('general');
+  h.state.labs = [];
+  h.hooks.startExam();
+  assert.equal(h.state.exam, null);
+  h.state.labs = ['screenshot', 'sharing'];
+  h.hooks.startExam();
+  assert.equal(h.state.exam, null);
+  h.state.labs.push('incident');
+  h.hooks.startExam();
+  assert.equal(h.state.exam.ids.length, 12);
+  h.answer(true);
+  const ordered = h.hooks.examQuestions().find(q => q.type === 'order');
+  assert.ok(ordered, 'Every exam includes a causal sequence');
+  h.state.exam.answers[ordered.id].pop();
+  h.hooks.submitExam();
+  assert.equal(h.state.result, null);
+  assert.ok(h.state.exam, 'Incomplete sequence remains resumable');
+  h.answer(true);
+  h.hooks.submitExam();
+  assert.equal(h.state.result.passed, true);
+  assert.equal(Object.keys(h.state.lastAnswers).length, 12);
+  assert.deepEqual(Array.from(h.state.lastAnswers[ordered.id]), Array.from(assessment.correctAnswer(ordered)));
 });

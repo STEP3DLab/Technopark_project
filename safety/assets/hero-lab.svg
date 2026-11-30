@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Современная учебная лаборатория</title><desc id="desc">Изометрическая иллюстрация светлой лаборатории с компьютером, закрытым 3D-принтером, рабочим столом, свободным проходом и обозначенным выходом.</desc>
+<defs>
+ <linearGradient id="back" x1="250" y1="40" x2="1050" y2="830" gradientUnits="userSpaceOnUse"><stop stop-color="#EDF5FF"/><stop offset="1" stop-color="#F9FCFF"/></linearGradient>
+ <linearGradient id="wall" x1="184" y1="137" x2="511" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF"/><stop offset="1" stop-color="#DFEAF8"/></linearGradient>
+ <linearGradient id="floor" x1="329" y1="463" x2="907" y2="742" gradientUnits="userSpaceOnUse"><stop stop-color="#F6FAFF"/><stop offset="1" stop-color="#CDDEF4"/></linearGradient>
+ <linearGradient id="blue" x1="657" y1="269" x2="789" y2="537" gradientUnits="userSpaceOnUse"><stop stop-color="#2D69D5"/><stop offset="1" stop-color="#082567"/></linearGradient>
+ <linearGradient id="glass" x1="676" y1="314" x2="799" y2="467" gradientUnits="userSpaceOnUse"><stop stop-color="#A8D5ED" stop-opacity=".36"/><stop offset="1" stop-color="#FFF" stop-opacity=".12"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="15"/></filter>
+ <filter id="smallShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+ <pattern id="grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#B8CAE6"/></pattern>
+</defs>
+<rect width="1200" height="850" fill="transparent"/>
+<circle cx="662" cy="409" r="335" fill="url(#back)"/>
+<path d="M981 142h129v130H981zM113 291h120v120H113z" fill="url(#grid)" opacity=".55"/>
+<ellipse cx="633" cy="717" rx="408" ry="69" fill="#153467" opacity=".1" filter="url(#shadow)"/>
+<!-- architectural shell -->
+<path d="M143 485 556 272l509 253-413 226Z" fill="url(#floor)" stroke="#C8D8EF" stroke-width="2"/>
+<path d="m143 485 509 266v20L143 504Z" fill="#D1E0F2"/>
+<path d="m652 751 413-226v20L652 771Z" fill="#B6CBE8"/>
+<path d="M143 485V225L556 62v210Z" fill="url(#wall)"/>
+<path d="M556 62 1065 292v233L556 272Z" fill="#ECF3FC"/>
+<path d="M143 225 556 62l509 230" stroke="#FFF" stroke-width="10" stroke-linejoin="round"/>
+<path d="m156 473 400-207 495 247" stroke="#BDD2ED" stroke-width="5"/>
+<path d="m556 65 1 207" stroke="#D0DFF2" stroke-width="3"/>
+<!-- diagonal floor joints -->
+<path d="m247 540 413-215m-308 270 414-216M456 650l413-218M560 705l414-219M248 431l509 264M350 378l510 263M454 325l510 264" stroke="#BACDE7" stroke-width="1.4" opacity=".55"/>
+<!-- window on left wall -->
+<path d="m206 240 233-93v143l-233 110Z" fill="#CCE0F4" stroke="#FFF" stroke-width="9"/>
+<path d="m219 249 207-84v117l-207 97Z" fill="#F1F9FF"/>
+<path d="m281 223 1 126m77-157v121" stroke="#C0D8F0" stroke-width="6"/>
+<path d="m233 352 85-162m25 111 70-131" stroke="#FFF" stroke-width="12" opacity=".7"/>
+<!-- overhead light -->
+<path d="m559 131 208 97 56-26-208-94Z" fill="#D0E0F4"/>
+<path d="m559 131 208 97v10l-208-97Z" fill="#ADC7EA"/>
+<path d="m578 134 189 88 36-17-188-88Z" fill="#FFF"/>
+<!-- exit at rear right -->
+<path d="m919 305 93 44v176l-93-47Z" fill="#C5D9F1" stroke="#B7CBE6" stroke-width="3"/>
+<path d="m927 316 76 36v157l-76-38Z" fill="#FFF"/>
+<path d="m941 333 48 23v135l-48-24Z" fill="#DFF1EC"/>
+<path d="m977 416 9 5" stroke="#0A5A54" stroke-width="5" stroke-linecap="round"/>
+<path d="m921 260 91 43v31l-91-43Z" fill="#17866B"/>
+<path d="m938 279 13 6v15l-13-6Z" fill="#FFF"/><path d="m971 296 23 11m-7-10 7 10-7 4" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- workstation, legs and table -->
+<path d="m239 480 242 124 190-98-244-120Z" fill="#A6BDD9" opacity=".19" filter="url(#smallShadow)"/>
+<path d="m253 426 12 6v142l-12-7Z" fill="#7F99BC"/><path d="m265 432 10-5v140l-10 7Z" fill="#5E7CA5"/>
+<path d="m463 534 12 6v132l-12-6Z" fill="#7F99BC"/><path d="m475 540 10-5v132l-10 5Z" fill="#5E7CA5"/>
+<path d="m606 462 12 6v132l-12-6Z" fill="#7F99BC"/>
+<path d="m234 418 173-86 232 115-172 88Z" fill="#FFF" stroke="#CFDEF2" stroke-width="2"/>
+<path d="m234 418 233 117v17L234 434Z" fill="#AAC2E0"/>
+<path d="m467 535 172-88v17l-172 88Z" fill="#7296C4"/>
+<!-- computer -->
+<path d="m350 405 45 23 42-21-44-23Z" fill="#A8BFDC"/>
+<path d="m380 363 16 8v42l-16-8Z" fill="#7796BE"/>
+<path d="m317 300 132 66v97l-132-66Z" fill="#082567" stroke="#D7E5F4" stroke-width="5" stroke-linejoin="round"/>
+<path d="m328 315 110 55v73l-110-55Z" fill="#D5EAFB"/>
+<path d="m339 330 33 17v38l-33-16Z" fill="#FFF"/><path d="m384 352 42 21m-42-10 31 15m-31-4 42 21m-42-10 22 11" stroke="#568ECD" stroke-width="3" stroke-linecap="round"/>
+<path d="m350 443 73 36 49-24-73-36Z" fill="#C5D8ED" stroke="#A2BEDF" stroke-width="2"/>
+<path d="m363 441 55 28m-65-23 55 28m-46-31 20-10m-5 18 20-10m-5 17 20-10" stroke="#8EAED4" stroke-width="2"/>
+<ellipse cx="500" cy="472" rx="14" ry="8" fill="#B6CEE8" transform="rotate(26 500 472)"/>
+<!-- notebook and pen -->
+<path d="m269 414 41 21 34-17-41-20Z" fill="#8CCDCB"/><path d="m275 412 35 17 26-13-35-16Z" fill="#E8FAF5"/>
+<path d="m303 403 18 8" stroke="#083866" stroke-width="3" stroke-linecap="round"/>
+<!-- chair -->
+<path d="m387 588 55 28 45-23-55-28Z" fill="#082567"/>
+<path d="m387 588 55 28v11l-55-28Z" fill="#0E377C"/>
+<path d="m442 616 45-23v11l-45 23Z" fill="#2756A0"/>
+<path d="M387 588v-68q0-15 13-8l40 20q13 7 13 21v68Z" fill="#1D59B4"/>
+<path d="m397 529 44 22v44l-44-22Z" fill="#2A69C7"/>
+<path d="M443 625v45m-29 10 29-10 31 9m-31-9 2 26" stroke="#7895B7" stroke-width="6" stroke-linecap="round"/>
+<circle cx="413" cy="681" r="6" fill="#082567"/><circle cx="475" cy="680" r="6" fill="#082567"/><circle cx="445" cy="697" r="6" fill="#082567"/>
+<!-- 3D printer cabinet -->
+<path d="m651 546 141 71 143-75-141-71Z" fill="#597CA9" opacity=".18" filter="url(#smallShadow)"/>
+<path d="m654 452 141 70v137l-141-70Z" fill="#D3E1F3"/>
+<path d="m795 522 128-66v137l-128 66Z" fill="#A9C4E5"/>
+<path d="m644 448 139-71 151 74-139 73Z" fill="#FFF"/>
+<path d="m644 448 151 76v13l-151-76Z" fill="#95B3D9"/><path d="m795 524 139-73v13l-139 73Z" fill="#6E93C2"/>
+<path d="m665 486 118 59v41l-118-59Z" fill="#E5EDF9"/><path d="m665 536 118 59v42l-118-59Z" fill="#E5EDF9"/>
+<path d="m706 526 36 18m-36 33 36 18" stroke="#819FC5" stroke-width="4" stroke-linecap="round"/>
+<!-- printer enclosed body -->
+<path d="m672 278 119 59v172l-119-59Z" fill="url(#blue)"/>
+<path d="m791 337 104-53v172l-104 53Z" fill="#082567"/>
+<path d="m672 278 104-53 119 59-104 53Z" fill="#4C82D3"/>
+<path d="m685 302 92 46v137l-92-46Z" fill="#12376F" stroke="#83ACDF" stroke-width="3"/>
+<path d="m685 302 92 46v137l-92-46Z" fill="url(#glass)"/>
+<path d="m694 329 73 36m-66-29v92m58-62v92" stroke="#A1BCE1" stroke-width="4"/>
+<path d="m703 428 44 21 23-12-44-21Z" fill="#7A9FCB"/>
+<path d="m714 421 20 10 15-8v-31l-20-10-15 8Z" fill="#56D0C2"/>
+<path d="m714 390 20 10 15-8-20-10Z" fill="#9EEDDE"/><path d="m734 400 15-8v31l-15 8Z" fill="#209E99"/>
+<path d="m723 346 18 9v15l-18-9Z" fill="#D8E5F5"/><path d="m731 366 4 2v8l-4-2Z" fill="#FEAB67"/>
+<path d="m768 410 1 18" stroke="#EFF7FF" stroke-width="3" stroke-linecap="round"/>
+<path d="m809 360 66-34v99l-66 34Z" fill="#1B468B" stroke="#4D75AF" stroke-width="3"/>
+<path d="m810 473 30-15v15l-30 15Z" fill="#A5E9D9"/>
+<path d="m680 454 92 46" stroke="#8FB5E1" stroke-width="2"/>
+<!-- filament spool -->
+<path d="M793 213c-23-10-43 5-43 33 0 27 18 54 40 64 23 10 42-3 42-32 0-28-17-55-39-65Z" fill="#082567"/>
+<path d="M790 223c-17-8-29 4-29 25 0 19 13 39 29 47 16 8 29-2 29-23 0-21-13-41-29-49Z" fill="#89ACD9"/>
+<path d="M790 241c-7-3-12 1-12 10s5 17 12 20 12-1 12-9-5-17-12-21Z" fill="#082567"/>
+<path d="M811 234c17-17 36 9 32 32l-7 33" stroke="#7EADD9" stroke-width="3"/>
+<!-- unobstructed walking line -->
+<path d="m582 630 97 47 314-163" stroke="#51B7AD" stroke-width="10" stroke-linecap="round" stroke-dasharray="12 15" opacity=".45"/>
+<!-- simple wall first-aid sign -->
+<path d="m835 235 45 21v46l-45-22Z" fill="#FFF" stroke="#D0E2F4" stroke-width="3"/>
+<path d="m854 249 9 4v29l-9-5Z" fill="#17866B"/><path d="m844 254 29 13v9l-29-13Z" fill="#17866B"/>
+<!-- floor plant -->
+<ellipse cx="219" cy="571" rx="45" ry="18" fill="#BACFE7" opacity=".45"/>
+<path d="m194 527 49 1-7 43q-17 16-34 0Z" fill="#FFF" stroke="#CDDEED" stroke-width="3"/>
+<ellipse cx="219" cy="529" rx="25" ry="11" fill="#9CBDAF"/>
+<path d="M219 526v-85m-1 62-28-25m29 10 26-31" stroke="#217E70" stroke-width="5" stroke-linecap="round"/>
+<path d="M218 475c-31-4-42-24-32-41 23 2 35 18 32 41Z" fill="#52AF95"/><path d="M221 488c27-5 41-25 31-43-23 4-35 20-31 43Z" fill="#258D7D"/><path d="M219 451c-19-20-16-45 1-53 17 17 18 34-1 53Z" fill="#72C5AD"/>
+</svg>

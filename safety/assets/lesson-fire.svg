@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" fill="none" role="img" aria-labelledby="title"><title id="title">При сигнале об эвакуации: Прекратить занятие, Безопасный выход, Место сбора</title>
+<rect x="1" y="1" width="998" height="258" rx="22" fill="#F5F9FE" stroke="#DCE8F6" stroke-width="2"/>
+<path d="M333 38v184M667 38v184" stroke="#DEE8F5" stroke-width="2"/>
+<circle cx="166.5" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(166.5 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="-38" y="-38" width="76" height="76" rx="17" fill="#FFF"/><path d="M-13-16v32M13-16v32" stroke="#082567" stroke-width="11"/></g>
+<text x="166.5" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Прекратить занятие</text>
+<circle cx="500" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(500 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-38 41v-80h58v80" fill="#FFF"/><path d="M-26 28v-54H8v54" stroke="#17866B"/><path d="M-43 41h87" stroke="#9DBFE6"/><circle cx="35" cy="-26" r="7" fill="#17866B" stroke="#17866B"/><path d="m32-13-5 20 13 11m-8-31 11 11m-15-7-13 7m12 9-5 25m18-14 8 14" stroke="#17866B" stroke-width="5"/></g>
+<text x="500" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Безопасный выход</text>
+<circle cx="833.5" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(833.5 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-43-24v-20h21m44 0h21v20M-43 24v20h21m44 0h21V24" stroke="#17866B"/><circle cx="0" cy="-16" r="9" fill="#FFF"/><circle cx="-23" cy="-5" r="7" fill="#FFF"/><circle cx="23" cy="-5" r="7" fill="#FFF"/><path d="M-15 25V9q0-12 15-12T15 9v16M-37 25V14q0-10 14-10m46 0q14 0 14 10v11" fill="#FFF"/></g>
+<text x="833.5" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Место сбора</text>
+</svg>

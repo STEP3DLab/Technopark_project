@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Build a static distribution and a fully self-contained HTML course."""
+from pathlib import Path
+import base64, json, re, shutil, zipfile
+
+ROOT=Path(__file__).resolve().parent
+DIST=ROOT/'dist'
+FILES=['index.html','styles.css','content.js','assessment.js','lms.js','app.js','package.js','assets/hero-lab.svg','assets/hazard-room.svg','assets/favicon.svg','assets/lesson-start.svg','assets/lesson-space.svg','assets/lesson-electric.svg','assets/lesson-fire.svg','assets/lesson-help.svg','assets/lesson-finish.svg']
+DIST.mkdir(exist_ok=True)
+for name in FILES:
+    target=DIST/name
+    target.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(ROOT/name,target)
+
+html=(ROOT/'index.html').read_text()
+css=(ROOT/'styles.css').read_text()
+html=html.replace('<link rel="stylesheet" href="styles.css">','<style>'+css+'</style>')
+svg_data={name:'data:image/svg+xml;base64,'+base64.b64encode((ROOT/name).read_bytes()).decode() for name in FILES if name.endswith('.svg')}
+payload={name:base64.b64encode((ROOT/name).read_bytes()).decode() for name in FILES}
+flags='<script>window.SAFETY_STANDALONE=true;window.SAFETY_PACKAGED_FILES='+json.dumps(payload,separators=(',',':'))+';</script>'
+html=html.replace('<script src="content.js"></script>',flags+'\n<script src="content.js"></script>')
+for name in FILES:
+    if name.endswith('.js'):
+        text=(ROOT/name).read_text()
+        if name == 'app.js':
+            for path,data in svg_data.items():
+                text=text.replace(path,data)
+        text=re.sub(r'</script',r'<\\/script',text,flags=re.I)
+        html=html.replace('<script src="'+name+'"></script>','<script>\n'+text+'\n</script>')
+for path,data in svg_data.items(): html=html.replace('href="'+path+'"','href="'+data+'"')
+(DIST/'course.html').write_text(html)
+(DIST/'.nojekyll').write_text('')
+print(json.dumps({'files':len(FILES)+2,'standalone_bytes':len(html.encode()),'distribution':str(DIST)},ensure_ascii=False))

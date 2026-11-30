@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" fill="none" role="img" aria-labelledby="title"><title id="title">Перед началом занятия: Задача, Разрешение, Помощь</title>
+<rect x="1" y="1" width="998" height="258" rx="22" fill="#F5F9FE" stroke="#DCE8F6" stroke-width="2"/>
+<path d="M333 38v184M667 38v184" stroke="#DEE8F5" stroke-width="2"/>
+<circle cx="166.5" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(166.5 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="-31" y="-32" width="62" height="74" rx="8" fill="#FFF"/><rect x="-15" y="-41" width="30" height="16" rx="5" fill="#D5E4F4"/><path d="m-19-7 5 5 10-12M6-7h15m-40 27 5 5 10-12M6 20h15"/></g>
+<text x="166.5" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Задача</text>
+<circle cx="500" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(500 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-22" r="15" fill="#FFF"/><path d="M-37 30v-7c0-18 13-29 29-29 11 0 21 5 26 15" fill="#FFF"/><circle cx="24" cy="24" r="24" fill="#E3F5EF" stroke="#17866B"/><path d="m12 24 8 8 16-18" stroke="#17866B"/></g>
+<text x="500" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Разрешение</text>
+<circle cx="833.5" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(833.5 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-37-32h74v51H6l-22 18V19h-21Z" fill="#FFF" stroke-linejoin="round"/><path d="M0-17v19"/><circle cx="0" cy="11" r="2" fill="#082567" stroke="none"/><path d="M-19-8h1m37 0h1" stroke="#8AACD5"/></g>
+<text x="833.5" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Помощь</text>
+</svg>

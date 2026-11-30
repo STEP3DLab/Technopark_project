@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Учебная лаборатория: найдите пять рисков</title><desc id="desc">В лаборатории показаны повреждённый провод под столом, стакан рядом с компьютером, сумка в проходе, коробка перед выходом и рука у горячей рабочей зоны 3D-принтера. Интерактивные подписи размещаются поверх иллюстрации.</desc>
+<defs><linearGradient id="bg" x1="600" x2="600" y1="0" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FBFF"/><stop offset="1" stop-color="#E8F0FA"/></linearGradient><linearGradient id="glass" x1="100" y1="100" x2="500" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#E7F3FE"/><stop offset="1" stop-color="#C5DDF4"/></linearGradient><linearGradient id="table" x1="200" y1="400" x2="900" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#E4EEFA"/><stop offset="1" stop-color="#BED3EF"/></linearGradient><filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<rect width="1200" height="720" rx="28" fill="url(#bg)"/>
+<!-- room architecture -->
+<path d="M40 410V52h1120v358L600 660Z" fill="#EFF5FC"/>
+<path d="M40 410h1120v240H40Z" fill="#DCE8F6"/>
+<path d="M40 410h1120" stroke="#BED0E7" stroke-width="6"/>
+<path d="m40 650 253-240m0 240 127-240m180 240V410m180 240L660 410m500 240L860 410" stroke="#C1D3EA" stroke-width="2"/><path d="M40 480h1120M40 560h1120" stroke="#C1D3EA" stroke-width="2"/>
+<!-- big window -->
+<rect x="96" y="100" width="352" height="179" rx="9" fill="#CEDFF2"/><rect x="107" y="111" width="330" height="157" rx="4" fill="url(#glass)"/>
+<path d="M218 111v157m110-157v157" stroke="#FFF" stroke-width="8"/><path d="m123 247 102-127m39 127 102-127" stroke="#FFF" stroke-width="15" opacity=".5"/>
+<!-- wall shelves -->
+<path d="M536 137h230v11H536Z" fill="#ADC7E7"/><path d="M548 112h42v25h-42z" fill="#D0DFEE"/><path d="M599 101h36v36h-36z" fill="#99B6DB"/><path d="M646 109h23v28h-23z" fill="#0B377A"/><path d="M680 91h18v46h-18z" fill="#51B3AD"/><path d="M703 105h18v32h-18z" fill="#96C6DE"/>
+<rect x="536" y="187" width="173" height="80" rx="9" fill="#FFF" stroke="#D8E4F3" stroke-width="3"/><path d="M559 212h79m-79 15h126m-126 15h102" stroke="#B7CDE7" stroke-width="5" stroke-linecap="round"/>
+<!-- exit door -->
+<path d="M918 138h174v321H918Z" fill="#BBCFE8"/><path d="M931 151h148v303H931Z" fill="#FDFEFF"/><path d="M947 169h116v269H947Z" fill="#CFE9E1"/>
+<path d="M1043 310h15" stroke="#0B6A57" stroke-width="7" stroke-linecap="round"/>
+<rect x="943" y="90" width="123" height="35" rx="5" fill="#138166"/>
+<path d="M956 99h13v19h-13Z" fill="#FFF"/><circle cx="985" cy="99" r="4" fill="#FFF"/><path d="m983 107-6 5m7-5 7 6m-7-6-2 12m1-7 10 9m30-13h29m-10-8 10 8-10 8" stroke="#FFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- table -->
+<ellipse cx="492" cy="543" rx="357" ry="31" fill="#9BB6D7" opacity=".25" filter="url(#shadow)"/>
+<path d="M130 393h718v25H130Z" fill="#82A4D0"/><path d="m130 393 45-41h630l43 41Z" fill="url(#table)" stroke="#B1CBEA" stroke-width="2"/>
+<path d="M153 418h22v130h-22Zm649 0h22v130h-22Z" fill="#7596BF"/>
+<path d="M175 433h627v12H175Z" fill="#A7C0E0"/>
+<!-- monitor -->
+<rect x="194" y="214" width="198" height="130" rx="9" fill="#082567"/><rect x="204" y="224" width="178" height="107" rx="2" fill="#D8EAFB"/>
+<rect x="216" y="237" width="48" height="80" rx="3" fill="#FFF"/><path d="M277 245h89m-89 17h64m-64 17h80m-80 17h43" stroke="#8BB3DD" stroke-width="6" stroke-linecap="round"/>
+<path d="M281 344h25v26h-25Z" fill="#86A7CF"/><path d="m261 370 64 0 11 10h-86Z" fill="#A1BEDF"/>
+<path d="M220 384h135l10 10H210Z" fill="#7698C3"/><path d="M224 388h128" stroke="#B8CEE9" stroke-width="2"/>
+<ellipse cx="396" cy="386" rx="13" ry="7" fill="#6D94C6"/>
+<!-- drink at desk: hotspot 31%,44% -->
+<path d="M354 294h39l-5 55q-15 11-29 0Z" fill="#F7B56E" stroke="#C77C36" stroke-width="3"/>
+<ellipse cx="373.5" cy="294" rx="19.5" ry="6" fill="#FFF0D9" stroke="#C77C36" stroke-width="3"/>
+<path d="M394 305h9q17 0 13 17-2 12-24 11" stroke="#C77C36" stroke-width="5"/>
+<path d="M373 282c-9-8 10-12 1-20m13 20c-9-8 10-12 1-20" stroke="#CF9664" stroke-width="3" stroke-linecap="round"/>
+<!-- plugged socket + damaged cable: hotspot 20%,74% -->
+<rect x="107" y="431" width="30" height="37" rx="4" fill="#FFF" stroke="#A8BED9" stroke-width="3"/><path d="M115 440h14v17h-14Z" fill="#577DAC"/>
+<path d="M122 457v63q0 32 45 32h45m48 0h37q30 0 30-32V419" stroke="#294B7E" stroke-width="9" stroke-linecap="round"/>
+<path d="m212 552 10-8 13 8 12-8 13 8" stroke="#D38343" stroke-width="3"/><path d="m212 552 9 6 14-4 12 5 13-7" stroke="#C7614D" stroke-width="3"/>
+<path d="m218 531 2 7m18-14-2 10m20-3-6 6" stroke="#E7A561" stroke-width="3" stroke-linecap="round"/>
+<!-- printer, intentionally open work zone -->
+<path d="M594 213h212v174H594Z" fill="#163D7A"/><path d="M606 225h188v142H606Z" fill="#E0EDFA"/>
+<path d="M615 240h171M628 240v109m145-109v109" stroke="#7096C5" stroke-width="7"/>
+<path d="M688 239h24v29h-24Z" fill="#13366D"/><path d="M695 268h10v14h-10Z" fill="#ED8642"/>
+<path d="m616 349 44-16h89l38 16Z" fill="#8BACD2"/><path d="M616 349h171v10H616Z" fill="#6489B5"/>
+<path d="m667 332 29 10 27-10v-31l-29-10-27 10Z" fill="#4CB7AD"/><path d="m667 301 29 10 27-10-29-10Z" fill="#94DED1"/>
+<path d="M682 287c-8-9 8-13 0-21m39 21c-8-9 8-13 0-21" stroke="#ED8642" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M610 377h42m87 0h31" stroke="#78A0CF" stroke-width="5" stroke-linecap="round"/>
+<!-- hand entering work area; hotspot around 63.7%,43% -->
+<path d="M869 357c-19-13-36-26-52-38l-37-33c-6-5-13 1-9 7l20 24-26-13c-8-4-14 2-8 8l28 21-24-4c-8-2-11 7-3 10l30 13c10 5 18 7 29 10l28 22Z" fill="#F1C7A7" stroke="#C58E6C" stroke-width="2" stroke-linejoin="round"/>
+<path d="m848 347 31 19-19 33-30-23Z" fill="#3569B0"/>
+<!-- chair placed back, neutral -->
+<path d="M397 450h102v77H397Z" fill="#174782"/><rect x="405" y="458" width="86" height="59" rx="7" fill="#2C65AC"/>
+<path d="m401 535 94 0 23 17H382Z" fill="#174782"/><path d="M448 552v61m-34 13 34-13 34 13" stroke="#7497C1" stroke-width="7" stroke-linecap="round"/>
+<!-- bag in aisle: hotspot 47%,82% -->
+<ellipse cx="566" cy="627" rx="58" ry="13" fill="#93AECE" opacity=".4"/>
+<path d="M530 557q0-21 34-21t34 21l11 58q-42 21-87 1Z" fill="#D99052" stroke="#AF6939" stroke-width="3"/>
+<path d="M547 546v-9q17-16 34 0v9" stroke="#9E5D31" stroke-width="7"/>
+<path d="M539 578q25-11 51 0v30q-25 12-51 0Z" fill="#E4AA73" stroke="#AF6939" stroke-width="3"/>
+<path d="M548 584h34" stroke="#9E5D31" stroke-width="3"/><path d="M526 560q-25 16-17 45m92-47q28 18 19 45" stroke="#9E5D31" stroke-width="7"/>
+<!-- carton obstructing exit: hotspot 86%,69% -->
+<ellipse cx="1020" cy="535" rx="88" ry="20" fill="#96B2D4" opacity=".3"/>
+<path d="m948 463 87-30 70 32-88 32Z" fill="#EDC796" stroke="#BD9569" stroke-width="2"/>
+<path d="m948 463 69 34v65l-69-35Z" fill="#D4AA77" stroke="#BD9569" stroke-width="2"/>
+<path d="m1017 497 88-32v66l-88 31Z" fill="#DDB789" stroke="#BD9569" stroke-width="2"/>
+<path d="m988 448 70 33-18 7-70-33Z" fill="#F6E0BE"/><path d="M1040 488v34l18-7v-34" fill="#F2D6AE"/>
+<path d="m967 491 27 14m-27-4 18 9" stroke="#A37B53" stroke-width="4" stroke-linecap="round"/>
+<!-- spare storage/positive visual accents -->
+<rect x="823" y="202" width="45" height="58" rx="5" fill="#FFF" stroke="#CFDFEF" stroke-width="3"/><path d="M841 215h10v32h-10Zm-11 11h32v10h-32Z" fill="#278974"/>
+</svg>

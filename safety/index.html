@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082567">
+  <meta name="description" content="Безопасный старт в Технопарке РГСУ: короткие уроки, интерактивная лаборатория, жизненные ситуации и персональный учебный зачёт.">
+  <title>Безопасный старт — Технопарк РГСУ</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Технопарк РГСУ — начало курса">
+      <span class="brand-monogram" aria-hidden="true">РГСУ<span class="brand-rule"></span></span>
+      <span class="brand-description">ТЕХНОПАРК<span>Образовательный модуль</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Главная навигация">
+      <a href="#home" data-nav="home">Обзор</a>
+      <a href="#learn" data-nav="learn">Обучение</a>
+      <a href="#practice" data-nav="practice">Практика</a>
+      <a href="#exam" data-nav="exam">Зачёт</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button type-toggle" id="text-size" type="button" aria-label="Увеличить размер текста" aria-pressed="false">Аа</button>
+      <button class="button button-outline button-small" data-action="guide" type="button">Памятка</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="loading-state"><span class="loading-mark">РГСУ</span><h1>Безопасный старт</h1><p>Готовим ваш учебный маршрут…</p></div>
+  </main>
+  <footer class="site-footer">
+    <div><strong>Разработчик — Технопарк РГСУ</strong><span>Российский государственный социальный университет</span></div>
+    <div class="footer-links"><button type="button" data-action="about">О модуле и источники</button><button type="button" data-action="teacher">Для преподавателя</button><span>Версия 1.0 · 2026</span></div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div><button class="modal-close icon-button" aria-label="Закрыть окно" type="button" data-action="close-modal">×</button></dialog>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <section id="print-area" class="print-area" aria-hidden="true"></section>
+  <noscript><div class="noscript"><h2>Для интерактивного курса нужен JavaScript</h2><p>Включите JavaScript в браузере. До начала занятия уточните правила площадки у преподавателя; не начинайте самостоятельную работу с оборудованием без разрешения.</p></div></noscript>
+  <script src="content.js"></script>
+  <script src="assessment.js"></script>
+  <script src="lms.js"></script>
+  <script src="package.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

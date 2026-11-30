@@ -77,7 +77,7 @@ function createHarness(profile) {
     profile, started: true,
     completed: course.modules.map(m => m.id).concat('profile'),
     scenarios: course.scenarios.map(s => s.id),
-    hazards: Array.from(context.hooks.hazards, h => h.id), labs: ['screenshot','sharing','incident'], plan: ['accounts','phishing','data','devices','ai','incident'],
+    hazards: Array.from(context.hooks.hazards, h => h.id), labs: ['screenshot','sharing','incident'], plan: ['accounts','phishing','data','devices','ai','incident'], comics: ['accounts','phishing','data','devices','ai','incident'], lessonFormat: 'text',
     diagnostic: { answers: { d1: 1, d2: 2, d3: 0, d4: 3, d5: 1, d6: 2 }, done: true },
     name: 'Я'.repeat(120), location: 'learn/profile'
   });

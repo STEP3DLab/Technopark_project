@@ -149,14 +149,19 @@ test('standalone builder preserves script order and portable exporter file names
     assert.ok(!/<script\b[^>]*\bsrc=/i.test(html), 'Standalone must not require external scripts');
     assert.ok(!/<link\b[^>]*rel="stylesheet"/i.test(html), 'CSS must be embedded');
     const scripts = Array.from(html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi), match => match[1]);
-    assert.equal(scripts.length, 7, 'Payload, content, assessment, LMS, package, privacy lab and app');
+    assert.equal(scripts.length, 9, 'Payload, content, assessment, LMS, package, privacy lab, comics data, comics player and app');
+    assert.match(scripts[6], /SafetyComicsContent/);
+    assert.match(scripts[7], /SafetyComicPlayer/);
     assert.match(scripts[0], /SAFETY_PACKAGED_FILES/);
     assert.match(scripts[1], /COURSE_DATA/);
     assert.match(scripts[2], /SafetyAssessment/);
     assert.match(scripts[3], /SafetyLMS/);
     assert.match(scripts[4], /SafetyPackage/);
     assert.match(scripts[5], /PrivacyLab/);
-    scripts.forEach((script, i) => assert.doesNotThrow(() => new vm.Script(script, { filename: 'inline-' + i + '.js' })));
+    scripts.forEach((script, i) => {
+      assert.doesNotThrow(() => new vm.Script(script, { filename: 'inline-' + i + '.js' }));
+      assert.doesNotMatch(script, /<\/(?:script|body|html)/i, 'Embedded HTML exports must not resemble the containing document boundary');
+    });
     const context = { window: {}, TextEncoder, Uint8Array, DataView, Blob, Date, atob, URL,
       fetch: () => { throw new Error('Standalone SCORM export must not fetch'); } };
     vm.runInNewContext(scripts[0], context);
@@ -166,5 +171,12 @@ test('standalone builder preserves script order and portable exporter file names
     assert.ok(Object.values(context.window.SAFETY_PACKAGED_FILES).every(v => typeof v === 'string'));
     assert.ok((await context.window.SafetyPackage.createScorm()).size > 1000);
     assert.ok(html.includes('data:image/svg+xml;base64,'), 'Standalone illustrations must be embedded');
+    assert.ok(scripts[6].includes('data:image/webp;base64,'), 'Comic artwork must be available offline');
+    vm.runInNewContext(scripts[6], context);
+    assert.equal(context.window.SafetyComicsContent.episodes.length, 6);
+    for (const episode of context.window.SafetyComicsContent.episodes) {
+      const name = 'assets/comics/' + episode.id + '.webp';
+      assert.ok(episode.art === 'data:image/webp;base64,' + context.window.SAFETY_PACKAGED_FILES[name], 'Comic art must resolve from the exact embedded archive bytes: ' + episode.id);
+    }
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Безопасная цифровая среда</title><desc id="desc">Изометрическая композиция с защищённым экраном, ключом доступа, сообщением, облачной папкой и телефоном. Авторская учебная иллюстрация.</desc>
+<defs>
+ <linearGradient id="halo" x1="266" y1="93" x2="1010" y2="759" gradientUnits="userSpaceOnUse"><stop stop-color="#EDF6FF"/><stop offset="1" stop-color="#F4FBFA"/></linearGradient>
+ <linearGradient id="platform" x1="279" y1="571" x2="921" y2="789" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F9FF"/><stop offset="1" stop-color="#D3E3F5"/></linearGradient>
+ <linearGradient id="screen" x1="379" y1="260" x2="792" y2="509" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FCFF"/><stop offset="1" stop-color="#DFEDFB"/></linearGradient>
+ <linearGradient id="case" x1="316" y1="205" x2="839" y2="621" gradientUnits="userSpaceOnUse"><stop stop-color="#2C60B4"/><stop offset="1" stop-color="#082567"/></linearGradient>
+ <linearGradient id="shield" x1="542" y1="309" x2="682" y2="479" gradientUnits="userSpaceOnUse"><stop stop-color="#55C8B0"/><stop offset="1" stop-color="#17866B"/></linearGradient>
+ <filter id="shadow" x="-35%" y="-35%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/><feOffset in="blur" dy="12" result="offsetBlur"/><feFlood flood-color="#082567" flood-opacity=".12"/><feComposite in2="offsetBlur" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#B8CCE8"/></pattern>
+</defs>
+<circle cx="624" cy="419" r="335" fill="url(#halo)"/>
+<path d="M123 297h138v126H123zm865-179h119v126H988z" fill="url(#dots)" opacity=".6"/>
+<ellipse cx="613" cy="737" rx="398" ry="60" fill="#082567" opacity=".1" filter="url(#shadow)"/>
+<!-- Isometric desktop platform -->
+<path d="m173 609 393-205 474 242-390 204Z" fill="url(#platform)" stroke="#C9DDF2" stroke-width="2"/>
+<path d="m173 609 477 241v-22L173 587Z" fill="#DEEAF7"/>
+<path d="m650 828 390-204v22L650 850Z" fill="#B9CEE9"/>
+<path d="m254 649 391-205m-302 250 391-205m-298 253 390-205m-298 252 390-204" stroke="#C6D9EF" stroke-width="1.5" opacity=".6"/>
+<!-- stand -->
+<path d="m512 660 103 52 123-64-103-52Z" fill="#AAC4E4"/>
+<path d="m512 660 103 52v13l-103-51Z" fill="#7D9DC5"/><path d="m615 712 123-64v13l-123 64Z" fill="#6086B6"/>
+<path d="m576 541 58 29v97l-58-29Z" fill="#9CB8DB"/><path d="m634 570 36-18v97l-36 18Z" fill="#6189BB"/>
+<!-- large monitor with perspective depth -->
+<path d="m291 229 35-18 510 244-35 20Z" fill="#5B89CB"/>
+<path d="m801 475 35-20v172l-35 19Z" fill="#051C50"/>
+<path d="M291 229 801 475v171L291 401Z" fill="url(#case)"/>
+<!-- taller screen front, kept coherent with frame -->
+<path d="M291 149q0-18 17-10l476 229q17 8 17 27v251L291 401Z" fill="url(#case)"/>
+<path d="m308 139 35-19 476 229q17 8 17 27v251l-35 19V395q0-19-17-27Z" fill="#214B94"/>
+<path d="m314 170 464 223v207L314 377Z" fill="url(#screen)"/>
+<path d="m314 170 464 223v24L314 194Z" fill="#D2E3F6"/>
+<ellipse cx="332" cy="190" rx="3" ry="4" fill="#90B3DB" transform="rotate(-26 332 190)"/><ellipse cx="345" cy="196" rx="3" ry="4" fill="#90B3DB" transform="rotate(-26 345 196)"/><ellipse cx="358" cy="202" rx="3" ry="4" fill="#90B3DB" transform="rotate(-26 358 202)"/>
+<!-- Screen content in its own sloped plane -->
+<g transform="matrix(1 .48 0 1 345 224)">
+ <rect width="112" height="126" rx="7" fill="#FFF" stroke="#C5D9EF" stroke-width="2"/>
+ <rect x="13" y="14" width="32" height="32" rx="8" fill="#DBE9F8"/>
+ <path d="M15 65h76M15 79h57M15 95h67M15 109h42" stroke="#AEC7E6" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="236" cy="74" r="76" fill="#E7F4F5"/><circle cx="236" cy="74" r="62" stroke="#B2DFD7" stroke-width="2" stroke-dasharray="5 7"/>
+ <path d="m236 21 43 17v36c0 29-21 46-43 59-22-13-43-30-43-59V38Z" fill="url(#shield)"/>
+ <path d="m215 75 15 16 29-35" stroke="#FFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="338" y="20" width="63" height="12" rx="6" fill="#A7C6E9"/><rect x="338" y="44" width="49" height="8" rx="4" fill="#C0D6EE"/>
+ <rect x="338" y="68" width="63" height="36" rx="7" fill="#FFF" stroke="#C5D9EF" stroke-width="2"/>
+ <path d="m350 85 8 8 16-17" stroke="#17866B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<ellipse cx="547" cy="502" rx="5" ry="7" transform="rotate(-26 547 502)" fill="#89AEDD"/>
+<!-- floating cloud-folder -->
+<g filter="url(#cardShadow)" transform="translate(185 71)">
+ <path d="m0 32 110-48 122 59v119L122 216 0 155Z" fill="#E7F1FC"/>
+ <path d="m0 32 122 59v125L0 155Z" fill="#FFF" stroke="#CDDEF2" stroke-width="2"/>
+ <path d="m122 91 110-48v119l-110 54Z" fill="#BED7F2"/>
+ <g transform="matrix(1 .48 0 1 26 65)">
+  <path d="M4 40c-11-2-15-10-12-20 3-10 13-15 23-12C21-9 41-11 51 4c15-4 27 7 25 20-1 10-9 16-20 16Z" fill="#D5E8FA" stroke="#88AFDB" stroke-width="3"/>
+  <path d="M2 39h30l10 10h32v41H2Z" fill="#0F438B"/>
+  <path d="M2 58h79L68 94H-9Z" fill="#3B79CA"/>
+ </g>
+</g>
+<!-- floating message card -->
+<g filter="url(#cardShadow)" transform="translate(830 176) rotate(8)">
+ <rect width="234" height="160" rx="23" fill="#FFF" stroke="#D3E4F4" stroke-width="2"/>
+ <rect x="20" y="23" width="56" height="53" rx="14" fill="#E4F2EF"/>
+ <path d="M33 37h30v22H33Zm0 1 15 11 15-11" stroke="#17866B" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M92 39h114M92 55h85M26 99h177M26 118h145" stroke="#B7CFE9" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="218" cy="9" r="25" fill="#17866B"/><path d="m207 9 8 8 14-17" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<!-- foreground passkey tile -->
+<g filter="url(#cardShadow)" transform="translate(180 502) rotate(-12)">
+ <rect width="215" height="150" rx="25" fill="#FFF" stroke="#C7DCF2" stroke-width="2"/>
+ <circle cx="74" cy="68" r="29" fill="#E2F3EC" stroke="#17866B" stroke-width="7"/>
+ <circle cx="74" cy="68" r="10" fill="#FFF" stroke="#17866B" stroke-width="4"/>
+ <path d="M101 68h68v18h-17v-9h-19v9h-16V68" fill="#17866B"/>
+ <path d="M41 119h85" stroke="#BED4EC" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- foreground phone second factor -->
+<g filter="url(#cardShadow)" transform="translate(873 470) rotate(9)">
+ <path d="M0 0h119q16 0 16 16v218q0 16-16 16H0q-16 0-16-16V16Q-16 0 0 0Z" fill="#082567"/>
+ <rect x="-7" y="13" width="133" height="224" rx="14" fill="#F7FBFF"/>
+ <path d="M35 21h49" stroke="#082567" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="59" cy="94" r="33" fill="#E1F3EC"/><path d="m43 94 12 12 21-26" stroke="#17866B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 151h78m-65 18h52" stroke="#AFCAE8" stroke-width="7" stroke-linecap="round"/>
+ <rect x="17" y="192" width="85" height="22" rx="11" fill="#17866B"/>
+</g>
+<!-- connection trails, no arrows -->
+<path d="M286 392c-62 15-90 43-83 76M882 351c73 25 105 57 96 91" stroke="#8EC6C4" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 9"/>
+</svg>

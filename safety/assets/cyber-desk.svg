@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Цифровой рабочий стол: найдите пять рисков</title><desc id="desc">Пять учебных ситуаций: письмо об истекающем доступе к СДО с фиктивным доменом rgsu-login.example.invalid, неожиданный запрос подтверждения входа, общедоступная таблица участников, файл учебник.pdf.exe и предложение передать телефоны участников в ИИ-чат. Все надписи являются учебными примерами; активных ссылок и реальных персональных данных нет.</desc>
+<defs><linearGradient id="desk" x1="120" y1="0" x2="1070" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#F5FAFF"/><stop offset="1" stop-color="#E8F2FA"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/><feOffset in="blur" dy="8" result="offsetBlur"/><feFlood flood-color="#082567" flood-opacity=".09"/><feComposite in2="offsetBlur" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#C9DAEE"/></pattern></defs>
+<rect width="1200" height="720" rx="25" fill="url(#desk)"/>
+<path d="M28 28h1144v664H28Z" fill="url(#dots)" opacity=".45"/>
+<!-- desk cues and background screen -->
+<rect x="302" y="104" width="599" height="445" rx="24" fill="#CBDCF0" opacity=".6"/><rect x="315" y="117" width="573" height="405" rx="15" fill="#E5EFFA"/><path d="M541 549h121v43H541Z" fill="#BFD3EB" opacity=".65"/><path d="m505 593 193 0 28 16H477Z" fill="#BFD3EB" opacity=".65"/>
+<path d="M38 656h1124" stroke="#BDCEE4" stroke-width="4"/>
+<!-- 1. mail -->
+<g filter="url(#shadow)">
+ <rect x="51" y="60" width="440" height="220" rx="19" fill="#FFF" stroke="#CCDFF2" stroke-width="2"/>
+ <path d="M70 60h402q19 0 19 19v30H51V79q0-19 19-19Z" fill="#E6EFFA"/>
+ <rect x="73" y="74" width="27" height="21" rx="3" fill="#FFF" stroke="#507AAE" stroke-width="2"/><path d="m75 77 12 9 11-9" stroke="#507AAE" stroke-width="2"/>
+ <text x="113" y="92" font-family="Arial,sans-serif" font-size="20" fill="#4B668B">Входящее сообщение</text>
+ <text x="76" y="148" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#082567">Доступ к СДО истекает</text>
+ <text x="76" y="184" font-family="Arial,sans-serif" font-size="20" fill="#587192">Подтвердите учётную запись</text>
+ <rect x="72" y="205" width="396" height="45" rx="9" fill="#FFF1E4"/>
+ <text x="85" y="234" font-family="Arial,sans-serif" font-size="21" fill="#8B4B20">rgsu-login.example.invalid</text>
+</g>
+<!-- 2. unexpected MFA -->
+<g filter="url(#shadow)">
+ <rect x="815" y="55" width="332" height="240" rx="22" fill="#FFF" stroke="#C9DDF2" stroke-width="2"/>
+ <rect x="838" y="76" width="39" height="43" rx="8" fill="#E6F3EE"/><path d="M849 86h17v23h-17Zm5 17h7" stroke="#17866B" stroke-width="2.5"/>
+ <text x="890" y="102" font-family="Arial,sans-serif" font-size="20" fill="#587192">Второй фактор</text>
+ <text x="838" y="155" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#082567">Подтвердить вход?</text>
+ <text x="838" y="189" font-family="Arial,sans-serif" font-size="21" fill="#587192">Новый запрос</text>
+ <rect x="836" y="213" width="141" height="49" rx="10" fill="#E4EDF8"/><text x="906.5" y="244" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#082567">Отклонить</text>
+ <rect x="987" y="213" width="139" height="49" rx="10" fill="#15478D"/><text x="1056.5" y="244" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#FFF">Подтвердить</text>
+</g>
+<!-- 3. cloud participants table -->
+<g filter="url(#shadow)">
+ <rect x="439" y="285" width="445" height="218" rx="19" fill="#FFF" stroke="#C6DCEF" stroke-width="2"/>
+ <rect x="462" y="308" width="41" height="39" rx="9" fill="#E1F1EA"/><path d="M472 317h21v21h-21Zm0 7h21m-14-7v21" stroke="#17866B" stroke-width="2"/>
+ <text x="517" y="337" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#082567">Список участников</text>
+ <path d="M464 372h393m-393 25h393m-393 25h393m-292-50v50m124-50v50" stroke="#CFDEED" stroke-width="3"/>
+ <rect x="459" y="440" width="402" height="42" rx="9" fill="#FFF0E3"/>
+ <text x="477" y="468" font-family="Arial,sans-serif" font-size="23" fill="#8B4B20">Доступ: всем по ссылке</text>
+</g>
+<!-- 4. file attachment -->
+<g filter="url(#shadow)">
+ <rect x="52" y="447" width="351" height="210" rx="20" fill="#FFF" stroke="#CCDFF2" stroke-width="2"/>
+ <path d="M76 473h46l20 21v73H76Z" fill="#E4EFFA" stroke="#86ACD7" stroke-width="2"/><path d="M122 473v21h20" stroke="#86ACD7" stroke-width="2"/>
+ <path d="M90 517h38m-38 14h38m-38 14h23" stroke="#86ACD7" stroke-width="4" stroke-linecap="round"/>
+ <text x="162" y="500" font-family="Arial,sans-serif" font-size="20" fill="#587192">Вложение</text>
+ <text x="77" y="608" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#082567">учебник.pdf<tspan fill="#A91917">.exe</tspan></text>
+ <text x="162" y="533" font-family="Arial,sans-serif" font-size="20" fill="#587192">Открыть файл?</text>
+</g>
+<!-- 5. AI input -->
+<g filter="url(#shadow)">
+ <rect x="770" y="524" width="377" height="161" rx="20" fill="#FFF" stroke="#C9DDF2" stroke-width="2"/>
+ <rect x="790" y="541" width="38" height="38" rx="12" fill="#E3F3EF"/><path d="M809 549v22m-11-11h22m-18-7 14 14m0-14-14 14" stroke="#17866B" stroke-width="2.5" stroke-linecap="round"/>
+ <text x="842" y="567" font-family="Arial,sans-serif" font-size="21" fill="#587192">ИИ-чат</text>
+ <text x="791" y="611" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#082567">Вставить список</text>
+ <text x="791" y="646" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#082567">с телефонами?</text>
+</g>
+</svg>

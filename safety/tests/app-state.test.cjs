@@ -44,9 +44,10 @@ function createHarness(profile) {
   assert.equal(lms.init(), true);
   const hazardDeclaration = app.slice(app.indexOf('  const HAZARDS = ['), app.indexOf('  const DIAG = ['));
   const context = {
-    D: course, A: assessment, LMS: lms, VERSION: course.version, KEY: 'rgsu-safety-v1',
+    D: course, A: assessment, LMS: lms, VERSION: course.version, KEY: 'rgsu-safety-v2',
+    REQUIRED: course.modules.map(m => m.id).concat('profile'),
     localStorage: { getItem() { localReads++; return null; }, setItem() { localWrites++; } },
-    canExam: () => true, renderExamQuestion: () => {}, toast: () => {}, Date,
+    renderExamQuestion: () => {}, toast: () => {}, Date,
     closeModal: () => {}, renderDiagnostic: () => {}, profile: () => ({ title: 'Test profile' }),
     document: { getElementById: id => id === 'modal-content' ? { insertAdjacentHTML: (position, text) => resetErrors.push(text) } : null },
     go: route => { context.hooks.state().location = route; context.hooks.save(); }
@@ -54,8 +55,9 @@ function createHarness(profile) {
   // Execute the actual non-DOM state transitions. Presentation calls are no-ops;
   // this is a state/serialization unit test, not a browser or rendering test.
   vm.runInNewContext(freshDeclaration + '\n' + hazardDeclaration + `
-    let state = fresh(), lmsSaved = true, lmsInitFailed = false, storageAvailable = true;
+    let state = fresh(), lmsSaved = true, lmsInitFailed = false, storageAvailable = true, lmsVersionPending = false;
     ${functionSource('save', 'announce')}
+    ${functionSource('allStudied', 'nextLesson')}
     ${functionSource('examQuestions', 'requirement')}
     ${functionSource('startExam', 'renderExamQuestion')}
     ${functionSource('submitExam', 'renderResult')}
@@ -170,11 +172,11 @@ test('failed full reset keeps the current state; repeating after API recovery cl
   assert.equal(h.persisted['cmi.core.lesson_status'], 'incomplete');
 });
 
-test('failed first attempt with all seven remediation topics and a pending LMS result fits SCORM 1.2', () => {
+test('failed first attempt with all eight remediation topics and a pending LMS result fits SCORM 1.2', () => {
   const h = createHarness('machines');
   h.hooks.startExam(); h.answer(false); h.setFailCommit(true); h.hooks.submitExam();
   assert.equal(h.state.result.passed, false);
-  assert.equal(h.state.reviewRequired.length, 7);
+  assert.equal(h.state.reviewRequired.length, 8);
   const size = h.observe('first-failure-all-remediation-pending');
   assert.equal(size.saved, false);
   process.stdout.write('# failed-attempt state: ' + JSON.stringify(size) + '\n');
@@ -188,7 +190,7 @@ test('real startup restores only the current LMS state and never another browser
     let reads = 0;
     const saved = situation === 'lms-saved' ? { v: course.version, profile: 'printing', name: 'Текущий слушатель' } : null;
     const context = {
-      VERSION: course.version, KEY: 'rgsu-safety-v1',
+      VERSION: course.version, KEY: 'rgsu-safety-v2',
       LMS: { init() {}, isConnected: () => situation !== 'lms-init-failed', loadProgress: () => saved,
         lastError: () => situation === 'lms-init-failed' ? 'Initialization failed' : '' },
       localStorage: { getItem() { reads++; return JSON.stringify({ v: course.version, name: 'Другой слушатель', result: { passed: true } }); } }
@@ -198,4 +200,86 @@ test('real startup restores only the current LMS state and never another browser
     assert.equal(context.resultState.name, situation === 'lms-saved' ? 'Текущий слушатель' : '');
     assert.equal(context.resultState.result, null);
   }
+});
+
+
+test('version migration: failed reset preserves v1 marker, blocks save/exam and retries safely into v2', () => {
+  const previousState = { v: '1.0.0', profile: 'general', started: true, completed: ['start', 'space', 'electric', 'fire', 'help', 'finish', 'profile'], result: { passed: true, score: 100 } };
+  const previousSuspend = JSON.stringify({ schema: 1, state: previousState });
+  const staged = { 'cmi.core.lesson_status': 'passed', 'cmi.core.score.raw': '100', 'cmi.suspend_data': previousSuspend };
+  const persisted = { ...staged }, writes = [], notices = [];
+  let failCommit = true, localReads = 0, localWrites = 0;
+  const api = {
+    LMSInitialize: () => 'true',
+    LMSGetValue: key => staged[key] || '',
+    LMSSetValue: (key, value) => { staged[key] = value; writes.push([key, value]); return 'true'; },
+    LMSCommit: () => { if (failCommit) return 'false'; Object.assign(persisted, staged); return 'true'; },
+    LMSFinish: () => 'true'
+  };
+  const win = { API: api }; win.parent = win;
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'lms.js'), 'utf8'), { window: win, Date, JSON, Number, String, Object, Math, Array });
+  const startupStart = app.indexOf('  let state = fresh()');
+  const startupEnd = app.indexOf('  function normalize()', startupStart);
+  const hazardDeclaration = app.slice(app.indexOf('  const HAZARDS = ['), app.indexOf('  const DIAG = ['));
+  const context = {
+    D: course, A: assessment, LMS: win.SafetyLMS, VERSION: course.version, KEY: 'rgsu-safety-v2',
+    REQUIRED: course.modules.map(m => m.id).concat('profile'),
+    localStorage: { getItem() { localReads++; return null; }, setItem() { localWrites++; } },
+    render: () => {}, renderExamQuestion: () => {}, toast: text => notices.push(text),
+    go: route => { context.hooks.state().location = route; }, Date
+  };
+  vm.runInNewContext(freshDeclaration + '\n' + hazardDeclaration + '\n' + app.slice(startupStart, startupEnd) + `
+    ${functionSource('save', 'announce')}
+    ${functionSource('allStudied', 'nextLesson')}
+    ${functionSource('examQuestions', 'requirement')}
+    ${functionSource('startExam', 'renderExamQuestion')}
+    ${functionSource('submitExam', 'renderResult')}
+    ${functionSource('retryVersion', 'openTeacher')}
+    globalThis.hooks = { state: () => state, pending: () => lmsVersionPending, saved: () => lmsSaved, save, canExam, startExam, examQuestions, submitExam, retryVersion, hazards: HAZARDS };
+  `, context);
+  const h = context.hooks, state = h.state();
+  assert.equal(course.version, '2.0.0');
+  assert.equal(h.pending(), true);
+  assert.equal(h.saved(), false);
+  assert.equal(state.v, '2.0.0');
+  assert.equal(state.result, null, 'The previous version pass must never appear in the new course');
+  assert.equal(state.profile, null);
+  assert.equal(persisted['cmi.core.lesson_status'], 'passed', 'Unconfirmed reset may leave the external old status; app must not reuse it');
+  assert.equal(h.save(), false);
+  assert.equal(persisted['cmi.suspend_data'], previousSuspend);
+  assert.equal(writes.filter(([key]) => key === 'cmi.suspend_data').length, 0, 'Keep the old version marker for the next launch');
+
+  // Even when all new lessons and practice have been studied, pending migration
+  // must block the exam until the old external pass is explicitly reset.
+  Object.assign(state, {
+    profile: 'general', started: true, completed: [...context.REQUIRED],
+    hazards: Array.from(h.hazards, hazard => hazard.id), scenarios: course.scenarios.map(s => s.id)
+  });
+  assert.equal(h.canExam(), false);
+  h.startExam();
+  assert.equal(state.exam, null);
+  assert.equal(state.attempts, 0);
+  h.retryVersion();
+  assert.equal(h.pending(), true);
+  assert.equal(h.saved(), false);
+  assert.equal(persisted['cmi.suspend_data'], previousSuspend);
+  assert.match(notices.at(-1), /не подтвердила новую версию/);
+
+  failCommit = false;
+  h.retryVersion();
+  assert.equal(h.pending(), false);
+  assert.equal(h.saved(), true);
+  assert.equal(persisted['cmi.core.lesson_status'], 'incomplete');
+  assert.equal(persisted['cmi.core.score.raw'], '0');
+  assert.equal(JSON.parse(persisted['cmi.suspend_data']).state.v, '2.0.0');
+  assert.equal(h.canExam(), true);
+  h.startExam();
+  const exam = h.examQuestions();
+  assert.equal(exam.length, 12);
+  state.exam.answers = Object.fromEntries(exam.map(q => [q.id, q.options.find(o => o.id !== q.correctId).id]));
+  h.submitExam();
+  assert.equal(state.result.passed, false);
+  assert.equal(persisted['cmi.core.lesson_status'], 'failed', 'The old version pass must not be preserved on a failed v2 exam');
+  assert.equal(localReads, 0);
+  assert.equal(localWrites, 0);
 });

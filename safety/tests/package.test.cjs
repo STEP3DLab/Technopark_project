@@ -105,7 +105,7 @@ test('SCORM export from embedded files has a valid XML resource graph and no net
     const archive = path.join(tmp, 'course.zip');
     fs.writeFileSync(archive, Buffer.from(await blob.arrayBuffer()));
     const instructor = execFileSync('python3', ['-c', 'import sys,zipfile;sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read("INSTRUCTOR.txt"))', archive]);
-    assert.match(instructor.toString('utf8'), /общего профиля ключевых вопросов 3, для специальных — 4/);
+    assert.match(instructor.toString('utf8'), /общего профиля ключевых вопросов 5, для специальных — 6/);
     expected['INSTRUCTOR.txt'] = instructor;
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   const summary = verifyZip(Buffer.from(await blob.arrayBuffer()), expected, true);

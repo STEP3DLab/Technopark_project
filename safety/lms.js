@@ -103,7 +103,7 @@
   function validatedResult(result) {
     if (!result || result.total !== 12 || !Number.isInteger(result.correct) || result.correct < 0 || result.correct > 12 || result.answered !== 12) return null;
     if (!Array.isArray(result.mistakes) || !Array.isArray(result.criticalMisses) || result.mistakes.length !== 12 - result.correct) return null;
-    if (result.criticalTotal !== 3 && result.criticalTotal !== 4) return null;
+    if (result.criticalTotal !== 5 && result.criticalTotal !== 6) return null;
     if (!Number.isInteger(result.criticalCorrect) || result.criticalCorrect < 0 || result.criticalCorrect > result.criticalTotal) return null;
     if (result.criticalMisses.length !== result.criticalTotal - result.criticalCorrect) return null;
     if (result.criticalMisses.some(function (question) { return !question || !question.critical || !result.mistakes.some(function (mistake) { return mistake.id === question.id; }); })) return null;

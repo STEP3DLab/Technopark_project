@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" fill="none" role="img" aria-labelledby="title"><title id="title">Бережная работа с данными: Минимум данных, Нужный доступ, Проверка перед отправкой</title>
+<rect x="1" y="1" width="998" height="258" rx="22" fill="#F5F9FE" stroke="#DCE8F6" stroke-width="2"/>
+<path d="M333 38v184M667 38v184" stroke="#DEE8F5" stroke-width="2"/>
+<circle cx="166.5" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(166.5 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="-40" y="-41" width="80" height="82" rx="9" fill="#FFF"/><path d="M-24-22h48" stroke="#AAC6E6" stroke-width="5"/><path d="M-24-3h48" stroke="#17866B" stroke-width="5"/><path d="M-24 16H5m-29 16H5" stroke="#D2E1F1" stroke-width="5"/><path d="m17 24 6 6 12-14" stroke="#17866B" stroke-width="4"/></g>
+<text x="166.5" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Минимум данных</text>
+<circle cx="500" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(500 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-14" cy="-22" r="13" fill="#FFF"/><path d="M-42 32V18c0-28 54-28 54 0v14Z" fill="#FFF"/><rect x="8" y="0" width="41" height="38" rx="7" fill="#E1F3EC" stroke="#17866B"/><path d="M17 0v-9c0-18 23-18 23 0v9m-11 15v9" stroke="#17866B"/></g>
+<text x="500" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Нужный доступ</text>
+<circle cx="833.5" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(833.5 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="-44" y="-32" width="80" height="59" rx="8" fill="#FFF"/><path d="m-39-25 35 26 35-26"/><circle cx="28" cy="25" r="24" fill="#E1F3EC" stroke="#17866B"/><path d="m16 25 8 8 16-18" stroke="#17866B"/></g>
+<text x="833.5" y="194" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567"><tspan x="833.5">Проверка</tspan><tspan x="833.5" dy="32">перед отправкой</tspan></text>
+</svg>

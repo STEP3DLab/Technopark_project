@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" fill="none" role="img" aria-labelledby="title"><title id="title">Безопасность устройства: Обновления, Надёжный источник, Блокировка экрана</title>
+<rect x="1" y="1" width="998" height="258" rx="22" fill="#F5F9FE" stroke="#DCE8F6" stroke-width="2"/>
+<path d="M333 38v184M667 38v184" stroke="#DEE8F5" stroke-width="2"/>
+<circle cx="166.5" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(166.5 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="-43" y="-36" width="86" height="64" rx="9" fill="#FFF"/><path d="M-12 28v12m24-12v12m-33 0h42"/><path d="M-23-15H23m-46 14H23m-46 14H4" stroke="#A9C6E7" stroke-width="4"/><circle cx="29" cy="22" r="21" fill="#E1F3EC" stroke="#17866B"/><path d="m19 22 7 7 13-15" stroke="#17866B"/></g>
+<text x="166.5" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Обновления</text>
+<circle cx="500" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(500 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-32-43H7l24 25v62h-63Z" fill="#FFF"/><path d="M7-43v25h24"/><path d="M-18-3H15m-33 13H0" stroke="#A4C1E2" stroke-width="3"/><path d="m25 10 22 9v17c0 15-12 25-22 31-10-6-22-16-22-31V19Z" fill="#E1F3EC" stroke="#17866B" transform="translate(0 -13) scale(.86)"/><path d="m13 20 7 7 13-15" stroke="#17866B" stroke-width="3"/></g>
+<text x="500" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Надёжный источник</text>
+<circle cx="833.5" cy="98" r="68" fill="#E7F0FA"/>
+<g transform="translate(833.5 98)" stroke="#082567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="-46" y="-35" width="92" height="65" rx="8" fill="#FFF"/><path d="M-12 30v11m24-11v11m-33 0h42"/><rect x="-17" y="-7" width="34" height="26" rx="5" fill="#E1F3EC" stroke="#17866B"/><path d="M-10-7v-9c0-15 20-15 20 0v9m-10 8v8" stroke="#17866B" stroke-width="3"/></g>
+<text x="833.5" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#082567">Блокировка экрана</text>
+</svg>

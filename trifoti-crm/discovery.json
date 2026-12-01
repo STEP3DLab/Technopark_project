@@ -1,22 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T17:02:03.281569+00:00",
+  "generated_at": "2026-12-01T07:46:22.822931+00:00",
   "disclaimer": "Discovery candidates only. Verify the official notice, deadline, status and technical specification manually.",
   "sources_attempted": 6,
-  "errors": [
-    {
-      "query": "закупка изготовление арт объектов скульптур Москва",
-      "error": "HTTPError"
-    },
-    {
-      "query": "закупка изготовление макетов 3D моделей Россия",
-      "error": "HTTPError"
-    },
-    {
-      "query": "закупка изготовление интерьерных панно рельефов Москва",
-      "error": "HTTPError"
-    }
-  ],
+  "errors": [],
   "items": [
     {
       "id": "2e728947453a16056574",

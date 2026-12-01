@@ -724,5 +724,38 @@
     "extractLinks": false,
     "region": "Красноярский край",
     "notes": "РосТендер и КомТендер: открытый тендер, срок 06.12 23:00 МСК; Tender.Pro недоступен."
+  },
+  {
+    "id": "research-20261201-proc-0319300010126000670",
+    "name": "01.12 — закупка 0319300010126000670",
+    "url": "https://ivanovo.bt.su/tender/346312698.html",
+    "type": "secondary_procurement",
+    "status": "needs_review",
+    "notes": "Вторичная карточка bt.su: дата окончания 07.12 без часа, 3 735 333,34 ₽, номер извещения в названии документа. ЕИС и Контур недоступны.",
+    "autoFetch": false,
+    "extractLinks": false,
+    "region": "Красноярский край"
+  },
+  {
+    "id": "research-20261201-proc-0356500001426010498",
+    "name": "01.12 — закупка 0356500001426010498",
+    "url": "https://www.b2b-center.ru/search/number/l0356500001426010498-1/",
+    "type": "secondary_procurement",
+    "status": "needs_review",
+    "notes": "Агрегатор B2B-Center показывает приём до 03.12 05:00 МСК, 140000 ₽. ЕИС и Контур недоступны; требования не подтверждены.",
+    "autoFetch": false,
+    "extractLinks": false,
+    "region": "Пермский край"
+  },
+  {
+    "id": "research-20261201-proc-32616643114",
+    "name": "01.12 — закупка 32616643114",
+    "url": "https://www.b2b-center.ru/search/number/l32616643114-1/",
+    "type": "secondary_procurement",
+    "status": "needs_review",
+    "notes": "B2B-Center агрегирует извещение: 08.12 10:00 МСК, 194340719,06 ₽, ЭТП ГПБ; Energybase подтверждает ориентир. ЕИС и Контур недоступны.",
+    "autoFetch": false,
+    "extractLinks": false,
+    "region": "Москва"
   }
 ]

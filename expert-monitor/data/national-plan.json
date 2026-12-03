@@ -213,7 +213,7 @@
     "limitations": [
       "Поиск по индексам и вторичным карточкам, без подтверждения актуальности первичных извещений.",
       "Судебный каталог прочитан, но акты/цепочки дел не получены; нельзя считать проверенными все суды.",
-      "Регион объекта Юграмегаспорт требует уточнения; 23:59 вторичных карточек не принят как подтвержденный час."
+      "Местоположение центра подтверждено официальным сайтом учреждения; условия закупки только по вторичным источникам. 23:59 вторичных карточек не принято как подтверждённый час."
     ],
     "searchedDistricts": [
       "central",
@@ -897,6 +897,20 @@
         "sourceUrl": "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok",
         "status": "secondary_index_read_primary_unverified",
         "date": "2026-12-03"
+      },
+      {
+        "id": "proc-32616650272",
+        "query": "32616650272 ограничения МСП",
+        "sourceUrl": "https://www.komtender.ru/tender/2470096490",
+        "status": "secondary_msp_only",
+        "date": "2026-12-03"
+      },
+      {
+        "id": "proc-32616650272",
+        "query": "Центр зимних видов спорта Филипенко местоположение",
+        "sourceUrl": "https://ugramegasport.ru/o-nas/",
+        "status": "official_object_location_read",
+        "date": "2026-12-03"
       }
     ],
     "checkedUrls": [
@@ -945,7 +959,9 @@
       "https://www.komtender.ru/tender/2470026916",
       "https://www.komtender.ru/tender/2470075189",
       "https://www.b2b-center.ru/search/number/l32616650272-1/",
-      "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok"
+      "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok",
+      "https://www.komtender.ru/tender/2470096490",
+      "https://ugramegasport.ru/o-nas/"
     ],
     "sheetSyncStatus": "partial"
   },
@@ -17634,7 +17650,7 @@
       "limitations": [
         "Поиск по индексам и вторичным карточкам, без подтверждения актуальности первичных извещений.",
         "Судебный каталог прочитан, но акты/цепочки дел не получены; нельзя считать проверенными все суды.",
-        "Регион объекта Юграмегаспорт требует уточнения; 23:59 вторичных карточек не принят как подтвержденный час."
+        "Местоположение центра подтверждено официальным сайтом учреждения; условия закупки только по вторичным источникам. 23:59 вторичных карточек не принято как подтверждённый час."
       ],
       "searchedDistricts": [
         "central",
@@ -18318,6 +18334,20 @@
           "sourceUrl": "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok",
           "status": "secondary_index_read_primary_unverified",
           "date": "2026-12-03"
+        },
+        {
+          "id": "proc-32616650272",
+          "query": "32616650272 ограничения МСП",
+          "sourceUrl": "https://www.komtender.ru/tender/2470096490",
+          "status": "secondary_msp_only",
+          "date": "2026-12-03"
+        },
+        {
+          "id": "proc-32616650272",
+          "query": "Центр зимних видов спорта Филипенко местоположение",
+          "sourceUrl": "https://ugramegasport.ru/o-nas/",
+          "status": "official_object_location_read",
+          "date": "2026-12-03"
         }
       ],
       "checkedUrls": [
@@ -18366,7 +18396,9 @@
         "https://www.komtender.ru/tender/2470026916",
         "https://www.komtender.ru/tender/2470075189",
         "https://www.b2b-center.ru/search/number/l32616650272-1/",
-        "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok"
+        "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok",
+        "https://www.komtender.ru/tender/2470096490",
+        "https://ugramegasport.ru/o-nas/"
       ],
       "sheetSyncStatus": "partial"
     }
@@ -18411,6 +18443,6 @@
     "status": "partial",
     "inserted": 4,
     "updated": 5,
-    "notes": "Добавлено 4; статусы изменены 5; новые ID подтверждены чтением. Существующие цены, заметки, формулы, остальные поля и КП не перезаписывались."
+    "notes": "Добавлено 4; статусы изменены 5; новые ID подтверждены чтением. Существующие цены, заметки, формулы, остальные поля и КП не перезаписывались. Дополнительное уточнение ХМАО/МСП: обновлено 5 из 5 исходных полей; пользовательские изменения не перезаписывались."
   }
 }

@@ -1431,7 +1431,7 @@
         "limitations": [
           "Поиск по индексам и вторичным карточкам, без подтверждения актуальности первичных извещений.",
           "Судебный каталог прочитан, но акты/цепочки дел не получены; нельзя считать проверенными все суды.",
-          "Регион объекта Юграмегаспорт требует уточнения; 23:59 вторичных карточек не принят как подтвержденный час."
+          "Местоположение центра подтверждено официальным сайтом учреждения; условия закупки только по вторичным источникам. 23:59 вторичных карточек не принято как подтверждённый час."
         ],
         "searchedDistricts": [
           "central",
@@ -2115,6 +2115,20 @@
             "sourceUrl": "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok",
             "status": "secondary_index_read_primary_unverified",
             "date": "2026-12-03"
+          },
+          {
+            "id": "proc-32616650272",
+            "query": "32616650272 ограничения МСП",
+            "sourceUrl": "https://www.komtender.ru/tender/2470096490",
+            "status": "secondary_msp_only",
+            "date": "2026-12-03"
+          },
+          {
+            "id": "proc-32616650272",
+            "query": "Центр зимних видов спорта Филипенко местоположение",
+            "sourceUrl": "https://ugramegasport.ru/o-nas/",
+            "status": "official_object_location_read",
+            "date": "2026-12-03"
           }
         ],
         "checkedUrls": [
@@ -2163,7 +2177,9 @@
           "https://www.komtender.ru/tender/2470026916",
           "https://www.komtender.ru/tender/2470075189",
           "https://www.b2b-center.ru/search/number/l32616650272-1/",
-          "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok"
+          "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok",
+          "https://www.komtender.ru/tender/2470096490",
+          "https://ugramegasport.ru/o-nas/"
         ],
         "sheetSyncStatus": "partial"
       },
@@ -18852,7 +18868,7 @@
           "limitations": [
             "Поиск по индексам и вторичным карточкам, без подтверждения актуальности первичных извещений.",
             "Судебный каталог прочитан, но акты/цепочки дел не получены; нельзя считать проверенными все суды.",
-            "Регион объекта Юграмегаспорт требует уточнения; 23:59 вторичных карточек не принят как подтвержденный час."
+            "Местоположение центра подтверждено официальным сайтом учреждения; условия закупки только по вторичным источникам. 23:59 вторичных карточек не принято как подтверждённый час."
           ],
           "searchedDistricts": [
             "central",
@@ -19536,6 +19552,20 @@
               "sourceUrl": "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok",
               "status": "secondary_index_read_primary_unverified",
               "date": "2026-12-03"
+            },
+            {
+              "id": "proc-32616650272",
+              "query": "32616650272 ограничения МСП",
+              "sourceUrl": "https://www.komtender.ru/tender/2470096490",
+              "status": "secondary_msp_only",
+              "date": "2026-12-03"
+            },
+            {
+              "id": "proc-32616650272",
+              "query": "Центр зимних видов спорта Филипенко местоположение",
+              "sourceUrl": "https://ugramegasport.ru/o-nas/",
+              "status": "official_object_location_read",
+              "date": "2026-12-03"
             }
           ],
           "checkedUrls": [
@@ -19584,7 +19614,9 @@
             "https://www.komtender.ru/tender/2470026916",
             "https://www.komtender.ru/tender/2470075189",
             "https://www.b2b-center.ru/search/number/l32616650272-1/",
-            "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok"
+            "https://rostender.info/region/moskva-gorod/97019411-tender-okazanie-uslug-po-provedeniyu-ekspertizy-tehnicheskogo-sostoyaniya-konstrukcij-detskih-i-sportivnyh-ploshchadok",
+            "https://www.komtender.ru/tender/2470096490",
+            "https://ugramegasport.ru/o-nas/"
           ],
           "sheetSyncStatus": "partial"
         }
@@ -19629,7 +19661,7 @@
         "status": "partial",
         "inserted": 4,
         "updated": 5,
-        "notes": "Добавлено 4; статусы изменены 5; новые ID подтверждены чтением. Существующие цены, заметки, формулы, остальные поля и КП не перезаписывались."
+        "notes": "Добавлено 4; статусы изменены 5; новые ID подтверждены чтением. Существующие цены, заметки, формулы, остальные поля и КП не перезаписывались. Дополнительное уточнение ХМАО/МСП: обновлено 5 из 5 исходных полей; пользовательские изменения не перезаписывались."
       }
     },
     "lastResearchAt": "2026-12-03T07:39:23+03:00"
@@ -31045,8 +31077,8 @@
       "title": "Техническое обследование строительных конструкций здания Центра зимних видов спорта имени А. В. Филипенко с подготовкой заключения",
       "category": "Обследование зданий и конструкций (смежная закупка)",
       "region": "Ханты-Мансийский автономный округ — Югра",
-      "objectSubject": null,
-      "objectRegion": "Центр зимних видов спорта; точный регион и место исполнения сверить по ТЗ",
+      "objectSubject": "Ханты-Мансийский автономный округ — Югра",
+      "objectRegion": "Ханты-Мансийск, Центр зимних видов спорта имени А. В. Филипенко",
       "sourceType": "procurement_adjacent",
       "status": "needs_review",
       "publishedAt": "2026-12-01",
@@ -31066,20 +31098,22 @@
       "documentUrl": null,
       "additionalSources": [
         "https://sprosradar.ru/zakupki/223/32616650272/",
-        "https://tendik.ru/tender/eis223/32616650272"
+        "https://tendik.ru/tender/eis223/32616650272",
+        "https://www.komtender.ru/tender/2470096490",
+        "https://ugramegasport.ru/o-nas/"
       ],
       "procurementStage": "applications_reported_secondary",
       "procurementVerifiedAt": null,
       "primaryAccess": "Первичное извещение не подтверждено",
-      "verification": "B2B-Center: ЭТП ГПБ, 223-ФЗ, 50 000 ₽, 08.12 08:00 МСК. СпросРадар показывает 10:00 без часового пояса; первичная зона не подтверждена.",
+      "verification": "B2B-Center: ЭТП ГПБ, 223-ФЗ, 50 000 ₽, 08.12 08:00 МСК. СпросРадар показывает 10:00 без часового пояса; первичная зона не подтверждена. КомТендер уточняет: запрос котировок только для МСП. Официальный сайт учреждения подтверждает размещение центра в Ханты-Мансийске.",
       "travelRequired": true,
       "eligibilityStatus": "requires_check",
-      "eligibilityNote": "Проверить ЕИС/ЭТП ГПБ, место выполнения, СРО и ограничения МСП; при цене 50 тыс. ₽ отдельно оценить выезд.",
-      "summary": "Техническое обследование строительных конструкций здания Центра зимних видов спорта имени А. В. Филипенко с подготовкой заключения. Проверить ЕИС/ЭТП ГПБ, место выполнения, СРО и ограничения МСП; при цене 50 тыс. ₽ отдельно оценить выезд.",
+      "eligibilityNote": "Только МСП по вторичному источнику; АНО не относится к субъектам МСП. Проверить первичное извещение, не считать прямым заказом для АНО. Выезд и СРО — по ТЗ.",
+      "summary": "Техническое обследование строительных конструкций здания Центра зимних видов спорта имени А. В. Филипенко с подготовкой заключения. Только МСП по вторичному источнику; АНО не относится к субъектам МСП. Проверить первичное извещение, не считать прямым заказом для АНО. Выезд и СРО — по ТЗ.",
       "decisionSummary": "Смежная закупка, не судебный запрос.",
-      "nextAction": "Проверить ЕИС/ЭТП ГПБ, место выполнения, СРО и ограничения МСП; при цене 50 тыс. ₽ отдельно оценить выезд.",
+      "nextAction": "Только МСП по вторичному источнику; АНО не относится к субъектам МСП. Проверить первичное извещение, не считать прямым заказом для АНО. Выезд и СРО — по ТЗ.",
       "researchQuery": "32616650272 обследование декабрь 2026",
-      "sourceExcerpt": "B2B-Center: ЭТП ГПБ, 223-ФЗ, 50 000 ₽, 08.12 08:00 МСК. СпросРадар показывает 10:00 без часового пояса; первичная зона не подтверждена."
+      "sourceExcerpt": "B2B-Center: ЭТП ГПБ, 223-ФЗ, 50 000 ₽, 08.12 08:00 МСК. СпросРадар показывает 10:00 без часового пояса; первичная зона не подтверждена. КомТендер уточняет: запрос котировок только для МСП. Официальный сайт учреждения подтверждает размещение центра в Ханты-Мансийске."
     },
     {
       "id": "proc-0373200070326000028",
@@ -31881,7 +31915,7 @@
       "url": "https://www.b2b-center.ru/search/number/l32616650272-1/",
       "type": "secondary_procurement",
       "status": "needs_review",
-      "notes": "B2B-Center: ЭТП ГПБ, 223-ФЗ, 50 000 ₽, 08.12 08:00 МСК. СпросРадар показывает 10:00 без часового пояса; первичная зона не подтверждена."
+      "notes": "B2B-Center: ЭТП ГПБ, 223-ФЗ, 50 000 ₽, 08.12 08:00 МСК. СпросРадар показывает 10:00 без часового пояса; первичная зона не подтверждена. КомТендер уточняет: запрос котировок только для МСП. Официальный сайт учреждения подтверждает размещение центра в Ханты-Мансийске."
     },
     {
       "id": "research-20261203-proc-0373200070326000028",

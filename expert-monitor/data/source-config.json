@@ -757,5 +757,49 @@
     "autoFetch": false,
     "extractLinks": false,
     "region": "Москва"
+  },
+  {
+    "id": "research-20261206-proc-2146562",
+    "name": "06.12 — закупка 2146562",
+    "url": "https://tenderdata.net/malye-zakupki/otc-2146562",
+    "type": "secondary_procurement",
+    "status": "needs_review",
+    "notes": "ОТС-маркет; вторичные карточки: 07.12 09:00 МСК, исполнение до 28.12. Первичная ссылка открылась без текста.",
+    "autoFetch": false,
+    "extractLinks": false,
+    "region": "Волгоградская область"
+  },
+  {
+    "id": "research-20261206-proc-56056884",
+    "name": "06.12 — закупка 56056884",
+    "url": "https://www.komtender.ru/tender/2474456457",
+    "type": "secondary_procurement",
+    "status": "needs_review",
+    "notes": "Малая закупка SberB2B. КомТендер и РосТендер указывают 07.12 13:30 МСК; Синапс 16:30 без подтвержденного часового пояса. Первичная стадия не подтверждена.",
+    "autoFetch": false,
+    "extractLinks": false,
+    "region": "Астраханская область"
+  },
+  {
+    "id": "research-20261206-proc-COM04122600046",
+    "name": "06.12 — закупка COM04122600046",
+    "url": "https://www.komtender.ru/tender/2474062420",
+    "type": "secondary_procurement",
+    "status": "needs_review",
+    "notes": "Запрос предложений ТМК; КомТендер 14.12 08:00 МСК, Energybase 05:00 без установленной зоны; дата подтверждается Синапс. Первичная стадия не проверена.",
+    "autoFetch": false,
+    "extractLinks": false,
+    "region": "Москва"
+  },
+  {
+    "id": "research-20261206-proc-966472",
+    "name": "06.12 — закупка 966472",
+    "url": "https://www.komtender.ru/tender/2474024129",
+    "type": "secondary_procurement",
+    "status": "needs_review",
+    "notes": "Запрос цен ТЭК-Торг №966472. Срок 10.12 10:00 МСК по вторичным карточкам. Переход на первичную площадку недоступен.",
+    "autoFetch": false,
+    "extractLinks": false,
+    "region": "Москва"
   }
 ]

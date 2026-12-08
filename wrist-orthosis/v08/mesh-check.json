@@ -1,7 +1,13 @@
 {
-  "revision": "V08 preliminary",
   "units": "mm",
-  "notes": "Checks on generated export meshes, not assembly collisions or physical fit. Very small numerical triangles are counted separately.",
+  "notes": "Digital mesh and nominal interface checks only. Physical dimensions, gear operation under load, and structural strength are not verified.",
+  "interfaces": {
+    "nominalPinionBoreAndAlignment": true,
+    "saddleAndClampClearMotorEnvelope": true,
+    "fastenerAxesAndJointFaces": true,
+    "batteryWebbingPassesThroughBothEyes": true,
+    "moduleRibsAndShellClearance": true
+  },
   "parts": {
     "upper": {
       "triangles": 815060,
@@ -30,41 +36,54 @@
       ]
     },
     "cassette": {
-      "triangles": 752520,
-      "vertices": 376240,
+      "triangles": 799788,
+      "vertices": 399882,
       "nonManifoldEdges": 0,
       "degenerate": 0,
       "components": 1,
-      "volume": 66140,
+      "volume": 72793,
       "size": [
         84,
         96,
         43
       ]
     },
-    "board": {
-      "triangles": 408628,
-      "vertices": 204306,
+    "motor-clamp": {
+      "triangles": 151616,
+      "vertices": 75806,
       "nonManifoldEdges": 0,
       "degenerate": 0,
       "components": 1,
-      "volume": 20315,
+      "volume": 1761,
       "size": [
-        4,
+        12,
+        36.5,
+        8.8
+      ]
+    },
+    "board": {
+      "triangles": 431036,
+      "vertices": 215510,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 21396,
+      "size": [
+        11.86,
         87,
         61
       ]
     },
     "battery": {
-      "triangles": 542300,
-      "vertices": 271140,
+      "triangles": 762152,
+      "vertices": 381070,
       "nonManifoldEdges": 0,
       "degenerate": 0,
       "components": 1,
-      "volume": 53809,
+      "volume": 59049,
       "size": [
-        42,
-        80,
+        49.75,
+        98,
         76
       ]
     },
@@ -87,7 +106,7 @@
       "nonManifoldEdges": 0,
       "degenerate": 0,
       "components": 1,
-      "volume": 1040,
+      "volume": 1045,
       "size": [
         12,
         11.87,

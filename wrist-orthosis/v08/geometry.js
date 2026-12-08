@@ -1,13 +1,16 @@
-// x.lab V08. Parametric geometry, mm. Bench model only.
+// x.lab. Parametric bench model in millimetres.
 export const model = (function createGeometry(){
  const PI=Math.PI, rad=PI/180, hypot=Math.hypot, max=Math.max,min=Math.min,abs=Math.abs;
- const cfg={L:110,rx0:50,rx1:40,rz0:36,rz1:29,wall:3,seam:1.4,hingeX:55,hingePin:4,hingeBore:4.5,guideTip:160,module:.6,z1:18,z2:90,backlash:.10,center:32.5,yc:70,za:75,shaft:6,shaftLen:70,shaftBore:6.5,motorBore:2.1};
+ const cfg={L:110,rx0:50,rx1:40,rz0:36,rz1:29,wall:3,seam:1.4,hingeX:55,hingePin:4,hingeBore:4.5,guideTip:160,module:.6,z1:18,z2:90,backlash:.10,center:32.5,yc:70,za:75,shaft:6,shaftLen:70,shaftBore:6.5,motorShaft:2,motorBore:2,motorHub:8,motorPass:9.2,motorW:20.1,motorH:15.1,motorL:25,clampX:-43,clampPitchHalf:14,clampPlane:77,clampClearance:3.3,insertPilot:4.2,strapSlotW:5,strapSlotL:22};
  const yp=cfg.yc-cfg.center, X=cfg.hingeX, Z=cfg.za, YC=cfg.yc;
  const box=(x,y,z,a,b,c,d,e,f)=>max(a-x,x-d,b-y,y-e,c-z,z-f);
  const cy=(x,y,z,cx,cz,r,a,b)=>max(hypot(x-cx,z-cz)-r,a-y,y-b);
  const cx=(x,y,z,cy,cz,r,a,b)=>max(hypot(y-cy,z-cz)-r,a-x,x-b);
  const cz=(x,y,z,cx,cy,r,a,b)=>max(hypot(x-cx,y-cy)-r,a-z,z-b);
  const slotYZ=(x,y,z,yy,zz,w,l,a,b)=>max(hypot(max(abs(y-yy)-(l-w)/2,0),z-zz)-w/2,a-x,x-b);
+ const verticalSlotYZ=(x,y,z,yy,zz,w,l,a,b)=>max(hypot(y-yy,max(abs(z-zz)-(l-w)/2,0))-w/2,a-x,x-b);
+ const roundedYZ=(x,y,z,yy,zz,hy,hz,r,a,b)=>max(hypot(max(abs(y-yy)-hy+r,0),max(abs(z-zz)-hz+r,0))-r,a-x,x-b);
+ const motorSection=(y,z,ry,rz)=>(hypot((y-yp)/ry,(z-Z)/rz)-1)*min(ry,rz);
  const rx=y=>cfg.rx0+(cfg.rx1-cfg.rx0)*max(0,min(1,y/cfg.L));
  const rz=y=>cfg.rz0+(cfg.rz1-cfg.rz0)*max(0,min(1,y/cfg.L));
  const ell=(x,y,z,w=0)=> (hypot(x/(rx(y)-w),z/(rz(y)-w))-1)*min(rx(y)-w,rz(y)-w);
@@ -42,15 +45,38 @@ export const model = (function createGeometry(){
  function cassette(x,y,z){
   let f=box(x,y,z,-54,8,40,30,104,44);
   f=min(f,box(x,y,z,-29,25,43,-23,91,83),box(x,y,z,23,50,43,29,91,83));
-  f=min(f,box(x,y,z,-54,yp-12,43,-29,yp+12,Z-7.55));
+  // The lower cradle opens into the actual motor envelope, not the shaft opening.
+  const cradle=max(box(x,y,z,-52,yp-11.75,43,-34,yp+11.75,Z-2),
+                   -motorSection(y,z,cfg.motorW/2+.18,cfg.motorH/2+.18));
+  f=min(f,cradle);
+  for(const yy of [yp-cfg.clampPitchHalf,yp+cfg.clampPitchHalf]){
+   f=min(f,box(x,y,z,-51,yy-3.75,43,-35,yy+3.75,cfg.clampPlane));
+   f=max(f,-cz(x,y,z,cfg.clampX,yy,cfg.insertPilot/2,cfg.clampPlane-5.7,cfg.clampPlane+1));
+  }
   for(const [a,b] of [[-30,-22],[22,30]])f=max(f,-cx(x,y,z,YC,Z,5.15,a,b));
-  f=max(f,-cx(x,y,z,yp,Z,6.6,-30,-22));
+  // Non-contact clearance for the coaxial pinion hub. The shaft locates the pinion.
+  f=max(f,-cx(x,y,z,yp,Z,cfg.motorPass/2,-30,-22));
   for(const xx of [-20,20])for(const yy of [15,98])f=max(f,-cz(x,y,z,xx,yy,1.8,39,45));
-  for(const xx of [-47,-36])for(const yy of [yp-10.4,yp+10.4])f=max(f,-box(x,y,z,xx-4.5,yy-1.6,39,xx+4.5,yy+1.6,Z-6));
   return f;
  }
+ function motorClamp(x,y,z){
+  const a=cfg.clampX-6,b=cfg.clampX+6,p=cfg.clampPlane;
+  let f=max(motorSection(y,z,13.2,10.8),a-x,x-b,p-z);
+  for(const s of [-1,1]){
+   const yy=yp+s*cfg.clampPitchHalf;
+   f=min(f,box(x,y,z,a,yy-4.25,p,b,yy+4.25,p+5));
+  }
+  f=max(f,-motorSection(y,z,cfg.motorW/2+.08,cfg.motorH/2+.08));
+  for(const yy of [yp-cfg.clampPitchHalf,yp+cfg.clampPitchHalf])f=max(f,-cz(x,y,z,cfg.clampX,yy,cfg.clampClearance/2,p-1,p+6));
+  return f;
+ }
+ // Side-module gussets meet the back of each panel next to the case fasteners.
+ function gussets(x,y,z,s){
+  const zz=s*z, limit=49+(zz-23.6)*11/28;
+  return min(...[21,86].map(yy=>max(limit-x,x-60,abs(y-yy)-3.4,23.6-zz,zz-51.6)));
+ }
  function board(x,y,z){
-  let f=box(x,y,z,57,10,9,61,97,70);
+  let f=min(box(x,y,z,57,10,9,61,97,70),gussets(x,y,z,1));
   for(const yy of [21,86])f=max(f,-cx(x,y,z,yy,17,1.8,56,62));
   // Slotted holes, not assumed exact clone coordinates.
   for(const [yy,zz,l] of [[33,17,11],[33,60,11],[83,22,17],[83,49,20]]){
@@ -59,11 +85,15 @@ export const model = (function createGeometry(){
   return f;
  }
  function battery(x,y,z){
-  let f=box(x,y,z,57,16,-85,61,96,-9);
+  let f=min(box(x,y,z,57,16,-85,61,96,-9),gussets(x,y,z,-1));
   // Two 4-AA holders, stacked outward; tray lips and a strap path, open to the outer side.
   f=min(f,box(x,y,z,60,16,-85,99,96,-81),box(x,y,z,60,16,-85,99,20,-21),box(x,y,z,60,92,-85,99,96,-21));
   for(const yy of [21,86])f=max(f,-cx(x,y,z,yy,-17,1.8,56,62));
-  for(const yy of [28,84])for(const zz of [-77,-25])f=max(f,-slotYZ(x,y,z,yy,zz,4.2,12,56,62));
+  // Two lateral eyes at the open edge: thread a strap over both holders.
+  for(const yy of [14,98]){
+   f=min(f,roundedYZ(x,y,z,yy,-51,7,15,3,90,99));
+   f=max(f,-verticalSlotYZ(x,y,z,yy,-51,cfg.strapSlotW,cfg.strapSlotL,89,100));
+  }
   return f;
  }
  function db(x,y,z,d,flat,a,b){return max(hypot(x,y)-d/2,x-flat,a-z,z-b);}
@@ -103,7 +133,7 @@ export const model = (function createGeometry(){
    for(let j=4;j>=0;j--){let r=rs+(ra-rs)*j/5;pts.push([a+th(r),r]);}
    if(rr<rs-1e-7)pts.push([a+tb+.001,rr]);for(let j=1;j<=3;j++)pts.push([a+tb+(step-2*tb)*j/4,rr]);
   }
-  const rings=pinion?[[0,4],[8,4],[8,'gear'],[16,'gear']]:[[0,'gear'],[8,'gear'],[8,8],[12,8]];
+  const rings=pinion?[[0,cfg.motorHub/2],[8,cfg.motorHub/2],[8,'gear'],[16,'gear']]:[[0,'gear'],[8,'gear'],[8,8],[12,8]];
   const v=[],f=[],N=pts.length,inner=pinion?cfg.motorBore/2:cfg.shaftBore/2;
   for(const [z,r] of rings)for(const [a,g] of pts){let R=r==='gear'?g:r;v.push(R*Math.cos(a),R*Math.sin(a),z);}
   for(const z of [rings[0][0],rings.at(-1)[0]])for(const [a] of pts){let R=pinion?inner:min(inner,Math.cos(a)>0?2.35/Math.cos(a):inner);v.push(R*Math.cos(a),R*Math.sin(a),z);}
@@ -116,9 +146,10 @@ export const model = (function createGeometry(){
  const parts=[
   {id:'upper',name:'Верхняя створка с направляющей',color:0xe8edf2,qty:1,group:'shell',bounds:[-52,0,-6,61,160,55],h:.7,fn:(x,y,z)=>shell(true,x,y,z)},
   {id:'lower',name:'Нижняя створка',color:0xc2cdd8,qty:1,group:'shell',bounds:[-52,0,-37,61,110,6],h:.7,fn:(x,y,z)=>shell(false,x,y,z)},
-  {id:'cassette',name:'Цельная опора привода 130',color:0x426b91,qty:1,group:'drive',bounds:[-54,8,40,30,104,83],h:.55,fn:cassette},
-  {id:'board',name:'Боковая панель Arduino Uno',color:0x426b91,qty:1,group:'electronics',bounds:[57,10,9,61,97,70],h:.48,fn:board},
-  {id:'battery',name:'Съёмная корзина 2 × 4 AA',color:0x426b91,qty:1,group:'electronics',bounds:[57,16,-85,99,96,-9],h:.65,fn:battery},
+  {id:'cassette',name:'Основание привода с опорами мотора',color:0x426b91,qty:1,group:'drive',bounds:[-54,8,40,30,104,83],h:.55,fn:cassette},
+  {id:'motor-clamp',name:'Верхний прижим двигателя 130',color:0x426b91,qty:1,group:'drive',bounds:[-49,19,77,-37,56,86],h:.28,fn:motorClamp},
+  {id:'board',name:'Панель Arduino Uno с косынками',color:0x426b91,qty:1,group:'electronics',bounds:[49,10,9,61,97,70],h:.48,fn:board},
+  {id:'battery',name:'Корзина 2 × 4 AA с проушинами',color:0x426b91,qty:1,group:'electronics',bounds:[49,7,-85,99,105,-9],h:.57,fn:battery},
   {id:'driven',name:'Ведомое колесо 90T',color:0xe8a04a,qty:1,group:'drive',gear:90,at:[-21,YC,Z],phase:0},
   {id:'pinion',name:'Ведущая шестерня 18T',color:0xe8a04a,qty:1,group:'drive',gear:18,at:[-29,yp,Z],phase:10},
   {id:'spool',name:'Катушка Ø16/26',color:0x75aeb5,qty:1,group:'drive',bounds:[-13,-13,0,13,13,25],h:.25,fn:spool,at:[-7,YC,Z]},
@@ -129,7 +160,7 @@ export const model = (function createGeometry(){
   {id:'shaft',name:'Вал-пробник Ø6 × 70 (металл для нагрузки)',color:0x9ca7b2,qty:1,group:'drive',bounds:[-3,-3,0,3,3,70],h:.22,fn:shaft,at:[-35,YC,Z]},
   {id:'coupon',name:'Пробник диаметров',color:0xffffff,qty:1,group:'test',bounds:[-33,-9,0,33,12,5],h:.20,fn:coupon}
  ];
- function make(id,quick=false){const p=parts.find(p=>p.id===id);if(!p)throw Error(id);return p.gear?gear(p.gear,id==='pinion'):iso(p.fn,p.bounds,quick?Math.max(p.h,p.group==='shell'||p.id==='cassette'||p.group==='electronics'?1.5:.65):p.h);}
+ function make(id,quick=false){const p=parts.find(p=>p.id===id);if(!p)throw Error(id);return p.gear?gear(p.gear,id==='pinion'):iso(p.fn,p.bounds,quick?Math.max(p.h,p.group==='shell'||p.id==='cassette'||p.group==='electronics'?1.25:.65):p.h);}
  function inspect(m){
   const {v,f}=m,N=v.length/3,edges=new Map(),parent=new Int32Array(N);for(let i=0;i<N;i++)parent[i]=i;
   const root=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i;};

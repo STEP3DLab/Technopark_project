@@ -1,12 +1,123 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#082567"><meta name="description" content="Тросовый ортез V08: шарнирная рама предплечья, мотор 130, Arduino Uno, батарейный модуль, 3D-сборка и STL."><meta property="og:title" content="Тросовый ортез V08 · x.lab"><title>Тросовый ортез V08 · x.lab</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="v08/site.css?v=0812"><script type="module" src="v08/viewer.js?v=0812"></script></head><body>
-<div class="mobile"><a href="../x.lab/" class="brand">x.lab</a><nav class="mobile-nav"><a href="#overview">Обзор</a><a href="#changes">Изменения</a><a href="#assembly">Сборка</a><a href="#downloads">Файлы</a></nav></div>
-<aside><a class="brand" href="../x.lab/">← x.lab</a><div class="label">Тросовый ортез</div><small>Кисть и предплечье</small><nav><a href="#overview">01 · Устройство</a><a href="#changes">02 · Изменения</a><a href="#dimensions">03 · Размеры</a><a href="#assembly">04 · Сборка</a><a href="#downloads">05 · STL и файлы</a></nav><div class="side-bottom">V08 · стендовый прототип<br><a href="archive-v07.html">Архив V07</a></div></aside>
-<main><div class="top"><span><a href="../x.lab/">Проекты</a> / Ортез</span><span>08.12.2026 · V08</span></div>
-<section id="overview" class="hero"><div><span class="eyebrow">Механика движения · новая ревизия</span><h1>Тросовый ортез<small>Кисть и предплечье</small></h1><p class="lead">Раскрывающаяся рама с выраженным сужением к запястью, усиленная зубчатая пара, крепление микродвигателя серии 130 и боковые модули для электроники.</p><div class="actions"><a href="#downloads" class="btn primary">Скачать STL</a><a href="#changes" class="btn">Что изменилось</a></div><div class="spec"><div><strong>5:1</strong><small>18 / 90 зубьев</small></div><div><strong>14</strong><small>STL-моделей</small></div><div><strong>160 мм</strong><small>с направляющей</small></div></div><p style="font-size:12px;color:#65758a;margin-top:15px">Геометрия предварительная. Размеры двигателя, держателей и предплечья требуют натурной сверки.</p></div>
-<div class="viewer"><div class="viewer-head"><span id="selection">Общая сборка</span><span>CAD / V08</span></div><div id="stage"><canvas id="cad" aria-label="Интерактивная 3D-сборка"></canvas><div id="fallback"><div><svg viewBox="0 0 500 310" role="img" aria-label="Условная схема V08"><defs><linearGradient id="s" x1="0" x2="1"><stop stop-color="#b5c5d6"/><stop offset="1" stop-color="#f8fafc"/></linearGradient></defs><path d="M66 107 Q80 78 124 76 L348 93 Q390 97 400 124 L395 157 L67 157Z" fill="url(#s)" stroke="#567195" stroke-width="2"/><path d="M67 162 L395 162 Q393 196 362 199 L111 212 Q75 211 66 181Z" fill="#c6d1de" stroke="#567195" stroke-width="2"/><rect x="142" y="58" width="172" height="22" rx="4" fill="#426b91"/><circle cx="235" cy="50" r="37" fill="#e8a04a" stroke="#83541d" stroke-width="3"/><circle cx="180" cy="50" r="13" fill="#e8a04a" stroke="#83541d" stroke-width="2"/><rect x="121" y="34" width="43" height="31" rx="4" fill="#8f9daa"/><rect x="228" y="37" width="26" height="25" rx="2" fill="#75aeb5"/><path d="M350 103 L470 103 L470 117 L350 117Z" fill="#dbe5ed" stroke="#567195"/><g fill="#426b91"><rect x="108" y="151" width="38" height="14" rx="6"/><rect x="161" y="151" width="38" height="14" rx="6"/><rect x="282" y="151" width="38" height="14" rx="6"/><rect x="331" y="151" width="38" height="14" rx="6"/></g><rect x="178" y="107" width="145" height="45" rx="4" fill="#426b91"/><rect x="186" y="112" width="129" height="34" rx="2" fill="#177e73"/><rect x="193" y="118" width="22" height="19" fill="#bbc6cd"/><rect x="246" y="120" width="35" height="15" fill="#293545"/><rect x="184" y="176" width="144" height="52" rx="4" fill="#426b91"/><g fill="#c0ac76"><rect x="196" y="183" width="25" height="37" rx="4"/><rect x="227" y="183" width="25" height="37" rx="4"/><rect x="258" y="183" width="25" height="37" rx="4"/><rect x="289" y="183" width="25" height="37" rx="4"/></g><g font-family="Arial" font-size="12" fill="#334a68"><text x="15" y="19">Мотор 130</text><text x="220" y="12">Редуктор</text><text x="345" y="80">Направляющая</text><text x="189" y="103">Arduino Uno</text><text x="12" y="155">Петли</text><text x="184" y="247">2 × 4 AA (два слоя)</text><text x="65" y="286">Локоть</text><text x="401" y="286">Запястье →</text></g></svg><p>Условная схема · при загрузке появится модель</p></div></div></div><div class="tools"><button data-view="all" aria-pressed="true">Сборка</button><button data-view="shell">Корпус</button><button data-view="drive">Привод</button><button data-view="electronics">Электроника</button><button data-view="top">Сверху</button><button id="reset">Сбросить</button></div><div class="controls"><label>Открытие <input id="open" type="range" min="0" max="100" value="0"></label><label>Разнесение <input id="explode" type="range" min="0" max="100" value="0"></label><label><input id="hide-ref" type="checkbox">Без комплектующих</label></div><div id="status">Загрузка геометрии…</div></div></section>
-<div class="notice"><strong>Только стендовый прототип.</strong> Режим двигателя 130 и безопасное натяжение не определены. Не включать привод с натянутым тросом, не использовать на человеке.</div>
-<section id="changes" class="section"><span class="eyebrow">V07 → V08</span><h2>Что изменилось</h2><div class="grid"><article class="card"><strong class="num">01 / РАМА</strong><h3>Анатомический конус</h3><p>Внутреннее сечение 94 × 66 → 74 × 52 мм. Створки согласованы по длине и сужению; шов 1,4 мм вместо 4 мм.</p></article><article class="card"><strong class="num">02 / ШАРНИР</strong><h3>Единая раскрывающаяся сборка</h3><p>Четыре интегральные проушины под общую металлическую ось Ø4 мм. Два ремня на противоположной стороне, в пазах стенок.</p></article><article class="card"><strong class="num">03 / ПЕРЕДАЧА</strong><h3>Крупнее зубья</h3><p>Модуль 0,6 вместо 0,4 мм; высота зуба увеличена на 50%. Пересчитаны центры; ведущая шестерня опирается на вал мотора.</p></article><article class="card"><strong class="num">04 / ПОСАДКИ</strong><h3>Общий вал и втулки</h3><p>Ø6 мм — вал; Ø6,5 мм — номинальные отверстия; Ø10/10,3 мм — втулка и опора. D-профиль передаёт вращение катушке.</p></article><article class="card"><strong class="num">05 / ПРИВОД</strong><h3>Микродвигатель 130</h3><p>Цельная кассета, прижимные ремешки, проход под муфту. Габариты по типовому FA-130, не по измеренной детали.</p></article><article class="card"><strong class="num">06 / ЭЛЕКТРОНИКА</strong><h3>Arduino Uno и 8 AA</h3><p>Вертикальная полка с пазами под стойки; съёмная корзина для двух держателей 4 AA, размещённых друг за другом по глубине.</p></article></div></section>
-<section id="dimensions" class="section"><span class="eyebrow">Размеры · мм</span><h2>Посадки и габариты</h2><div class="two"><article class="card"><h3>Корпус</h3><dl class="facts"><dt>Длина рамы / с язычком</dt><dd>110 / 160</dd><dt>Внутреннее сечение</dt><dd>94×66 → 74×52</dd><dt>Стенка / шов</dt><dd>3 / 1,4</dd><dt>Ось / отверстие петли</dt><dd>Ø4 / Ø4,5</dd><dt>Прорези ремней</dt><dd>26×5,8</dd><dt>Три направляющих</dt><dd>Ø6,4</dd></dl></article><article class="card"><h3>Привод и электроника</h3><dl class="facts"><dt>Модуль / межосевое</dt><dd>0,6 / 32,5</dd><dt>Колёса, наружный Ø</dt><dd>12 / 55,2</dd><dt>Вал / посадочный Ø</dt><dd>6 / 6,5</dd><dt>Вал 130 / пробный Ø</dt><dd>2 / 2,1</dd><dt>Arduino Uno</dt><dd>68,6×53,4</dd><dt>Держатели, 2 шт.</dt><dd>64×60×17*</dd></dl><p style="font-size:12px;margin:12px 0 0">* Условные габариты по фотографии; измерить реальный держатель.</p></article></div></section>
-<section id="assembly" class="section"><span class="eyebrow">Сухая сборка</span><h2>Порядок проверки</h2><div class="steps"><div class="step"><b>01</b><div><strong>Пробник диаметров</strong><p>Проверить отверстия под мотор, ось, вал, втулки. Выбрать фактический зазор для конкретного принтера.</p></div></div><div class="step"><b>02</b><div><strong>Створки и металлическая ось</strong><p>Проверить совмещение проушин и свободное открытие; вставить Ø4 мм, зафиксировать от выпадения. Ремни пропустить через внутренние пазы. Только на макете предплечья.</p></div></div><div class="step"><b>03</b><div><strong>Кассета, вал и катушка</strong><p>Примерить опору на четырёх креплениях. Установить втулки, вал, колёса, катушку, шайбы и стопоры; проверить осевое положение и ручное вращение.</p></div></div><div class="step"><b>04</b><div><strong>Мотор и боковые модули</strong><p>Измерить вал и корпус 130; подтвердить посадку ведущей шестерни и муфту. Проверить Uno, держатели и крепления до печати всей рамы.</p></div></div><div class="step"><b>05</b><div><strong>Контроль без питания</strong><p>Проверить зацепление, свободный ход петли, отсутствие контакта с электроникой, маршрут троса без натяжения. Сеточная проверка не заменяет проверку кинематики.</p></div></div></div><div class="notice"><strong>Электропитание:</strong> 8 AA ≈12 В (щелочные) или 9,6 В (NiMH). Не подавать это напряжение прямо на мотор неизвестного исполнения. Для безопасного привода нужны драйвер, более глубокая редукция, ограничение силы и хода, аварийное отключение и кожух.</div></section>
-<section id="downloads" class="section"><span class="eyebrow">Выгрузка геометрии V08</span><h2>Файлы для 3D-печати</h2><p>STL формируются непосредственно из параметрической модели в миллиметрах, с ориентацией для подготовки в слайсере. Для полного ZIP рекомендуется компьютер: сетки имеют высокую детализацию.</p><div class="bundle"><div><h3>Комплект V08</h3><p>14 STL + параметрическая модель + инструкция + отчёт.</p></div><button class="btn" id="zip">Сформировать ZIP ↓</button></div><div class="export-box"><div id="export-status">Выберите отдельную деталь или полный комплект.</div><button id="cancel" class="btn small" hidden>Отменить</button><a id="file-ready" hidden></a></div><div class="part-list" id="part-list"></div><noscript>Для формирования STL требуется JavaScript. Исходная геометрия доступна по ссылке ниже.</noscript><div class="actions"><a class="btn" href="v08/geometry.js" download>Исходник JS</a><a class="btn" href="v08/mesh-check.json" download>Отчёт геометрии</a><a class="btn" href="v08/README.md" download>Инструкция</a><a class="btn" href="archive-v07.html">Предыдущая версия V07</a></div><p style="font-size:12px">Цифровая проверка: 14 сеток, по одному связному замкнутому телу, ноль неманифолдных рёбер в проверке. Прочность, примерка и механическое зацепление в натуре не подтверждены.</p></section>
-<footer><span>x.lab · V08</span><a href="https://github.com/STEP3DLab/Technopark_project/tree/main/wrist-orthosis/v08">Исходники GitHub</a></footer></main></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#082567">
+  <meta name="description" content="Тросовый ортез для кисти и предплечья. Устройство, интерактивная 3D-сборка, габариты и STL деталей.">
+  <meta property="og:title" content="Тросовый ортез · x.lab">
+  <title>Тросовый ортез · x.lab</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="v08/site.css?fit=2">
+  <script type="module" src="v08/viewer.js?fit=2"></script>
+</head>
+<body>
+  <header class="mobile">
+    <a href="../x.lab/" class="brand">x.lab</a>
+    <nav class="mobile-nav" aria-label="Разделы страницы">
+      <a href="#overview">Обзор</a><a href="#construction">Конструкция</a><a href="#downloads">Файлы</a>
+    </nav>
+  </header>
+  <aside>
+    <a class="brand" href="../x.lab/">← x.lab</a>
+    <div class="label">Тросовый ортез</div><small>Кисть и предплечье</small>
+    <nav aria-label="Разделы страницы">
+      <a href="#overview">Обзор</a><a href="#construction">Конструкция</a><a href="#dimensions">Размеры</a>
+      <a href="#assembly">Сборка</a><a href="#downloads">STL и файлы</a>
+    </nav>
+  </aside>
+  <main>
+    <div class="top"><span><a href="../x.lab/">Проекты</a> / Ортез</span></div>
+    <section id="overview" class="hero">
+      <div>
+        <h1>Тросовый ортез<small>Кисть и предплечье</small></h1>
+        <p class="lead">Шарнирная рама раскрывается для установки, а зубчатая передача вращает катушку тросового привода. Плата управления и батарейные отсеки крепятся сбоку.</p>
+        <div class="actions"><a href="#assembly-view" class="btn primary">Смотреть 3D</a><a href="#downloads" class="btn">Скачать STL</a></div>
+        <div class="spec">
+          <div><strong>5:1</strong><small>передаточное число</small></div>
+          <div><strong>110 мм</strong><small>длина рамы</small></div>
+          <div><strong>160 мм</strong><small>с направляющей</small></div>
+        </div>
+      </div>
+      <div class="viewer" id="assembly-view">
+        <div class="viewer-head"><span id="selection">Общая сборка</span><span>3D-модель</span></div>
+        <div id="stage">
+          <canvas id="cad" aria-label="Интерактивная 3D-сборка"></canvas>
+          <div id="fallback"><div><svg viewBox="0 0 500 310" role="img" aria-label="Схема узлов ортеза"><defs><linearGradient id="s" x1="0" x2="1"><stop stop-color="#b5c5d6"/><stop offset="1" stop-color="#f8fafc"/></linearGradient></defs><path d="M66 107 Q80 78 124 76 L348 93 Q390 97 400 124 L395 157 L67 157Z" fill="url(#s)" stroke="#567195" stroke-width="2"/><path d="M67 162 L395 162 Q393 196 362 199 L111 212 Q75 211 66 181Z" fill="#c6d1de" stroke="#567195" stroke-width="2"/><rect x="142" y="58" width="172" height="22" rx="4" fill="#426b91"/><circle cx="235" cy="50" r="37" fill="#e8a04a" stroke="#83541d" stroke-width="3"/><circle cx="180" cy="50" r="13" fill="#e8a04a" stroke="#83541d" stroke-width="2"/><rect x="121" y="34" width="43" height="31" rx="4" fill="#8f9daa"/><path d="M128 50 Q142 16 156 50" fill="none" stroke="#426b91" stroke-width="5"/><rect x="228" y="37" width="26" height="25" rx="2" fill="#75aeb5"/><path d="M350 103 L470 103 L470 117 L350 117Z" fill="#dbe5ed" stroke="#567195"/><g fill="#426b91"><rect x="108" y="151" width="38" height="14" rx="6"/><rect x="161" y="151" width="38" height="14" rx="6"/><rect x="282" y="151" width="38" height="14" rx="6"/><rect x="331" y="151" width="38" height="14" rx="6"/></g><rect x="178" y="107" width="145" height="45" rx="4" fill="#426b91"/><rect x="186" y="112" width="129" height="34" rx="2" fill="#177e73"/><rect x="193" y="118" width="22" height="19" fill="#bbc6cd"/><rect x="246" y="120" width="35" height="15" fill="#293545"/><rect x="184" y="176" width="144" height="52" rx="4" fill="#426b91"/><g fill="#c0ac76"><rect x="196" y="183" width="25" height="37" rx="4"/><rect x="227" y="183" width="25" height="37" rx="4"/><rect x="258" y="183" width="25" height="37" rx="4"/><rect x="289" y="183" width="25" height="37" rx="4"/></g><path d="M180 201 H332" stroke="#334a68" stroke-width="6" stroke-linecap="round"/><g font-family="Arial" font-size="12" fill="#334a68"><text x="15" y="19">Мотор 130</text><text x="220" y="12">Редуктор</text><text x="345" y="80">Направляющая</text><text x="189" y="103">Arduino Uno</text><text x="12" y="155">Петли</text><text x="184" y="247">2 × 4 AA (два слоя)</text><text x="65" y="286">Локоть</text><text x="401" y="286">Запястье →</text></g></svg></div></div>
+        </div>
+        <div class="tools" aria-label="Ракурс модели">
+          <button data-view="all" aria-pressed="true">Сборка</button><button data-view="shell" aria-pressed="false">Корпус</button>
+          <button data-view="drive" aria-pressed="false">Привод</button><button data-view="electronics" aria-pressed="false">Электроника</button>
+          <button data-view="top" aria-pressed="false">Сверху</button><button id="reset">Сбросить</button>
+        </div>
+        <div class="controls">
+          <label>Раскрытие <input id="open" type="range" min="0" max="100" value="0"></label>
+          <label>Разнесение <input id="explode" type="range" min="0" max="100" value="0"></label>
+          <label><input id="hide-ref" type="checkbox">Без комплектующих</label>
+        </div>
+        <div id="status">Загрузка 3D-модели…</div>
+      </div>
+    </section>
+
+    <p class="bench"><strong>Стендовый прототип.</strong> Сборка и проверка механики проводятся без питания и без установки на человека.</p>
+
+    <section id="construction" class="section">
+      <h2>Конструкция</h2>
+      <div class="grid">
+        <article class="card"><h3>Шарнирная рама</h3><p>Две створки сужаются к запястью и соединяются металлической осью. С противоположной стороны рама застёгивается двумя ремнями. На конце расположены три направляющие троса.</p></article>
+        <article class="card"><h3>Тросовый привод</h3><p>Двигатель серии 130 удерживает съёмный верхний прижим на двух винтах М3. Ведущая шестерня на валу двигателя передаёт вращение на колесо и катушку.</p></article>
+        <article class="card"><h3>Боковые модули</h3><p>Панель Arduino Uno и корзина усилены треугольными косынками. Ремень проходит через две боковые проушины и прижимает оба держателя батарей.</p></article>
+      </div>
+    </section>
+
+    <section id="dimensions" class="section">
+      <h2>Размеры и посадки</h2>
+      <div class="two">
+        <article class="card">
+          <h3>Рама</h3>
+          <dl class="facts">
+            <dt>Внутреннее сечение</dt><dd>94 × 66 → 74 × 52 мм</dd>
+            <dt>Толщина стенки</dt><dd>3 мм</dd>
+            <dt>Ось шарнира / отверстие</dt><dd>Ø4 / Ø4,5 мм</dd>
+            <dt>Прорези для ремней рамы</dt><dd>26 × 5,8 мм</dd>
+            <dt>Отверстия направляющих</dt><dd>Ø6,4 мм</dd>
+          </dl>
+        </article>
+        <article class="card">
+          <h3>Привод и электроника</h3>
+          <dl class="facts">
+            <dt>Зубья ведущей и ведомой шестерён</dt><dd>18 / 90</dd>
+            <dt>Модуль / межосевое расстояние</dt><dd>0,6 / 32,5 мм</dd>
+            <dt>Отверстие ведущей шестерни</dt><dd>Ø2,0 мм</dd>
+            <dt>Окно проушины корзины</dt><dd>22 × 5 мм</dd>
+            <dt>Держатели батарей</dt><dd>2 × 4 AA</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="assembly" class="section">
+      <h2>Сборка</h2>
+      <div class="steps">
+        <div class="step"><b aria-hidden="true">01</b><div><strong>Рама</strong><p>Соедините створки осью Ø4 мм, зафиксируйте её от выпадения и пропустите ремни через пазы.</p></div></div>
+        <div class="step"><b aria-hidden="true">02</b><div><strong>Привод</strong><p>Соберите вал, втулки, катушку и шестерни. Проверьте посадку ведущей шестерни на реальном валу с помощью пробника. Закрепите двигатель съёмным прижимом на двух винтах М3.</p></div></div>
+        <div class="step"><b aria-hidden="true">03</b><div><strong>Боковые модули</strong><p>Закрепите плату на стойках. Уложите батарейные держатели в корзину, пропустите ремень через обе проушины и затяните его поверх держателей.</p></div></div>
+        <div class="step"><b aria-hidden="true">04</b><div><strong>Проверка вручную</strong><p>Убедитесь, что створки свободно раскрываются, шестерни вращаются без заедания, а трос проходит через направляющие без натяжения.</p></div></div>
+      </div>
+    </section>
+
+    <section id="downloads" class="section">
+      <h2>Файлы для 3D-печати</h2>
+      <div class="bundle"><div><h3>Комплект ортеза</h3><p>15 STL, параметрическая модель и инструкция.</p></div><button class="btn" id="zip">Скачать комплект ZIP</button></div>
+      <div class="export-box">
+        <div id="export-status" role="status">Можно скачать комплект или отдельную деталь.</div>
+        <button id="cancel" class="btn small" hidden>Отменить</button><a id="file-ready" hidden></a>
+      </div>
+      <div class="part-list" id="part-list"></div>
+      <noscript>Для выгрузки STL включите JavaScript.</noscript>
+      <div class="actions"><a class="btn" href="v08/README.md?fit=2" download>Инструкция</a><a class="btn" href="v08/geometry.js?fit=2" download>Параметрическая модель</a></div>
+    </section>
+    <footer><span>x.lab · Тросовый ортез</span><a href="https://github.com/STEP3DLab/Technopark_project/tree/main/wrist-orthosis/v08">Исходники GitHub</a></footer>
+  </main>
+</body>
+</html>

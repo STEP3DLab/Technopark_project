@@ -15,9 +15,16 @@ test('nominalPinionBoreAndAlignment',()=>{
  const p=parts.find(p=>p.id==='pinion'), {v}=make(p.id);
  assert.deepEqual(p.at,[-29,yp,za]);
  const rings=v.length/18;
- for(let i=12*rings;i<v.length;i+=3)assert.ok(Math.abs(Math.hypot(v[i],v[i+1])-1)<eps);
- assert.ok(cassette(-26,yp+4.0,za)>0);  // the hub must clear the wall
- assert.ok(cassette(-26,yp+5.0,za)<0);  // wall remains outside the passage
+ assert.equal(cfg.motorBore,1.9);
+ assert.equal(cfg.motorPass,8.4);
+ for(let i=12*rings;i<v.length;i+=3)assert.ok(Math.abs(Math.hypot(v[i],v[i+1])-cfg.motorBore/2)<eps);
+ for(let i=0;i<96;i++){
+  const a=i/96*2*Math.PI;
+  for(const x of [-28.9,-26,-23.1]){
+   assert.ok(cassette(x,yp+4*Math.cos(a),za+4*Math.sin(a))>.19);
+   assert.ok(cassette(x,yp+4.3*Math.cos(a),za+4.3*Math.sin(a))<0);
+  }
+ }
 });
 test('saddleAndClampClearMotorEnvelope',()=>{
  for(let x=-48;x<=-38;x++)for(let i=0;i<96;i++){
@@ -50,10 +57,24 @@ test('moduleRibsAndShellClearance',()=>{
  const upper=fn('upper'), lower=fn('lower');
  for(const [panel,s,shell] of [[board,1,upper],[battery,-1,lower]]){
   for(const yy of [21,86]){
-   assert.ok(panel(52,yy,s*26)<0&&panel(52,yy,s*45)>0);
+   assert.ok(panel(47,yy,s*26)<0&&panel(52,yy,s*45)>0);
+   assert.ok(panel(51,yy+4,s*30)<0&&panel(51,yy+4.6,s*30)>0);
+   assert.ok(panel(56.8,yy,s*50)<0&&panel(56.8,yy,s*54)>0);
    assert.ok(panel(60,yy,s*44)<0);
-   for(let x=49;x<57;x+=.5)for(let y=yy-3.5;y<yy+3.5;y+=.5)for(let z=23.5;z<52;z+=.5){
+   for(let x=cfg.ribX;x<57;x+=.5)for(let y=yy-4.5;y<yy+4.5;y+=.5)for(let z=23.5;z<59;z+=.5){
     if(panel(x,y,s*z)<0)assert.ok(shell(x,y,s*z)>0);
+   }
+  }
+ }
+});
+test('gussetsClearOppositeHalfOnOpening',()=>{
+ const lower=fn('lower');
+ for(const [yy,which] of [[21,'left'],[86,'right']]){
+  for(let x=cfg.ribX;x<=61;x+=.7)for(let y=yy-4.4;y<=yy+4.4;y+=.7)for(let z=24;z<59;z+=.7){
+   if(board(x,y,z)>-.04)continue;
+   for(let a=0;a<.961;a+=.08){
+    const r=x-cfg.hingeX,xx=cfg.hingeX+r*Math.cos(a)+z*Math.sin(a),zz=-r*Math.sin(a)+z*Math.cos(a);
+    assert.ok(lower(xx,y,zz)>0&&battery(xx,y,zz)>0,which);
    }
   }
  }

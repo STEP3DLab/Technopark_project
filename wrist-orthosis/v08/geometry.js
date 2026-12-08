@@ -1,7 +1,7 @@
 // x.lab. Parametric bench model in millimetres.
 export const model = (function createGeometry(){
  const PI=Math.PI, rad=PI/180, hypot=Math.hypot, max=Math.max,min=Math.min,abs=Math.abs;
- const cfg={L:110,rx0:50,rx1:40,rz0:36,rz1:29,wall:3,seam:1.4,hingeX:55,hingePin:4,hingeBore:4.5,guideTip:160,module:.6,z1:18,z2:90,backlash:.10,center:32.5,yc:70,za:75,shaft:6,shaftLen:70,shaftBore:6.5,motorShaft:2,motorBore:2,motorHub:8,motorPass:9.2,motorW:20.1,motorH:15.1,motorL:25,clampX:-43,clampPitchHalf:14,clampPlane:77,clampClearance:3.3,insertPilot:4.2,strapSlotW:5,strapSlotL:22};
+ const cfg={L:110,rx0:50,rx1:40,rz0:36,rz1:29,wall:3,seam:1.4,hingeX:55,hingePin:4,hingeBore:4.5,guideTip:160,module:.6,z1:18,z2:90,backlash:.10,center:32.5,yc:70,za:75,shaft:6,shaftLen:70,shaftBore:6.5,motorShaft:2,motorBore:1.9,motorHub:8,motorPass:8.4,motorW:20.1,motorH:15.1,motorL:25,clampX:-43,clampPitchHalf:14,clampPlane:77,clampClearance:3.3,insertPilot:4.2,strapSlotW:5,strapSlotL:22,ribX:45.5,ribEndX:60,ribZ:23.6,ribHeight:35,ribHalfWidth:4.4};
  const yp=cfg.yc-cfg.center, X=cfg.hingeX, Z=cfg.za, YC=cfg.yc;
  const box=(x,y,z,a,b,c,d,e,f)=>max(a-x,x-d,b-y,y-e,c-z,z-f);
  const cy=(x,y,z,cx,cz,r,a,b)=>max(hypot(x-cx,z-cz)-r,a-y,y-b);
@@ -72,8 +72,8 @@ export const model = (function createGeometry(){
  }
  // Side-module gussets meet the back of each panel next to the case fasteners.
  function gussets(x,y,z,s){
-  const zz=s*z, limit=49+(zz-23.6)*11/28;
-  return min(...[21,86].map(yy=>max(limit-x,x-60,abs(y-yy)-3.4,23.6-zz,zz-51.6)));
+  const zz=s*z, dz=zz-cfg.ribZ, limit=cfg.ribX+dz*(cfg.ribEndX-cfg.ribX)/cfg.ribHeight;
+  return min(...[21,86].map(yy=>max(limit-x,x-cfg.ribEndX,abs(y-yy)-cfg.ribHalfWidth,-dz,dz-cfg.ribHeight)));
  }
  function board(x,y,z){
   let f=min(box(x,y,z,57,10,9,61,97,70),gussets(x,y,z,1));
@@ -148,8 +148,8 @@ export const model = (function createGeometry(){
   {id:'lower',name:'Нижняя створка',color:0xc2cdd8,qty:1,group:'shell',bounds:[-52,0,-37,61,110,6],h:.7,fn:(x,y,z)=>shell(false,x,y,z)},
   {id:'cassette',name:'Основание привода с опорами мотора',color:0x426b91,qty:1,group:'drive',bounds:[-54,8,40,30,104,83],h:.55,fn:cassette},
   {id:'motor-clamp',name:'Верхний прижим двигателя 130',color:0x426b91,qty:1,group:'drive',bounds:[-49,19,77,-37,56,86],h:.28,fn:motorClamp},
-  {id:'board',name:'Панель Arduino Uno с косынками',color:0x426b91,qty:1,group:'electronics',bounds:[49,10,9,61,97,70],h:.48,fn:board},
-  {id:'battery',name:'Корзина 2 × 4 AA с проушинами',color:0x426b91,qty:1,group:'electronics',bounds:[49,7,-85,99,105,-9],h:.57,fn:battery},
+  {id:'board',name:'Панель Arduino Uno с косынками',color:0x426b91,qty:1,group:'electronics',bounds:[cfg.ribX,10,9,61,97,70],h:.48,fn:board},
+  {id:'battery',name:'Корзина 2 × 4 AA с проушинами',color:0x426b91,qty:1,group:'electronics',bounds:[cfg.ribX,7,-85,99,105,-9],h:.57,fn:battery},
   {id:'driven',name:'Ведомое колесо 90T',color:0xe8a04a,qty:1,group:'drive',gear:90,at:[-21,YC,Z],phase:0},
   {id:'pinion',name:'Ведущая шестерня 18T',color:0xe8a04a,qty:1,group:'drive',gear:18,at:[-29,yp,Z],phase:10},
   {id:'spool',name:'Катушка Ø16/26',color:0x75aeb5,qty:1,group:'drive',bounds:[-13,-13,0,13,13,25],h:.25,fn:spool,at:[-7,YC,Z]},

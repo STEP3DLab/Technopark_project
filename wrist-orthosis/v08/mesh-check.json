@@ -6,7 +6,8 @@
     "saddleAndClampClearMotorEnvelope": true,
     "fastenerAxesAndJointFaces": true,
     "batteryWebbingPassesThroughBothEyes": true,
-    "moduleRibsAndShellClearance": true
+    "moduleRibsAndShellClearance": true,
+    "gussetsClearOppositeHalfOnOpening": true
   },
   "parts": {
     "upper": {
@@ -36,12 +37,12 @@
       ]
     },
     "cassette": {
-      "triangles": 799788,
-      "vertices": 399882,
+      "triangles": 799908,
+      "vertices": 399942,
       "nonManifoldEdges": 0,
       "degenerate": 0,
       "components": 1,
-      "volume": 72793,
+      "volume": 72860,
       "size": [
         84,
         96,
@@ -62,27 +63,27 @@
       ]
     },
     "board": {
-      "triangles": 431036,
-      "vertices": 215510,
+      "triangles": 441044,
+      "vertices": 220514,
       "nonManifoldEdges": 0,
       "degenerate": 0,
       "components": 1,
-      "volume": 21396,
+      "volume": 23065,
       "size": [
-        11.86,
+        15.35,
         87,
         61
       ]
     },
     "battery": {
-      "triangles": 762152,
-      "vertices": 381070,
+      "triangles": 781280,
+      "vertices": 390634,
       "nonManifoldEdges": 0,
       "degenerate": 0,
       "components": 1,
-      "volume": 59049,
+      "volume": 60756,
       "size": [
-        49.75,
+        53.24,
         98,
         76
       ]
@@ -106,7 +107,7 @@
       "nonManifoldEdges": 0,
       "degenerate": 0,
       "components": 1,
-      "volume": 1045,
+      "volume": 1050,
       "size": [
         12,
         11.87,

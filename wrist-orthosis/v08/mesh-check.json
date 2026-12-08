@@ -1,0 +1,189 @@
+{
+  "revision": "V08 preliminary",
+  "units": "mm",
+  "notes": "Checks on generated export meshes, not assembly collisions or physical fit. Very small numerical triangles are counted separately.",
+  "parts": {
+    "upper": {
+      "triangles": 815060,
+      "vertices": 407510,
+      "nonManifoldEdges": 0,
+      "degenerate": 14,
+      "components": 1,
+      "volume": 94822,
+      "size": [
+        110.54,
+        160,
+        59.59
+      ]
+    },
+    "lower": {
+      "triangles": 527072,
+      "vertices": 263530,
+      "nonManifoldEdges": 0,
+      "degenerate": 3,
+      "components": 1,
+      "volume": 46239,
+      "size": [
+        110.51,
+        110,
+        41.57
+      ]
+    },
+    "cassette": {
+      "triangles": 752520,
+      "vertices": 376240,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 66140,
+      "size": [
+        84,
+        96,
+        43
+      ]
+    },
+    "board": {
+      "triangles": 408628,
+      "vertices": 204306,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 20315,
+      "size": [
+        4,
+        87,
+        61
+      ]
+    },
+    "battery": {
+      "triangles": 542300,
+      "vertices": 271140,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 53809,
+      "size": [
+        42,
+        80,
+        76
+      ]
+    },
+    "driven": {
+      "triangles": 18360,
+      "vertices": 9180,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 18605,
+      "size": [
+        55.2,
+        55.18,
+        12
+      ]
+    },
+    "pinion": {
+      "triangles": 4104,
+      "vertices": 2052,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 1040,
+      "size": [
+        12,
+        11.87,
+        16
+      ]
+    },
+    "spool": {
+      "triangles": 479744,
+      "vertices": 239870,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 6227,
+      "size": [
+        26,
+        26,
+        25
+      ]
+    },
+    "bush": {
+      "triangles": 124168,
+      "vertices": 62084,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 411,
+      "size": [
+        13,
+        13,
+        7.4
+      ]
+    },
+    "spacer2": {
+      "triangles": 39640,
+      "vertices": 19820,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 90,
+      "size": [
+        10,
+        10,
+        2
+      ]
+    },
+    "spacer5": {
+      "triangles": 73480,
+      "vertices": 36740,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 226,
+      "size": [
+        10,
+        10,
+        5
+      ]
+    },
+    "collar": {
+      "triangles": 83920,
+      "vertices": 41958,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 303,
+      "size": [
+        12,
+        12,
+        4
+      ]
+    },
+    "shaft": {
+      "triangles": 239904,
+      "vertices": 119954,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 1851,
+      "size": [
+        6,
+        6,
+        70
+      ]
+    },
+    "coupon": {
+      "triangles": 788184,
+      "vertices": 394074,
+      "nonManifoldEdges": 0,
+      "degenerate": 0,
+      "components": 1,
+      "volume": 5846,
+      "size": [
+        66,
+        21,
+        5
+      ]
+    }
+  }
+}

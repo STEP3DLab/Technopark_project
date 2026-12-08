@@ -19,7 +19,7 @@ export const model = (function createGeometry(){
    f=min(f,cy(x,y,z,X,0,5.6,a,b),box(x,y,zz,rx(b)-4,a,.8,X,b,8));
   }
   // Two integral stand-offs for removable side modules.
-  for(const yy of [21,86])f=min(f,box(x,y,zz,rx(yy)-12,yy-6,11,57.5,yy+6,23));
+  for(const yy of [21,86])f=min(f,box(x,y,zz,rx(yy)-12,yy-6,11,57,yy+6,23));
   if(upper){
    // Integrated load-spreading deck, with longitudinal root and three ribs.
    f=min(f,box(x,y,z,-27,8,35,27,104,40));
@@ -75,7 +75,7 @@ export const model = (function createGeometry(){
  function coupon(x,y,z){let f=box(x,y,z,-33,-9,0,33,12,5);for(const [xx,yy,d] of [[-27,-4,1.9],[-18,-4,2],[-9,-4,2.1],[0,-4,2.2],[9,-4,2.3],[21,-4,4.5],[-24,6,6.3],[-10,6,6.5],[4,6,6.7],[21,6,10.3]])f=max(f,-cz(x,y,z,xx,yy,d/2,-1,6));return f;}
  // Marching tetrahedra with a globally consistent cell split; mm, indexed and outward-oriented.
  function iso(fn,b,h){
-  const lo=b.slice(0,3).map((v,i)=>v-h*(1.231+i*.071)),hi=b.slice(3).map(v=>v+h*1.6),N=hi.map((v,i)=>Math.ceil((v-lo[i])/h)+1);
+  const lo=b.slice(0,3).map((v,i)=>v-h*(1.237+i*.073)),hi=b.slice(3).map(v=>v+h*1.6),N=hi.map((v,i)=>Math.ceil((v-lo[i])/h)+1);
   const [nx,ny,nz]=N, n=nx*ny*nz, val=new Float32Array(n);
   const idx=(i,j,k)=>i+nx*(j+ny*k);
   for(let k=0;k<nz;k++){let z=lo[2]+k*h;for(let j=0;j<ny;j++){let y=lo[1]+j*h;for(let i=0;i<nx;i++){let v=fn(lo[0]+i*h,y,z);val[idx(i,j,k)]=abs(v)<1e-8?1e-8:v;}}}
@@ -98,12 +98,12 @@ export const model = (function createGeometry(){
   const th=r=>PI/(2*n)-cfg.backlash/(2*rp)+inv(20*rad)-inv(Math.acos(min(1,rb/r)));
   const pts=[],tb=th(rs),tt=th(ra);
   for(let k=0;k<n;k++){let a=k*step;
-   if(rr<rs-1e-7)pts.push([a-tb,rr]);for(let j=0;j<=5;j++){let r=rs+(ra-rs)*j/5;pts.push([a-th(r),r]);}
+   if(rr<rs-1e-7)pts.push([a-tb-.001,rr]);for(let j=0;j<=5;j++){let r=rs+(ra-rs)*j/5;pts.push([a-th(r),r]);}
    for(let j=1;j<=3;j++)pts.push([a-tt+2*tt*j/3,ra]);
    for(let j=4;j>=0;j--){let r=rs+(ra-rs)*j/5;pts.push([a+th(r),r]);}
-   if(rr<rs-1e-7)pts.push([a+tb,rr]);for(let j=1;j<=3;j++)pts.push([a+tb+(step-2*tb)*j/4,rr]);
+   if(rr<rs-1e-7)pts.push([a+tb+.001,rr]);for(let j=1;j<=3;j++)pts.push([a+tb+(step-2*tb)*j/4,rr]);
   }
-  const rings=pinion?[[0,4],[9,4],[9,'gear'],[17,'gear']]:[[0,'gear'],[8,'gear'],[8,8],[12,8]];
+  const rings=pinion?[[0,4],[8,4],[8,'gear'],[16,'gear']]:[[0,'gear'],[8,'gear'],[8,8],[12,8]];
   const v=[],f=[],N=pts.length,inner=pinion?cfg.motorBore/2:cfg.shaftBore/2;
   for(const [z,r] of rings)for(const [a,g] of pts){let R=r==='gear'?g:r;v.push(R*Math.cos(a),R*Math.sin(a),z);}
   for(const z of [rings[0][0],rings.at(-1)[0]])for(const [a] of pts){let R=pinion?inner:min(inner,Math.cos(a)>0?2.35/Math.cos(a):inner);v.push(R*Math.cos(a),R*Math.sin(a),z);}
@@ -120,7 +120,7 @@ export const model = (function createGeometry(){
   {id:'board',name:'Боковая панель Arduino Uno',color:0x426b91,qty:1,group:'electronics',bounds:[57,10,9,61,97,70],h:.48,fn:board},
   {id:'battery',name:'Съёмная корзина 2 × 4 AA',color:0x426b91,qty:1,group:'electronics',bounds:[57,16,-85,99,96,-9],h:.65,fn:battery},
   {id:'driven',name:'Ведомое колесо 90T',color:0xe8a04a,qty:1,group:'drive',gear:90,at:[-21,YC,Z],phase:0},
-  {id:'pinion',name:'Ведущая шестерня 18T',color:0xe8a04a,qty:1,group:'drive',gear:18,at:[-30,yp,Z],phase:10},
+  {id:'pinion',name:'Ведущая шестерня 18T',color:0xe8a04a,qty:1,group:'drive',gear:18,at:[-29,yp,Z],phase:10},
   {id:'spool',name:'Катушка Ø16/26',color:0x75aeb5,qty:1,group:'drive',bounds:[-13,-13,0,13,13,25],h:.25,fn:spool,at:[-7,YC,Z]},
   {id:'bush',name:'Фланцевая втулка Ø6,5 / 10',color:0xd9e1e6,qty:2,group:'drive',bounds:[-6.5,-6.5,0,6.5,6.5,7.4],h:.20,fn:bush,at:[-30.4,YC,Z],copies:[{at:[30.4,YC,Z],flip:true}]},
   {id:'spacer2',name:'Шайба 2 мм',color:0xd9e1e6,qty:2,group:'drive',bounds:[-5,-5,0,5,5,2],h:.20,fn:(x,y,z)=>spacer(2,x,y,z),at:[-23,YC,Z],copies:[{at:[-9,YC,Z]}]},
@@ -129,7 +129,7 @@ export const model = (function createGeometry(){
   {id:'shaft',name:'Вал-пробник Ø6 × 70 (металл для нагрузки)',color:0x9ca7b2,qty:1,group:'drive',bounds:[-3,-3,0,3,3,70],h:.22,fn:shaft,at:[-35,YC,Z]},
   {id:'coupon',name:'Пробник диаметров',color:0xffffff,qty:1,group:'test',bounds:[-33,-9,0,33,12,5],h:.20,fn:coupon}
  ];
- function make(id,quick=false){const p=parts.find(p=>p.id===id);if(!p)throw Error(id);return p.gear?gear(p.gear,id==='pinion'):iso(p.fn,p.bounds,quick?Math.max(p.h,1):p.h);}
+ function make(id,quick=false){const p=parts.find(p=>p.id===id);if(!p)throw Error(id);return p.gear?gear(p.gear,id==='pinion'):iso(p.fn,p.bounds,quick?Math.max(p.h,p.group==='shell'||p.id==='cassette'||p.group==='electronics'?1.5:.65):p.h);}
  function inspect(m){
   const {v,f}=m,N=v.length/3,edges=new Map(),parent=new Int32Array(N);for(let i=0;i<N;i++)parent[i]=i;
   const root=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i;};

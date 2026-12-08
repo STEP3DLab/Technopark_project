@@ -7,7 +7,7 @@
       "triangles": 815060,
       "vertices": 407510,
       "nonManifoldEdges": 0,
-      "degenerate": 14,
+      "degenerate": 0,
       "components": 1,
       "volume": 94822,
       "size": [
@@ -20,7 +20,7 @@
       "triangles": 527072,
       "vertices": 263530,
       "nonManifoldEdges": 0,
-      "degenerate": 3,
+      "degenerate": 0,
       "components": 1,
       "volume": 46239,
       "size": [

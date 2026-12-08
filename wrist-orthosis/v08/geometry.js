@@ -81,7 +81,7 @@ export const model = (function createGeometry(){
   for(let k=0;k<nz;k++){let z=lo[2]+k*h;for(let j=0;j<ny;j++){let y=lo[1]+j*h;for(let i=0;i<nx;i++){let v=fn(lo[0]+i*h,y,z);val[idx(i,j,k)]=abs(v)<1e-8?1e-8:v;}}}
   const vertices=[],faces=[],map=new Map(), tet=[[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]], off=[0,1,nx,nx+1,nx*ny,nx*ny+1,nx*ny+nx,nx*ny+nx+1];
   function pos(q){const k=Math.floor(q/(nx*ny)),r=q-k*nx*ny,j=Math.floor(r/nx),i=r-j*nx;return [lo[0]+i*h,lo[1]+j*h,lo[2]+k*h];}
-  function edge(a,b){if(a>b)[a,b]=[b,a];let key=a*n+b, e=map.get(key);if(e!==undefined)return e;let p=pos(a),q=pos(b),t=val[a]/(val[a]-val[b]);e=vertices.length/3;vertices.push(...p.map((v,i)=>v+(q[i]-v)*t));map.set(key,e);return e;}
+  function edge(a,b){if(a>b)[a,b]=[b,a];let key=a*n+b, e=map.get(key);if(e!==undefined)return e;let p=pos(a),q=pos(b),t=max(.0002,min(.9998,val[a]/(val[a]-val[b])));e=vertices.length/3;vertices.push(...p.map((v,i)=>v+(q[i]-v)*t));map.set(key,e);return e;}
   function face(a,b,c,dir){let p=vertices.slice(a*3,a*3+3),q=vertices.slice(b*3,b*3+3),r=vertices.slice(c*3,c*3+3),u=q.map((v,i)=>v-p[i]),v=r.map((v,i)=>v-p[i]);const dot=(u[1]*v[2]-u[2]*v[1])*dir[0]+(u[2]*v[0]-u[0]*v[2])*dir[1]+(u[0]*v[1]-u[1]*v[0])*dir[2];if(dot<0)faces.push(a,c,b);else faces.push(a,b,c);}
   for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
    let base=idx(i,j,k), ids=off.map(d=>base+d), mask=0;for(let t=0;t<8;t++)if(val[ids[t]]<0)mask|=1<<t;if(mask===0||mask===255)continue;

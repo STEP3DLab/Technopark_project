@@ -465,7 +465,7 @@ function toggleProject(article, project, index) {
     preview.hidden = true;
     article.classList.add('expanded');
     content.addEventListener('click',event=>{
-      if (event.target.closest('button,a,summary,details,model-viewer,canvas,img,.bee-stage')) return;
+      if (event.target.closest('button,a,summary,.file-menu,model-viewer,canvas,img,.bee-stage')) return;
       if (window.getSelection()?.toString()) return;
       toggleProject(article,project,index);
     });

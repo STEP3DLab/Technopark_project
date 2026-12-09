@@ -14,6 +14,13 @@ const buildPrintMesh = function buildPrintMesh(robot){
    ell(s*12,-23.3,36,5.1,2.2,8.5);ell(s*12.7,-24.6,40,1.7,1.1,2.3);
    ell(s*10,-23,18,3,2,4.2);for(const z of [18,49])ell(s*20,-23,z,1.8,1.6,1.8);
    box(s*27,0,37,4,4,4,1.2);box(s*31.5,0,39,3.8,10,10.5,2.2);box(s*35,0,39,1.3,7.8,8,1);
+   // Raised sprout on each tablet, thick enough to survive the mesh sampling.
+   const tabletX = s * 36.2;
+   rod([tabletX,0,33.5],[tabletX,0,39.5],1.3);
+   for (const leaf of [-1,1]) {
+    rod([tabletX,0,38.5],[tabletX,leaf*4.4,43],1.65);
+    ell(tabletX,leaf*3.1,41.7,1.5,2.1,1.8);
+   }
    ell(s*2.7,-23.5,25,3.4,1.5,1.8);
   }
   rod([0,-23,18],[0,-23,30],1.3);for(let i=0;i<5;i++){let t=i*2*Math.PI/5;ell(3.9*Math.sin(t),-23.6,31+3.9*Math.cos(t),2.8,1.8,2.9)}ell(0,-25,31,2.8,1.4,2.8);
@@ -34,6 +41,17 @@ const buildPrintMesh = function buildPrintMesh(robot){
    ell(34,s*12.5,57,3.5,2.4,5);ell(39,s*10.4,50,2.3,1.8,1.9);
    rod([28,s*7,65],[30,s*9,72],2.3);ell(30,s*9,73,4,4,4);
    add((X,Y,Z)=>{let x=X+10,y=s*Y-10,z=Z-65;let u=.94*x+.34*y,v=-.34*x+.94*y;return (Math.hypot(u/22,v/9,(z+.10*x-.16*y)/3.3)-1)*3.3});
+   // Trace the upper surface of the same inclined ellipsoid as the wing.
+   function wingPoint(u,v) {
+    const x=(.94*u-.34*v)/(.94**2+.34**2);
+    const y=(.34*u+.94*v)/(.94**2+.34**2);
+    const height=3.3*Math.sqrt(1-(u/22)**2-(v/9)**2);
+    return [x-10,s*(y+10),65-.10*x+.16*y+height-.35];
+   }
+   const veins=[[[-16,0],[-8,1],[0,2],[8,2],[16,1]],[[0,2],[5,4],[9,6]]];
+   for(const vein of veins) {
+    for(let i=1;i<vein.length;i++) rod(wingPoint(...vein[i-1]),wingPoint(...vein[i]),1.45);
+   }
   }
  }
  const sdf=(x,y,z)=>{let d=1e6;for(const f of shapes)d=Math.min(d,f(x,y,z));return Math.max(d,-z)};

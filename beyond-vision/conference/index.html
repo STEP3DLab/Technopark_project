@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ed">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Анонимный опрос на трёх тактильных стендах. За пределами зрения.">
+<title>Опрос на конференции · За пределами зрения</title>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:EditorialSans;src:url('../assets/editorial/golos-variable.woff') format('woff');font-weight:400 900;font-display:swap}
+@font-face{font-family:EditorialSerif;src:url('../assets/editorial/source-serif-display.woff') format('woff');font-weight:400;font-display:swap}
+:root{color-scheme:light;--paper:#f6f4ed;--ink:#262721;--muted:#626854;--line:#c8c8b9;--accent:#a63223;--white:#fdfcf9;--pad:clamp(16px,4vw,48px)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 EditorialSans,Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible,iframe:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--white);padding:.75rem;z-index:10}.skip:focus{top:1rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);border-bottom:1px solid var(--line);max-width:1440px;margin:auto}
+.brand{display:inline-flex;align-items:center;gap:12px;font:19px/1.05 EditorialSerif,Georgia,serif;text-decoration:none;flex-shrink:0}.brand svg{width:42px;height:42px;padding:8px;background:var(--accent);color:var(--paper);stroke-width:1.6}
+.header-link{font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}
+main{max-width:1040px;margin:0 auto;padding:24px var(--pad) 28px}.eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 0 5px}
+h1{font:400 clamp(29px,4.7vw,50px)/1.07 EditorialSerif,Georgia,serif;letter-spacing:-.035em;margin:0 0 8px}
+.intro{color:var(--muted);font-size:15px;margin:0;max-width:700px}
+.tools{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:15px 0 12px}.tools a,.tools button{font:inherit;font-size:14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border:1px solid #797e6a;background:transparent;text-decoration:none;color:var(--ink);cursor:pointer;border-radius:2px}.tools a:hover,.tools button:hover{background:#eae8de}.tools a{border-color:var(--accent);color:var(--accent)}
+.form-wrap{border:1px solid var(--line);background:var(--white);padding:0;overflow:hidden}.form-wrap iframe{display:block;width:100%;height:calc(100dvh - 190px);min-height:540px;border:0;background:#fff}.caption{font-size:13px;color:var(--muted);margin:12px 0 0}
+footer{max-width:1040px;margin:auto;padding:0 var(--pad) 20px;color:var(--muted);font-size:12px}
+@media(max-width:600px){header{padding:10px 16px}.brand{font-size:17px}.brand svg{width:36px;height:36px}.header-link{font-size:12px}main{padding-top:18px}.form-wrap{margin:0 -8px}.form-wrap iframe{height:82dvh;min-height:480px}.tools{gap:8px}.tools a,.tools button{font-size:13px;padding:8px 11px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#survey">Перейти к анкете</a>
+<header><a class="brand" href="../#home" aria-label="За пределами зрения — главная"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M3 28V3h25M10 35V10h25v25H10Z" fill="none" stroke="currentColor"/><path d="m3 28 7 7M28 3l7 7" fill="none" stroke="currentColor"/></svg><span>За пределами<br>зрения</span></a><a class="header-link" href="../#home">О проекте</a></header>
+<main id="survey">
+<p class="eyebrow">Конференция РГСУ · 10–11 декабря 2026</p>
+<h1>Тактильное восприятие</h1>
+<p class="intro">Выберите номер стенда и отвечайте по своим ощущениям. Регистрация не нужна; любой вопрос, кроме номера стенда, можно пропустить.</p>
+<div class="tools"><a id="open-form" href="https://docs.google.com/forms/d/e/1FAIpQLSfmQsQlM71AECnh54VuNQlrIW2Cd6WrgZ6GJh3cxxNmkzRCUA/viewform" target="_blank" rel="noopener noreferrer">Открыть анкету отдельно ↗</a><button type="button" id="restart">Новое прохождение</button></div>
+<div class="form-wrap"><iframe id="conference-form" title="Анонимный опрос на трёх тактильных стендах" src="https://docs.google.com/forms/d/e/1FAIpQLSfmQsQlM71AECnh54VuNQlrIW2Cd6WrgZ6GJh3cxxNmkzRCUA/viewform?embedded=true" referrerpolicy="no-referrer">Откройте анкету по ссылке выше.</iframe></div>
+<p class="caption">После отправки дождитесь подтверждения формы. Для следующего участника нажмите «Новое прохождение». Если анкета не загрузилась, откройте её отдельно.</p>
+</main><footer>За пределами зрения · Искусство. Осязание. Исследование.</footer>
+<script>
+document.getElementById('restart').addEventListener('click',function(){
+ if(!window.confirm('Начать новое прохождение? Если текущие ответы ещё не отправлены, они могут быть потеряны.'))return;
+ const frame=document.getElementById('conference-form');frame.src=document.getElementById('open-form').href+'?embedded=true';frame.focus();
+});
+</script>
+</body></html>

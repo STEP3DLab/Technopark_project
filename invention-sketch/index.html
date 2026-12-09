@@ -15,6 +15,25 @@
 .exhibition-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}.preview-card{min-width:0;background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden}.preview-card button{display:block;width:100%;border:0;background:none;color:var(--ink);padding:0;text-align:left}.preview-card button:hover .preview-img{filter:saturate(1.13)}.preview-img,.preview-empty{display:block;width:100%;aspect-ratio:1.25;object-fit:contain;background:#fbc6af}.preview-empty{display:grid;place-items:center;background:#efede8;color:#8a8882;font-size:30px}.preview-info{padding:9px 10px 11px}.preview-info strong{display:block;font-size:15px;line-height:1.2}.preview-info small{display:block;font-size:11px;color:var(--mute);margin-top:3px}.preview-card button:focus-visible{outline-offset:-3px}.preview-open{float:right;color:var(--blue)}
 #project-detail{width:min(980px,94vw);max-width:94vw;max-height:92vh;padding:0;border:0;border-radius:15px;background:white;color:var(--ink);overflow:auto}#project-detail::backdrop{background:#191b26c9}.project-close{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;padding:8px 13px;background:white;border-bottom:1px solid var(--line)}.project-close button{border:1px solid var(--line);background:#f8f7f3;border-radius:20px;padding:5px 15px;color:var(--ink);font-size:14px}#project-detail .team{border:0;border-radius:0;padding:14px 20px 20px}#project-detail .media{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px}#project-detail figure img,#project-detail model-viewer{height:clamp(150px,22vw,260px);width:100%;object-fit:contain}#project-detail .bee-stage canvas{height:clamp(150px,22vw,260px)}#project-detail figcaption{font-size:12px}#project-detail .primary{max-width:360px}#project-detail .team h3{margin:0 0 8px}#project-detail .authors{margin:0 0 10px}
 @media(min-width:1050px){.preview-img,.preview-empty{max-height:190px}}@media(max-width:850px){.exhibition-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){.hero{grid-template-columns:1fr 100px}.hero .copy{padding:12px}.hero .art{height:130px}.hero .assignment{font-size:12px}.hero h1{font-size:26px}.exhibition-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.preview-img,.preview-empty{aspect-ratio:1.25}.date-meta{font-size:11px}#project-detail .media{grid-template-columns:1fr 1fr}#project-detail figure:last-child{grid-column:1/-1}#project-detail model-viewer,#project-detail .bee-stage canvas{height:240px}#project-detail .team{padding:12px}.preview-info strong{font-size:13px}}
+</style><style>
+/* Classroom presentation */
+.hero {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  min-height: calc(100svh - 84px);
+}
+.hero .copy { padding: clamp(26px, 3.8vw, 72px); }
+.hero .kicker { font-size: clamp(13px, 1.2vw, 20px); }
+.hero h1 { font-size: clamp(46px, min(6.5vw, 10vh), 108px); line-height: .96; margin: .25em 0 .4em; }
+.hero .assignment { font-size: clamp(21px, min(2.45vw, 4.65vh), 40px); line-height: 1.26; }
+.hero .assignment li + li { margin-top: .52em; }
+.hero .art { align-self: stretch; height: 100%; min-height: 0; object-fit: contain; }
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(150px, 1fr); min-height: calc(100svh - 76px); }
+  .hero .copy { padding: 22px; }
+  .hero h1 { font-size: clamp(36px, 8.6vw, 54px); }
+  .hero .assignment { font-size: clamp(18px, 4.6vw, 24px); }
+  .hero .art { height: clamp(150px, 31svh, 300px); align-self: center; }
+}
 </style></head>
 <body><div class="wrap">
 <header class="bar"><a href="#top" class="brand"><span class="mark" aria-hidden="true"></span>Технопарк РГСУ</a><div class="header-actions"><a href="#gallery">Команды ↓</a><button type="button" class="qr-toggle" aria-label="Увеличить QR-код сайта" aria-haspopup="dialog"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhwAAAIcAQAAAACVhUrRAAADqklEQVR4nO2dQc7jMAiFH6PZOzf473+s3sA+AbMAY5x0M/rbyJFfVEVp6n6yFwj8gEQUvz7an98zAEIIIYQQQgghhBBCCCGEkK9AJI4DANAETXxIEzkgInbxZvB6yyGEkPsgRe0AIOJW4yZT1OxIflQr5JgGf34mhBDyNEjyI0BRuzYD0eofOaD1MnjJ5RBCyJchf9/cKxWAtkMBAeyMuC71OzMhhJDHQ/QlaBKuZ2x8bp8JIYQsDBl+ZyRJi6KoxJ2idpY0bM6orrMcQgi5HdJcOYNJBEff8hS1r/k6D/78TAgh5BkQ9zunyhy1TxMNsTpFbpcynnWWQwght0HganPIzkXHTQBFXWRT1TriN1Pb/D91neUQQshtkLPf0SbaDgBSqilsUvxHKSpNFHAl4cMzIYSQZ0GS36kwzxIuJhxN+J1xJ7wS/Q4hm0JSeIYUmBWdigfSHUSqNCI92g4hO0JGzOYJ0KxOtwM9clMryykVpUrxbdFHZ0IIIc+CTHUFbjVNkHZAAqBJKG9oYnsiHWPWWQ4hhNwG6VpZ3/LgEsV5qDYHbHbBmI0QQuSAvgSAqnrSs2gUf0YadIjYVlD9hZkQQshDIH2/08QV6f7DqRAU/ULbgaJCjZqQ3SGR38y6GYBZbYvcaOpH8JuM2QjZFOJ+RwBYSvRUcmO6QVFYkrQd4XGkaO9HWGc5hBByGyRp1EXRRNthhQRixWy9W+dsU9SoCdkd8kZVA5DPI6irU7FBJE8ZsxGyJWSYRi6/GSWgUUKAcXYTo+0QsjVkzu/oMJ/wNcNwpjiN+R1CNoeMmC2LaddeA3c03ZSQjI62Q8jOEMt12ifMx7OlKTcKjGdMpW645ZZDCCHfh3SN2kpAu87WRTa9pEGB6PEZIdw6yyGEkNsg097fb3URII+J+M0GTFIbYzZCCDEDsWcUNMn6gL5k9Mc1sa9fnAkhhKwOSX7n9BTQ0AR64TQwp0QLe98I2RmS5LIQq4GcAJ1G1i4UlPQH2g4hG0Pyqw2Gl8FoTHAh7keB0X3A9yAQsjGk942mujVgPAXUa9t6Oagd0ZHNvlFCCMH51QYwrSB63OIVPPZQUIC9b4QQcjmKjsitie99mjeT2tnEBMZshBAyHb1gIDwOep5UXzJkN9YVELI15N17EAD0dh7XrtPNvAPqxrPOcggh5DZIt530qHaJx0n1bjh/m1U3IrGnFnx4JoQQ8iyIXF5q8P9HW2c5hBBCCCGEEEIIIYQQQgghcfwDiPn1L4Zi1ikAAAAASUVORK5CYII=" alt=""><span>QR-код</span></button></div></header>
@@ -29,7 +48,7 @@
 <script src="./bee/assets.js"></script>
 <script src="./lili/assets.js"></script>
 <script>
-const groups = [[{ id: 1, ...liliAssets, sketch: "./lili/scan.webp", title: 'Команда 1 · Лили', authors: 'Амелина и Аня · 5 класс · Гимназия Петра I', description: 'Лили помогает рассаживать цветы. На боковом планшете можно задать вопрос о саде или домашних делах и получить подсказку.' }, { id: 2, ...beeAssets, sketch: "./bee/scan.webp", model: "./bee/andrey.glb", title: 'Команда 2 · Пчела Андрей', authors: 'Есения и Мария · 5 класс · Гимназия Петра I', description: 'Андрей едет за баночкой мёда на гусеницах и машет крыльями. Две опоры держат пчелу над платформой, будто она летит.' }], [{ id: 3 }, { id: 4 }, { id: 5 }]];
+const groups = [[{ id: 1, ...liliAssets, sketch: "./lili/scan.webp", title: 'Лили', authors: 'Амелина и Аня · 5 класс · Гимназия Петра I', description: 'Лили помогает рассаживать цветы. На боковом планшете можно задать вопрос о саде или домашних делах и получить подсказку.' }, { id: 2, ...beeAssets, sketch: "./bee/scan.webp", model: "./bee/andrey.glb", title: 'Пчела Андрей', authors: 'Есения и Мария · 5 класс · Гимназия Петра I', description: 'Андрей едет за баночкой мёда на гусеницах и машет крыльями. Две опоры держат пчелу над платформой, будто она летит.' }], [{ id: 3 }, { id: 4 }, { id: 5 }]];
 const accents = ['#4943bf','#ba492b','#28785f'];
 const labels = [
   ['sketch', 'Эскиз', '✎'],
@@ -87,7 +106,7 @@ function projectCard(project, index) {
     card.id = 'detail-team-' + project.id;
     card.style.setProperty('--accent', accents[index]);
     const title = document.createElement('h3');
-    title.textContent = project.title || ('Команда ' + project.id);
+    title.textContent = project.title || 'Без названия';
     card.append(title);
     if (project.authors) {
       const authors = document.createElement('p');
@@ -205,9 +224,9 @@ function renderExhibitions(){
   const grid=document.createElement('div');grid.className='exhibition-grid';
   exhibition.groups.forEach((projects,group)=>projects.forEach((project,index)=>{
    const article=document.createElement('article');article.className='preview-card';article.id='team-'+project.id;
-   const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Открыть '+(project.title||'команду '+project.id));
+   const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Открыть '+(project.title||'работу без названия'));
    if(project.image){const img=document.createElement('img');img.className='preview-img';img.src=project.image;img.alt=project.title||'Робот команды';button.append(img);}else{const empty=document.createElement('div');empty.className='preview-empty';empty.textContent='—';button.append(empty);}
-   const info=document.createElement('div');info.className='preview-info';const title=document.createElement('strong');title.textContent=project.title||'Команда '+project.id;const arrow=document.createElement('span');arrow.className='preview-open';arrow.textContent='↗';title.append(arrow);const caption=document.createElement('small');caption.textContent='Поток '+(group+1)+(project.image?'':' · ожидается работа');info.append(title,caption);button.append(info);
+   const info=document.createElement('div');info.className='preview-info';const title=document.createElement('strong');title.textContent=project.title||'Без названия';const arrow=document.createElement('span');arrow.className='preview-open';arrow.textContent='↗';title.append(arrow);const caption=document.createElement('small');caption.textContent='Поток '+(group+1)+(project.image?'':' · ожидается работа');info.append(title,caption);button.append(info);
    button.onclick=()=>openProject(project,index,button);article.append(button);grid.append(article);
   }));
   section.append(grid);host.append(section);

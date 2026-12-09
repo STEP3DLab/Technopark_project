@@ -18,7 +18,7 @@
 <script src="./bee/assets.js"></script>
 <script src="./lili/assets.js"></script>
 <script>
-const groups = [[{ id: 1, ...liliAssets, title: 'Команда 1 · Лили', authors: 'Амелина и Аня · 5 класс · Гимназия Петра I', description: 'Лили помогает рассаживать цветы. На боковом планшете можно задать вопрос о саде или домашних делах и получить подсказку.' }, { id: 2, ...beeAssets, title: 'Команда 2 · Пчела Андрей', authors: 'Есения и Мария · 5 класс · Гимназия Петра I', description: 'Андрей едет за баночкой мёда на гусеницах и машет крыльями. Две опоры держат пчелу над платформой, будто она летит.' }], [{ id: 3 }, { id: 4 }, { id: 5 }]];
+const groups = [[{ id: 1, ...liliAssets, sketch: "./lili/scan.webp", title: 'Команда 1 · Лили', authors: 'Амелина и Аня · 5 класс · Гимназия Петра I', description: 'Лили помогает рассаживать цветы. На боковом планшете можно задать вопрос о саде или домашних делах и получить подсказку.' }, { id: 2, ...beeAssets, sketch: "./bee/scan.webp", model: "./bee/andrey.glb", title: 'Команда 2 · Пчела Андрей', authors: 'Есения и Мария · 5 класс · Гимназия Петра I', description: 'Андрей едет за баночкой мёда на гусеницах и машет крыльями. Две опоры держат пчелу над платформой, будто она летит.' }], [{ id: 3 }, { id: 4 }, { id: 5 }]];
 const accents = ['#4943bf','#ba492b','#28785f'];
 const labels = [
   ['sketch', 'Эскиз', '✎'],
@@ -62,7 +62,7 @@ function gallery(group) {
       item.setAttribute('alt', label + ' — ' + title.textContent);
       if (key === 'model') {
         item.setAttribute('camera-controls','');
-        item.setAttribute('camera-orbit','27deg 78deg auto');
+        item.setAttribute('camera-orbit',project.id === 2 ? '58deg 70deg auto' : '27deg 78deg auto');
         item.setAttribute('touch-action','pan-y');
         item.setAttribute('shadow-intensity','0.65');
         item.setAttribute('interaction-prompt','auto');
@@ -73,6 +73,7 @@ function gallery(group) {
           document.head.append(library);
         }
       }
+      if (key === 'model') figure.id = 'model-' + project.id;
       const caption = document.createElement('figcaption');
       caption.textContent = key === 'model' ? 'Потяните мышью или пальцем, чтобы повернуть' : label;
       if (key === 'model') {
@@ -117,5 +118,5 @@ const picture = document.querySelector('#picture');
 picture.querySelector('button').onclick = () => picture.close();
 picture.onclick = event => { if (event.target === picture) picture.close(); };
 gallery(0);
-if (location.hash.startsWith('#team-')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+if (/^#(?:team|model)-\d+$/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 </script></body></html>

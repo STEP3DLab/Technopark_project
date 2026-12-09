@@ -340,13 +340,13 @@ function renderExhibitions(){
  host.replaceChildren();
  for(const exhibition of exhibitions){
   const section=document.createElement('details');section.className='date-section';section.open=true;
-  const summary=document.createElement('summary');const date=document.createElement('span');date.textContent=exhibition.date;const meta=document.createElement('span');meta.className='date-meta';meta.textContent=exhibition.groups.length+' потока · '+exhibition.groups.flat().filter(p=>p.image).length+' готовые работы';summary.append(date,meta);section.append(summary);
+  const summary=document.createElement('summary');const date=document.createElement('span');date.textContent=exhibition.date;const meta=document.createElement('span');meta.className='date-meta';meta.textContent=exhibition.groups.flat().filter(p=>p.image).length+' готовые работы';summary.append(date,meta);section.append(summary);
   const grid=document.createElement('div');grid.className='exhibition-grid';
   exhibition.groups.forEach((projects,group)=>projects.forEach((project,index)=>{
    const article=document.createElement('article');article.className='preview-card';article.id='team-'+project.id;
    const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Открыть '+(project.title||'работу без названия'));
    if(project.image){const img=document.createElement('img');img.className='preview-img';img.src=project.image;img.alt=project.title||'Робот команды';button.append(img);}else{const empty=document.createElement('div');empty.className='preview-empty';empty.textContent='—';button.append(empty);}
-   const info=document.createElement('div');info.className='preview-info';const title=document.createElement('strong');title.textContent=project.title||'Без названия';const arrow=document.createElement('span');arrow.className='preview-open';arrow.textContent='⌄';title.append(arrow);const caption=document.createElement('small');caption.textContent='Поток '+(group+1)+(project.image?'':' · ожидается работа');info.append(title,caption);button.append(info);
+   const info=document.createElement('div');info.className='preview-info';const title=document.createElement('strong');title.textContent=project.title||'Без названия';const arrow=document.createElement('span');arrow.className='preview-open';arrow.textContent='⌄';title.append(arrow);const caption=document.createElement('small');caption.textContent=project.image?'':'Ожидается работа';caption.hidden=Boolean(project.image);info.append(title,caption);button.append(info);
    button.setAttribute('aria-expanded','false');button.onclick=()=>toggleProject(article,project,index);article.append(button);grid.append(article);
   }));
   section.append(grid);host.append(section);

@@ -66,6 +66,17 @@
 @media(min-width:1000px){.preview-img,.preview-empty{max-height:150px}}
 @media(max-width:760px){.preview-card.expanded{grid-column:1/-1}.preview-card .media figure img,.preview-card model-viewer,.preview-card .bee-stage canvas{height:clamp(88px,24vw,140px)}}
 @media(pointer:coarse){.tools .icon-button{min-width:38px;height:38px}}
+</style><style>
+/* An expanded project stays a short, full-width gallery row. */
+.preview-card.expanded {grid-column:1 / -1}
+.preview-card .team {display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.35fr);grid-template-rows:auto auto 1fr auto;column-gap:clamp(16px,2.4vw,36px);padding:12px 16px}
+.project-bar {grid-column:1/-1;align-items:center;margin-bottom:4px}
+.preview-card .team .authors {grid-column:1;grid-row:2;margin:0 0 6px}
+.preview-card .team .description {grid-column:1;grid-row:3;align-self:start;margin:0;font-size:clamp(14px,1.17vw,17px)}
+.preview-card .vote-status {grid-column:1;grid-row:4}
+.preview-card .media {grid-column:2;grid-row:2 / 5;align-self:start}
+.preview-card .media figure img,.preview-card model-viewer,.preview-card .bee-stage canvas {height:clamp(90px,9vw,128px)}
+@media(max-width:650px){.preview-card .team{display:block;padding:10px 12px}.preview-card .team .description{margin-bottom:8px}.preview-card .media figure img,.preview-card model-viewer,.preview-card .bee-stage canvas{height:clamp(75px,22vw,115px)}}
 </style></head>
 <body><div class="wrap">
 <header class="bar"><a href="#top" class="brand"><span class="mark" aria-hidden="true"></span>Технопарк РГСУ</a><div class="header-actions"><a href="#gallery">Команды ↓</a><button type="button" class="qr-toggle" aria-label="Увеличить QR-код сайта" aria-haspopup="dialog"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhwAAAIcAQAAAACVhUrRAAADqklEQVR4nO2dQc7jMAiFH6PZOzf473+s3sA+AbMAY5x0M/rbyJFfVEVp6n6yFwj8gEQUvz7an98zAEIIIYQQQgghhBBCCCGEkK9AJI4DANAETXxIEzkgInbxZvB6yyGEkPsgRe0AIOJW4yZT1OxIflQr5JgGf34mhBDyNEjyI0BRuzYD0eofOaD1MnjJ5RBCyJchf9/cKxWAtkMBAeyMuC71OzMhhJDHQ/QlaBKuZ2x8bp8JIYQsDBl+ZyRJi6KoxJ2idpY0bM6orrMcQgi5HdJcOYNJBEff8hS1r/k6D/78TAgh5BkQ9zunyhy1TxMNsTpFbpcynnWWQwght0HganPIzkXHTQBFXWRT1TriN1Pb/D91neUQQshtkLPf0SbaDgBSqilsUvxHKSpNFHAl4cMzIYSQZ0GS36kwzxIuJhxN+J1xJ7wS/Q4hm0JSeIYUmBWdigfSHUSqNCI92g4hO0JGzOYJ0KxOtwM9clMryykVpUrxbdFHZ0IIIc+CTHUFbjVNkHZAAqBJKG9oYnsiHWPWWQ4hhNwG6VpZ3/LgEsV5qDYHbHbBmI0QQuSAvgSAqnrSs2gUf0YadIjYVlD9hZkQQshDIH2/08QV6f7DqRAU/ULbgaJCjZqQ3SGR38y6GYBZbYvcaOpH8JuM2QjZFOJ+RwBYSvRUcmO6QVFYkrQd4XGkaO9HWGc5hBByGyRp1EXRRNthhQRixWy9W+dsU9SoCdkd8kZVA5DPI6irU7FBJE8ZsxGyJWSYRi6/GSWgUUKAcXYTo+0QsjVkzu/oMJ/wNcNwpjiN+R1CNoeMmC2LaddeA3c03ZSQjI62Q8jOEMt12ifMx7OlKTcKjGdMpW645ZZDCCHfh3SN2kpAu87WRTa9pEGB6PEZIdw6yyGEkNsg097fb3URII+J+M0GTFIbYzZCCDEDsWcUNMn6gL5k9Mc1sa9fnAkhhKwOSX7n9BTQ0AR64TQwp0QLe98I2RmS5LIQq4GcAJ1G1i4UlPQH2g4hG0Pyqw2Gl8FoTHAh7keB0X3A9yAQsjGk942mujVgPAXUa9t6Oagd0ZHNvlFCCMH51QYwrSB63OIVPPZQUIC9b4QQcjmKjsitie99mjeT2tnEBMZshBAyHb1gIDwOep5UXzJkN9YVELI15N17EAD0dh7XrtPNvAPqxrPOcggh5DZIt530qHaJx0n1bjh/m1U3IrGnFnx4JoQQ8iyIXF5q8P9HW2c5hBBCCCGEEEIIIYQQQgghcfwDiPn1L4Zi1ikAAAAASUVORK5CYII=" alt=""><span>QR-код</span></button></div></header>
@@ -80,7 +91,7 @@
 <script src="./bee/assets.js"></script>
 <script src="./lili/assets.js"></script>
 <script>
-const groups = [[{ id: 1, ...liliAssets, sketch: "./lili/scan.webp", title: 'Лили', authors: 'Амелина и Аня · 5 класс · Гимназия Петра I', description: 'Лили помогает рассаживать цветы. На боковом планшете можно задать вопрос о саде или домашних делах и получить подсказку.' }, { id: 2, ...beeAssets, sketch: "./bee/scan.webp", model: "./bee/andrey.glb", title: 'Пчела Андрей', authors: 'Есения и Мария · 5 класс · Гимназия Петра I', description: 'Андрей едет за баночкой мёда на гусеницах и машет крыльями. Две опоры держат пчелу над платформой, будто она летит.' }], [{ id: 3 }, { id: 4 }, { id: 5 }]];
+const groups = [[{ id: 1, ...liliAssets, image: './lili/views.webp', model: './lili/display.glb', orbit: './lili/orbit.webp', stl: './lili/print.stl', size: '65 × 52 × 81 мм', sketch: "./lili/scan.webp", title: 'Лили', authors: 'Амелина и Аня · 5 класс · Гимназия Петра I', description: 'Лили помогает рассаживать цветы. На боковом планшете можно задать вопрос о саде или домашних делах и получить подсказку.' }, { id: 2, ...beeAssets, orbit: './bee/orbit.webp', sketch: "./bee/scan.webp", model: "./bee/andrey.glb", title: 'Пчела Андрей', authors: 'Есения и Мария · 5 класс · Гимназия Петра I', description: 'Андрей едет за баночкой мёда на гусеницах и машет крыльями. Две опоры держат пчелу над платформой, будто она летит.' }], [{ id: 3, title: 'Майнкрафт-убийца', authors: 'Атай', description: 'Робот Атая создаёт портал. На корпусе — зелёное пиксельное лицо, а в отдельной рамке закручивается синяя спираль.', sketch: './portal/scan.webp', image: './portal/views.webp', model: './portal/display.glb', orbit: './portal/orbit.webp', stl: './portal/print.stl', size: '99 × 32 × 68 мм' }, { id: 4, title: 'Пусанская надежда', authors: 'София', description: 'По истории Софии, этот цветок пережил шторм и наводнение. В образе робота у него пять фиолетовых лепестков, шарниры на стебле и светящийся сенсор в центре.', sketch: './busan/scan.webp', image: './busan/views.webp', model: './busan/display.glb', orbit: './busan/orbit.webp', stl: './busan/print.stl', size: '51 × 29 × 80 мм' }, { id: 5 }]];
 const accents = ['#4943bf','#ba492b','#28785f'];
 const labels = [
   ['sketch', 'Эскиз', '✎'],
@@ -92,7 +103,7 @@ document.querySelector('.qr-toggle').onclick = () => qrDialog.showModal();
 qrDialog.querySelector('button').onclick = () => qrDialog.close();
 qrDialog.onclick = event => { if (event.target === qrDialog) qrDialog.close(); };
 
-function beeStage(viewer) {
+function orbitStage(viewer,project) {
   const box = document.createElement('div');
   box.className = 'bee-stage';
   const canvas = document.createElement('canvas');
@@ -100,7 +111,7 @@ function beeStage(viewer) {
   canvas.height = 390;
   canvas.tabIndex = 0;
   canvas.setAttribute('role','img');
-  canvas.setAttribute('aria-label','Пчела Андрей. Вращайте мышью, пальцем или стрелками.');
+  canvas.setAttribute('aria-label',project.title + '. Вращайте мышью, пальцем или стрелками.');
   const frames = new Image();
   let frame = 0;
   function paint(value) {
@@ -111,7 +122,7 @@ function beeStage(viewer) {
     ctx.drawImage(frames, (frame % 6)*480, Math.floor(frame/6)*390, 480,390, 0,0,480,390);
   }
   frames.onload = () => paint(frame);
-  frames.src = './bee/orbit.webp';
+  frames.src = project.orbit;
   let origin = 0, first = 0;
   canvas.onpointerdown = event => {
     canvas.setPointerCapture(event.pointerId);
@@ -146,53 +157,71 @@ function iconControl(kind,label,tag='button') {
   button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[kind]+'</svg>';
   return button;
 }
-const votesInSession = new Set();
-const pendingVotes = new Set();
+const activeVoteRequests = new Set();
+const likedProjects = new Map();
+let browserVoter;
+function voterKey() {
+  if (browserVoter) return browserVoter;
+  try { browserVoter = localStorage.getItem('workshop-voter-v1'); } catch {}
+  if (!browserVoter) {
+    browserVoter = crypto.randomUUID();
+    try { localStorage.setItem('workshop-voter-v1',browserVoter); } catch {}
+  }
+  return browserVoter;
+}
 function likeControl(project,status) {
-  const key = 'workshop-20261209-' + project.id;
-  const url = 'https://counterapi.com/api/step3dlab.github.io/vote/' + key;
+  const key = 'workshop-20261209-like-' + project.id;
+  const url = 'https://technopark-rgsu-workshop-votes.step3d.chatgpt.site/votes/' + project.id;
   const button = iconControl('like','Нравится');
   button.classList.add('like-button');
   const number = document.createElement('span');
   button.append(number);
-  function voted() {
-    try { return votesInSession.has(key) || localStorage.getItem(key) === 'liked'; }
-    catch { return votesInSession.has(key); }
+  if (!likedProjects.has(key)) {
+    let saved = false;
+    try { saved = localStorage.getItem(key) === '1'; } catch {}
+    likedProjects.set(key,saved);
   }
   function paint() {
-    const active = voted();
+    const active = likedProjects.get(key);
     button.setAttribute('aria-pressed',String(active));
-    button.disabled = active || pendingVotes.has(key);
-    const label = (active ? 'Ваш лайк учтён' : 'Нравится') + (number.textContent ? ' · ' + number.textContent : '');
+    button.disabled = activeVoteRequests.has(key);
+    const label = (active ? 'Убрать лайк' : 'Нравится') + (number.textContent ? ' · ' + number.textContent : '');
     button.title = label;
     button.setAttribute('aria-label',label);
   }
-  async function total(readOnly) {
-    const response = await fetch(url+'?behavior=vote&readOnly='+readOnly, {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});
-    if (!response.ok) throw Error();
-    const data = await response.json();
-    if (!Number.isSafeInteger(data.value) || data.value < 0) throw Error();
-    return data.value;
+  let revision = 0;
+  async function total(options={}) {
+    const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000),...options});
+    if (!r.ok) throw Error();
+    const data=await r.json();
+    if (!Number.isSafeInteger(data.total) || data.total<0) throw Error();
+    return data.total;
   }
-  let changed = false;
   paint();
-  total(true).then(n => { if (!changed) number.textContent = n; paint(); }).catch(()=>{});
-  button.onclick = async () => {
-    if (voted() || pendingVotes.has(key)) return;
-    pendingVotes.add(key);
-    changed = true;
+  total().then(n=>{if (!revision) number.textContent=n;paint();}).catch(()=>{});
+  document.addEventListener('workshop-vote', e=>{
+    if (e.detail.key!==key) return;
+    revision++;
+    if (e.detail.total!=null) number.textContent=e.detail.total;
     paint();
-    status.textContent = '';
-    try {
-      number.textContent = await total(false);
-      votesInSession.add(key);
-      try { localStorage.setItem(key,'liked'); } catch {}
-    } catch { status.textContent = 'Счётчик недоступен. Попробуйте позже.'; }
-    finally { pendingVotes.delete(key); paint(); document.dispatchEvent(new CustomEvent('vote-changed',{detail:key})); }
-  };
-  document.addEventListener('vote-changed',event=>{
-    if (event.detail === key && button.isConnected) paint();
   },{signal:status.cleanupSignal});
+  button.onclick = async () => {
+    if (activeVoteRequests.has(key)) return;
+    activeVoteRequests.add(key);
+    revision++;
+    const liked=!likedProjects.get(key);
+    let count;
+    paint();status.textContent='';
+    try {
+      count=await total({method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({liked,voter:voterKey()})});
+      likedProjects.set(key,liked);
+      try { localStorage.setItem(key,liked?'1':'0'); } catch {}
+    } catch { status.textContent='Не удалось сохранить лайк. Попробуйте ещё раз.'; }
+    finally {
+      activeVoteRequests.delete(key);
+      document.dispatchEvent(new CustomEvent('workshop-vote',{detail:{key,total:count}}));
+    }
+  };
   return button;
 }
 function downloadControl(project) {
@@ -206,7 +235,16 @@ function downloadControl(project) {
   link.download = 'robot-' + project.id + '.glb';
   link.textContent = 'GLB · Для просмотра';
   options.append(link);
-  if ([1,2].includes(project.id)) {
+  if (project.stl) {
+    const print = document.createElement('a');
+    print.href = project.stl;
+    print.download = project.title + '.stl';
+    print.textContent = 'STL · Для печати';
+    print.onclick = () => {menu.open = false;};
+    const hint = document.createElement('small');
+    hint.textContent = project.size;
+    options.append(print,hint);
+  } else if ([1,2].includes(project.id)) {
     const print = document.createElement('button');
     print.type = 'button';
     print.textContent = 'STL · Для печати';
@@ -290,9 +328,9 @@ function projectCard(project, index, collapse) {
       }
       if (key === 'model') figure.id = 'model-' + project.id;
       const caption = document.createElement('figcaption');
-      caption.textContent = key === 'model' ? '3D-модель ↻' : key === 'image' ? 'Образ робота' : label;
+      caption.textContent = key === 'model' ? '3D-модель ↻' : key === 'image' ? 'Ракурсы' : label;
       if (key === 'model') {
-        figure.append(project.id === 2 ? beeStage(item) : item, caption);
+        figure.append(project.orbit ? orbitStage(item,project) : item, caption);
       } else {
         const enlarge = document.createElement('button');
         enlarge.className = 'enlarge';

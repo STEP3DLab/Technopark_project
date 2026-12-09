@@ -123,6 +123,25 @@ body {font-weight:550}
 a:focus-visible,button:focus-visible,summary:focus-visible {outline-color:#a04e79}
 @media(max-width:760px){.preview-card .team{grid-template-columns:minmax(155px,.7fr) minmax(0,1.7fr)}}
 @media(max-width:650px){:root{--gallery-image-height:clamp(86px,26vw,160px)}.preview-card .team{display:block}.preview-card .team .description{margin-bottom:10px}.preview-card .media{gap:6px}}
+</style><style>
+body:has(#picture[open]) {overflow:hidden}
+#picture {inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(12px,2.4vmin,30px);box-sizing:border-box;border:0;border-radius:0;background:transparent;color:var(--ink);overflow:hidden}
+#picture[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+#picture::backdrop {background:rgb(255 246 243 / .84);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.picture-head {display:flex;align-items:center;justify-content:space-between;gap:14px}
+#picture-title {font-size:clamp(19px,3.8vmin,38px);font-weight:850;line-height:1.15}
+#picture button,.model-open {font:inherit;color:#704761;cursor:pointer}
+#picture button {display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;margin:0;border:0;border-radius:50%;background:#fff;font-size:30px;font-weight:700;line-height:1;box-shadow:0 2px 12px #73465e19}
+#picture button:hover,.model-open:hover {background:#f8e6ee}
+.picture-stage {display:grid;place-items:center;min-height:0;min-width:0}
+#picture .picture-stage>img {display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;object-fit:contain;touch-action:pan-y;border-radius:12px}
+#picture .picture-stage>.bee-stage,#picture .picture-stage model-viewer,#picture .picture-stage canvas {width:100%;height:100%;min-height:0;max-height:none;background:transparent;--poster-color:transparent}
+.picture-nav {display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,28px)}
+#picture-caption {margin:0;text-align:center;font-size:clamp(15px,2.5vmin,22px);font-weight:800;min-width:9em}
+.model-open {padding:0 4px;border:0;border-radius:5px;background:transparent;font-size:inherit;font-weight:inherit}
+.preview-card.expanded .team {cursor:pointer}
+.preview-card.expanded model-viewer {cursor:grab}
+@media(max-height:500px){#picture[open]{gap:4px;padding:6px 12px}#picture button{height:34px;width:34px}}
 </style></head>
 <body><div class="wrap">
 <header class="bar"><a href="#top" class="brand"><span class="mark" aria-hidden="true"></span>Технопарк РГСУ</a><div class="header-actions"><a href="#gallery">Команды ↓</a><button type="button" class="qr-toggle" aria-label="Увеличить QR-код сайта" aria-haspopup="dialog"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhwAAAIcAQAAAACVhUrRAAADqklEQVR4nO2dQc7jMAiFH6PZOzf473+s3sA+AbMAY5x0M/rbyJFfVEVp6n6yFwj8gEQUvz7an98zAEIIIYQQQgghhBBCCCGEkK9AJI4DANAETXxIEzkgInbxZvB6yyGEkPsgRe0AIOJW4yZT1OxIflQr5JgGf34mhBDyNEjyI0BRuzYD0eofOaD1MnjJ5RBCyJchf9/cKxWAtkMBAeyMuC71OzMhhJDHQ/QlaBKuZ2x8bp8JIYQsDBl+ZyRJi6KoxJ2idpY0bM6orrMcQgi5HdJcOYNJBEff8hS1r/k6D/78TAgh5BkQ9zunyhy1TxMNsTpFbpcynnWWQwght0HganPIzkXHTQBFXWRT1TriN1Pb/D91neUQQshtkLPf0SbaDgBSqilsUvxHKSpNFHAl4cMzIYSQZ0GS36kwzxIuJhxN+J1xJ7wS/Q4hm0JSeIYUmBWdigfSHUSqNCI92g4hO0JGzOYJ0KxOtwM9clMryykVpUrxbdFHZ0IIIc+CTHUFbjVNkHZAAqBJKG9oYnsiHWPWWQ4hhNwG6VpZ3/LgEsV5qDYHbHbBmI0QQuSAvgSAqnrSs2gUf0YadIjYVlD9hZkQQshDIH2/08QV6f7DqRAU/ULbgaJCjZqQ3SGR38y6GYBZbYvcaOpH8JuM2QjZFOJ+RwBYSvRUcmO6QVFYkrQd4XGkaO9HWGc5hBByGyRp1EXRRNthhQRixWy9W+dsU9SoCdkd8kZVA5DPI6irU7FBJE8ZsxGyJWSYRi6/GSWgUUKAcXYTo+0QsjVkzu/oMJ/wNcNwpjiN+R1CNoeMmC2LaddeA3c03ZSQjI62Q8jOEMt12ifMx7OlKTcKjGdMpW645ZZDCCHfh3SN2kpAu87WRTa9pEGB6PEZIdw6yyGEkNsg097fb3URII+J+M0GTFIbYzZCCDEDsWcUNMn6gL5k9Mc1sa9fnAkhhKwOSX7n9BTQ0AR64TQwp0QLe98I2RmS5LIQq4GcAJ1G1i4UlPQH2g4hG0Pyqw2Gl8FoTHAh7keB0X3A9yAQsjGk942mujVgPAXUa9t6Oagd0ZHNvlFCCMH51QYwrSB63OIVPPZQUIC9b4QQcjmKjsitie99mjeT2tnEBMZshBAyHb1gIDwOep5UXzJkN9YVELI15N17EAD0dh7XrtPNvAPqxrPOcggh5DZIt530qHaJx0n1bjh/m1U3IrGnFnx4JoQQ8iyIXF5q8P9HW2c5hBBCCCGEEEIIIYQQQgghcfwDiPn1L4Zi1ikAAAAASUVORK5CYII=" alt=""><span>QR-код</span></button></div></header>
@@ -132,7 +151,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline-color:#a04e7
 <section id="gallery" class="section"><div class="sectionhead"><h2>Галерея работ</h2></div><div id="dates"></div></section>
 </main></div>
 
-<dialog id="picture"><button type="button" aria-label="Закрыть изображение" autofocus>Закрыть ×</button><img alt=""></dialog>
+<dialog id="picture" aria-labelledby="picture-title" aria-describedby="picture-caption">
+  <header class="picture-head"><h2 id="picture-title"></h2><button class="picture-close" type="button" aria-label="Закрыть просмотр" autofocus>×</button></header>
+  <div class="picture-stage"></div>
+  <nav class="picture-nav" aria-label="Материалы проекта">
+    <button type="button" data-step="-1" aria-label="Предыдущий материал">‹</button>
+    <p id="picture-caption" aria-live="polite"></p>
+    <button type="button" data-step="1" aria-label="Следующий материал">›</button>
+  </nav>
+</dialog>
 <script src="./print-models.js"></script>
 <script src="./bee/assets.js"></script>
 <script src="./lili/assets.js"></script>
@@ -312,6 +339,41 @@ function downloadControl(project) {
   menu.append(trigger,options);
   return menu;
 }
+const mediaNames = {sketch:'Эскиз',image:'Ракурсы',model:'3D-модель'};
+function modelStage(project) {
+  const item = document.createElement('model-viewer');
+  item.setAttribute('alt','3D-модель — '+project.title);
+  item.setAttribute('camera-controls','');
+  item.setAttribute('camera-orbit',project.id === 2 ? '58deg 70deg auto' : '27deg 78deg auto');
+  item.setAttribute('touch-action','pan-y');
+  item.setAttribute('shadow-intensity','0.65');
+  item.setAttribute('interaction-prompt','auto');
+  if (!document.querySelector('#model-library')) {
+    const script = document.createElement('script');
+    script.id='model-library';script.type='module';
+    script.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js';
+    document.head.append(script);
+  }
+  const stage = project.orbit ? orbitStage(item,project) : item;
+  item.setAttribute('src',project.model);
+  return stage;
+}
+function onModelTap(stage,open) {
+  let start;
+  stage.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) { start=null; return; }
+    start={id:e.pointerId,x:e.clientX,y:e.clientY};
+  },true);
+  stage.addEventListener('pointermove', e => {
+    if (start && start.id===e.pointerId && Math.hypot(e.clientX-start.x,e.clientY-start.y)>6) start=null;
+  },true);
+  stage.addEventListener('pointercancel',()=>{start=null;},true);
+  stage.addEventListener('pointerup', e => {
+    const tap=start && start.id===e.pointerId && Math.hypot(e.clientX-start.x,e.clientY-start.y)<=6;
+    start=null;
+    if (tap) requestAnimationFrame(open);
+  },true);
+}
 function projectCard(project, index, collapse) {
     const card = document.createElement('article');
     card.className = 'team';
@@ -355,41 +417,29 @@ function projectCard(project, index, collapse) {
         continue;
       }
       const figure = document.createElement('figure');
-      const item = document.createElement(key === 'model' ? 'model-viewer' : 'img');
-      item.setAttribute('src', url);
-      item.setAttribute('alt', label + ' — ' + title.textContent);
-      if (key === 'model') {
-        item.setAttribute('camera-controls','');
-        item.setAttribute('camera-orbit',project.id === 2 ? '58deg 70deg auto' : '27deg 78deg auto');
-        item.setAttribute('touch-action','pan-y');
-        item.setAttribute('shadow-intensity','0.65');
-        item.setAttribute('interaction-prompt','auto');
-        if (!document.querySelector('#model-library')) {
-          const library = document.createElement('script');
-          library.id = 'model-library'; library.type = 'module';
-          library.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js';
-          document.head.append(library);
-        }
-      }
-      if (key === 'model') figure.id = 'model-' + project.id;
       const caption = document.createElement('figcaption');
-      caption.textContent = key === 'model' ? '3D-модель ↻' : key === 'image' ? 'Ракурсы' : label;
       if (key === 'model') {
-        figure.append(project.orbit ? orbitStage(item,project) : item, caption);
+        figure.id='model-'+project.id;
+        const stage=modelStage(project);
+        const zoom=document.createElement('button');
+        zoom.type='button';zoom.className='model-open';
+        zoom.textContent='3D-модель ⤢';
+        zoom.setAttribute('aria-label','Развернуть 3D-модель — '+project.title);
+        const open=()=>openPicture(project,key,zoom);
+        zoom.onclick=open;
+        onModelTap(stage,open);
+        caption.append(zoom);
+        figure.append(stage,caption);
       } else {
-        const enlarge = document.createElement('button');
-        enlarge.className = 'enlarge';
-        enlarge.type = 'button';
-        enlarge.setAttribute('aria-label', 'Увеличить: ' + item.alt);
-        enlarge.append(item);
-        enlarge.onclick = () => {
-          const viewer = document.querySelector('#picture');
-          const image = viewer.querySelector('img');
-          image.src = url;
-          image.alt = item.alt;
-          viewer.showModal();
-        };
-        figure.append(enlarge, caption);
+        const image=document.createElement('img');
+        image.src=url;image.alt=mediaNames[key]+' — '+project.title;
+        const enlarge=document.createElement('button');
+        enlarge.className='enlarge';enlarge.type='button';
+        enlarge.setAttribute('aria-label','Увеличить: '+image.alt);
+        enlarge.append(image);
+        enlarge.onclick=()=>openPicture(project,key,enlarge);
+        caption.textContent=mediaNames[key];
+        figure.append(enlarge,caption);
       }
       media.append(figure);
     }
@@ -414,6 +464,11 @@ function toggleProject(article, project, index) {
     preview.setAttribute('aria-expanded','true');
     preview.hidden = true;
     article.classList.add('expanded');
+    content.addEventListener('click',event=>{
+      if (event.target.closest('button,a,summary,details,model-viewer,canvas,img,.bee-stage')) return;
+      if (window.getSelection()?.toString()) return;
+      toggleProject(article,project,index);
+    });
     article.append(content);
     collapse.focus({preventScroll:true});
   }
@@ -443,9 +498,54 @@ function renderExhibitions(){
 }
 renderExhibitions();
 
-const picture = document.querySelector('#picture');
-picture.querySelector('button').onclick = () => picture.close();
-picture.onclick = event => { if (event.target === picture) picture.close(); };
+const picture=document.querySelector('#picture');
+const stage=picture.querySelector('.picture-stage');
+let shown=null;
+function showMaterial(step) {
+  const items=shown.items;
+  shown.index=(shown.index+step+items.length)%items.length;
+  const key=items[shown.index],project=shown.project;
+  if (key==='model') {
+    stage.replaceChildren(modelStage(project));
+  } else {
+    const img=document.createElement('img');
+    img.src=project[key];img.alt=mediaNames[key]+' — '+project.title;
+    stage.replaceChildren(img);
+  }
+  picture.querySelector('#picture-caption').textContent=mediaNames[key]+' · '+(shown.index+1)+' из '+items.length;
+  for (const button of picture.querySelectorAll('[data-step]')) button.disabled=items.length<2;
+}
+function openPicture(project,key,trigger) {
+  if (picture.open) return;
+  const items=Object.keys(mediaNames).filter(k=>project[k]);
+  shown={project,items,index:items.indexOf(key),trigger};
+  picture.querySelector('h2').textContent=project.title;
+  showMaterial(0);
+  picture.showModal();
+}
+picture.querySelector('.picture-close').onclick=()=>picture.close();
+for (const button of picture.querySelectorAll('[data-step]')) button.onclick=()=>showMaterial(Number(button.dataset.step));
+picture.addEventListener('keydown',e=>{
+  if (e.defaultPrevented || e.composedPath().some(node=>node.localName==='model-viewer'||node.localName==='canvas')) return;
+  if (e.key==='ArrowLeft'||e.key==='ArrowRight') {e.preventDefault();showMaterial(e.key==='ArrowLeft'?-1:1);}
+});
+let swipe;
+stage.addEventListener('pointerdown',e=>{
+  swipe=e.target.localName==='img' && e.isPrimary ? {x:e.clientX,y:e.clientY,id:e.pointerId}:null;
+  if(swipe) e.target.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointercancel',()=>{swipe=null;});
+stage.addEventListener('pointerup',e=>{
+  if (!swipe||swipe.id!==e.pointerId) return;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+  swipe=null;
+  if (Math.abs(dx)>48 && Math.abs(dx)>1.5*Math.abs(dy)) showMaterial(dx<0?1:-1);
+});
+picture.addEventListener('close',()=>{
+  stage.replaceChildren();
+  shown?.trigger?.focus({preventScroll:true});
+  shown=null;swipe=null;
+});
 const deepLink=location.hash.match(/^#(team|model)-(\d+)$/);
 if (deepLink) {
   const preview = document.querySelector('#team-' + deepLink[2] + ' > button');

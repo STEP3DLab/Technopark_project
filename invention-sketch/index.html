@@ -36,7 +36,7 @@
   .hero .art { height: clamp(150px, 31svh, 300px); align-self: center; }
 }
 </style><style>
-.exhibition-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.exhibition-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,10px);align-items:start}
 .preview-card.expanded {grid-column:span 2}
 .preview-card > button[hidden] {display:none}
 .preview-card .team {border:0;border-top:3px solid var(--accent);border-radius:0;padding:14px 16px}
@@ -64,7 +64,7 @@
 .vote-status {margin:0;font-size:12px;color:var(--mute)}
 .vote-status:not(:empty) {margin:4px 0}
 @media(min-width:1000px){.preview-img,.preview-empty{max-height:150px}}
-@media(max-width:760px){.exhibition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-card .media figure img,.preview-card model-viewer,.preview-card .bee-stage canvas{height:clamp(88px,24vw,140px)}}
+@media(max-width:760px){.preview-card.expanded{grid-column:1/-1}.preview-card .media figure img,.preview-card model-viewer,.preview-card .bee-stage canvas{height:clamp(88px,24vw,140px)}}
 @media(pointer:coarse){.tools .icon-button{min-width:38px;height:38px}}
 </style></head>
 <body><div class="wrap">
@@ -341,13 +341,14 @@ function renderExhibitions(){
  host.replaceChildren();
  for(const exhibition of exhibitions){
   const section=document.createElement('details');section.className='date-section';section.open=true;
-  const summary=document.createElement('summary');const date=document.createElement('span');date.textContent=exhibition.date;const meta=document.createElement('span');meta.className='date-meta';meta.textContent=exhibition.groups.flat().filter(p=>p.image).length+' готовые работы';summary.append(date,meta);section.append(summary);
+  const summary=document.createElement('summary');const date=document.createElement('span');date.textContent=exhibition.date;const meta=document.createElement('span');meta.className='date-meta';const count=exhibition.groups.flat().filter(p=>p.image).length;const form=new Intl.PluralRules('ru').select(count);meta.textContent=count+' '+({one:'работа',few:'работы',many:'работ'}[form]||'работ');summary.append(date,meta);section.append(summary);
   const grid=document.createElement('div');grid.className='exhibition-grid';
   exhibition.groups.forEach((projects,group)=>projects.forEach((project,index)=>{
+   if (!project.image && !project.model && !project.sketch) return;
    const article=document.createElement('article');article.className='preview-card';article.id='team-'+project.id;
    const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Открыть '+(project.title||'работу без названия'));
    if(project.image){const img=document.createElement('img');img.className='preview-img';img.src=project.image;img.alt=project.title||'Робот команды';button.append(img);}else{const empty=document.createElement('div');empty.className='preview-empty';empty.textContent='—';button.append(empty);}
-   const info=document.createElement('div');info.className='preview-info';const title=document.createElement('strong');title.textContent=project.title||'Без названия';const arrow=document.createElement('span');arrow.className='preview-open';arrow.textContent='⌄';title.append(arrow);const caption=document.createElement('small');caption.textContent=project.image?'':'Ожидается работа';caption.hidden=Boolean(project.image);info.append(title,caption);button.append(info);
+   button.title=project.title||'Открыть работу';
    button.setAttribute('aria-expanded','false');button.onclick=()=>toggleProject(article,project,index);article.append(button);grid.append(article);
   }));
   section.append(grid);host.append(section);

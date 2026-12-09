@@ -15,6 +15,7 @@
 <section id="gallery" class="section"><div class="sectionhead"><h2>Галерея команд</h2><div class="tabs" role="group" aria-label="Выберите поток"><button type="button" data-group="0" aria-pressed="true">Поток 1</button><button type="button" data-group="1" aria-pressed="false">Поток 2</button></div></div><div id="teams" class="teams" aria-live="polite"></div></section>
 </main></div>
 <dialog id="picture"><button type="button" aria-label="Закрыть изображение" autofocus>Закрыть ×</button><img alt=""></dialog>
+<script src="./print-models.js"></script>
 <script src="./bee/assets.js"></script>
 <script src="./lili/assets.js"></script>
 <script>
@@ -97,12 +98,35 @@ function gallery(group) {
         const download = document.createElement('a');
         download.href = url;
         download.download = 'robot-' + project.id + '.glb';
-        download.textContent = 'Скачать 3D-модель';
+        download.textContent = 'Скачать модель для просмотра (GLB)';
         caption.append(' · ', download);
       }
       media.append(figure);
     }
     card.append(media);
+    if (project.id === 1 || project.id === 2) {
+      const print = document.createElement('div');
+      print.style.cssText = 'margin-top:16px;display:grid;gap:7px';
+      const download = document.createElement('button');
+      download.type = 'button';
+      download.className = 'primary';
+      download.style.cssText = 'border:0;width:100%;text-align:center';
+      download.textContent = 'Скачать 3D-модель для печати (STL)';
+      download.onclick = () => {
+        download.disabled = true;
+        download.textContent = 'Подготовка STL…';
+        requestAnimationFrame(() => setTimeout(() => {
+          try { window.downloadRobotSTL(project.id); }
+          catch (error) { console.error(error); alert('Не удалось подготовить STL. Обновите страницу и попробуйте снова.'); }
+          finally { download.disabled = false; download.textContent = 'Скачать 3D-модель для печати (STL)'; }
+        }, 20));
+      };
+      const hint = document.createElement('small');
+      hint.style.cssText = 'color:var(--mute);font-size:13px';
+      hint.textContent = project.id === 1 ? '≈ 73 × 50 × 83 мм · цельная фигурка · печатать вертикально, с поддержками' : '≈ 95 × 46 × 77 мм · цельная фигурка · печатать на гусеницах, с поддержками под корпусом и крыльями';
+      print.append(download, hint);
+      card.append(print);
+    }
     return card;
   });
   container.replaceChildren(...cards);

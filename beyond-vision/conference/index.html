@@ -1,47 +1,200 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f4ed">
-<meta name="referrer" content="no-referrer">
-<meta name="description" content="Анонимный опрос на трёх тактильных стендах. За пределами зрения.">
-<title>Опрос на конференции · За пределами зрения</title>
-<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:EditorialSans;src:url('../assets/editorial/golos-variable.woff') format('woff');font-weight:400 900;font-display:swap}
-@font-face{font-family:EditorialSerif;src:url('../assets/editorial/source-serif-display.woff') format('woff');font-weight:400;font-display:swap}
-:root{color-scheme:light;--paper:#f6f4ed;--ink:#262721;--muted:#626854;--line:#c8c8b9;--accent:#a63223;--white:#fdfcf9;--pad:clamp(16px,4vw,48px)}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 EditorialSans,Arial,sans-serif}
-a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible,iframe:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.skip{position:absolute;left:1rem;top:-5rem;background:var(--white);padding:.75rem;z-index:10}.skip:focus{top:1rem}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);border-bottom:1px solid var(--line);max-width:1440px;margin:auto}
-.brand{display:inline-flex;align-items:center;gap:12px;font:19px/1.05 EditorialSerif,Georgia,serif;text-decoration:none;flex-shrink:0}.brand svg{width:42px;height:42px;padding:8px;background:var(--accent);color:var(--paper);stroke-width:1.6}
-.header-link{font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}
-main{max-width:1040px;margin:0 auto;padding:24px var(--pad) 28px}.eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 0 5px}
-h1{font:400 clamp(29px,4.7vw,50px)/1.07 EditorialSerif,Georgia,serif;letter-spacing:-.035em;margin:0 0 8px}
-.intro{color:var(--muted);font-size:15px;margin:0;max-width:700px}
-.tools{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:15px 0 12px}.tools a,.tools button{font:inherit;font-size:14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border:1px solid #797e6a;background:transparent;text-decoration:none;color:var(--ink);cursor:pointer;border-radius:2px}.tools a:hover,.tools button:hover{background:#eae8de}.tools a{border-color:var(--accent);color:var(--accent)}
-.form-wrap{border:1px solid var(--line);background:var(--white);padding:0;overflow:hidden}.form-wrap iframe{display:block;width:100%;height:calc(100dvh - 190px);min-height:540px;border:0;background:#fff}.caption{font-size:13px;color:var(--muted);margin:12px 0 0}
-footer{max-width:1040px;margin:auto;padding:0 var(--pad) 20px;color:var(--muted);font-size:12px}
-@media(max-width:600px){header{padding:10px 16px}.brand{font-size:17px}.brand svg{width:36px;height:36px}.header-link{font-size:12px}main{padding-top:18px}.form-wrap{margin:0 -8px}.form-wrap iframe{height:82dvh;min-height:480px}.tools{gap:8px}.tools a,.tools button{font-size:13px;padding:8px 11px}}
-</style>
-</head>
-<body>
-<a class="skip" href="#survey">Перейти к анкете</a>
-<header><a class="brand" href="../#home" aria-label="За пределами зрения — главная"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M3 28V3h25M10 35V10h25v25H10Z" fill="none" stroke="currentColor"/><path d="m3 28 7 7M28 3l7 7" fill="none" stroke="currentColor"/></svg><span>За пределами<br>зрения</span></a><a class="header-link" href="../#home">О проекте</a></header>
-<main id="survey">
-<p class="eyebrow">Конференция РГСУ · 10–11 декабря 2026</p>
-<h1>Тактильное восприятие</h1>
-<p class="intro">Выберите номер стенда и отвечайте по своим ощущениям. Регистрация не нужна; любой вопрос, кроме номера стенда, можно пропустить.</p>
-<div class="tools"><a id="open-form" href="https://docs.google.com/forms/d/e/1FAIpQLSfmQsQlM71AECnh54VuNQlrIW2Cd6WrgZ6GJh3cxxNmkzRCUA/viewform" target="_blank" rel="noopener noreferrer">Открыть анкету отдельно ↗</a><button type="button" id="restart">Новое прохождение</button></div>
-<div class="form-wrap"><iframe id="conference-form" title="Анонимный опрос на трёх тактильных стендах" src="https://docs.google.com/forms/d/e/1FAIpQLSfmQsQlM71AECnh54VuNQlrIW2Cd6WrgZ6GJh3cxxNmkzRCUA/viewform?embedded=true" referrerpolicy="no-referrer">Откройте анкету по ссылке выше.</iframe></div>
-<p class="caption">После отправки дождитесь подтверждения формы. Для следующего участника нажмите «Новое прохождение». Если анкета не загрузилась, откройте её отдельно.</p>
-</main><footer>За пределами зрения · Искусство. Осязание. Исследование.</footer>
-<script>
-document.getElementById('restart').addEventListener('click',function(){
- if(!window.confirm('Начать новое прохождение? Если текущие ответы ещё не отправлены, они могут быть потеряны.'))return;
- const frame=document.getElementById('conference-form');frame.src=document.getElementById('open-form').href+'?embedded=true';frame.focus();
-});
-</script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f4ed" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Опрос на трёх тактильных стендах проекта «За пределами зрения». Выберите стенд и расскажите, что удалось почувствовать."
+    />
+    <title>Опрос на конференции · За пределами зрения</title>
+    <link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="survey.css?v=20261209a" />
+    <script type="module" src="survey.js?v=20261209a"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти к опросу</a>
+    <header class="masthead"
+      ><div class="container bar">
+        <a class="brand" href="../#home" aria-label="За пределами зрения — главная"
+          ><img src="../assets/mark.svg" width="44" height="44" alt="" /><span
+            >За пределами<br />зрения</span
+          ></a
+        >
+        <div class="display-tools" aria-label="Оформление"
+          ><button
+            type="button"
+            class="display-button"
+            id="large"
+            aria-pressed="false"
+            aria-label="Крупный текст"
+            title="Крупный текст"
+            ><span aria-hidden="true">Аа</span></button
+          ><button
+            type="button"
+            class="display-button"
+            id="contrast"
+            aria-pressed="false"
+            aria-label="Высокий контраст"
+            title="Высокий контраст"
+            ><span aria-hidden="true" class="contrast-icon"></span></button
+        ></div> </div
+    ></header>
+    <main class="container" id="content" tabindex="-1">
+      <div id="welcome" class="page">
+        <p class="eyebrow event"
+          >Конференция РГСУ <span aria-hidden="true">/</span> 10–11 декабря 2026</p
+        >
+        <h1 tabindex="-1">У какого вы стенда?</h1>
+        <p class="lead"
+          >Найдите номер на коробке с рельефом и выберите его, чтобы перейти к вопросам.</p
+        >
+        <nav class="stands" aria-label="Выбор стенда">
+          <a class="stand" data-stand="1" href="?stand=1" aria-label="Стенд 1"
+            ><span class="stand-label">Стенд</span><strong>1</strong
+            ><span aria-hidden="true" class="arrow">↗</span></a
+          >
+          <a class="stand" data-stand="2" href="?stand=2" aria-label="Стенд 2"
+            ><span class="stand-label">Стенд</span><strong>2</strong
+            ><span aria-hidden="true" class="arrow">↗</span></a
+          >
+          <a class="stand" data-stand="3" href="?stand=3" aria-label="Стенд 3"
+            ><span class="stand-label">Стенд</span><strong>3</strong
+            ><span aria-hidden="true" class="arrow">↗</span></a
+          >
+        </nav>
+        <p class="small intro-note"
+          >Участие добровольное. Имя и почта не нужны. Любой вопрос можно пропустить.</p
+        >
+      </div>
+      <form id="survey" autocomplete="off" hidden>
+        <div class="survey-top"
+          ><span class="eyebrow" id="station"></span><span class="step" id="progress"></span
+        ></div>
+        <section id="touch" class="page question-page" aria-labelledby="touch-title">
+          <h1 id="touch-title" tabindex="-1">Что вы нащупали?</h1>
+          <p class="lead"
+            >Исследуйте рельеф руками. Можно отвечать в любом темпе и возвращаться к нему по ходу
+            опроса.</p
+          >
+          <div class="question"
+            ><label class="prompt" for="recognized">Какие предметы или формы вы узнали?</label>
+            <textarea
+              id="recognized"
+              rows="2"
+              maxlength="1800"
+              placeholder="Одно слово или подробнее"
+            ></textarea>
+            <div class="quick"
+              ><button type="button" class="chip" id="unsure" aria-pressed="false"
+                >Не удалось узнать</button
+              ><button type="button" class="skip" data-clear="recognized">Пропустить</button></div
+            >
+          </div>
+          <div id="count-question"></div>
+          <details class="map-box" id="map-box"
+            ><summary>Отметить место на схеме <span class="optional">по желанию</span></summary>
+            <p>Коснитесь нужного места или обведите область. Место также можно выбрать словами.</p>
+            <div class="map-columns"
+              ><div class="map-surface"
+                ><span class="orientation">↑ Верх рельефа</span>
+                <svg
+                  id="board"
+                  viewBox="0 0 760 620"
+                  tabindex="0"
+                  role="application"
+                  aria-label="Схема рельефа. Стрелки перемещают указатель, Enter ставит точку. Ниже можно выбрать место словами."
+                ></svg> </div
+              ><div class="mark-tools">
+                <label for="zone">Место словами</label
+                ><select id="zone"
+                  ><option value="">Выберите место</option></select
+                ><button type="button" class="outline" id="use-zone">Добавить место</button>
+                <div class="mark-editor" id="mark-editor" hidden
+                  ><label for="mark-label">Что здесь может быть?</label
+                  ><input
+                    id="mark-label"
+                    maxlength="90"
+                    autocomplete="off"
+                    placeholder="Название или догадка"
+                  /><div class="quick"
+                    ><button type="button" class="small-primary" id="save-mark">Сохранить</button
+                    ><button type="button" class="chip" id="unknown-mark">Не знаю</button
+                    ><button type="button" class="skip" id="cancel-mark">Отменить</button></div
+                  ></div
+                >
+                <ol id="mark-list" aria-label="Ваши отметки"></ol
+                ><p class="small" role="status" id="map-status"></p> </div
+            ></div>
+          </details>
+          <div class="actions"
+            ><button type="button" class="primary" id="next"
+              >К вопросам о рельефе <span aria-hidden="true">→</span></button
+            ><button type="button" class="text-action" id="choose">Выбрать другой стенд</button></div
+          >
+        </section>
+        <section id="impression" class="page question-page" hidden aria-labelledby="impression-title"
+          ><h1 id="impression-title" tabindex="-1">Как читался рельеф?</h1>
+          <p class="lead">Выберите ответы, которые ближе всего к вашим ощущениям.</p>
+          <div id="impression-questions"></div>
+          <div class="question"
+            ><label class="prompt" for="comment" id="comment-label"></label
+            ><p class="hint" id="comment-hint"
+              >Можно описать это своими словами или добавить другое впечатление.</p
+            ><textarea
+              id="comment"
+              maxlength="3000"
+              rows="3"
+              aria-describedby="comment-hint"
+              placeholder="Ваше впечатление"
+            ></textarea
+            ><button type="button" class="skip" data-clear="comment">Пропустить</button></div
+          >
+          <p class="small disclosure"
+            >Ответы будут использованы в исследовании тактильного восприятия. Пожалуйста, не указывайте
+            имя или контакты.</p
+          ><p class="error" id="send-error" role="alert" hidden></p>
+          <div class="actions"
+            ><button type="submit" class="primary" id="submit"
+              >Отправить ответы <span aria-hidden="true">→</span></button
+            ><button type="button" class="text-action" id="back">Назад</button></div
+          >
+        </section>
+      </form>
+      <section id="receipt" class="page" hidden aria-labelledby="receipt-title"
+        ><p class="eyebrow" id="receipt-stand"></p
+        ><h1 id="receipt-title" tabindex="-1">Подтверждение отправки</h1>
+        <p class="lead">Дождитесь сообщения «Ответ записан» в окне ниже.</p>
+        <div id="receipt-window" aria-label="Ответ Google Форм"></div>
+        <p class="small"
+          >Если подтверждение не появилось, вернитесь к своим ответам и повторите отправку.</p
+        >
+        <div class="actions"
+          ><button type="button" class="primary" id="another"
+            >Следующий участник <span aria-hidden="true">→</span></button
+          ><button type="button" class="text-action" id="retry">Вернуться к ответам</button></div
+        >
+      </section>
+      <noscript
+        ><style>
+          #welcome,
+          .display-tools {
+            display: none;
+          }</style
+        ><h1>Опрос на конференции</h1
+        ><p
+          >В текстовой анкете выберите стенд 1, 2 или 3.
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfmQsQlM71AECnh54VuNQlrIW2Cd6WrgZ6GJh3cxxNmkzRCUA/viewform?hl=ru"
+            >Открыть текстовую анкету</a
+          ></p
+        ></noscript
+      >
+    </main>
+    <footer class="container foot"
+      ><span>За пределами зрения</span><a href="../#home">На основной сайт</a></footer
+    >
+  </body></html
+>

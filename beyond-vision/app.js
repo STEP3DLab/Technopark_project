@@ -37,7 +37,7 @@ document.addEventListener('focusin', event => {
 });
 
 const dialog = document.getElementById('artwork-detail');
-if (typeof dialog.showModal === 'function') {
+if (dialog && typeof dialog.showModal === 'function') {
   const enlarged = document.getElementById('detail-image');
   document.getElementById('close-detail').addEventListener('click', () => dialog.close());
   for (const link of document.querySelectorAll('.relief-image')) {
@@ -59,13 +59,45 @@ if (typeof dialog.showModal === 'function') {
   });
 }
 
-// Links printed before the conference can contain fragments from the retired app.
-function resolveFragment() {
-  if (location.hash && !document.getElementById(location.hash.slice(1))) {
+const picker = document.querySelector('.view-picker');
+const panels = Array.from(document.querySelectorAll('.work-views figure'));
+const radios = Array.from(picker.querySelectorAll('input'));
+
+function showArtwork() {
+  const selected = radios.find(radio => radio.checked);
+  for (const figure of panels) figure.hidden = figure.id !== selected.getAttribute('aria-controls');
+}
+
+picker.addEventListener('change', showArtwork);
+showArtwork();
+picker.hidden = false;
+
+const home = document.getElementById('home');
+const about = document.getElementById('about');
+const gallery = document.getElementById('reliefs');
+
+function showPage(moveFocus) {
+  const hash = location.hash;
+  const isAbout = hash === '#about' || hash === '#reliefs';
+  if (hash && !isAbout && hash !== '#home' && hash !== '#main') {
     history.replaceState(null, '', location.pathname + location.search + '#home');
-    window.scrollTo({top: 0, behavior: 'instant'});
+  }
+  home.hidden = isAbout;
+  about.hidden = !isAbout;
+  for (const link of document.querySelectorAll('[data-nav]')) {
+    if (link.dataset.nav === (isAbout ? 'about' : 'home')) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  for (const link of document.querySelectorAll('.home-link')) link.hidden = isAbout;
+  for (const link of document.querySelectorAll('.about-link')) link.hidden = !isAbout;
+  document.title = isAbout ? 'О проекте · За пределами зрения' : 'Другие измерения искусства · За пределами зрения';
+  if (moveFocus) {
+    const target = hash === '#reliefs' ? gallery : isAbout ? about : home;
+    target.focus({preventScroll: true});
+    if (target === gallery) gallery.scrollIntoView({block: 'start', behavior: 'instant'});
+    else window.scrollTo({top: 0, behavior: 'instant'});
   }
 }
 
-resolveFragment();
-window.addEventListener('hashchange', resolveFragment);
+showPage(false);
+window.addEventListener('hashchange', () => showPage(true));

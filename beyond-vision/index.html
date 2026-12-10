@@ -2,41 +2,100 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f4ed">
-  <meta name="description" content="За пределами зрения — тактильные интерпретации живописи и исследование их восприятия незрячими и слабовидящими людьми.">
+  <meta name="description" content="«За пределами зрения» — проект о тактильном восприятии живописи. Три цифровых рельефа «Утреннего натюрморта» Кузьмы Петрова-Водкина.">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
-  <title>За пределами зрения · Тактильное искусство</title>
-  <link rel="icon" href="assets/mark.svg?v=1.4.0" type="image/svg+xml">
+  <title>За пределами зрения · О проекте</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=1.4.0">
-  <link rel="stylesheet" href="journal.css?v=1.4.0">
+  <link rel="stylesheet" href="journal.css?v=1.5.0">
   <link rel="preload" href="assets/editorial/golos-variable.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/editorial/source-serif-display.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/editorial/touch.webp" as="image">
-  <script type="module" src="app.js?v=1.4.0"></script>
+  <script type="module" src="app.js?v=1.5.0"></script>
 </head>
-<body>
+<body id="home" class="project-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="За пределами зрения — главная">
+    <a class="brand" href="#home" aria-label="За пределами зрения — в начало страницы">
       <svg viewBox="0 0 38 38" aria-hidden="true"><path d="M3 28V3h25M10 35V10h25v25H10Z" fill="none" stroke="currentColor"/><path d="m3 28 7 7M28 3l7 7" fill="none" stroke="currentColor"/></svg>
       <span>За пределами<br><strong>зрения</strong></span>
     </a>
-    <nav aria-label="Основная навигация"><a class="header-booking" href="conference/">Опрос на конференции</a><a href="#about">О проекте</a><a href="#visit">Как добраться</a><a href="#booking">Участие</a></nav>
-    <button class="accessibility-button" id="accessibility-toggle" type="button" aria-expanded="false" aria-controls="accessibility-panel"><span aria-hidden="true">Aa</span><span class="sr-only">Настройки доступности</span></button>
+    <nav aria-label="Основная навигация">
+      <a href="#about">О проекте</a>
+      <a href="#reliefs">Три рельефа</a>
+    </nav>
+    <button class="accessibility-button" id="accessibility-toggle" type="button" aria-expanded="false" aria-controls="accessibility-panel" hidden><span aria-hidden="true">Aa</span><span class="sr-only">Настройки доступности</span></button>
+    <aside id="accessibility-panel" class="accessibility-panel" aria-label="Настройки доступности" hidden>
+      <div class="panel-heading"><h2>Настройки чтения</h2><button type="button" class="icon-button" id="accessibility-close" aria-label="Закрыть настройки">×</button></div>
+      <label class="switch-row"><span>Крупный текст</span><input type="checkbox" id="large-text"></label>
+      <label class="switch-row"><span>Высокий контраст</span><input type="checkbox" id="high-contrast"></label>
+    </aside>
   </header>
-  <aside id="accessibility-panel" class="accessibility-panel" hidden aria-label="Настройки доступности">
-    <div class="panel-heading"><h2>Удобно вам</h2><button type="button" class="icon-button" id="accessibility-close" aria-label="Закрыть настройки">×</button></div>
-    <label class="switch-row"><span>Крупный текст</span><input type="checkbox" id="large-text"></label>
-    <label class="switch-row"><span>Высокий контраст</span><input type="checkbox" id="high-contrast"></label>
-    <label class="switch-row"><span>Читать вопросы автоматически</span><input type="checkbox" id="auto-speech"></label>
-    <p class="small muted">Озвучивание можно включить для каждого вопроса отдельно. Если вы используете экранный диктор, автоматическое чтение можно оставить выключенным.</p>
-  </aside>
-  <main id="main" tabindex="-1"></main>
-  <footer class="site-footer"><span>За пределами зрения · 2026</span><span>Искусство. Осязание. Исследование.</span><a href="#privacy">О данных</a></footer>
-  <div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
-  <noscript><p class="noscript">Для опроса требуется JavaScript. Если вы не можете его включить, обратитесь к организатору: на вопросы можно ответить устно.</p></noscript>
+
+  <main id="main" class="journal-home" tabindex="-1">
+    <section class="journal-hero" aria-labelledby="home-title">
+      <div class="journal-hero-copy">
+        <p class="editorial-label">Тактильные интерпретации живописи</p>
+        <h1 id="home-title">Другие<br>измерения<br><em>искусства.</em></h1>
+        <div class="journal-lead">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5v50M5 30h50M12 12l36 36M12 48l36-36"/></svg>
+          <p>Форма, которую можно почувствовать.<br>Изображение, которое можно прочитать по-другому.</p>
+        </div>
+      </div>
+      <figure class="journal-cover project-cover">
+        <img src="assets/still-life/painting.webp" width="1200" height="902" fetchpriority="high" alt="На розовом деревянном столе стоят ваза с полевыми цветами, стакан чая и металлический чайник. Рядом лежат два яйца. Из-за стола слева выглядывает собака.">
+        <figcaption>Кузьма Петров-Водкин. «Утренний натюрморт», 1918</figcaption>
+      </figure>
+    </section>
+
+    <section id="about" class="journal-statement" aria-labelledby="project-heading">
+      <h2 id="project-heading" class="editorial-label">О проекте</h2>
+      <p>Мы создаём рельефные версии картин и изучаем, как незрячие и слабовидящие люди воспринимают живопись на ощупь. Какие предметы удаётся узнать? Как понять, что находится рядом, а что — за другим предметом?</p>
+    </section>
+
+    <section id="reliefs" class="project-reliefs" aria-labelledby="reliefs-title">
+      <h2 id="reliefs-title">Один натюрморт — три рельефа</h2>
+      <p class="project-intro">В трёх цифровых версиях «Утреннего натюрморта» стакан, букет и чайник остаются на своих местах. Меняется способ передать их форму.</p>
+      <div class="relief-grid">
+        <figure class="relief-card">
+          <a class="relief-image" href="assets/still-life/contour.webp" aria-label="Увеличить контурный рельеф" aria-describedby="view-contour">
+            <img id="view-contour" src="assets/still-life/contour.webp" width="1040" height="819" loading="lazy" alt="Тонкие линии очерчивают чайник, стакан на блюдце и вазу. Каждый цветок обозначен отдельным контуром.">
+            <span class="zoom-mark" aria-hidden="true">+</span>
+          </a>
+          <figcaption><h3>Контурный</h3><p>Линии обозначают силуэты и границы предметов.</p></figcaption>
+        </figure>
+        <figure class="relief-card">
+          <a class="relief-image" href="assets/still-life/volume.webp" aria-label="Увеличить многоплановый рельеф" aria-describedby="view-volume">
+            <img id="view-volume" src="assets/still-life/volume.webp" width="1040" height="819" loading="lazy" alt="Чайник, гранёный стакан и яйца выступают над плоскостью стола. В букете различимы стебли и лепестки.">
+            <span class="zoom-mark" aria-hidden="true">+</span>
+          </a>
+          <figcaption><h3>Многоплановый</h3><p>Разная высота передаёт объём. У стакана появляются грани, у цветов — выступающие лепестки.</p></figcaption>
+        </figure>
+        <figure class="relief-card">
+          <a class="relief-image" href="assets/still-life/composition.webp" aria-label="Увеличить художественно-композиционный рельеф" aria-describedby="view-composition">
+            <img id="view-composition" src="assets/still-life/composition.webp" width="1040" height="819" loading="lazy" alt="Видны те же букет, чайник, стакан и яйца. У чайника более гладкая поверхность, а на стакане оставлена лишь часть граней.">
+            <span class="zoom-mark" aria-hidden="true">+</span>
+          </a>
+          <figcaption><h3>Художественно-<wbr>композиционный</h3><p>Сохраняем крупные формы и убираем часть мелких деталей, например грани на стенках чайника.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-study" aria-labelledby="study-heading">
+      <h2 id="study-heading">Что уже сделано и что предстоит</h2>
+      <div>
+        <p>Для трёх картин подготовлены девять цифровых моделей. Следующий этап — проверить отпечатки и провести предварительную пробу.</p>
+        <p>Для основного исследования планируем привлечь 15–20 участников. Каждый ощупает три разных сюжета, назовёт предметы и опишет их расположение. Эти ответы будем оценивать отдельно.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>За пределами зрения · 2026</span><a href="#home">В начало страницы ↑</a></footer>
+  <dialog id="artwork-detail" class="artwork-detail" aria-labelledby="detail-title">
+    <div class="artwork-heading"><h2 id="detail-title"></h2><button type="button" id="close-detail" autofocus>Закрыть</button></div>
+    <img id="detail-image" alt="">
+  </dialog>
 </body>
 </html>
-

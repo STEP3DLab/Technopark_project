@@ -231,3 +231,119 @@ h1,h2,h3{letter-spacing:normal}
   .page-shell h1,.booking-shell>h1{font-size:1.95rem}
   .large-text .page-shell h1,.large-text .booking-shell>h1{font-size:1.6rem}
 }
+
+/* The conference edition uses a single article and the original study images. */
+.project-page [hidden] { display: none !important; }
+.project-page .site-header {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+}
+.project-page .accessibility-panel {
+  position: absolute;
+  top: calc(100% + .25rem);
+  max-height: min(60svh, 22rem);
+  background: var(--white);
+  color: var(--ink);
+}
+.project-page .journal-hero {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  padding-block: clamp(2rem, 4.5vw, 4.5rem);
+}
+.project-page .journal-cover { margin: 0; }
+.project-page .project-cover img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: none;
+}
+.project-page .project-cover figcaption {
+  display: block;
+  margin: 0;
+  padding-top: .65rem;
+}
+.project-page .journal-statement { border-bottom: 1px solid var(--line); }
+.project-reliefs { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.project-reliefs h2,
+.project-study h2,
+.relief-card h3,
+.artwork-heading h2 {
+  margin: 0;
+  font-family: EditorialSerif, Georgia, serif;
+  font-weight: 400;
+  line-height: 1.18;
+}
+.project-reliefs h2 { font-size: clamp(1.9rem, 3.8vw, 3.2rem); }
+.project-intro { max-width: 65ch; margin: .9rem 0 1.7rem; }
+.relief-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+.relief-card { min-width: 0; margin: 0; }
+.relief-image { display: block; position: relative; cursor: zoom-in; }
+.relief-image img { width: 100%; height: auto; }
+.zoom-mark {
+  position: absolute;
+  right: .55rem;
+  bottom: .55rem;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.2rem/1 EditorialSans, Arial, sans-serif;
+}
+.relief-image:hover .zoom-mark,
+.relief-image:focus-visible .zoom-mark { background: var(--ink); color: var(--paper); }
+.relief-card figcaption { padding-top: 1rem; }
+.relief-card h3 { font-size: clamp(1.3rem, 1.9vw, 1.65rem); overflow-wrap: anywhere; }
+.relief-card p { margin: .45rem 0 0; line-height: 1.55; }
+.project-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2rem, 4vw, 3.6rem);
+}
+.project-study h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); max-width: 18ch; }
+.project-study p { margin: 0; max-width: 58ch; }
+.project-study p + p { margin-top: .75rem; }
+.project-page .site-footer { justify-content: space-between; }
+.artwork-detail {
+  width: min(56rem, 93vw);
+  max-height: 94vh;
+  max-height: 94dvh;
+  box-sizing: border-box;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--field-line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.artwork-detail::backdrop { background: rgba(27, 27, 23, .78); }
+.artwork-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .8rem; }
+.artwork-heading h2 { font-size: clamp(1.1rem, 2.4vw, 1.6rem); overflow-wrap: anywhere; }
+.artwork-heading button { min-height: 44px; padding: .3rem .8rem; background: transparent; color: inherit; border: 1px solid var(--muted); }
+.artwork-detail img { width: 100%; max-height: 72vh; max-height: 72dvh; object-fit: contain; }
+@media (max-width: 760px) {
+  .project-page .journal-hero,
+  .project-study { grid-template-columns: minmax(0, 1fr); }
+  .project-page .journal-hero { gap: 1.65rem; }
+  .project-page .journal-hero h1 { font-size: clamp(2.7rem, 10.8vw, 4.2rem); }
+  .relief-grid { grid-template-columns: minmax(0, 1fr); gap: 1.9rem; }
+  .relief-card h3 { font-size: 1.45rem; }
+  .project-study h2 { max-width: none; }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .relief-card h3 { font-size: 1.25rem; }
+}
+.large-text .project-page .journal-hero { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 360px) {
+  .project-page .journal-hero h1 { font-size: 2.4rem; }
+  .large-text .project-page .journal-hero h1 { font-size: 2rem; }
+}

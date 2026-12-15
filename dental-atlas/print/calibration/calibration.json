@@ -1,0 +1,121 @@
+{
+  "units": "mm",
+  "parts": {
+    "enamel": {
+      "file": "FDI36_test_enamel.stl",
+      "boundsMm": [
+        [
+          -11.5,
+          -5.0,
+          0.0
+        ],
+        [
+          11.5,
+          5.0,
+          3.2
+        ]
+      ],
+      "volumeMl": 0.5524,
+      "triangles": 2352
+    },
+    "dentin": {
+      "file": "FDI36_test_dentin.stl",
+      "boundsMm": [
+        [
+          -11.5,
+          -5.0,
+          0.0
+        ],
+        [
+          11.5,
+          5.0,
+          6.8
+        ]
+      ],
+      "volumeMl": 0.599,
+      "triangles": 4148
+    }
+  },
+  "pin": {
+    "widthMm": 6.8,
+    "depthMm": 4.0,
+    "protrusionMm": 4.4,
+    "leadInMm": 0.45
+  },
+  "sockets": [
+    {
+      "modelMm": 22,
+      "edgeNotches": 1,
+      "clearancePerSideMm": 0.14,
+      "widthMm": 7.08,
+      "depthMm": 4.28,
+      "centerXYMm": [
+        -5.7,
+        0
+      ],
+      "seatTranslationMm": [
+        5.7,
+        0,
+        2.4
+      ]
+    },
+    {
+      "modelMm": 60,
+      "edgeNotches": 2,
+      "clearancePerSideMm": 0.25,
+      "widthMm": 7.3,
+      "depthMm": 4.5,
+      "centerXYMm": [
+        5.7,
+        0
+      ],
+      "seatTranslationMm": [
+        -5.7,
+        0,
+        2.4
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "modelMm": 22,
+      "type": "vent",
+      "centerXYMm": [
+        -7.5,
+        -1.9
+      ],
+      "diameterMm": 0.92,
+      "lengthMm": 2.4
+    },
+    {
+      "modelMm": 22,
+      "type": "inlet",
+      "centerXYMm": [
+        -7.5,
+        1.6
+      ],
+      "diameterMm": 2.04,
+      "lengthMm": 2.4
+    },
+    {
+      "modelMm": 60,
+      "type": "vent",
+      "centerXYMm": [
+        7.5,
+        -2.35
+      ],
+      "diameterMm": 2.0,
+      "lengthMm": 2.4
+    },
+    {
+      "modelMm": 60,
+      "type": "inlet",
+      "centerXYMm": [
+        7.5,
+        1.45
+      ],
+      "diameterMm": 4.2,
+      "lengthMm": 2.4
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "units": "mm",
+  "clearanceUnderPartMm": 5.0,
+  "supportsIncluded": false,
+  "parts": [
+    {
+      "sizeMm": 22,
+      "part": "enamel",
+      "rotationXDeg": 83,
+      "rotationMatrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.12186934340514749,
+          -0.992546151641322
+        ],
+        [
+          0.0,
+          0.992546151641322,
+          0.12186934340514749
+        ]
+      ],
+      "translationMm": [
+        16.0064377784729,
+        32.18856650311703,
+        7.936028032189016
+      ],
+      "boundsMm": {
+        "min": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "max": [
+          21.57892608642578,
+          18.58030128479004,
+          15.600641250610352
+        ]
+      },
+      "extentsMm": [
+        11.578926,
+        8.580301,
+        10.600641
+      ],
+      "ports": [],
+      "sourceFirstContactMm": [
+        -1.778933,
+        -5.124099,
+        17.640831
+      ],
+      "triangles": 8860,
+      "vertices": 4432,
+      "sourceSha256": "69f6651b47bb6c200171f1580ab51e862abdf7c0eba9d26f33c1ded81b5045d4",
+      "files": {
+        "3mf": {
+          "name": "FDI36_22mm_enamel_oriented.3mf",
+          "bytes": 127337,
+          "sha256": "03c81ee2ee272ca0264fb6e00431aded36d7015c934514a501e3bbb381067acb"
+        },
+        "stl": {
+          "name": "FDI36_22mm_enamel_oriented.stl",
+          "bytes": 443084,
+          "sha256": "4a743ff0b1eff89550aeaa6b74d6d96f88d17e267c079665bf6e106609cfbef2"
+        }
+      }
+    },
+    {
+      "sizeMm": 22,
+      "part": "dentin",
+      "rotationXDeg": 35,
+      "rotationMatrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.8191520442889918,
+          -0.573576436351046
+        ],
+        [
+          0.0,
+          0.573576436351046,
+          0.8191520442889918
+        ]
+      ],
+      "translationMm": [
+        15.918527126312256,
+        23.46413184572353,
+        6.232846283896348
+      ],
+      "boundsMm": {
+        "min": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "max": [
+          21.86493492126465,
+          25.31989860534668,
+          23.77803611755371
+        ]
+      },
+      "extentsMm": [
+        11.864935,
+        15.319899,
+        18.778036
+      ],
+      "ports": [
+        {
+          "type": "inlet",
+          "centerMm": [
+            20.245194,
+            23.464132,
+            6.232846
+          ],
+          "diameterMm": 2.04,
+          "zSpanMm": [
+            5.647798,
+            6.817894
+          ]
+        },
+        {
+          "type": "vent",
+          "centerMm": [
+            11.518527,
+            22.773314,
+            5.74913
+          ],
+          "diameterMm": 0.92,
+          "zSpanMm": [
+            5.485285,
+            6.012975
+          ]
+        },
+        {
+          "type": "vent",
+          "centerMm": [
+            11.518527,
+            24.15495,
+            6.716562
+          ],
+          "diameterMm": 0.92,
+          "zSpanMm": [
+            6.452717,
+            6.980408
+          ]
+        }
+      ],
+      "sourceFirstContactMm": [
+        -4.506825,
+        -2.149402,
+        0.0
+      ],
+      "triangles": 24890,
+      "vertices": 12443,
+      "sourceSha256": "c84beb87d0635c490666974b66fa242f3c6a93c6bd7bf717d306050df706bfdd",
+      "files": {
+        "3mf": {
+          "name": "FDI36_22mm_dentin_oriented.3mf",
+          "bytes": 357390,
+          "sha256": "cea7cffc405a551c80e191500378a8c1888b50b5ef38c61f5c1a37e28da6d9c9"
+        },
+        "stl": {
+          "name": "FDI36_22mm_dentin_oriented.stl",
+          "bytes": 1244584,
+          "sha256": "302516d6ffcd3dd8a567e53bac6a851117d383cbb28e3cb4213714dd167ce748"
+        }
+      }
+    },
+    {
+      "sizeMm": 60,
+      "part": "enamel",
+      "rotationXDeg": 83,
+      "rotationMatrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.12186934340514749,
+          -0.992546151641322
+        ],
+        [
+          0.0,
+          0.992546151641322,
+          0.12186934340514749
+        ]
+      ],
+      "translationMm": [
+        26.381193161010742,
+        70.5142753632312,
+        13.007349525953321
+      ],
+      "boundsMm": {
+        "min": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "max": [
+          41.57889175415039,
+          33.40230941772461,
+          33.91083908081055
+        ]
+      },
+      "extentsMm": [
+        31.578892,
+        23.402309,
+        28.910839
+      ],
+      "ports": [],
+      "sourceFirstContactMm": [
+        -4.851635,
+        -13.974815,
+        48.111359
+      ],
+      "triangles": 8834,
+      "vertices": 4419,
+      "sourceSha256": "6df9d27bbb3e221a6bcbdc51742e2e7882d58bb5c33db8bc57d68ed2d2e37ea1",
+      "files": {
+        "3mf": {
+          "name": "FDI36_60mm_enamel_oriented.3mf",
+          "bytes": 129753,
+          "sha256": "b47b8c1121da1d6ca5f9842ab64c7e78277872d1bc97de1209d3e49fdcc22020"
+        },
+        "stl": {
+          "name": "FDI36_60mm_enamel_oriented.stl",
+          "bytes": 441784,
+          "sha256": "c4ce9a17f09b9a0b4af7fe8e83bd1b5849d1f39ac2b27be36b8320cadf1839bc"
+        }
+      }
+    },
+    {
+      "sizeMm": 60,
+      "part": "dentin",
+      "rotationXDeg": 35,
+      "rotationMatrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.8191520442889918,
+          -0.573576436351046
+        ],
+        [
+          0.0,
+          0.573576436351046,
+          0.8191520442889918
+        ]
+      ],
+      "translationMm": [
+        25.821415901184082,
+        46.89260586700512,
+        8.066394904724987
+      ],
+      "boundsMm": {
+        "min": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "max": [
+          41.44651412963867,
+          51.514652252197266,
+          56.03041076660156
+        ]
+      },
+      "extentsMm": [
+        31.446514,
+        41.514652,
+        51.030411
+      ],
+      "ports": [
+        {
+          "type": "inlet",
+          "centerMm": [
+            37.621416,
+            46.892606,
+            8.066395
+          ],
+          "diameterMm": 4.2,
+          "zSpanMm": [
+            6.861884,
+            9.270905
+          ]
+        },
+        {
+          "type": "vent",
+          "centerMm": [
+            13.821416,
+            45.008556,
+            6.747169
+          ],
+          "diameterMm": 2.0,
+          "zSpanMm": [
+            6.173593,
+            7.320746
+          ]
+        },
+        {
+          "type": "vent",
+          "centerMm": [
+            13.821416,
+            48.776656,
+            9.385621
+          ],
+          "diameterMm": 2.0,
+          "zSpanMm": [
+            8.812044,
+            9.959197
+          ]
+        }
+      ],
+      "sourceFirstContactMm": [
+        -12.205932,
+        -5.345964,
+        -9.2e-05
+      ],
+      "triangles": 25202,
+      "vertices": 12599,
+      "sourceSha256": "02d090f6a03e3d689bb132c770ca48e3e52eb07f4ac06fddde80bc78f3b47f85",
+      "files": {
+        "3mf": {
+          "name": "FDI36_60mm_dentin_oriented.3mf",
+          "bytes": 371734,
+          "sha256": "b0a1205279d13e6fa6718ac28de73cf7e8eb9c68135134d93bf6b37d686c141c"
+        },
+        "stl": {
+          "name": "FDI36_60mm_dentin_oriented.stl",
+          "bytes": 1260184,
+          "sha256": "043569bc9afb1df4d9b7c774df6bae6887946938bd11643cd2804b722998e3d6"
+        }
+      }
+    }
+  ]
+}

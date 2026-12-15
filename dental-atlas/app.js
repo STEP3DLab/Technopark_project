@@ -76,9 +76,11 @@
     }else if(r==='print'){
       let size=tokens[2]==='60'?60:22;
       const steps=['parts','seat','inspect','fill'];let step=steps.includes(tokens[3])?tokens[3]:'parts';
-      const syncRoute=()=>history.replaceState(null,'','#print/36/'+size+(step==='parts'?'':'/'+step));
+      const preparing=tokens[3]==='prep';
+      const syncRoute=()=>history.replaceState(null,'','#print/36/'+size+(preparing?'/prep':step==='parts'?'':'/'+step));
       main.innerHTML='<div class="content-inner work-surface"><div id="print-host"></div></div>';
-      printStudio=window.DentalPrintPage.mount(document.getElementById('print-host'),{size,step,
+      const mount=preparing?window.DentalPrintPage.prepare:window.DentalPrintPage.mount;
+      printStudio=mount(document.getElementById('print-host'),{size,step,
         onBack:()=>modelLink(36,'section'),onSizeChange:value=>{size=Number(value)===60?60:22;syncRoute();},
         onStepChange:value=>{step=steps.includes(value)?value:'parts';syncRoute();}
       });
@@ -99,7 +101,7 @@
       if(r==='lesson')window.DentalStudy.lesson(host,(module||data.modules[0]).id,actions);
       else window.DentalStudy.quiz(host,{...actions,moduleId:module?.id});
     }
-    document.title=(r==='atlas'?toothData(selected).title+' '+selected:r==='lesson'?(data.modules.find(m=>m.id===tokens[1])?.title||'Учебная тема'):routes[r])+' · Denta Atlas';
+    document.title=(r==='print'&&tokens[3]==='prep'?'Первая печать моляра 36':r==='atlas'?toothData(selected).title+' '+selected:r==='lesson'?(data.modules.find(m=>m.id===tokens[1])?.title||'Учебная тема'):routes[r])+' · Denta Atlas';
     window.scrollTo({top:0,behavior:'instant'});
   }
   function quadrantNav(){
@@ -280,6 +282,7 @@
         if(score!==Infinity)hits.push({score,title:m.title,detail:m.category+' · Учебная тема',link:'#lesson/'+m.id});
       });
       if(q){
+        if(['подготовка к первой печати','пробник','калибровка','слои','слой','слайсер','3mf','пробная печать'].some(t=>norm(t).includes(q)||q.includes(norm(t))))hits.push({score:0,title:'Подготовка к первой печати',detail:'FDI 36 · Пробники, сечения и файлы для слайсера',link:'#print/36/22/prep'});
         if(['3d-печать','3d','3д','stl','печать','печати','принтер','сборка','сборки','воск','воска','заливка','скачать','тренажёр','моляр','36'].some(t=>norm(t).includes(q)||q.includes(norm(t))))hits.push({score:0,title:'Первый моляр 36 для 3D-печати',detail:'Два размера · Сборка и STL',link:'#print/36/22'});
         allTeeth.forEach(n=>{const t=toothData(n);if(String(n)===q||norm(t.title+' '+t.side+' '+t.type).includes(q))hits.push({score:String(n)===q?-2:0,title:n+' · '+t.title,detail:t.type+' · '+t.side+' · 3D-модель',link:'#atlas/'+n+'/section'});});
         [['Зубные ряды и окклюзия','arch'],['Развитие кариеса','decay'],['Прорезывание моляра','eruption']].forEach(([title,k])=>{if(norm(title).includes(q))hits.push({score:0,title,detail:'Анимированная 3D-схема',link:'#lab/'+k});});

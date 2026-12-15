@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f6">
+<meta name="description" content="Denta Atlas — интерактивный атлас для изучения анатомии зубов. Вращайте трёхмерные модели, исследуйте ткани и каналы, изучайте зубные ряды и проверяйте знания.">
+<title>Denta Atlas — анатомия зуба в 3D</title>
+<link rel="icon" href="./tooth.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/playfair-display-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./atlas.css">
+<link rel="stylesheet" href="./lab.css">
+<link rel="stylesheet" href="./study.css">
+<script defer src="./viewer.js"></script>
+<script defer src="./curriculum.js"></script>
+<script defer src="./lab.js"></script>
+<script defer src="./study.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="site-header"><div class="header-inner">
+<a href="#atlas" class="brand" aria-label="Denta Atlas, на главную"><img src="./tooth.svg" alt="" width="36" height="36"><span>Denta<span class="brand-light">Atlas</span></span></a>
+<nav class="topnav" aria-label="Основная навигация">
+<a data-link="atlas" href="#atlas"><i data-icon="cube"></i>3D-атлас</a>
+<a data-link="lab" href="#lab/arch"><i data-icon="flask"></i>Лаборатория</a>
+<a data-link="library" href="#library"><i data-icon="book"></i>Библиотека</a>
+<a data-link="quiz" href="#quiz"><i data-icon="cap"></i>Практикум</a>
+</nav>
+<button type="button" class="search-open" id="search-open" aria-label="Поиск по атласу"><i data-icon="search"></i><span>Поиск</span><kbd>/</kbd></button>
+</div></header>
+<main id="content" tabindex="-1"></main>
+<footer class="site-footer"><div><img src="./tooth.svg" alt="" width="24" height="24"><b>DentaAtlas</b><span>Учебный атлас стоматологии</span></div><a href="#sources">Источники и модели <i data-icon="book"></i></a></footer>
+<dialog id="atlas-dialog" aria-labelledby="dialog-title"><div id="dialog-inner"></div></dialog>
+<noscript>Для интерактивных моделей, анимаций и заданий включите JavaScript в браузере.</noscript>
+</body>
+</html>

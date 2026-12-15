@@ -1023,49 +1023,53 @@
     }
   ],
   "newCandidates": [],
-  "registryRecords": 289,
+  "registryRecords": 294,
   "automaticSources": 9,
   "successfulSources": 8,
   "manualSources": 62,
   "automaticSending": false,
   "research": {
-    "date": "2026-12-14",
-    "completedAt": "2026-12-14T08:08:58+03:00",
+    "date": "2026-12-15",
+    "completedAt": "2026-12-15T08:09:00+03:00",
     "status": "partial",
-    "summary": "4 новых смежных сигналов (в т.ч. 2 комплексных/специализированных), 12 перепроверок, 2 истёкших срока; 8 направлений, 12 региональных попыток, 0 подтверждённых судебных запросов.",
+    "summary": "5 новых закупочных сигналов, 4 истекших сроков, 11 вторичных карточек/перечней, 12 региональных попыток, 0 подтвержденных судебных запросов.",
     "newIds": [
-      "proc-0381500000126000054",
-      "proc-РН61203096",
-      "proc-32616694438",
-      "proc-148659-ТТ"
+      "proc-ИМЗ-2026-054492",
+      "proc-0173200001426002729",
+      "proc-SBR031-2612140012",
+      "proc-32616706054",
+      "proc-32616694557"
     ],
     "changedIds": [
       "proc-1272366",
       "proc-COM02122600011",
       "proc-404-733",
-      "proc-COM04122600046",
       "proc-1277202",
-      "proc-32616668532",
       "proc-0873500002326001103",
       "proc-4709272",
-      "proc-0171300003926000010",
-      "proc-32616682742",
       "proc-968215",
-      "proc-0335300045326000271"
+      "proc-SBR043-2612090025",
+      "proc-SBR043-2612090026",
+      "proc-РН61203096",
+      "proc-32616694438"
     ],
     "closedIds": [
-      "proc-COM04122600046",
-      "proc-32616668532"
+      "proc-1272366",
+      "proc-COM02122600011",
+      "proc-404-733",
+      "proc-0873500002326001103"
     ],
-    "excludedIds": [],
+    "excludedIds": [
+      "52301039679260000160000"
+    ],
     "errors": [
-      "КАД/Банк решений: формы; ГАС Правосудие и часть первичных карточек недоступны.",
-      "Локальный git: Could not resolve host github.com"
+      "Официальный каталог судов и часть карточек недоступны"
     ],
     "limitations": [
-      "12 главных страниц судов прочитаны, актуальные цепочки актов не получены.",
-      "Поиск не равен полному обходу округов; допуск новых закупок не подтверждён.",
-      "Повторным чтением подтверждены 4 новых ID и 2 закрытия; другие существующие поля, M, заметки, формулы и КП не изменялись."
+      "КАД/Банк решений доступны как формы, ГАС как каталог; официальный каталог арбитражных судов не открылся; 12 поисковых попыток, 0 проверенных актуальных цепочек.",
+      "Первичные извещения новых закупок не подтверждены; у части существующих записей карточки недоступны, checkedAt оставлен прежним.",
+      "Регион объекта Россети Урал и точный час двух противоречивых сроков не подтверждены.",
+      "Синхронизация таблицы частичная: новые строки и закрытия, остальные пользовательские поля/формулы/КП не изменены."
     ],
     "searchedDistricts": [
       "central",
@@ -1078,37 +1082,37 @@
       "fareast"
     ],
     "districtsCompleted": [],
-    "rotationStart": 79,
-    "rotationEnd": 6,
+    "rotationStart": 6,
+    "rotationEnd": 18,
     "rotationAttemptCount": 12,
     "regionsAttempted": [
-      "Хабаровский край",
-      "Амурская область",
-      "Магаданская область",
-      "Сахалинская область",
-      "Еврейская автономная область",
-      "Чукотский автономный округ",
-      "Москва",
-      "Московская область",
-      "Белгородская область",
-      "Брянская область",
-      "Владимирская область",
-      "Воронежская область"
+      "Ивановская область",
+      "Калужская область",
+      "Костромская область",
+      "Курская область",
+      "Липецкая область",
+      "Орловская область",
+      "Рязанская область",
+      "Смоленская область",
+      "Тамбовская область",
+      "Тверская область",
+      "Тульская область",
+      "Ярославская область"
     ],
     "regionsSuccessful": [],
     "regionsBlocked": [
-      "Хабаровский край",
-      "Амурская область",
-      "Магаданская область",
-      "Сахалинская область",
-      "Еврейская автономная область",
-      "Чукотский автономный округ",
-      "Москва",
-      "Московская область",
-      "Белгородская область",
-      "Брянская область",
-      "Владимирская область",
-      "Воронежская область"
+      "Ивановская область",
+      "Калужская область",
+      "Костромская область",
+      "Курская область",
+      "Липецкая область",
+      "Орловская область",
+      "Рязанская область",
+      "Смоленская область",
+      "Тамбовская область",
+      "Тверская область",
+      "Тульская область",
+      "Ярославская область"
     ],
     "retryRegions": [
       "Москва",
@@ -1203,161 +1207,71 @@
     ],
     "regionalResults": [
       {
-        "region": "Хабаровский край",
-        "districtId": "fareast",
-        "sourceUrl": "https://khabarovsk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:khabarovsk.arbitr.ru экспертиза запрос декабрь 2026",
-        "officialHomepageStatus": "indexed_homepage_read",
-        "officialActsStatus": "no_current_case_chain_retrieved",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
-      },
-      {
-        "region": "Амурская область",
-        "districtId": "fareast",
-        "sourceUrl": "https://amuras.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:amuras.arbitr.ru экспертиза запрос декабрь 2026",
-        "officialHomepageStatus": "indexed_homepage_read",
-        "officialActsStatus": "no_current_case_chain_retrieved",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
-      },
-      {
-        "region": "Магаданская область",
-        "districtId": "fareast",
-        "sourceUrl": "https://magadan.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:magadan.arbitr.ru экспертиза запрос декабрь 2026",
-        "officialHomepageStatus": "indexed_homepage_read",
-        "officialActsStatus": "no_current_case_chain_retrieved",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
-      },
-      {
-        "region": "Сахалинская область",
-        "districtId": "fareast",
-        "sourceUrl": "https://sakhalin.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:sakhalin.arbitr.ru экспертиза запрос декабрь 2026",
-        "officialHomepageStatus": "indexed_homepage_read",
-        "officialActsStatus": "no_current_case_chain_retrieved",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
-      },
-      {
-        "region": "Еврейская автономная область",
-        "districtId": "fareast",
-        "sourceUrl": "https://eao.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:eao.arbitr.ru экспертиза запрос декабрь 2026",
-        "officialHomepageStatus": "indexed_homepage_read",
-        "officialActsStatus": "no_current_case_chain_retrieved",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
-      },
-      {
-        "region": "Чукотский автономный округ",
-        "districtId": "fareast",
-        "sourceUrl": "https://chukotka.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:chukotka.arbitr.ru экспертиза запрос декабрь 2026",
-        "officialHomepageStatus": "indexed_homepage_read",
-        "officialActsStatus": "no_current_case_chain_retrieved",
-        "caseCardsVerified": 0,
-        "successful": false,
-        "blocked": true,
-        "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
-      },
-      {
-        "region": "Москва",
+        "region": "Ивановская область",
         "districtId": "central",
-        "sourceUrl": "https://msk.arbitr.ru/",
+        "sourceUrl": "https://ivanovo.arbitr.ru/expertiza",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:msk.arbitr.ru экспертиза запрос декабрь 2026",
-        "officialHomepageStatus": "indexed_homepage_read",
+        "query": "Ивановская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "officialHomepageStatus": "indexed_expert_info_read",
         "officialActsStatus": "no_current_case_chain_retrieved",
         "caseCardsVerified": 0,
         "successful": false,
         "blocked": true,
         "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "secondarySearchAttempted": false,
+        "notes": "Официальная страница: сведения об экспертных организациях размещаются во внутренней сети суда, не действующий запрос."
       },
       {
-        "region": "Московская область",
+        "region": "Калужская область",
         "districtId": "central",
-        "sourceUrl": "https://asmo.arbitr.ru/",
+        "sourceUrl": "https://kaluga.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:asmo.arbitr.ru экспертиза запрос декабрь 2026",
+        "query": "Калужская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
         "officialHomepageStatus": "indexed_homepage_read",
         "officialActsStatus": "no_current_case_chain_retrieved",
         "caseCardsVerified": 0,
         "successful": false,
         "blocked": true,
         "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "secondarySearchAttempted": false,
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "region": "Белгородская область",
+        "region": "Костромская область",
         "districtId": "central",
-        "sourceUrl": "https://belgorod.arbitr.ru/",
+        "sourceUrl": "https://kostroma.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:belgorod.arbitr.ru экспертиза запрос декабрь 2026",
+        "query": "Костромская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
         "officialHomepageStatus": "indexed_homepage_read",
         "officialActsStatus": "no_current_case_chain_retrieved",
         "caseCardsVerified": 0,
         "successful": false,
         "blocked": true,
         "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "secondarySearchAttempted": false,
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "region": "Брянская область",
+        "region": "Курская область",
         "districtId": "central",
-        "sourceUrl": "https://bryansk.arbitr.ru/",
+        "sourceUrl": "https://kursk.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:bryansk.arbitr.ru экспертиза запрос декабрь 2026",
+        "query": "Курская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
         "officialHomepageStatus": "indexed_homepage_read",
         "officialActsStatus": "no_current_case_chain_retrieved",
         "caseCardsVerified": 0,
         "successful": false,
         "blocked": true,
         "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "secondarySearchAttempted": false,
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "region": "Владимирская область",
+        "region": "Липецкая область",
         "districtId": "central",
-        "sourceUrl": "https://vladimir.arbitr.ru/",
+        "sourceUrl": "https://lipetsk.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:vladimir.arbitr.ru экспертиза запрос декабрь 2026",
+        "query": "Липецкая область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
         "officialHomepageStatus": "indexed_homepage_read",
         "officialActsStatus": "no_current_case_chain_retrieved",
         "caseCardsVerified": 0,
@@ -1365,395 +1279,572 @@
         "blocked": true,
         "retryNeeded": true,
         "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Официальная новость о дефектах контракта от 07.12; актуальная цепочка дела не получена."
       },
       {
-        "region": "Воронежская область",
+        "region": "Орловская область",
         "districtId": "central",
-        "sourceUrl": "https://voronej.arbitr.ru/",
+        "sourceUrl": "https://orel.arbitr.ru/",
         "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
-        "query": "site:voronej.arbitr.ru экспертиза запрос декабрь 2026",
+        "query": "Орловская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
         "officialHomepageStatus": "indexed_homepage_read",
         "officialActsStatus": "no_current_case_chain_retrieved",
         "caseCardsVerified": 0,
         "successful": false,
         "blocked": true,
         "retryNeeded": true,
-        "secondarySearchAttempted": true,
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "secondarySearchAttempted": false,
+        "notes": "Официальная новость 14.12 о задержке отображения документов в «Мой арбитр»; акты не получены."
+      },
+      {
+        "region": "Рязанская область",
+        "districtId": "central",
+        "sourceUrl": "https://ryazan.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Рязанская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "officialHomepageStatus": "indexed_homepage_read",
+        "officialActsStatus": "no_current_case_chain_retrieved",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": false,
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
+      },
+      {
+        "region": "Смоленская область",
+        "districtId": "central",
+        "sourceUrl": "https://smolensk.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Смоленская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "officialHomepageStatus": "indexed_homepage_read",
+        "officialActsStatus": "no_current_case_chain_retrieved",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": false,
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
+      },
+      {
+        "region": "Тамбовская область",
+        "districtId": "central",
+        "sourceUrl": "https://tambov.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Тамбовская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "officialHomepageStatus": "indexed_homepage_read",
+        "officialActsStatus": "no_current_case_chain_retrieved",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": false,
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
+      },
+      {
+        "region": "Тверская область",
+        "districtId": "central",
+        "sourceUrl": "https://tver.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Тверская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "officialHomepageStatus": "indexed_homepage_read",
+        "officialActsStatus": "no_current_case_chain_retrieved",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": false,
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
+      },
+      {
+        "region": "Тульская область",
+        "districtId": "central",
+        "sourceUrl": "https://tula.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Тульская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "officialHomepageStatus": "indexed_homepage_read",
+        "officialActsStatus": "no_current_case_chain_retrieved",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": false,
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
+      },
+      {
+        "region": "Ярославская область",
+        "districtId": "central",
+        "sourceUrl": "https://yaroslavl.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/subj",
+        "query": "Ярославская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "officialHomepageStatus": "indexed_homepage_read",
+        "officialActsStatus": "no_current_case_chain_retrieved",
+        "caseCardsVerified": 0,
+        "successful": false,
+        "blocked": true,
+        "retryNeeded": true,
+        "secondarySearchAttempted": false,
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       }
     ],
     "sourceAudit": [
       {
-        "date": "2026-12-14",
-        "query": "0381500000126000054 обследование декабрь 2026",
-        "sourceUrl": "https://rostender.info/region/krasnodarskij-kraj/97306991-tender-okazanie-uslug-po-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-opredeleniyu-vozmojnosti-dalnejshej-bezopasnoj-i-bezavarijnoj",
-        "status": "secondary_card_read",
-        "notes": "Запрос цен 44-ФЗ; не гарантирует договор. Требуется выезд, проверка ТЗ, СРО и условий допуска. Первичный запрос ЕИС недоступен."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "0381500000126000054 обследование декабрь 2026",
-        "sourceUrl": "https://synapsenet.ru/search/categoryinregion/krasnodarskij-kraj/kadastrovie-raboti",
-        "status": "secondary_source_read",
-        "notes": "Запрос цен 44-ФЗ; не гарантирует договор. Требуется выезд, проверка ТЗ, СРО и условий допуска. Первичный запрос ЕИС недоступен."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "РН61203096 обследование декабрь 2026",
-        "sourceUrl": "https://www.komtender.ru/tender/2471458119",
-        "status": "secondary_card_read",
-        "notes": "Запрос ТКП ТЭК-Торг, не судебная экспертиза; два источника указывают 16:00 МСК. Проверить первичную стадию, ТЗ, СРО, промышленный допуск, квалификацию для электрических объектов и выезд."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "РН61203096 обследование декабрь 2026",
-        "sourceUrl": "https://energybase.ru/tender/01a26481-54b5-73cf-a648-38e3ac21ffe4",
-        "status": "secondary_source_read",
-        "notes": "Запрос ТКП ТЭК-Торг, не судебная экспертиза; два источника указывают 16:00 МСК. Проверить первичную стадию, ТЗ, СРО, промышленный допуск, квалификацию для электрических объектов и выезд."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "РН61203096 обследование декабрь 2026",
-        "sourceUrl": "https://rostender.info/region/krasnoyarskij-kraj/krasnoyarsk/97376090-tender-provedenie-obsledovaniya-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-obekta-nezavershennogo-stroitelstva-na",
-        "status": "secondary_source_read",
-        "notes": "Запрос ТКП ТЭК-Торг, не судебная экспертиза; два источника указывают 16:00 МСК. Проверить первичную стадию, ТЗ, СРО, промышленный допуск, квалификацию для электрических объектов и выезд."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "32616694438 обследование декабрь 2026",
-        "sourceUrl": "https://tendem.ru/tenders/21923079",
-        "status": "secondary_card_read",
-        "notes": "Комплексный лот, не отдельное обследование. Противоречие срока: Тендем 04:00 МСК, КПшка 08:00 МСК, СпросРадар 08:00 без зоны; точный час не установлен. Для планирования считать 04:00 наиболее ранним ориентиром, подтвердить ЕИС/РТС. Проверить СРО на изыскания и проектирование, состав работ и выезд; возможна кооперация. Тендем сообщает отсутствие ограничения СМП/СОНКО, первично не подтверждено."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "32616694438 обследование декабрь 2026",
-        "sourceUrl": "https://kpshka.ru/eis/32616694438",
-        "status": "secondary_source_read",
-        "notes": "Комплексный лот, не отдельное обследование. Противоречие срока: Тендем 04:00 МСК, КПшка 08:00 МСК, СпросРадар 08:00 без зоны; точный час не установлен. Для планирования считать 04:00 наиболее ранним ориентиром, подтвердить ЕИС/РТС. Проверить СРО на изыскания и проектирование, состав работ и выезд; возможна кооперация. Тендем сообщает отсутствие ограничения СМП/СОНКО, первично не подтверждено."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "32616694438 обследование декабрь 2026",
-        "sourceUrl": "https://sprosradar.ru/zakupki/223/32616694438/",
-        "status": "secondary_source_read",
-        "notes": "Комплексный лот, не отдельное обследование. Противоречие срока: Тендем 04:00 МСК, КПшка 08:00 МСК, СпросРадар 08:00 без зоны; точный час не установлен. Для планирования считать 04:00 наиболее ранним ориентиром, подтвердить ЕИС/РТС. Проверить СРО на изыскания и проектирование, состав работ и выезд; возможна кооперация. Тендем сообщает отсутствие ограничения СМП/СОНКО, первично не подтверждено."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "148659-ТТ обследование декабрь 2026",
-        "sourceUrl": "https://energybase.ru/tender/01a2648e-c721-7267-98ea-f543d207fc88",
-        "status": "secondary_card_read",
-        "notes": "Специализированный комплекс с экспертизой промышленной безопасности. Нужна проверка лицензии, аттестации, СРО и допуска; не прямая профильная возможность без подтверждения. Синапс показывает 09:00, Energybase 12:00 без явно указанной зоны. Час МСК не подтверждён, место работ уточнить."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "148659-ТТ обследование декабрь 2026",
-        "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
-        "status": "secondary_source_read",
-        "notes": "Специализированный комплекс с экспертизой промышленной безопасности. Нужна проверка лицензии, аттестации, СРО и допуска; не прямая профильная возможность без подтверждения. Синапс показывает 09:00, Energybase 12:00 без явно указанной зоны. Час МСК не подтверждён, место работ уточнить."
-      },
-      {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "query": "1272366 актуальный срок",
         "sourceUrl": "https://rostender.info/region/krasnoyarskij-kraj/krasnoyarsk/96799992-tender-vypolnenie-rabot-na-proektirovanie-i-detalnoe-instrumentalnoe-obsledovanie-tehnicheskogo-sostoyaniya-stroitelnyh",
         "status": "secondary_card_read",
-        "notes": "Вторичная карточка: 14.12 23:00 МСК, продление от 09.12 сохранено."
+        "notes": "Вторичный срок 14.12 23:00 истёк."
       },
       {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "query": "COM02122600011 актуальный срок",
         "sourceUrl": "https://www.komtender.ru/tender/2470026916",
         "status": "secondary_card_read",
-        "notes": "Вторичная карточка: 14.12 16:00 МСК; переход на Росэлторг недоступен."
+        "notes": "Вторичный срок 14.12 16:00 истёк."
       },
       {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "query": "404-733 актуальный срок",
-        "sourceUrl": "https://bidzaar.com/app/process/light/01a23af3-8e7e-7fe0-8499-6ae413a62a69",
-        "status": "primary_stage_read",
-        "notes": "Bidzaar: приём предложений, этап 3 — корректировка. Допуск новых участников не установлен."
-      },
-      {
-        "date": "2026-12-14",
-        "query": "COM04122600046 актуальный срок",
-        "sourceUrl": "https://www.komtender.ru/tender/2474062420",
+        "sourceUrl": "https://energybase.ru/tender/01a241af-e9ef-708d-a45f-2031b6fbe6ca",
         "status": "secondary_card_read",
-        "notes": "Вторичный срок 14.12 08:00 МСК истёк, продление не подтверждено."
+        "notes": "Вторичная карточка показывает 14.12, первичная Bidzaar недоступна."
       },
       {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "query": "1277202 актуальный срок",
-        "sourceUrl": "https://synapsenet.ru/zakupki/tenderpro/1277202--kemerovskaya-obl-zakupka-dlya-ao-rusal-novokuzneck-obsledovanie-i",
+        "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
         "status": "secondary_card_read",
-        "notes": "Вторичная карточка подтверждает дату 16.12; первичное время не подтверждено."
+        "notes": "Синапс 16.12 23:00; Energybase 16.12 00:00 без зоны; точный час не подтвержден."
       },
       {
-        "date": "2026-12-14",
-        "query": "32616668532 актуальный срок",
-        "sourceUrl": "https://rostender.info/region/tyumenskaya-oblast/97177709-tender-okazanie-uslug-po-tehnicheskomu-obsledovaniyu-stroitelnyh-konstrukcij-zdaniya-na-obekte-centr-zimnih-vidov-sporta-imeni-av-filipenko-26",
-        "status": "secondary_card_read",
-        "notes": "Вторичная карточка: 14.12 08:00 МСК истёк; СпросРадар 10:00 без зоны. Продление не подтверждено."
-      },
-      {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "query": "0873500002326001103 актуальный срок",
-        "sourceUrl": "https://www.b2b-center.ru/search/number/l0873500002326001103-1/",
+        "sourceUrl": "https://tenderdata.net/notice/0873500002326001103",
         "status": "secondary_card_read",
-        "notes": "Вторичная карточка: 14.12 10:00 МСК, НМЦК 1552028,30; ЕИС недоступна."
+        "notes": "Вторичный срок 14.12 10:00 истёк; указано СМП/СОНКО."
       },
       {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "query": "4709272 актуальный срок",
-        "sourceUrl": "https://synapsenet.ru/zakupki/b2b/4709272--permskij-kraj-kompleksnoe-obsledovanie-razrabotka-osnovnih-tehnicheskih",
+        "sourceUrl": "https://www.b2b-center.ru/companies/tendery-oao-uralkalii/",
         "status": "secondary_card_read",
-        "notes": "Вторичная карточка: дата 21.12 сохранена, комплексный лот."
+        "notes": "Процедура присутствует в перечне площадки; точный срок и допуск не перепроверены."
       },
       {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "query": "0171300003926000010 актуальный срок",
         "sourceUrl": "https://sprosradar.ru/zakupki/44/0171300003926000010/",
-        "status": "secondary_card_read",
-        "notes": "Индексированная вторичная карточка: 16.12 08:00 МСК, 86000 руб., обеспечение 20%; прямое открытие недоступно."
+        "status": "blocked",
+        "notes": "Прямое открытие/адресный поиск не дали актуальной карточки; checkedAt не менялся."
       },
       {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "query": "32616682742 актуальный срок",
-        "sourceUrl": "https://tender.lot-online.ru/etp/app/OfferCard/page?OfferCard.offerUUID=Ssmsptb19718ug0000q4le6m1n2ratpn8",
-        "status": "primary_stage_read",
-        "notes": "Первичная площадка РАД: редакция 2 действующая, идёт приём до 16.12 03:00 МСК; только МСП. АНО не прямой участник."
+        "sourceUrl": "https://www.komtender.ru/tender/2475408619",
+        "status": "blocked",
+        "notes": "Прямое открытие/адресный поиск не дали актуальной карточки; checkedAt не менялся."
       },
       {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "query": "968215 актуальный срок",
-        "sourceUrl": "https://www.komtender.ru/tender/2471064982",
+        "sourceUrl": "https://tenderdata.net/malye-zakupki/tektorg-968215",
         "status": "secondary_card_read",
-        "notes": "Вторичный источник: 16.12 10:00 МСК, ценовой запрос; первичная площадка недоступна."
+        "notes": "Вторичный срок 16.12 10:00 МСК, объект Севастополь; первичная стадия не подтверждена."
       },
       {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
+        "query": "SBR043-2612090027 актуальный срок",
+        "sourceUrl": "https://rostender.info/tender/97305902",
+        "status": "blocked",
+        "notes": "Прямое открытие/адресный поиск не дали актуальной карточки; checkedAt не менялся."
+      },
+      {
+        "date": "2026-12-15",
         "query": "0335300045326000271 актуальный срок",
         "sourceUrl": "https://rostender.info/region/kaliningradskaya-oblast/kaliningrad/97247991-tender-kompleksnoe-tehnicheskoe-obsledovanie-zdaniya",
+        "status": "blocked",
+        "notes": "Прямое открытие/адресный поиск не дали актуальной карточки; checkedAt не менялся."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "SBR043-2612090025 актуальный срок",
+        "sourceUrl": "https://www.komtender.ru/tender/2471002089",
         "status": "secondary_card_read",
-        "notes": "Вторичная карточка: 15.12 09:00 МСК, запрос цен, без суммы."
+        "notes": "Вторичный срок 22.12 11:25 МСК; запрос цен."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:khabarovsk.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://khabarovsk.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "SBR043-2612090026 актуальный срок",
+        "sourceUrl": "https://rostender.info/tender/97305894",
+        "status": "secondary_card_read",
+        "notes": "Вторичный срок 22.12 11:25 МСК; запрос цен."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "РН61203096 актуальный срок",
+        "sourceUrl": "https://www.komtender.ru/tender/2471458119",
+        "status": "secondary_card_read",
+        "notes": "Вторичный срок 16.12 16:00 МСК; запрос ТКП."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "32616694438 актуальный срок",
+        "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
+        "status": "secondary_card_read",
+        "notes": "Индекс Синапс показывает 18.12 04:00; конфликт прежних источников сохраняется."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "148659-ТТ актуальный срок",
+        "sourceUrl": "https://energybase.ru/tender/01a2648e-c721-7267-98ea-f543d207fc88",
+        "status": "blocked",
+        "notes": "Прямое открытие/адресный поиск не дали актуальной карточки; checkedAt не менялся."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "ИМЗ-2026-054492 обследование декабрь 2026",
+        "sourceUrl": "https://tenderdata.net/malye-zakupki/kaluga-imz-2026-054492",
+        "status": "secondary_card_read",
+        "notes": "Малая закупка, семь календарных дней на выполнение. Проверить первичную карточку ЗМО Калужской области, ТЗ, СРО, допуск и выезд."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "ИМЗ-2026-054492 обследование декабрь 2026",
+        "sourceUrl": "https://rostender.info/region/kalujskaya-oblast/kaluga/97414458-tender-vypolnenie-rabot-po-obsledovaniyu-sostoyaniya-stroitelnyh-konstrukcij-mnogokvartirnogo-doma-raspolojennogo-po-adresu-g-kaluga-ul",
+        "status": "secondary_card_read",
+        "notes": "Сопоставление номера, предмета и срока по вторичному источнику."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "0173200001426002729 обследование декабрь 2026",
+        "sourceUrl": "https://sprosradar.ru/zakupki/44/0173200001426002729/",
+        "status": "secondary_card_read",
+        "notes": "Конкурс 44-ФЗ, обеспечение заявки 171393,79 руб., контракта 5%; срок исполнения по 24.02.2028. Проверить объем объектов, требования СРО, критерии опыта и ограничение СМП/СОНКО; первичная ЕИС недоступна."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "0173200001426002729 обследование декабрь 2026",
+        "sourceUrl": "https://rostender.info/region/moskva-gorod/97425055-tender-obsledovanie-jilyh-pomeshchenij-nahodyashchihsya-v-sobstvennosti-goroda-moskvy-s-opredeleniem-vidov-i-obemov-rabot-neobhodimyh-dlya",
+        "status": "secondary_card_read",
+        "notes": "Сопоставление номера, предмета и срока по вторичному источнику."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "0173200001426002729",
+        "sourceUrl": "https://zakupki.gov.ru/epz/order/notice/ok20/view/common-info.html?regNumber=0173200001426002729",
+        "status": "blocked",
+        "notes": "Первичное извещение недоступно/не прочитано; прямой приём не подтверждён."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "SBR031-2612140012 обследование декабрь 2026",
+        "sourceUrl": "https://www.komtender.ru/tender/2479067078",
+        "status": "secondary_card_read",
+        "notes": "Запрос информации на Сбер А, не гарантия договора. 23:59 явно указано вторичными источниками. Проверить ТЗ, аккредитацию, СРО, выезд и границы работ по медицинскому оборудованию."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "SBR031-2612140012 обследование декабрь 2026",
+        "sourceUrl": "https://rostender.info/region/moskovskaya-oblast/97444537-tender-vypolnenie-rabot-po-provedeniyu-obsledovaniya-sostoyaniya-stroitelnyh-konstrukcij-s-ocenkoj-vozmojnosti-provedeniya-remonta-s",
+        "status": "secondary_card_read",
+        "notes": "Сопоставление номера, предмета и срока по вторичному источнику."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "32616706054 обследование декабрь 2026",
+        "sourceUrl": "https://www.b2b-center.ru/search/number/l32616706054-1/",
+        "status": "secondary_card_read",
+        "notes": "20 условных единиц; Тендем сообщает отсутствие ограничения СМП/СОНКО и аванса. Противоречие 07:00 и 09:00 МСК; точный час не подтвержден. Планировать до 07:00, проверить первичное извещение, место работ, СРО и выезд."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "32616706054 обследование декабрь 2026",
+        "sourceUrl": "https://kpshka.ru/eis/32616706054",
+        "status": "secondary_card_read",
+        "notes": "Сопоставление номера, предмета и срока по вторичному источнику."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "32616706054 обследование декабрь 2026",
+        "sourceUrl": "https://tendem.ru/tenders/22507384",
+        "status": "secondary_card_read",
+        "notes": "Сопоставление номера, предмета и срока по вторичному источнику."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "32616706054",
+        "sourceUrl": "https://zakupki.gov.ru/epz/order/notice/notice223/common-info.html?regNumber=32616706054",
+        "status": "blocked",
+        "notes": "Первичное извещение недоступно/не прочитано; прямой приём не подтверждён."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "32616694557 обследование декабрь 2026",
+        "sourceUrl": "https://tenderdata.net/notice/32616694557",
+        "status": "secondary_card_read",
+        "notes": "Отдельный номер и объект, не дубликат 32616694438. Срок по вторичным карточкам 08:00 местного времени Красноярска, 04:00 МСК. Комплексный лот, проверить СРО изыскания/проектирование, допуск, выезд и кооперацию."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "32616694557 обследование декабрь 2026",
+        "sourceUrl": "https://tendem.ru/tenders/21923488",
+        "status": "secondary_card_read",
+        "notes": "Сопоставление номера, предмета и срока по вторичному источнику."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "32616694557 обследование декабрь 2026",
+        "sourceUrl": "https://www.komtender.ru/tender/2471020489",
+        "status": "secondary_card_read",
+        "notes": "Сопоставление номера, предмета и срока по вторичному источнику."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "Ивановская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://ivanovo.arbitr.ru/expertiza",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Официальная страница: сведения об экспертных организациях размещаются во внутренней сети суда, не действующий запрос."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:amuras.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://amuras.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Калужская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://kaluga.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:magadan.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://magadan.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Костромская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://kostroma.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:sakhalin.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://sakhalin.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Курская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://kursk.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:eao.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://eao.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Липецкая область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://lipetsk.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Официальная новость о дефектах контракта от 07.12; актуальная цепочка дела не получена."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:chukotka.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://chukotka.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Орловская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://orel.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Официальная новость 14.12 о задержке отображения документов в «Мой арбитр»; акты не получены."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:msk.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://msk.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Рязанская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://ryazan.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:asmo.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://asmo.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Смоленская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://smolensk.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:belgorod.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://belgorod.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Тамбовская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://tambov.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:bryansk.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://bryansk.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Тверская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://tver.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:vladimir.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://vladimir.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Тульская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://tula.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "date": "2026-12-14",
-        "query": "site:voronej.arbitr.ru экспертиза запрос декабрь 2026",
-        "sourceUrl": "https://voronej.arbitr.ru/",
+        "date": "2026-12-15",
+        "query": "Ярославская область арбитражный суд экспертиза запрос декабрь 2026 site:arbitr.ru",
+        "sourceUrl": "https://yaroslavl.arbitr.ru/",
         "status": "blocked_case_chain",
-        "notes": "Главная страница прочитана; адресный поиск актов и групповой вторичный поиск не дали актуальной процессуальной цепочки."
+        "notes": "Адресный поисковый запрос вернул индексированную страницу суда, но не действующий запрос и цепочку актов."
       },
       {
-        "date": "2026-12-14",
-        "query": "закупка обследование строительных конструкций декабрь 2026 Москва Московская область",
+        "date": "2026-12-15",
+        "query": "закупка обследование строительных конструкций зданий декабрь 2026 Москва Московская область",
         "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
         "status": "web_query_attempted",
-        "notes": "Адресный поисковый запрос, не полный обход"
+        "notes": "Адресный поиск, не полный обход округа."
       },
       {
-        "date": "2026-12-14",
-        "query": "закупка обследование строительных конструкций декабрь 2026 Санкт-Петербург Калининград",
+        "date": "2026-12-15",
+        "query": "закупка обследование строительных конструкций зданий декабрь 2026 Санкт-Петербург Карелия Калининград",
         "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
         "status": "web_query_attempted",
-        "notes": "Адресный поисковый запрос, не полный обход"
+        "notes": "Адресный поиск, не полный обход округа."
       },
       {
-        "date": "2026-12-14",
-        "query": "закупка обследование строительных конструкций декабрь 2026 Краснодар Ростов Волгоград",
+        "date": "2026-12-15",
+        "query": "закупка обследование строительных конструкций зданий декабрь 2026 Краснодар Ростов Волгоград",
         "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
         "status": "web_query_attempted",
-        "notes": "Адресный поисковый запрос, не полный обход"
+        "notes": "Адресный поиск, не полный обход округа."
       },
       {
-        "date": "2026-12-14",
-        "query": "закупка обследование строительных конструкций декабрь 2026 Ставрополь Дагестан Чечня",
+        "date": "2026-12-15",
+        "query": "закупка обследование строительных конструкций зданий декабрь 2026 Ставрополь Дагестан Чечня",
         "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
         "status": "web_query_attempted",
-        "notes": "Адресный поисковый запрос, не полный обход"
+        "notes": "Адресный поиск, не полный обход округа."
       },
       {
-        "date": "2026-12-14",
-        "query": "закупка обследование строительных конструкций декабрь 2026 Татарстан Самара Пермь Нижний Новгород",
+        "date": "2026-12-15",
+        "query": "закупка обследование строительных конструкций зданий декабрь 2026 Татарстан Самара Пермь Башкортостан",
         "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
         "status": "web_query_attempted",
-        "notes": "Адресный поисковый запрос, не полный обход"
+        "notes": "Адресный поиск, не полный обход округа."
       },
       {
-        "date": "2026-12-14",
-        "query": "закупка обследование строительных конструкций декабрь 2026 Екатеринбург Тюмень Челябинск",
+        "date": "2026-12-15",
+        "query": "закупка обследование строительных конструкций зданий декабрь 2026 Екатеринбург Челябинск Тюмень",
         "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
         "status": "web_query_attempted",
-        "notes": "Адресный поисковый запрос, не полный обход"
+        "notes": "Адресный поиск, не полный обход округа."
       },
       {
-        "date": "2026-12-14",
-        "query": "закупка обследование строительных конструкций декабрь 2026 Красноярск Новосибирск Омск",
+        "date": "2026-12-15",
+        "query": "закупка обследование строительных конструкций зданий декабрь 2026 Новосибирск Красноярск Иркутск Омск",
         "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
         "status": "web_query_attempted",
-        "notes": "Адресный поисковый запрос, не полный обход"
+        "notes": "Адресный поиск, не полный обход округа."
       },
       {
-        "date": "2026-12-14",
-        "query": "закупка обследование строительных конструкций декабрь 2026 Хабаровск Владивосток Сахалин Якутск",
+        "date": "2026-12-15",
+        "query": "закупка обследование строительных конструкций зданий декабрь 2026 Владивосток Хабаровск Якутск Сахалин",
         "sourceUrl": "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
         "status": "web_query_attempted",
-        "notes": "Адресный поисковый запрос, не полный обход"
+        "notes": "Адресный поиск, не полный обход округа."
       },
       {
-        "date": "2026-12-14",
-        "query": "строительно-техническая экспертиза декабрь 2026",
+        "date": "2026-12-15",
+        "query": "строительно-техническая экспертиза запрос декабрь 2026",
         "sourceUrl": "https://kad.arbitr.ru/",
         "status": "form_only",
-        "notes": "Действующие судебные запросы не подтверждены; ЕИС не получена."
+        "notes": "Не установлен действующий судебный запрос или конкурентная процедура по первоисточнику; не считать подтверждённым."
       },
       {
-        "date": "2026-12-14",
-        "query": "экспертиза декабрь 2026",
+        "date": "2026-12-15",
+        "query": "строительно-техническая экспертиза запрос декабрь 2026",
         "sourceUrl": "https://ras.arbitr.ru/",
         "status": "form_only",
-        "notes": "Действующие судебные запросы не подтверждены; ЕИС не получена."
+        "notes": "Не установлен действующий судебный запрос или конкурентная процедура по первоисточнику; не считать подтверждённым."
       },
       {
-        "date": "2026-12-14",
-        "query": "судебно-строительная экспертиза декабрь 2026",
+        "date": "2026-12-15",
+        "query": "судебно-строительная землеустроительная экспертиза декабрь 2026",
         "sourceUrl": "https://sudrf.ru/",
-        "status": "blocked",
-        "notes": "Действующие судебные запросы не подтверждены; ЕИС не получена."
+        "status": "directory_only",
+        "notes": "Не установлен действующий судебный запрос или конкурентная процедура по первоисточнику; не считать подтверждённым."
       },
       {
-        "date": "2026-12-14",
-        "query": "каталог судов",
+        "date": "2026-12-15",
+        "query": "официальный каталог арбитражных судов",
         "sourceUrl": "https://arbitr.ru/materials/as/subj",
-        "status": "directory_page_read",
-        "notes": "Действующие судебные запросы не подтверждены; ЕИС не получена."
+        "status": "blocked",
+        "notes": "Не установлен действующий судебный запрос или конкурентная процедура по первоисточнику; не считать подтверждённым."
       },
       {
-        "date": "2026-12-14",
-        "query": "0381500000126000054",
-        "sourceUrl": "https://zakupki.gov.ru/epz/pricereq/card/common-info.html?priceRequestId=0381500000126000054",
-        "status": "blocked",
-        "notes": "Действующие судебные запросы не подтверждены; ЕИС не получена."
+        "date": "2026-12-15",
+        "query": "дефекты контракта, актуальные акты",
+        "sourceUrl": "https://lipetsk.arbitr.ru/material/399594",
+        "status": "no_open_request_evidence",
+        "notes": "Не установлен действующий судебный запрос или конкурентная процедура по первоисточнику; не считать подтверждённым."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "задержки документов 14.12",
+        "sourceUrl": "https://orel.arbitr.ru/material/400170",
+        "status": "official_notice_read",
+        "notes": "Не установлен действующий судебный запрос или конкурентная процедура по первоисточнику; не считать подтверждённым."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "52301039679260000160000 обследование",
+        "sourceUrl": "https://rostender.info/tender/30593392854",
+        "status": "excluded_single_supplier",
+        "notes": "Не установлен действующий судебный запрос или конкурентная процедура по первоисточнику; не считать подтверждённым."
+      },
+      {
+        "date": "2026-12-15",
+        "query": "Якутия комплексное обследование 80 млн",
+        "sourceUrl": "https://www.dv-tender.ru/otrasl/obsledovanie-nesushchih-konstrukciy-defektoskopiya-nerazrushayushchiy-kontrol",
+        "status": "unresolved_candidate_number",
+        "notes": "Не установлен действующий судебный запрос или конкурентная процедура по первоисточнику; не считать подтверждённым."
       }
     ],
     "checkedUrls": [
-      "https://rostender.info/region/krasnodarskij-kraj/97306991-tender-okazanie-uslug-po-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-opredeleniyu-vozmojnosti-dalnejshej-bezopasnoj-i-bezavarijnoj",
-      "https://synapsenet.ru/search/categoryinregion/krasnodarskij-kraj/kadastrovie-raboti",
-      "https://www.komtender.ru/tender/2471458119",
-      "https://energybase.ru/tender/01a26481-54b5-73cf-a648-38e3ac21ffe4",
-      "https://rostender.info/region/krasnoyarskij-kraj/krasnoyarsk/97376090-tender-provedenie-obsledovaniya-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-obekta-nezavershennogo-stroitelstva-na",
-      "https://tendem.ru/tenders/21923079",
-      "https://kpshka.ru/eis/32616694438",
-      "https://sprosradar.ru/zakupki/223/32616694438/",
-      "https://energybase.ru/tender/01a2648e-c721-7267-98ea-f543d207fc88",
-      "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
       "https://rostender.info/region/krasnoyarskij-kraj/krasnoyarsk/96799992-tender-vypolnenie-rabot-na-proektirovanie-i-detalnoe-instrumentalnoe-obsledovanie-tehnicheskogo-sostoyaniya-stroitelnyh",
       "https://www.komtender.ru/tender/2470026916",
-      "https://bidzaar.com/app/process/light/01a23af3-8e7e-7fe0-8499-6ae413a62a69",
-      "https://www.komtender.ru/tender/2474062420",
-      "https://synapsenet.ru/zakupki/tenderpro/1277202--kemerovskaya-obl-zakupka-dlya-ao-rusal-novokuzneck-obsledovanie-i",
-      "https://rostender.info/region/tyumenskaya-oblast/97177709-tender-okazanie-uslug-po-tehnicheskomu-obsledovaniyu-stroitelnyh-konstrukcij-zdaniya-na-obekte-centr-zimnih-vidov-sporta-imeni-av-filipenko-26",
-      "https://www.b2b-center.ru/search/number/l0873500002326001103-1/",
-      "https://synapsenet.ru/zakupki/b2b/4709272--permskij-kraj-kompleksnoe-obsledovanie-razrabotka-osnovnih-tehnicheskih",
+      "https://energybase.ru/tender/01a241af-e9ef-708d-a45f-2031b6fbe6ca",
+      "https://synapsenet.ru/search/populyarnie-zaprosi/obsledovanie-stroitelnih-konstrukcij",
+      "https://tenderdata.net/notice/0873500002326001103",
+      "https://www.b2b-center.ru/companies/tendery-oao-uralkalii/",
       "https://sprosradar.ru/zakupki/44/0171300003926000010/",
-      "https://tender.lot-online.ru/etp/app/OfferCard/page?OfferCard.offerUUID=Ssmsptb19718ug0000q4le6m1n2ratpn8",
-      "https://www.komtender.ru/tender/2471064982",
+      "https://www.komtender.ru/tender/2475408619",
+      "https://tenderdata.net/malye-zakupki/tektorg-968215",
+      "https://rostender.info/tender/97305902",
       "https://rostender.info/region/kaliningradskaya-oblast/kaliningrad/97247991-tender-kompleksnoe-tehnicheskoe-obsledovanie-zdaniya",
-      "https://khabarovsk.arbitr.ru/",
-      "https://amuras.arbitr.ru/",
-      "https://magadan.arbitr.ru/",
-      "https://sakhalin.arbitr.ru/",
-      "https://eao.arbitr.ru/",
-      "https://chukotka.arbitr.ru/",
-      "https://msk.arbitr.ru/",
-      "https://asmo.arbitr.ru/",
-      "https://belgorod.arbitr.ru/",
-      "https://bryansk.arbitr.ru/",
-      "https://vladimir.arbitr.ru/",
-      "https://voronej.arbitr.ru/",
+      "https://www.komtender.ru/tender/2471002089",
+      "https://rostender.info/tender/97305894",
+      "https://www.komtender.ru/tender/2471458119",
+      "https://energybase.ru/tender/01a2648e-c721-7267-98ea-f543d207fc88",
+      "https://tenderdata.net/malye-zakupki/kaluga-imz-2026-054492",
+      "https://rostender.info/region/kalujskaya-oblast/kaluga/97414458-tender-vypolnenie-rabot-po-obsledovaniyu-sostoyaniya-stroitelnyh-konstrukcij-mnogokvartirnogo-doma-raspolojennogo-po-adresu-g-kaluga-ul",
+      "https://sprosradar.ru/zakupki/44/0173200001426002729/",
+      "https://rostender.info/region/moskva-gorod/97425055-tender-obsledovanie-jilyh-pomeshchenij-nahodyashchihsya-v-sobstvennosti-goroda-moskvy-s-opredeleniem-vidov-i-obemov-rabot-neobhodimyh-dlya",
+      "https://zakupki.gov.ru/epz/order/notice/ok20/view/common-info.html?regNumber=0173200001426002729",
+      "https://www.komtender.ru/tender/2479067078",
+      "https://rostender.info/region/moskovskaya-oblast/97444537-tender-vypolnenie-rabot-po-provedeniyu-obsledovaniya-sostoyaniya-stroitelnyh-konstrukcij-s-ocenkoj-vozmojnosti-provedeniya-remonta-s",
+      "https://www.b2b-center.ru/search/number/l32616706054-1/",
+      "https://kpshka.ru/eis/32616706054",
+      "https://tendem.ru/tenders/22507384",
+      "https://zakupki.gov.ru/epz/order/notice/notice223/common-info.html?regNumber=32616706054",
+      "https://tenderdata.net/notice/32616694557",
+      "https://tendem.ru/tenders/21923488",
+      "https://www.komtender.ru/tender/2471020489",
+      "https://ivanovo.arbitr.ru/expertiza",
+      "https://kaluga.arbitr.ru/",
+      "https://kostroma.arbitr.ru/",
+      "https://kursk.arbitr.ru/",
+      "https://lipetsk.arbitr.ru/",
+      "https://orel.arbitr.ru/",
+      "https://ryazan.arbitr.ru/",
+      "https://smolensk.arbitr.ru/",
+      "https://tambov.arbitr.ru/",
+      "https://tver.arbitr.ru/",
+      "https://tula.arbitr.ru/",
+      "https://yaroslavl.arbitr.ru/",
       "https://kad.arbitr.ru/",
       "https://ras.arbitr.ru/",
       "https://sudrf.ru/",
       "https://arbitr.ru/materials/as/subj",
-      "https://zakupki.gov.ru/epz/pricereq/card/common-info.html?priceRequestId=0381500000126000054"
+      "https://lipetsk.arbitr.ru/material/399594",
+      "https://orel.arbitr.ru/material/400170",
+      "https://rostender.info/tender/30593392854",
+      "https://www.dv-tender.ru/otrasl/obsledovanie-nesushchih-konstrukciy-defektoskopiya-nerazrushayushchiy-kontrol"
     ],
     "sheetSyncStatus": "partial"
   },

@@ -17,6 +17,7 @@
     eye:'<path d="M2.5 12s3.2-6.3 9.5-6.3 9.5 6.3 9.5 6.3-3.2 6.3-9.5 6.3S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/>',
     eyeOff:'<path d="m3.5 3.5 17 17M9.8 6a12 12 0 0 1 2.2-.2c6.2 0 9.5 6.2 9.5 6.2a16 16 0 0 1-3 3.8M6.2 7.5A17 17 0 0 0 2.5 12s3.2 6.3 9.5 6.3c1.5 0 2.9-.3 4.1-.8"/>',
     chevron:'<path d="m9 5 7 7-7 7"/>',play:'<path d="m8 4 12 8-12 8z"/>',scope:'<circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',
+    printer:'<path d="M7 7V3h10v4M7 16H4V8h16v8h-3M7 13h10v8H7zm9-3h1"/>',
     compare:'<rect x="2.5" y="4" width="7.5" height="16" rx="1.5"/><rect x="14" y="4" width="7.5" height="16" rx="1.5"/>',
     compass:'<circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-3 6-6 3 3-6z"/>',
     sliders:'<path d="M3 7h7m4 0h7M3 17h11m4 0h3"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/>',
@@ -38,7 +39,7 @@
     pulp:{name:'Пульпа',latin:'Pulpa dentis',tint:'#dc7d74',def:'Пульпа — соединительная ткань с сосудами и нервами. Найдите её в камере коронки и проследите продолжение в каналах корня.'},
     cement:{name:'Цемент',latin:'Cementum',tint:'#bdb59c',def:'Цемент покрывает дентин корня. В него вплетаются волокна периодонтальной связки, соединяющей зуб с альвеолярной костью.'}
   };
-  const routes={atlas:'3D-атлас',compare:'Сравнение зубов',lab:'Лаборатория',library:'Библиотека',quiz:'Практикум',lesson:'Учебная тема',sources:'Источники и модели'};
+  const routes={atlas:'3D-атлас',print:'Зуб 36 для 3D-печати',compare:'Сравнение зубов',lab:'Лаборатория',library:'Библиотека',quiz:'Практикум',lesson:'Учебная тема',sources:'Источники и модели'};
   const modetitles={section:'Разрез',surface:'Поверхность',canals:'Каналы',exploded:'Разборка'};
   const toothNames=['','Центральный резец','Боковой резец','Клык','Первый премоляр','Второй премоляр','Первый моляр','Второй моляр','Третий моляр'];
   const segments=[[18,17,16,15,14,13,12,11],[21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41],[31,32,33,34,35,36,37,38]];
@@ -48,14 +49,15 @@
     const digit=Math.floor(fdi/10),arch=(digit-1)%4+1,pos=fdi%10,primary=digit>4;
     return {title:primary&&pos>=4?['Первый моляр','Второй моляр'][pos-4]:toothNames[pos],type:primary?'Временный зуб':'Постоянный зуб',side:(arch<3?'Верхняя челюсть':'Нижняя челюсть')+' · '+([1,4].includes(arch)?'справа':'слева')};
   }
-  let viewer=null, lab=null, compare=null, tour=null, tourState=null, pickerControl=null;
+  let viewer=null, lab=null, compare=null, printStudio=null, tour=null, tourState=null, pickerControl=null;
   let route='',selected=36,mode='section',labelsOn=true,visibility={},selectedLayer='',isolated=false,activeTest=null,lastFocus=null;
   let returnQuiz='#library', previous='';
   function go(hash){if(location.hash===hash){routePage();return;} location.hash=hash;}
   function modelLink(number,view='section'){go('#atlas/'+number+'/'+(modetitles[view]?view:'section'));}
   function header(kicker,title,lead,symbol){return '<header class="simple-head"><div class="kicker">'+icon(symbol)+' '+kicker+'</div><h1>'+title+'</h1><p>'+lead+'</p></header>';}
-  function setRouteNav(r){const nav={lesson:'library',sources:'library',compare:'atlas'}[r]||r;document.querySelectorAll('[data-link]').forEach(a=>{if(a.dataset.link===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+  function setRouteNav(r){const nav={lesson:'library',sources:'library',compare:'atlas',print:'atlas'}[r]||r;document.querySelectorAll('[data-link]').forEach(a=>{if(a.dataset.link===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
   function cleanup(){
+    if(printStudio){printStudio.destroy();printStudio=null;}
     closeTour(false);if(compare){compare.destroy();compare=null;}
     if(pickerControl){pickerControl.destroy?.();pickerControl=null;}
     if(viewer){if(viewer.auto)viewer.rotateToggle();viewer.dispose?.();viewer=null;}
@@ -71,6 +73,15 @@
       if(allTeeth.includes(Number(tokens[1])))selected=Number(tokens[1]);
       if(Object.hasOwn(modetitles,tokens[2]))mode=tokens[2];
       atlas();if(tokens[3]==='tour'&&viewer)startTour();
+    }else if(r==='print'){
+      let size=tokens[2]==='60'?60:22;
+      const steps=['parts','seat','inspect','fill'];let step=steps.includes(tokens[3])?tokens[3]:'parts';
+      const syncRoute=()=>history.replaceState(null,'','#print/36/'+size+(step==='parts'?'':'/'+step));
+      main.innerHTML='<div class="content-inner work-surface"><div id="print-host"></div></div>';
+      printStudio=window.DentalPrintPage.mount(document.getElementById('print-host'),{size,step,
+        onBack:()=>modelLink(36,'section'),onSizeChange:value=>{size=Number(value)===60?60:22;syncRoute();},
+        onStepChange:value=>{step=steps.includes(value)?value:'parts';syncRoute();}
+      });
     }else if(r==='compare'){
       const left=allTeeth.includes(+tokens[1])?+tokens[1]:selected,right=allTeeth.includes(+tokens[2])?+tokens[2]:(left===16?36:16);
       main.innerHTML='<div class="content-inner work-surface"><header class="simple-head"><a class="back-link" href="#atlas/'+left+'/section">‹ К модели зуба '+left+'</a><h1>Сравнение зубов</h1><p>Поверните любую из моделей — второй зуб повторит движение.</p></header><div id="compare-host"></div></div>';
@@ -100,7 +111,7 @@
     visibility={enamel:true,dentin:true,pulp:true,cement:true};
     const title=esc(tooth.title),dentition=selected>=50?'Временные зубы':'Постоянные зубы';
     const modes=['surface','section','canals','exploded'].map(k=>'<button type="button" data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+icon(k==='surface'?'cube':k)+'<span>'+modetitles[k]+'</span></button>').join('');
-    main.innerHTML='<div class="content-inner"><header class="atlas-intro"><div class="atlas-id"><div class="trail"><span>3D-атлас</span>'+icon('chevron')+'<button data-action="picker">'+dentition+'</button></div><div class="specimen-title"><h1>'+title+'</h1><button class="id-tag" data-action="picker" aria-label="Выбрать зуб. Сейчас FDI '+selected+'"><small>FDI</small> '+selected+'</button></div><p class="specimen-meta">'+tooth.side+'</p></div>'+quadrantNav()+'<div class="intro-actions"><button class="lightbtn" data-action="compare">'+icon('compare')+' Сравнить</button><button class="primary" data-action="picker">'+icon('grid')+' Выбрать зуб</button></div></header>'+
+    main.innerHTML='<div class="content-inner"><header class="atlas-intro"><div class="atlas-id"><div class="trail"><span>3D-атлас</span>'+icon('chevron')+'<button data-action="picker">'+dentition+'</button></div><div class="specimen-title"><h1>'+title+'</h1><button class="id-tag" data-action="picker" aria-label="Выбрать зуб. Сейчас FDI '+selected+'"><small>FDI</small> '+selected+'</button></div><p class="specimen-meta">'+tooth.side+'</p></div>'+quadrantNav()+'<div class="intro-actions">'+(selected===36?'<a class="lightbtn print-entry" href="#print/36/22">'+icon('printer')+' Сборка и STL</a>':'')+'<button class="lightbtn" data-action="compare">'+icon('compare')+' Сравнить</button><button class="primary" data-action="picker">'+icon('grid')+' Выбрать зуб</button></div></header>'+
       '<section class="viewer-layout" aria-label="Модель зуба и инструменты"><div class="workbench-art"><div class="model-stage" id="model-stage"><div class="scene-orbit" aria-hidden="true"></div><div class="stage-floor" aria-hidden="true"></div><div class="model-stage-head"><span class="scene-tag">'+icon('cube')+'<span id="scene-title"></span></span><button class="round-control" data-action="full" aria-label="Во весь экран" title="Во весь экран">'+icon('full')+'</button></div><div class="model-viewport"><canvas id="model-canvas" tabindex="0" aria-label="Трёхмерный зуб '+selected+'. Вращайте перетаскиванием или клавишами со стрелками."></canvas><div class="viewport-labels" id="model-labels"></div></div><div id="axis-key" class="axis-key" aria-hidden="true"></div><div id="test-slot"></div><div class="stage-bottom"><div class="tool-group"><button class="toolbtn" data-action="rotate" aria-pressed="false" title="Автовращение">'+icon('rotate')+' <span>Вращать</span></button><label class="view-select">'+icon('scope')+'<select id="camera-view" aria-label="Ракурс модели"><option value="default">Ракурс</option><option value="front">Спереди</option><option value="occlusal">Со стороны коронки</option><option value="side">Сбоку</option><option value="back">Сзади</option></select></label></div><div class="tool-group"><button class="toolbtn" data-action="minus" title="Уменьшить" aria-label="Уменьшить">'+icon('minus')+'</button><span id="zoom-level" class="zoom-level">100%</span><button class="toolbtn" data-action="plus" title="Увеличить" aria-label="Увеличить">'+icon('plus')+'</button><button class="toolbtn" data-action="reset" title="Исходный ракурс" aria-label="Исходный ракурс">'+icon('reset')+'</button></div></div></div><div id="explode-controls" hidden><label for="explode-slider">Раздвижение тканей</label><input id="explode-slider" type="range" min="0" max="100" step="1" value="72"><output for="explode-slider">72%</output></div><div class="mode-tabs" role="group" aria-label="Режим просмотра">'+modes+'</div></div>'+
       '<aside class="control-panel"><div id="standard-panel"><div class="inspector-heading"><div><div class="kicker">'+icon('sliders')+' Инспектор модели</div><h2>Ткани зуба</h2></div><button class="compact-labels" data-action="labels" aria-label="Подписи на модели" title="Подписи на модели" aria-pressed="'+labelsOn+'">'+icon('tags')+'<span>Подписи</span></button></div><div id="layers"></div><div id="layer-info" class="layer-info"></div><div class="learning-actions"><button class="guided-action" data-action="tour">'+icon('compass')+'<span>Разбор с подсказками</span>'+icon('play')+'</button><button class="practice-trigger" data-action="test">'+icon('cap')+' Найти ткань на модели</button></div></div><div id="tour-host" hidden></div></aside></section>'+
       '<section class="learning-section"><div class="section-top"><div class="section-head"><span class="section-glyph">'+icon('book')+'</span><h2 class="section-title">Учебные разделы</h2></div><a class="text-link" href="#library">Вся библиотека '+icon('chevron')+'</a></div><div id="featured-topics"></div></section><section class="process-section"><div class="section-top"><div class="section-head"><span class="section-glyph">'+icon('flask')+'</span><h2 class="section-title">Процессы в динамике</h2></div></div><div class="process-grid">'+[['eruption','Прорезывание моляра','Проследите путь коронки к окклюзионной плоскости.','eruption'],['decay','Развитие кариеса','Посмотрите, как фиссурное поражение распространяется вглубь.','caries']].map(([id,name,copy,img])=>'<a class="process-card" href="#lab/'+id+'"><div class="process-image '+id+'"><img loading="lazy" src="./media/'+img+'.webp" alt=""></div><div class="process-body"><span class="process-tag">'+icon('play')+' Анимация · 4 этапа</span><h3>'+name+'</h3><p>'+copy+'</p></div></a>').join('')+'</div></section></div>';
@@ -269,6 +280,7 @@
         if(score!==Infinity)hits.push({score,title:m.title,detail:m.category+' · Учебная тема',link:'#lesson/'+m.id});
       });
       if(q){
+        if(['3d-печать','3d','3д','stl','печать','печати','принтер','сборка','сборки','воск','воска','заливка','скачать','тренажёр','моляр','36'].some(t=>norm(t).includes(q)||q.includes(norm(t))))hits.push({score:0,title:'Первый моляр 36 для 3D-печати',detail:'Два размера · Сборка и STL',link:'#print/36/22'});
         allTeeth.forEach(n=>{const t=toothData(n);if(String(n)===q||norm(t.title+' '+t.side+' '+t.type).includes(q))hits.push({score:String(n)===q?-2:0,title:n+' · '+t.title,detail:t.type+' · '+t.side+' · 3D-модель',link:'#atlas/'+n+'/section'});});
         [['Зубные ряды и окклюзия','arch'],['Развитие кариеса','decay'],['Прорезывание моляра','eruption']].forEach(([title,k])=>{if(norm(title).includes(q))hits.push({score:0,title,detail:'Анимированная 3D-схема',link:'#lab/'+k});});
       }

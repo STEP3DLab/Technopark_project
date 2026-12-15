@@ -1,0 +1,107 @@
+{
+  "fdi": 36,
+  "units": "mm",
+  "dimensionsMm": {
+    "x": 11.95,
+    "y": 10.58,
+    "z": 22.09
+  },
+  "heightMm": 22.09,
+  "seatZMm": 14.299999999999999,
+  "clearanceRadialMm": 0.14,
+  "clearanceRoofMm": 0.19,
+  "fillInletDiameterMm": 2.04,
+  "distalCanalDiameterMm": 1.56,
+  "ventDiameterMm": 0.92,
+  "ports": [
+    {
+      "type": "inlet",
+      "centerMm": [
+        4.326666666666666,
+        0,
+        0
+      ],
+      "diameterMm": 2.04
+    },
+    {
+      "type": "vent",
+      "centerMm": [
+        -4.3999999999999995,
+        -0.8433333333333332,
+        0
+      ],
+      "diameterMm": 0.92
+    },
+    {
+      "type": "vent",
+      "centerMm": [
+        -4.3999999999999995,
+        0.8433333333333332,
+        0
+      ],
+      "diameterMm": 0.92
+    }
+  ],
+  "waxVolumeMl": 0.161,
+  "parts": {
+    "enamel": {
+      "triangles": 8860,
+      "boundsMm": [
+        -6.006,
+        5.572,
+        -5.169,
+        5.415,
+        14.3,
+        22.089
+      ],
+      "volumeMm3": 375.12,
+      "file": "FDI36_enamel.stl",
+      "bytes": 443084
+    },
+    "dentin": {
+      "triangles": 24890,
+      "boundsMm": [
+        -5.919,
+        5.946,
+        -4.584,
+        4.804,
+        -0.0,
+        19.523
+      ],
+      "volumeMm3": 652.29,
+      "file": "FDI36_dentin.stl",
+      "bytes": 1244584
+    },
+    "wax": {
+      "triangles": 13504,
+      "boundsMm": [
+        -4.878,
+        5.31,
+        -2.204,
+        2.264,
+        -0.0,
+        18.083
+      ],
+      "volumeMm3": 160.69,
+      "file": "FDI36_wax.stl",
+      "bytes": 675284
+    }
+  },
+  "axes": {
+    "Z+": "occlusal",
+    "Y+": "buccal",
+    "X-": "mesial"
+  },
+  "dimensions_mm": [
+    11.95,
+    10.58,
+    22.09
+  ],
+  "radial_clearance_mm": 0.14,
+  "roof_clearance_mm": 0.19,
+  "fill_diameter_mm": 2.04,
+  "runner_diameter_mm": 1.56,
+  "vent_diameter_mm": 0.92,
+  "vent_count": 2,
+  "wax_volume_ml": 0.161
+}

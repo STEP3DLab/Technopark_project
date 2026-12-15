@@ -8,7 +8,7 @@
 <title>Denta Atlas — анатомия зуба в 3D</title>
 <link rel="icon" href="./tooth.svg?v=2.0" type="image/svg+xml">
 <link rel="preload" href="./fonts/manrope-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="./atlas.css?v=2.0">
+<link rel="stylesheet" href="./atlas.css?v=2.1">
 <link rel="stylesheet" href="./lab.css?v=2.0">
 <link rel="stylesheet" href="./study.css?v=2.0">
 <script defer src="./viewer.js?v=2.0"></script>
@@ -22,7 +22,10 @@
 <script defer src="./picker.js?v=2.0"></script>
 <script defer src="./collection.js?v=2.0"></script>
 <script defer src="./compare.js?v=2.0"></script>
-<script defer src="./app.js?v=2.0"></script>
+<link rel="stylesheet" href="./print-page.css?v=2.1">
+<script defer src="./print-viewer.js?v=2.1"></script>
+<script defer src="./print-page.js?v=2.1"></script>
+<script defer src="./app.js?v=2.1"></script>
 </head>
 <body>
 <a class="skip" href="#content" id="skip-main">Перейти к содержанию</a>
@@ -37,7 +40,7 @@
 <button type="button" class="search-open" id="search-open" aria-label="Поиск по атласу"><i data-icon="search"></i><span>Поиск по атласу</span><kbd>/</kbd></button>
 </div></header>
 <main id="content" tabindex="-1"></main>
-<footer class="site-footer"><div><img src="./tooth.svg?v=2.0" alt="" width="24" height="24"><b>DentaAtlas</b><span>Учебный атлас стоматологии</span></div><a href="#sources">Источники и модели <i data-icon="book"></i></a></footer>
+<footer class="site-footer"><div><img src="./tooth.svg?v=2.0" alt="" width="24" height="24"><b>DentaAtlas</b><span>Учебный атлас стоматологии</span></div><nav class="footer-shortcuts" aria-label="Дополнительные разделы"><a href="#print/36/22"><i data-icon="printer"></i> Моляр для печати</a><a href="#sources">Источники и модели <i data-icon="book"></i></a></nav></footer>
 <dialog id="atlas-dialog" aria-labelledby="dialog-title"><div id="dialog-inner"></div></dialog>
 <noscript>Для интерактивных моделей, анимаций и заданий включите JavaScript в браузере.</noscript>
 </body>

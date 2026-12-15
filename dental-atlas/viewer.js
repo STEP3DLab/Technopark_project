@@ -13,6 +13,16 @@
     [.79,.29,.26], [.52,.40,.47], [.96,.70,.44],
   ];
   const keys=['enamel','cement','dentin','pulp'];
+  const ZERO=[0,0,0];
+  // A teaching separation along one oblique anatomical axis. The offsets turn with the specimen.
+  function displacement(key,spread,m){
+    if(!spread)return ZERO;
+    const width=clamp(m.w/.87,.65,1.12);
+    const shift={enamel:[-1.68,.56],cement:[-1.82,-.40],dentin:[.06,.03],pulp:[1.59,-.04]}[key];
+    const side=shift[0]*width*spread;
+    return [side*.75,shift[1]*spread,side*.66];
+  }
+  const tissueFor=mat=>mat>=8?'pulp':keys[mat%4];
   function morphology(fdi) {
     const q=Math.floor(fdi/10), digit=fdi%10, primary=q>4, upper=[1,2,5,6].includes(q), mirror=[2,3,6,7].includes(q)?-1:1;
     const kind=digit<=2?'incisor':digit===3?'canine':(primary||digit>=6)?'molar':'premolar';
@@ -26,7 +36,7 @@
     function root(x,z,dx,dz,r,depth,length,bow=0) {
       const spread=molar?(primary?1.22:digit===8?.59:digit===7?.81:1):1;
       const lengthFactor=molar&&!primary&&digit===8?.87:1;
-      roots.push({x:x*mirror,z,dx:dx*mirror*spread,dz:dz*spread,r,depth,length:length*heightScale*lengthFactor,bow:bow*mirror});
+      roots.push({x:x*mirror,z,dx:dx*mirror*spread,dz:dz*spread,r:r*(primary&&molar?.85:1),depth:depth*(primary&&molar?.87:1),length:length*heightScale*lengthFactor,bow:bow*mirror});
     }
     if(molar&&upper){
       root(-.36,.02,-.52,.10,.35,.32,1.83,-.10);
@@ -51,11 +61,12 @@
       if(canine) return h+.24-.42*Math.pow(Math.abs(u+.08),1.23)-.20*(v+.05)**2;
       let peak=0;
       for(const c of cusps){
-        const a=(u-c[0])/(molar?.59:.85), b=(v-c[1])/.58;
+        const a=(u-c[0])/(molar?.54:.85), b=(v-c[1])/.56;
         peak+=c[2]*Math.exp(-(a*a+b*b)*1.48);
       }
       const groove=.050*Math.exp(-((v-.055*Math.sin(5*u))**2)/.009)*Math.exp(-u*u/.65);
-      return h-.065+.32*peak-groove;
+      const marginal=.054*Math.exp(-((Math.abs(u)-.77)**2)/.012)*Math.exp(-v*v/.42);
+      return h-.083+.38*peak-groove+marginal;
     }
     function rootAt(rt,y){
       const t=clamp((-y+.02)/rt.length,0,1.09);
@@ -70,7 +81,8 @@
       const Y=y/h;
       const n=clamp((Y+.22)/.95,0,1);
       const outline=(molar?.79:anterior?.74:.78)+(molar?.22:anterior?.28:.24)*smooth(n);
-      let wx=w*outline*(1-.05*clamp(v,-1,1)), dz=d*outline;
+      const bulge=molar?.028*Math.exp(-((Y-.58)**2)/.045)-.038*Math.exp(-((Y-.16)**2)/.018):0;
+      let wx=w*(outline+bulge)*(1-.05*clamp(v,-1,1)), dz=d*(outline+bulge);
       if(incisor)dz*=1-.69*smooth(clamp((Y-.27)/.85,0,1));
       if(canine)dz*=1-.35*smooth(clamp((Y-.40)/.85,0,1));
       if(!anterior)wx*=1-.045*clamp(x/w*mirror,-1,1);
@@ -80,7 +92,9 @@
       if(molar){
         const flank=Math.min(1,Math.abs(x/w)**3+Math.abs(z/d)**3);
         const valley=Math.exp(-Math.pow((z/d+.08*Math.sin(y*4.))/.24,2))+Math.exp(-Math.pow((x/w+.06*Math.sin(y*4.8))/.25,2));
-        side+=.045*valley*flank*clamp((y-.15)/.74,0,1);
+        side+=.058*valley*flank*clamp((y-.15)/.74,0,1);
+        const buccal=Math.max(v,0),ridge=Math.cos((x/w*mirror+.12)*Math.PI*(upper?2.0:2.6));
+        side-=.027*ridge*buccal*buccal*Math.exp(-((Y-.69)**2)/.11);
       }
       if(anterior) side+=.012*Math.cos(x/w*7.9)*Math.max(v,0)*Math.sin(Math.PI*clamp(Y,0,1));
       const roofY=roof(x,z), joined=smax(side,y-roofY,anterior?.105:.21);
@@ -108,9 +122,10 @@
         }
         rp=smin(rp,smax(smax(canals,-rt.length+.025-y,.03),y-.33,.11),.075);
       }
-      const inset=y>cej?.019+.162*smooth(enamel):.028;
+      const inset=y>cej?.019+(primary?.105:.162)*smooth(enamel):.028;
       const inner=outer+inset;
-      const chW=w*(molar?.46:premolar?.41:canine?.30:.39), chD=d*(molar?.49:premolar?.41:.29);
+      const chamberScale=primary?1.13:1;
+      const chW=w*(molar?.46:premolar?.41:canine?.30:.39)*chamberScale, chD=d*(molar?.49:premolar?.41:.29)*chamberScale;
       const r=Math.sqrt((x/chW)**2+((z+.013)/chD)**2);
       let roofCh=.58*h;
       if(incisor)roofCh=.78*h+.06*Math.cos(x/w*10);
@@ -119,6 +134,7 @@
         const u=x/chW;
         roofCh=.48*h+.19*Math.exp(-((u+.67)**2)/.065)+.155*Math.exp(-((u-.58)**2)/.085)-.068*u*u-.054*(z/chD)**2;
       }
+      if(primary)roofCh+=.075*h;
       let ch=smax((r-1)*Math.min(chW,chD),y-roofCh,.15);
       ch=smax(ch,(molar?.145+.046*Math.sin(4.*x):-.07)-y,.125);
       pulp=smin(rp,ch,.162);
@@ -180,6 +196,29 @@
         if(inside!==(g[t+nxy]<0))quad(t,t-1,t-1-nx,t-nx,!inside);
       }
     });
+    // Continue narrow apical lumina below the grid spacing with analytic tapered tubes.
+    // The tubes overlap the main pulp mesh near their coronal ends.
+    for(const root of m.roots){
+      let prev=null;
+      for(let row=0;row<=54;row++){
+        const t=row/54,y=lerp(-root.length+.022,-.26*root.length,t);
+        const [x,z,rr]=m.rootAt(root,y);
+        const taper=.60+.40*smooth(clamp(t*12,0,1));
+        const rx=root.r*(.20*Math.pow(rr,1.50)+.021)*taper;
+        const rz=root.depth*(.21*Math.pow(rr,1.50)+.024)*taper;
+        const ring=[];
+        for(let j=0;j<12;j++){
+          const theta=2*Math.PI*j/12,c=Math.cos(theta),d=Math.sin(theta);
+          const nx=c/rx,nz=d/rz,len=Math.hypot(nx,nz);
+          ring.push([x+c*rx,y,z+d*rz,nx/len,0,nz/len,3]);
+        }
+        if(prev)for(let j=0;j<12;j++){
+          const k=(j+1)%12;
+          for(const v of [prev[j],ring[j],ring[k],prev[j],ring[k],prev[k]])out[3].push(...v);
+        }
+        prev=ring;
+      }
+    }
     const cs=.029, cx=80, cy=137, cut=[];
     for(let j=0;j<cy;j++)for(let i=0;i<cx;i++){
       const x=origin[0]+i*cs,y=origin[1]+j*cs;
@@ -294,33 +333,47 @@
     };
     const root=m.roots[0],rootY=-root.length*.45,[rootX]=m.rootAt(root,rootY);
     const outerAnchors={enamel:front(-m.w*.39,.88*m.h,0),cement:front(rootX,rootY,0),dentin:front(m.w*.21,.73*m.h,1),pulp:front(.04*m.w,.34*m.h,2)};
-    const result={m,arrays:out.map(a=>new Float32Array(a)),anchors,outerAnchors};
+    const arrays=out.map(a=>new Float32Array(a));
+    const bounds=arrays.slice(0,4).map((a,i)=>{
+      const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+      for(const surface of [a,arrays[i+4]])for(let j=0;j<surface.length;j+=7){
+        if(surface[j+2]>m.slice+.13)continue;
+        for(let d=0;d<3;d++){lo[d]=Math.min(lo[d],surface[j+d]);hi[d]=Math.max(hi[d],surface[j+d]);}
+      }
+      return {lo,hi};
+    });
+    const result={m,arrays,bounds,anchors,outerAnchors};
     if(cache.size>=3)cache.delete(cache.keys().next().value);
     cache.set(fdi,result); return result;
   }
   const vertex=`
     attribute vec3 point;attribute vec3 normal;attribute float depth;
-    uniform mat3 orientation;uniform vec2 scale;uniform float center;
+    uniform mat3 orientation;uniform vec2 scale;uniform float center;uniform vec3 offset;uniform float faceSign;uniform vec2 focus;
     varying vec3 vPos;varying vec3 vNorm;varying float tissueDepth;
     void main(){
-      vPos=point;vNorm=orientation*normal;tissueDepth=depth;
-      vec3 p=orientation*(point-vec3(0.,center,0.));
-      gl_Position=vec4(p.xy*scale,-p.z*.24,1.);
+      vPos=point;vNorm=orientation*normal*faceSign;tissueDepth=depth;
+      vec3 p=orientation*(point+offset-vec3(0.,center,0.));
+      gl_Position=vec4((p.xy-focus)*scale,-p.z*.17,1.);
     }`;
   const fragment=`
     precision highp float;
-    uniform vec3 color;uniform float material;uniform float plane;uniform float sliced;uniform float opacity;
+    uniform vec3 color;uniform float material;uniform float plane;uniform float sliced;uniform float opacity;uniform float shell;uniform vec2 dimensions;
     varying vec3 vPos;varying vec3 vNorm;varying float tissueDepth;
     float hash(vec2 p){return fract(sin(dot(p,vec2(121.79,233.31)))*43758.5453);}
     void main(){
       if(sliced>.5 && material<3.5 && vPos.z>plane)discard;
+      if(shell>.5 && shell<2.5){
+        vec2 local=vPos.xz/dimensions;
+        float neck=.145+.065*local.x*local.x-.040*local.y*local.y+.025*sin(vPos.x*2.3);
+        if((shell<1.5 && vPos.y<neck)||(shell>1.5 && vPos.y>=neck))discard;
+      }
       vec3 n=normalize(vNorm);
       vec3 key=normalize(vec3(-.48,.64,.62));
       float light=dot(n,key),cy=clamp(vPos.y+.10,0.,1.);
-      float base=clamp(.50+.46*light+.075*n.y+.055*n.z,.27,1.06);
+      float base=clamp(.44+.48*light+.095*n.y+.115*n.z,.25,1.065);
       float rim=pow(1.-clamp(n.z,0.,1.),3.);
       vec3 col=color*base;
-      col+=vec3(.025,.044,.061)*(1.-max(light,0.));
+      col+=vec3(.038,.063,.075)*(1.-max(light,0.));
       if(material<3.5 || material>7.5){
         float pearl=pow(max(dot(n,normalize(key+vec3(0.,0.,1.))),0.),23.);
         float panel=pow(max(dot(n,normalize(vec3(.70,.07,.70))),0.),17.);
@@ -328,10 +381,16 @@
         if(material<.5){
           col=mix(col,vec3(.96,.94,.85),.09*cy);
           float strip=pow(max(0.,dot(n,normalize(vec3(-.59,.28,.76)))),37.);
-          col+=vec3(.12,.13,.13)*strip+vec3(.021,.025,.032)*cy;
+          float glazing=smoothstep(.75,1.0,n.z);
+          float cervical=exp(-pow((vPos.y-.23)/.28,2.));
+          float film=sin(103.*vPos.y+2.2*sin(8.*vPos.x+3.*vPos.z));
+          col+=vec3(.14,.15,.15)*strip+vec3(.021,.025,.032)*cy;
+          col+=vec3(.062,.069,.078)*glazing+vec3(.009,.008,.005)*film*cervical;
+          col=mix(col,col*vec3(1.02,.974,.91),.55*cervical);
           col+=vec3(.008,.006,.004)*sin(50.*vPos.y+3.*sin(vPos.x*5.))*clamp(1.-vPos.y,.1,.90);
         }else if(material<1.5){
-          col+=vec3(.014,.011,.006)*sin(65.*vPos.x+vPos.y*9.+3.*sin(vPos.z*6.));
+          col+=vec3(.013,.010,.005)*sin(72.*vPos.x+vPos.y*9.+3.*sin(vPos.z*6.));
+          col=mix(col,col*vec3(1.04,.99,.93),.34+.20*sin(vPos.y*5.+vPos.x));
         }
       }else{
         vec2 p=vPos.xy;
@@ -349,33 +408,47 @@
         }else if(material>6.5){
           float core=1.-exp(-max(-tissueDepth,0.)/.08);
           float threads=sin(p.x*64.+4.*sin(p.y*6.)+2.*sin(p.x*15.+p.y*9.));
-          col=mix(vec3(.64,.26,.235),vec3(.94,.465,.385),core)*(.80+.22*light+.070*n.z)
+          col=mix(vec3(.60,.206,.204),vec3(.95,.435,.385),core)*(.80+.22*light+.070*n.z)
               +vec3(.13,.080,.07)*softLight+vec3(.018,.012,.008)*threads+grain+irregular*.018;
         }else{
           float edge=exp(-max(tissueDepth,0.)/.045);
           col+=vec3(.026,.031,.035)*softLight-vec3(.045,.042,.030)*edge;
         }
       }
-      gl_FragColor=vec4(clamp(col,0.,1.),opacity);
+      float alpha=opacity;
+      if(opacity<.99){
+        alpha=opacity*(.55+2.80*pow(1.-abs(n.z),1.45));
+        col=mix(col,vec3(.80,.91,.90),.55);
+      }
+      gl_FragColor=vec4(clamp(col,0.,1.),alpha);
     }`;
 
   class DentalViewer{
     constructor(canvas,fdi=16){
       this.canvas=canvas;
-      this.mode='section';this.layers={enamel:true,dentin:true,pulp:true,cement:true};
+      this.mode='section';this.spread=0;this.explodeAmount=.78;
+      this.reducedMotion=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      this.layers={enamel:true,dentin:true,pulp:true,cement:true};
       this.angle=.79;this.pitch=.30;this.roll=-.34;this.magnification=1;this.auto=false;
       this.fdi=/^([1-4][1-8]|[5-8][1-5])$/.test(String(fdi))?Number(fdi):16;this.pointers=new Map();this.lastTime=0;
-      this.gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
+      this.gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
       if(this.gl)this.setupGL();
       else this.ctx=canvas.getContext('2d',{alpha:true});
       this.mesh=build(this.fdi);this.upload();
       canvas.style.touchAction='none';canvas.style.cursor='grab';
       const down=e=>{
         if(e.button!==0&&e.pointerType!=='touch')return;
+        const settled=this.mode!=='exploded'||Math.abs(this.spread-this.explodeAmount)<.008;
+        this.tap=!this.auto&&settled&&!this.pointers.size
+          ?{id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,slop:e.pointerType==='touch'?8:5}:null;
         this.auto=false;this.pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture?.(e.pointerId);canvas.style.cursor='grabbing';
       };
       const move=e=>{
         if(!this.pointers.has(e.pointerId))return;
+        if(this.tap){
+          if(Math.hypot(e.clientX-this.tap.x,e.clientY-this.tap.y)<this.tap.slop)return;
+          this.tap=null;
+        }
         const old=this.pointers.get(e.pointerId),cur=[e.clientX,e.clientY];this.pointers.set(e.pointerId,cur);
         if(this.pointers.size===2){
           const other=[...this.pointers.entries()].find(([id])=>id!==e.pointerId)[1];
@@ -385,12 +458,21 @@
           this.angle+=(cur[0]-old[0])*.011;this.pitch=clamp(this.pitch+(cur[1]-old[1])*.009,-1.52,1.52);
         }this.requestDraw();
       };
-      const up=e=>{this.pointers.delete(e.pointerId);if(!this.pointers.size)canvas.style.cursor='grab';};
+      const up=e=>{
+        const tap=this.tap;
+        this.tap=null;
+        this.pointers.delete(e.pointerId);
+        if(!this.pointers.size)canvas.style.cursor='grab';
+        if(e.type!=='pointerup'||!tap||tap.id!==e.pointerId||e.timeStamp-tap.time>650)return;
+        if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>=tap.slop)return;
+        const key=this.pickLayer(e.clientX,e.clientY);
+        if(key)canvas.dispatchEvent(new CustomEvent('dentaltissue',{detail:{key}}));
+      };
       this.listeners=new AbortController();
       const listen=(type,fn,options={})=>canvas.addEventListener(type,fn,{...options,signal:this.listeners.signal});
       listen('pointerdown',down);listen('pointermove',move);
       listen('pointerup',up);listen('pointercancel',up);listen('lostpointercapture',up);
-      listen('wheel',e=>{e.preventDefault();this.zoom(-Math.sign(e.deltaY));},{passive:false});
+      listen('wheel',e=>{e.preventDefault();this.tap=null;this.zoom(-Math.sign(e.deltaY));},{passive:false});
       listen('dblclick',()=>this.reset());
       if(!canvas.hasAttribute('tabindex'))canvas.tabIndex=0;
       if(!canvas.hasAttribute('aria-label'))canvas.setAttribute('aria-label','Трёхмерная модель зуба. Вращение стрелками, масштаб клавишами плюс и минус.');
@@ -418,7 +500,7 @@
       const prog=gl.createProgram();gl.attachShader(prog,make(gl.VERTEX_SHADER,vertex));gl.attachShader(prog,make(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(prog);
       if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
       gl.useProgram(prog);this.u={};
-      for(const k of ['orientation','scale','center','color','material','plane','sliced','opacity'])this.u[k]=gl.getUniformLocation(prog,k);
+      for(const k of ['orientation','scale','center','color','material','plane','sliced','opacity','offset','faceSign','shell','dimensions','focus'])this.u[k]=gl.getUniformLocation(prog,k);
       this.p=gl.getAttribLocation(prog,'point');this.n=gl.getAttribLocation(prog,'normal');this.t=gl.getAttribLocation(prog,'depth');this.prog=prog;
       gl.enableVertexAttribArray(this.p);gl.enableVertexAttribArray(this.n);gl.enableVertexAttribArray(this.t);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
       gl.clearColor(0,0,0,0);
@@ -437,7 +519,20 @@
       if(!/^([1-4][1-8]|[5-8][1-5])$/.test(String(fdi)))return;
       this.fdi=fdi;this.mesh=build(fdi);this.upload();this.requestDraw();
     }
-    setMode(mode){if(['surface','section','canals'].includes(mode)){this.mode=mode;this.requestDraw();}}
+    setMode(mode){
+      if(!['surface','section','canals','exploded'].includes(mode))return;
+      this.mode=mode;
+      if(mode!=='exploded')this.spread=0;
+      if(this.reducedMotion&&mode==='exploded')this.spread=this.explodeAmount;
+      this.requestDraw();
+    }
+    setExplode(amount){
+      if(!Number.isFinite(Number(amount)))return;
+      this.explodeAmount=clamp(Number(amount),0,1);
+      if(this.reducedMotion&&this.mode==='exploded')this.spread=this.explodeAmount;
+      this.requestDraw();
+    }
+    getExplode(){return this.explodeAmount;}
     setLayer(key,visible){if(key in this.layers){this.layers[key]=!!visible;this.requestDraw();}}
     setView(name){
       const preset={front:[0,0],occlusal:[0,1.45],side:[Math.PI/2,0],back:[Math.PI,0],default:[.79,.30]}[name];
@@ -460,20 +555,85 @@
       const w=this.canvas.width,h=this.canvas.height;
       const m=this.mesh.m;
       const span=m.h+.28+Math.max(...m.roots.map(r=>r.length));
-      const scale=Math.min(w*.32,h*.284,h*.93/span);
-      return {s:scale*this.magnification,mid:m.molar?(m.upper?-.23:-.14):-.24,w,h};
+      const spread=this.mode==='exploded'?this.spread:0;
+      const mid=m.molar?(m.upper?-.23:-.14):-.24;
+      const base=Math.min(w*.32,h*.284,h*.93/span);
+      let size=base,focusX=0,focusY=0;
+      if(spread>0){
+        const M=this.matrix();
+        let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+        this.mesh.bounds.forEach(({lo,hi},i)=>{
+          const dv=displacement(keys[i],spread,m);
+          for(let a=0;a<8;a++){
+            const x=(a&1?hi[0]:lo[0])+dv[0],y=(a&2?hi[1]:lo[1])+dv[1]-mid,z=(a&4?hi[2]:lo[2])+dv[2];
+            const px=M[0]*x+M[3]*y+M[6]*z,py=M[1]*x+M[4]*y+M[7]*z;
+            minX=Math.min(minX,px);maxX=Math.max(maxX,px);minY=Math.min(minY,py);maxY=Math.max(maxY,py);
+          }
+        });
+        const follow=smooth(clamp(spread*5,0,1));
+        size=lerp(base,Math.min(base,w*.91/(maxX-minX),h*.91/(maxY-minY)),follow);
+        focusX=(minX+maxX)*.5*follow;focusY=(minY+maxY)*.5*follow;
+      }
+      return {s:size*this.magnification,mid,w,h,focusX,focusY};
+    }
+    pickLayer(clientX,clientY){
+      if(this.disposed||!Number.isFinite(clientX)||!Number.isFinite(clientY))return null;
+      const box=this.canvas.getBoundingClientRect();
+      if(!box.width||!box.height)return null;
+      const u=(clientX-box.left)/box.width,v=(clientY-box.top)/box.height;
+      if(u<0||v<0||u>=1||v>=1)return null;
+      const {s,w,h,mid,focusX,focusY}=this.metrics(), M=this.matrix(),m=this.mesh.m;
+      const viewX=(u-.5)*w/s+focusX,viewY=(.5-v)*h/s+focusY;
+      const cut=this.mode==='section'||this.mode==='exploded';
+      let hit=null,best=-Infinity,ghost=null,ghostDepth=-Infinity;
+      // Intersect the orthographic ray with the same triangles and clipping planes as draw().
+      // In the translucent canal view the visible opaque pulp takes precedence over its shell.
+      for(const [buffer,alpha,mat=buffer,shell=0] of this.order()){
+        const key=tissueFor(mat),offset=displacement(key,this.spread,m),a=this.mesh.arrays[buffer];
+        const ox=offset[0],oy=offset[1]-mid,oz=offset[2];
+        const px=viewX-(M[0]*ox+M[3]*oy+M[6]*oz);
+        const py=viewY-(M[1]*ox+M[4]*oy+M[7]*oz);
+        const originZ=M[2]*ox+M[5]*oy+M[8]*oz;
+        for(let i=0;i<a.length;i+=21){
+          const x=a[i],y=a[i+1],z=a[i+2];
+          if(cut&&mat<4&&z>m.slice&&a[i+9]>m.slice&&a[i+16]>m.slice)continue;
+          const ex=a[i+7]-x,ey=a[i+8]-y,ez=a[i+9]-z;
+          const fx=a[i+14]-x,fy=a[i+15]-y,fz=a[i+16]-z;
+          const dx=px-(M[0]*x+M[3]*y+M[6]*z),dy=py-(M[1]*x+M[4]*y+M[7]*z);
+          const eX=M[0]*ex+M[3]*ey+M[6]*ez,eY=M[1]*ex+M[4]*ey+M[7]*ez;
+          const fX=M[0]*fx+M[3]*fy+M[6]*fz,fY=M[1]*fx+M[4]*fy+M[7]*fz;
+          const det=eX*fY-eY*fX;
+          if(Math.abs(det)<1e-10||(alpha<1&&det<=0))continue;
+          const b=(dx*fY-dy*fX)/det,c=(eX*dy-eY*dx)/det;
+          if(b<0||c<0||b+c>1)continue;
+          const iz=z+b*ez+c*fz;
+          if(cut&&mat<4&&iz>m.slice)continue;
+          const ix=x+b*ex+c*fx,iy=y+b*ey+c*fy;
+          if(shell===1||shell===2){
+            const neck=.145+.065*(ix/m.w)**2-.04*(iz/m.d)**2+.025*Math.sin(ix*2.3);
+            if(shell===1&&iy<neck||shell===2&&iy>=neck)continue;
+          }
+          const depth=originZ+M[2]*ix+M[5]*iy+M[8]*iz;
+          if(alpha<1){
+            if(depth>=ghostDepth){ghostDepth=depth;ghost=key;}
+          }else if(depth>=best){best=depth;hit=key;}
+        }
+      }
+      return hit||ghost;
     }
     getAnchors(){
-      const {m}=this.mesh, {s,w,h,mid}=this.metrics(), M=this.matrix();
-      const coords=this.mode==='section'?this.mesh.anchors:this.mesh.outerAnchors;
+      const {m}=this.mesh, {s,w,h,mid,focusX,focusY}=this.metrics(), M=this.matrix();
+      const coords=['section','exploded'].includes(this.mode)?this.mesh.anchors:this.mesh.outerAnchors;
       const out={};
-      for(const [k,[x,y,z]] of Object.entries(coords)){
+      for(const [k,point] of Object.entries(coords)){
+        const delta=displacement(k,this.spread,m);
+        const x=point[0]+delta[0],y=point[1]+delta[1],z=point[2]+delta[2];
         let visible=this.layers[k]&&M[8]>.17;
         if(this.mode==='surface'){
           if(k==='pulp')visible&&=!this.layers.enamel&&!this.layers.dentin;
           if(k==='dentin')visible&&=!this.layers.enamel;
         }else if(this.mode==='canals')visible&&=k==='pulp';
-        out[k]={x:.5+s/w*(M[0]*x+M[3]*(y-mid)+M[6]*z),y:.5-s/h*(M[1]*x+M[4]*(y-mid)+M[7]*z),visible};
+        out[k]={x:.5+s/w*(M[0]*x+M[3]*(y-mid)+M[6]*z-focusX),y:.5-s/h*(M[1]*x+M[4]*(y-mid)+M[7]*z-focusY),visible};
       }
       return out;
     }
@@ -481,9 +641,14 @@
       if(this.disposed||this.frame)return;
       this.frame=requestAnimationFrame(time=>{
         this.frame=0;if(this.auto){this.angle+=Math.min(60,this.lastTime?time-this.lastTime:0)*.00041;this.lastTime=time;}
+        const target=this.mode==='exploded'?this.explodeAmount:0;
+        const dt=clamp(time-(this.lastRender||time-16.7),1,80);
+        this.lastRender=time;
+        this.spread=lerp(this.spread,target,this.reducedMotion?1:1-Math.exp(-dt/65));
+        if(Math.abs(this.spread-target)<.002)this.spread=target;
         this.draw();
         this.canvas.dispatchEvent(new Event('dentalview'));
-        if(this.auto)this.requestDraw();
+        if(this.auto||Math.abs(this.spread-target)>.0002)this.requestDraw();
       });
     }
     order(){
@@ -496,46 +661,61 @@
         return pass;
       }
       const pass=[];
-      for(let mat=0;mat<(this.mode==='section'?8:4);mat++){
+      const cut=this.mode==='section'||this.mode==='exploded';
+      if(this.mode==='exploded'&&this.spread>.004){
+        // Previously adjacent interfaces supply the internal wall of each separated shell.
+        if(this.layers.enamel)pass.push([2,1,0,1]);
+        if(this.layers.cement)pass.push([2,1,1,2]);
+        if(this.layers.dentin)pass.push([3,1,2,3]);
+      }
+      for(let mat=0;mat<(cut?8:4);mat++){
         if(this.layers[keys[mat%4]])pass.push([mat,1]);
       }
-      if(this.mode==='section'&&this.layers.pulp)pass.push([8,1],[9,1],[10,1]);
+      if(cut&&this.layers.pulp)pass.push([8,1],[9,1],[10,1]);
       return pass;
     }
     draw(){
-      const {w,h,s,mid}=this.metrics(),M=this.matrix(),order=this.order();
+      const {w,h,s,mid,focusX,focusY}=this.metrics(),M=this.matrix(),order=this.order();
       if(!this.gl){this.draw2D(M,order);return;}
       const gl=this.gl,u=this.u;
       gl.viewport(0,0,w,h);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.uniformMatrix3fv(u.orientation,false,M);gl.uniform2f(u.scale,2*s/w,2*s/h);
-      gl.uniform1f(u.center,mid);gl.uniform1f(u.sliced,this.mode==='section'?1:0);gl.uniform1f(u.plane,this.mesh.m.slice);
-      for(const [mat,alpha] of order){
+      gl.uniform1f(u.center,mid);gl.uniform1f(u.sliced,this.mode==='section'||this.mode==='exploded'?1:0);gl.uniform1f(u.plane,this.mesh.m.slice);
+      gl.uniform2f(u.dimensions,this.mesh.m.w,this.mesh.m.d);gl.uniform2f(u.focus,focusX,focusY);
+      for(const [buffer,alpha,mat=buffer,shell=0] of order){
+        gl.uniform3fv(u.offset,displacement(tissueFor(mat),this.spread,this.mesh.m));
+        gl.uniform1f(u.faceSign,shell?-1:1);gl.uniform1f(u.shell,shell);
         if(alpha<1){gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);}
         else{gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);}
-        gl.bindBuffer(gl.ARRAY_BUFFER,this.buffers[mat]);gl.vertexAttribPointer(this.p,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(this.n,3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(this.t,1,gl.FLOAT,false,28,24);
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.buffers[buffer]);gl.vertexAttribPointer(this.p,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(this.n,3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(this.t,1,gl.FLOAT,false,28,24);
         gl.uniform3fv(u.color,palette[mat]);gl.uniform1f(u.material,mat);gl.uniform1f(u.opacity,alpha);
-        gl.drawArrays(gl.TRIANGLES,0,this.mesh.arrays[mat].length/7);
+        gl.drawArrays(gl.TRIANGLES,0,this.mesh.arrays[buffer].length/7);
       }
     }
     draw2D(M,order){
       // A software depth buffer keeps rotation and sectioning available when WebGL is disabled.
       const ctx=this.ctx;if(!ctx)return;
-      const {w,h,s,mid}=this.metrics(),img=ctx.createImageData(w,h),pix=img.data;
+      const {w,h,s,mid,focusX,focusY}=this.metrics(),img=ctx.createImageData(w,h),pix=img.data;
       const zbuf=new Float32Array(w*h);zbuf.fill(-Infinity);
-      const section=this.mode==='section',slice=this.mesh.m.slice;
-      for(const [mat,alpha] of order){
-        const arr=this.mesh.arrays[mat], rgb=palette[mat], X=[],Y=[],Z=[],L=[];
+      const section=this.mode==='section'||this.mode==='exploded',slice=this.mesh.m.slice;
+      for(const [buffer,alpha,mat=buffer,shell=0] of order){
+        const m=this.mesh.m,delta=displacement(tissueFor(mat),this.spread,m);
+        const arr=this.mesh.arrays[buffer], rgb=palette[mat], X=[],Y=[],Z=[],L=[];
         for(let i=0;i<arr.length;i+=21){
           if(section&&mat<4&&arr[i+2]>slice&&arr[i+9]>slice&&arr[i+16]>slice)continue;
           for(let j=0;j<3;j++){
-            const p=i+7*j,x=arr[p],y=arr[p+1]-mid,z=arr[p+2];
-            X[j]=(M[0]*x+M[3]*y+M[6]*z)*s+w/2;
-            Y[j]=-(M[1]*x+M[4]*y+M[7]*z)*s+h/2;
+            const p=i+7*j,x=arr[p]+delta[0],y=arr[p+1]+delta[1]-mid,z=arr[p+2]+delta[2];
+            X[j]=(M[0]*x+M[3]*y+M[6]*z-focusX)*s+w/2;
+            Y[j]=-(M[1]*x+M[4]*y+M[7]*z-focusY)*s+h/2;
             Z[j]=M[2]*x+M[5]*y+M[8]*z;
             const nx=arr[p+3],ny=arr[p+4],nz=arr[p+5];
             const a=M[0]*nx+M[3]*ny+M[6]*nz,b=M[1]*nx+M[4]*ny+M[7]*nz,c=M[2]*nx+M[5]*ny+M[8]*nz;
-            const lum=-.48*a+.64*b+.62*c;
+            const lum=(-.48*a+.64*b+.62*c)*(shell?-1:1);
             L[j]=mat>3&&mat<8?clamp(.78+.19*lum+.035*c+.065*Math.pow(Math.max(-.3*a+.29*b+.91*c,0),10),.55,1.05):clamp(.55+.42*lum+.08*b+.06*c+.14*Math.pow(Math.max(0,-.27*a+.36*b+.89*c),20),.29,1.12);
+          }
+          if(shell===1||shell===2){
+            const x=arr[i],y=arr[i+1],z=arr[i+2],cej=.145+.065*(x/m.w)**2-.04*(z/m.d)**2+.025*Math.sin(x*2.3);
+            if(shell===1&&y<cej||shell===2&&y>=cej)continue;
           }
           const area=(Y[1]-Y[2])*(X[0]-X[2])+(X[2]-X[1])*(Y[0]-Y[2]);
           if(Math.abs(area)<.0001||alpha<1&&area>0)continue;

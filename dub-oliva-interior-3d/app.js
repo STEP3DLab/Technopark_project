@@ -316,3 +316,240 @@ function openModel() {
   } catch(error) { failure(error) }
 }
 update();
+
+// Immersive tour. Keep the ordinary viewer and its camera intact during XR.
+const launch = document.createElement('button');
+launch.id = 'enter-vr';
+launch.innerHTML = '<svg width="22" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h14q3 0 3 3v7q0 2-2 2h-4l-3-3h-2l-3 3H4q-2 0-2-2V6q0-3 3-3Z"/><circle cx="7" cy="8.5" r="1.6"/><circle cx="17" cy="8.5" r="1.6"/></svg>VR-тур';
+const sheet = document.createElement('dialog');
+sheet.id = 'vr-sheet';
+sheet.setAttribute('aria-labelledby','vr-title');
+sheet.innerHTML = `<style>
+#enter-vr{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;border:1px solid #ffffff70;border-radius:24px;padding:0 15px;height:40px;background:#35442ef5;color:white;font-size:14px;font-weight:600;box-shadow:0 2px 10px #0002;z-index:3}
+#enter-vr:hover,#vr-sheet .primary:hover{background:#56664a}
+#vr-sheet{background:#f7f4eb;color:#283223;width:min(420px,94vw);padding:24px;border:none;border-radius:20px;box-shadow:0 16px 80px #16191044}
+#vr-sheet::backdrop{background:#14181099;backdrop-filter:blur(5px)}
+#vr-sheet h2{font:normal 32px Georgia;margin:0 0 14px}
+#vr-sheet img{width:100%;height:clamp(78px,22vh,190px);object-fit:cover;border-radius:10px}
+#vr-sheet p{font-size:15px;line-height:1.5}
+#vr-sheet button{display:block;border:1px solid #b7bdaf;border-radius:26px;width:100%;padding:12px;margin-top:9px;background:transparent}
+#vr-sheet .primary{background:#394931;color:white}
+#vr-sheet .close{float:right;margin:0;width:36px;height:36px;font-size:22px;line-height:1;padding:0}
+@media(max-width:650px){#enter-vr{top:7px;left:7px;height:34px;font-size:12px;padding:0 11px}}
+</style><button class="close" aria-label="Закрыть">×</button><h2 id="vr-title">Дуб и олива</h2><img alt=""><p role="status"></p><button class="primary">Войти в VR</button><button class="flat">Смотреть 360° на экране</button>`;
+viewport.append(launch,sheet);
+const enter = sheet.querySelector('.primary'), note = sheet.querySelector('p');
+sheet.querySelector('.close').onclick = () => sheet.close();
+sheet.querySelector('.flat').onclick = () => {
+  sheet.close();
+  $('button[data-mode="panorama"]').click();
+};
+launch.onclick = async () => {
+  const room = rooms[current || 1];
+  sheet.querySelector('img').src = 'media/photo-'+room.id+'.webp';
+  sheet.querySelector('h2').textContent = room.name+' · VR';
+  note.textContent = 'Проверяем подключение шлема…';
+  enter.hidden = true;
+  sheet.showModal();
+  let supported = false;
+  try { supported = await navigator.xr?.isSessionSupported('immersive-vr') } catch {}
+  enter.hidden = !supported;
+  enter.disabled = false;
+  enter.textContent = mode === 'model' ? 'Войти в VR · 3D' : 'Войти в VR · 360°';
+  note.textContent = supported ?
+    'Посмотрите чуть вниз. Наведите луч на комнату или режим и нажмите курок. Без контроллеров задержите взгляд. Поворот — стиком.' :
+    'Откройте эту страницу в браузере VR-шлема с поддержкой WebXR и нажмите «VR-тур». Здесь можно осмотреть комнаты на экране.';
+};
+enter.onclick = async () => {
+  enter.disabled = true;
+  let session;
+  try {
+    session = await navigator.xr.requestSession('immersive-vr');
+    await startTour(session,current || 1, mode === 'model');
+    sheet.close();
+  } catch (err) {
+    console.warn('VR',err);
+    if (session) await session.end().catch(()=>{});
+    note.textContent = 'Не удалось войти в VR. Проверьте разрешение на погружение и подключение шлема.';
+    enter.disabled = false;
+  }
+};
+
+async function startTour(session, initial, spatial) {
+  const gl = new T.WebGLRenderer({antialias:true});
+  const world = new T.Scene(), view = new T.PerspectiveCamera(70,1,.025,100);
+  world.background = new T.Color(0x292d24);
+  gl.xr.enabled = true;
+  gl.xr.setReferenceSpaceType('local');
+  const sphere = new T.Mesh(new T.SphereGeometry(55,64,40).scale(-1,1,1),new T.MeshBasicMaterial());
+  const house = new T.Group();
+  sphere.visible = house.visible = false;
+  world.add(sphere,house);
+  const sun = new T.DirectionalLight(0xfff1db,2.1);
+  sun.position.set(-5,7,-8);
+  house.add(new T.HemisphereLight(0xfff8ef,0xe7c6a2,2),sun);
+  let ended = false, index = initial, model = spatial, busy = false, message = '';
+  let head, heading = 0, hover = -1, since = 0, locked = false, latched = false;
+  let apartment, map, start = 0, change;
+  const release = obj => {
+    obj.traverse(o=>{
+      o.geometry?.dispose();
+      if(o.material) for(const m of [].concat(o.material)){
+        for(const v of Object.values(m)) if(v?.isTexture)v.dispose();
+        m.dispose();
+      }
+    });
+  };
+  session.addEventListener('end',()=>{
+    ended = true;
+    gl.setAnimationLoop(null);
+    release(world);
+    queueMicrotask(()=>{gl.dispose();gl.forceContextLoss()});
+  },{once:true});
+  await gl.xr.setSession(session);
+  if(ended)return;
+
+  const surface = document.createElement('canvas');
+  surface.width=1440; surface.height=360;
+  const ctx=surface.getContext('2d'), texture=new T.CanvasTexture(surface);
+  texture.colorSpace=T.SRGBColorSpace;
+  const overlay = options=>new T.MeshBasicMaterial({transparent:true,depthWrite:false,depthTest:false,...options});
+  const menu=new T.Mesh(new T.PlaneGeometry(1.6,.4),overlay({map:texture}));
+  const dot=new T.Mesh(new T.SphereGeometry(.009,12,8),overlay({color:0xffad69}));
+  const veil=new T.Mesh(new T.SphereGeometry(1,16,12),overlay({side:T.BackSide,color:0x171a14,opacity:0}));
+  menu.renderOrder=10;dot.renderOrder=11;veil.renderOrder=9;
+  world.add(menu,dot,veil);
+  const labels=[...rooms.slice(1).map(r=>r.name),'Панорама 360°','3D-модель','Выход'];
+  const boxes=labels.map((_,i)=>{
+    const n=i<4?4:3, w=1392/n;
+    return [30+(i<4?i:i-4)*w,i<4?88:219,w-12,115];
+  });
+  function draw(){
+    ctx.clearRect(0,0,1440,360);
+    function tile(x,y,w,h,r,color){
+      ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+    }
+    tile(0,0,1440,360,44,'rgba(34,42,30,.94)');
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#eee8d9';ctx.font='32px Arial';
+    ctx.fillText(message || 'ДУБ И ОЛИВА    /    '+rooms[index].name+'    ·    '+(model?'3D':'360°'),720,47);
+    boxes.forEach(([x,y,w,h],i)=>{
+      const active=i===index-1 || i===(model?5:4);
+      tile(x,y,w,h,24,i===hover?'#f2b68b':active?'#ede9dc':'#46533d');
+      ctx.fillStyle=i===hover||active?'#282f22':'#fffaf1';ctx.font='bold 39px Arial';
+      ctx.fillText(labels[i],x+w/2,y+h/2);
+    });
+    texture.needsUpdate=true;
+  }
+  draw();
+  async function selectRoom(id, useModel){
+    if(busy||ended)return;
+    busy=true;message='Загрузка · '+rooms[id].name;draw();
+    try{
+      let next;
+      if(useModel && !apartment){
+        const {scene:root}=await new GLTFLoader().loadAsync('./apartment.glb');
+        if(ended){release(root);return}
+        apartment=root;
+        house.add(root);
+      }else if(!useModel){
+        next=await new T.TextureLoader().loadAsync('media/pano-'+rooms[id].id+'.jpg');
+        if(ended){next.dispose();return}
+        next.colorSpace=T.SRGBColorSpace;
+        gl.initTexture(next);
+      }
+      change=()=>{
+        index=id; model=useModel;
+        if(next){
+          map?.dispose();map=next;
+          sphere.material.map=map;sphere.material.needsUpdate=true;
+        }
+        sphere.visible=!model;house.visible=model;
+        const eye=point(rooms[index].eye), dir=point(rooms[index].target).sub(eye);
+        house.rotation.y=heading-Math.atan2(-dir.x,-dir.z);
+        house.position.copy(head).sub(eye.applyQuaternion(house.quaternion));
+        sphere.rotation.y=heading-Math.PI/2;
+        message='';draw();
+      };
+      start=0;
+    }catch(err){
+      console.warn('VR asset',err);
+      busy=false;message='Ошибка загрузки · выберите комнату или другой режим';draw();
+    }
+  }
+  selectRoom(index,model);
+  const ray=new T.Raycaster(),direction=new T.Vector3(),origin=new T.Vector3(),rotation=new T.Quaternion();
+  let pressed;
+  session.addEventListener('select',e=>{pressed=e.inputSource});
+  function activate(i){
+    if(i===6){session.end();return}
+    if(i<0||busy)return;
+    selectRoom(i<4?i+1:index,i<4?model:i===5);
+  }
+  function hit(transform){
+    origin.copy(transform.position);
+    direction.set(0,0,-1).applyQuaternion(rotation.copy(transform.orientation));
+    ray.set(origin,direction);
+    const p=ray.intersectObject(menu,false)[0];
+    if(!p)return -1;
+    const x=p.uv.x*1440,y=(1-p.uv.y)*360;
+    dot.position.copy(p.point);
+    return boxes.findIndex(([a,b,w,h])=>x>a&&x<a+w&&y>b&&y<b+h);
+  }
+  let menuAngle, hideAfter=0;
+  const center=new T.Vector3();
+  gl.setAnimationLoop((time,frame)=>{
+    if(!frame||ended)return;
+    const space=gl.xr.getReferenceSpace(),pose=frame.getViewerPose(space);
+    if(!pose)return;
+    const t=pose.transform;
+    head=center.copy(t.position);
+    direction.set(0,0,-1).applyQuaternion(rotation.copy(t.orientation));
+    heading=Math.atan2(-direction.x,-direction.z);
+    // Keep the panel stationary while aiming. Bring it around after a turn.
+    if(menuAngle===undefined || busy || direction.y<-.24)hideAfter=time+2800;
+    menu.visible=time<hideAfter;
+    if(menuAngle===undefined || (direction.y>-.21 && Math.cos(heading-menuAngle)<.75))menuAngle=heading;
+    menu.position.set(0,-.78,-1.45).applyAxisAngle(T.Object3D.DEFAULT_UP,menuAngle).add(head);
+    menu.lookAt(head);menu.updateMatrixWorld();
+    sphere.position.copy(head);veil.position.copy(head);
+    if(change || start){
+      if(!start)start=time || .001;
+      const dt=time-start;
+      veil.material.opacity=Math.max(0,1-Math.abs(dt-160)/160);
+      if(dt>=160&&change){change();change=null}
+      if(dt>=320){start=0;busy=false}
+    }
+    let target=-1, tracked=false, axis=0;
+    for(const source of session.inputSources){
+      const axes=source.gamepad?.axes;
+      if(axes?.length>=2 && Math.abs(axes[axes.length-2])>Math.abs(axis))axis=axes[axes.length-2];
+      if(source.targetRayMode!=='tracked-pointer' && source!==pressed)continue;
+      const pointer=frame.getPose(source.targetRaySpace,space);
+      if(!pointer)continue;
+      tracked=true;
+      if(pressed && source!==pressed)continue;
+      if(target<0)target=hit(pointer.transform);
+    }
+    if(Math.abs(axis)<.35)latched=false;
+    if(!busy&&!latched&&Math.abs(axis)>.75){
+      latched=true;
+      const angle=Math.sign(axis)*Math.PI/6;
+      house.position.sub(head).applyAxisAngle(T.Object3D.DEFAULT_UP,angle).add(head);
+      house.rotation.y+=angle;sphere.rotation.y+=angle;
+    }
+    if(!tracked)target=hit(t);
+    if(!menu.visible){
+      target=-1;
+      if(pressed){menuAngle=heading;hideAfter=time+3500;pressed=null}
+    }
+    if(target!==hover){hover=target;since=time;locked=false;draw()}
+    dot.visible=target>=0;
+    const progress=tracked?0:Math.min(1,(time-since)/1600);
+    dot.scale.setScalar(1+progress);
+    if(pressed&&target<0){menuAngle=heading;hideAfter=time+3500}
+    if(pressed||(!tracked&&!locked&&progress===1&&target>=0)){
+      locked=true;pressed=null;activate(target);
+    }
+    if(!ended)gl.render(world,view);
+  });
+}

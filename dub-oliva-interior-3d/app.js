@@ -357,7 +357,7 @@ launch.onclick = async () => {
   enter.disabled = false;
   enter.textContent = mode === 'model' ? 'Войти в VR · 3D' : 'Войти в VR · 360°';
   note.textContent = supported ?
-    'Посмотрите чуть вниз. Наведите луч на комнату или режим и нажмите курок. Без контроллеров задержите взгляд. Поворот — стиком.' :
+    'Посмотрите чуть вниз. Наведите указатель на комнату или режим и нажмите курок. Без контроллеров задержите взгляд. Поворот — стиком.' :
     'Откройте эту страницу в браузере VR-шлема с поддержкой WebXR и нажмите «VR-тур». Здесь можно осмотреть комнаты на экране.';
 };
 enter.onclick = async () => {
@@ -485,6 +485,7 @@ async function startTour(session, initial, spatial) {
     if(i<0||busy)return;
     selectRoom(i<4?i+1:index,i<4?model:i===5);
   }
+  let onPanel=false;
   function hit(transform){
     origin.copy(transform.position);
     direction.set(0,0,-1).applyQuaternion(rotation.copy(transform.orientation));
@@ -492,6 +493,7 @@ async function startTour(session, initial, spatial) {
     const p=ray.intersectObject(menu,false)[0];
     if(!p)return -1;
     const x=p.uv.x*1440,y=(1-p.uv.y)*360;
+    onPanel=true;
     dot.position.copy(p.point);
     return boxes.findIndex(([a,b,w,h])=>x>a&&x<a+w&&y>b&&y<b+h);
   }
@@ -506,6 +508,7 @@ async function startTour(session, initial, spatial) {
     direction.set(0,0,-1).applyQuaternion(rotation.copy(t.orientation));
     heading=Math.atan2(-direction.x,-direction.z);
     // Keep the panel stationary while aiming. Bring it around after a turn.
+    if(time>=hideAfter && direction.y<-.24)menuAngle=heading;
     if(menuAngle===undefined || busy || direction.y<-.24)hideAfter=time+2800;
     menu.visible=time<hideAfter;
     if(menuAngle===undefined || (direction.y>-.21 && Math.cos(heading-menuAngle)<.75))menuAngle=heading;
@@ -519,6 +522,7 @@ async function startTour(session, initial, spatial) {
       if(dt>=160&&change){change();change=null}
       if(dt>=320){start=0;busy=false}
     }
+    onPanel=false;
     let target=-1, tracked=false, axis=0;
     for(const source of session.inputSources){
       const axes=source.gamepad?.axes;
@@ -543,8 +547,8 @@ async function startTour(session, initial, spatial) {
       if(pressed){menuAngle=heading;hideAfter=time+3500;pressed=null}
     }
     if(target!==hover){hover=target;since=time;locked=false;draw()}
-    dot.visible=target>=0;
-    const progress=tracked?0:Math.min(1,(time-since)/1600);
+    dot.visible=menu.visible&&onPanel;
+    const progress=tracked||target<0?0:Math.min(1,(time-since)/(target===6?2400:1600));
     dot.scale.setScalar(1+progress);
     if(pressed&&target<0){menuAngle=heading;hideAfter=time+3500}
     if(pressed||(!tracked&&!locked&&progress===1&&target>=0)){
@@ -553,3 +557,37 @@ async function startTour(session, initial, spatial) {
     if(!ended)gl.render(world,view);
   });
 }
+
+// Keep room controls inside the fullscreen element, including on iOS.
+const switcher=document.createElement('div');
+switcher.id='tour-switcher';
+switcher.innerHTML=`<style>
+#tour-switcher{display:none;position:absolute;z-index:4;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:28px;background:#26321ff0;color:white;padding:3px;align-items:center;box-shadow:0 3px 15px #0003}
+#viewport:is(:fullscreen,.enlarged):is([data-mode="panorama"],[data-mode="model"]) #tour-switcher{display:flex}
+#tour-switcher button{border:0;background:none;color:inherit;min-width:46px;min-height:46px;border-radius:24px;font-size:24px;line-height:1;touch-action:manipulation}
+#tour-switcher button:is(:hover,:focus-visible){background:#ffffff26}
+#tour-switcher span{min-width:102px;text-align:center;font-size:15px;font-weight:600}
+#tour-switcher .swap{font-size:14px;background:#faf6eb;color:#36412e;padding:0 12px;margin-left:3px}
+#tour-switcher .swap:hover{background:#e3e7d7}
+@media(max-width:760px){#viewport:is(:fullscreen,.enlarged) #tools{bottom:calc(78px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}}
+#viewport:is(:fullscreen,.enlarged) #enter-vr{top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left))}
+#viewport:is(:fullscreen,.enlarged) #expand{top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:44px;height:44px}
+</style><button aria-label="Предыдущая комната">‹</button><span aria-live="polite"></span><button aria-label="Следующая комната">›</button><button class="swap"></button>`;
+viewport.append(switcher);
+function syncSwitcher(){
+  switcher.querySelector('span').textContent=rooms[current].name;
+  const swap=switcher.querySelector('.swap');
+  swap.textContent=mode==='model'?'360°':'3D';
+  swap.setAttribute('aria-label',mode==='model'?'Открыть панораму':'Открыть 3D-модель');
+}
+const [backRoom, nextRoom, swapMode]=switcher.querySelectorAll('button');
+function jumpRoom(delta){
+  const n=rooms.length-1;
+  current=current ? 1+(current-1+delta+n)%n : delta>0?1:n;
+  update(true);
+}
+backRoom.onclick=()=>jumpRoom(-1);
+nextRoom.onclick=()=>jumpRoom(1);
+swapMode.onclick=()=>{mode=mode==='model'?'panorama':'model';current=current||1;update(true)};
+window.addEventListener('apartment:view',syncSwitcher);
+syncSwitcher();

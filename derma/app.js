@@ -22,7 +22,7 @@ function toast(msg){let t=deck.open?$('.counter'):$('#toast');if(!t)return;clear
 function refreshMotion(){motion.innerHTML=icon(paused?'play':'pause');motion.title=paused?'Включить анимацию':'Остановить анимацию';motion.setAttribute('aria-label',motion.title);document.body.classList.toggle('still',paused)}
 refreshMotion();motion.onclick=()=>{paused=!paused;refreshMotion()};
 $('#burger').onclick=()=>{let yes=$('.head').classList.toggle('open');$('#burger').setAttribute('aria-expanded',yes);$('#burger').innerHTML=icon(yes?'x':'menu')};
-document.addEventListener('click',e=>{if(!e.target.closest('#burger')&&$('.head.open'))$('#burger').click()});
+document.addEventListener('click',e=>{if(!e.composedPath().includes($('#burger'))&&$('.head.open'))$('#burger').click()});
 $('#cards').innerHTML=projects.map((p,i)=>`<button class="project" data-slide="${i}" aria-label="Открыть проект ${p.name}"><span class="tiny">${icon(p.icon)}${p.tag}</span><span class="go">${icon('next')}</span><span class="name">${p.name}</span><span class="desc">${p.short}</span><span class="product prod${i}"></span></button>`).join('');
 function roadmap(el,n=0){
  let a=phases[n];

@@ -80,7 +80,7 @@ function economy(el,n=financeTab){
   $('.costlines',el).innerHTML=entries.map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('');
   $('.costnote',el).textContent=n?'Круг показывает долю результата в выручке. '+(f.net===0&&plan.fixed===0?'Выручка равна затратам.':f.net<=0?'Цена не покрывает переменные затраты с запасом.':f.threshold>plan.series?'Тираж пока не покрывает подготовку.':'В этом сценарии затраты на серию покрыты.'):'Круг показывает покрытие закупок. Труд наставников посчитан отдельно от потребности в деньгах.';
  }
- draw(el.closest('#stage')||el.getBoundingClientRect().top<innerHeight);$$('[data-k]',el).forEach(a=>a.oninput=()=>{plan[a.dataset.k]=+a.value;draw();refreshFinancials();persist()});
+ draw(!!el.closest('#stage'));$$('[data-k]',el).forEach(a=>a.oninput=()=>{plan[a.dataset.k]=+a.value;draw();refreshFinancials();persist()});
  $('[data-default]',el).onclick=()=>{for(const [k] of specs)plan[k]=initialBudget[k];economy(el,n);refreshFinancials();persist()}
 }
 const compareRows=[
@@ -140,11 +140,11 @@ function roadmap(el,list=false){
  ${projects.map((p,i)=>`<div class="gline gtrack tone${i}"><strong>${icon(p.icon)} ${chapters[i]}</strong>${workNames[i].map((v,j)=>`<button title="${phases[j].period} · ${v}" aria-label="${p.name}. ${phases[j].period}. ${v}" data-task="${i}-${j}" style="grid-column:span ${j===4?6:2};--order:${i+j}"><span>${v}</span><i></i></button>`).join('')}</div>`).join('')}
  </div></div><div class="gkey"><span>◆</span> Контрольная точка <span></span> Выберите этап для просмотра задания.<em>Листайте график по горизонтали.</em></div>
  <div class="gd" aria-live="polite"></div>`;
- function select(i,j){
+ function select(i,j,initial=false){
  const a=phases[j],b=$('[data-task="'+i+'-'+j+'"]',field);
  $$('[data-task]',field).forEach(k=>k.setAttribute('aria-pressed',k===b));
  const viewport=$('.gviewport',field);
- if(viewport.scrollWidth>viewport.clientWidth){
+ if(!initial&&viewport.scrollWidth>viewport.clientWidth){
  const sticky=b.parentElement.firstChild.offsetWidth, free=viewport.clientWidth-sticky;
  const left=b.offsetLeft, middle=left+b.offsetWidth*.5;
  viewport.scrollLeft=Math.max(0,middle-sticky-free*.5)
@@ -152,7 +152,7 @@ function roadmap(el,list=false){
  $('.gd',field).innerHTML=`<div><div class="tiny">${chapters[i]} / ${a.title}</div><h3>${a.period}</h3><b>Исполнитель — ${assignments[i][j]}</b></div><div><b>Условие начала</b><p>${gates[i][j]}</p></div><div><b>Задание</b><p>${a.items[i]}</p></div>`
  }
  $$('[data-task]',field).forEach(b=>b.onclick=()=>select(...b.dataset.task.split('-').map(Number)));
- select(1,1);$('.gviewport',field).scrollLeft=0
+ select(1,1,true)
 }
 const surveyItems=[
  ['Какую задачу обсуждаем на приёме?',['Поредение волос','Изменение кожи головы','Контроль динамики']],

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru" data-build="__RELEASE__">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Технологии в трихологии — МВШ и Технопарк РГСУ</title>
+<meta name="description" content="Три проекта РГСУ для обсуждения. Цифровая платформа, многослойный учебный фантом и носимый модуль фотобиомодуляции.">
+<meta name="theme-color" content="#f5f9ff"><meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Технологии в трихологии. МВШ × Технопарк РГСУ">
+<meta property="og:description" content="Три проекта, интерактивные модели и программа пилота на 2027 год.">
+<meta property="og:image" content="https://step3dlab.github.io/Technopark_project/derma/assets/hero.webp">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/portrait-s.avif" type="image/avif" media="(max-width: 940px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/portrait.avif" type="image/avif" media="(min-width: 940.01px)" fetchpriority="high">
+<!--css-->
+</head>
+<body>
+<header class="head" id="top">
+ <div class="wrap row">
+  <a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="40" height="40"><b>РГСУ</b><span>МВШ <em>×</em> Технопарк</span></a>
+  <nav id="menu"><a href="#projects">Проекты</a><a href="#compare">Сравнение</a><a href="#economy">Экономика</a><a href="#roadmap">План работ</a><a href="#research">Паспорт НИР</a><a href="#meeting">Обсуждение</a></nav>
+  <button class="outline slim" data-qr aria-label="Показать QR-код сайта"><i data-icon="qr"></i><span>QR-код сайта</span></button>
+  <button type="button" id="burger" class="iconbutton" aria-expanded="false" aria-controls="menu" aria-label="Меню"><i data-icon="menu"></i></button>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <div id="art"><picture>
+   <source media="(max-width: 940px)" type="image/avif" srcset="assets/portrait-s.avif">
+   <source type="image/avif" srcset="assets/portrait.avif">
+   <img width="1672" height="941" src="assets/hero.webp" fetchpriority="high" alt="Стеклянный профиль с волосами из синих оптических волокон"></picture><canvas id="streams" aria-hidden="true"></canvas>
+   <div class="spots" aria-label="Открыть проект">
+    <button type="button" class="spot active" data-slide="0" aria-label="ТрихоСкрин-РГСУ"><span>ТрихоСкрин<i data-icon="next"></i></span></button>
+    <button type="button" class="spot" data-slide="1" aria-label="ДермаФантом"><span>ДермаФантом<i data-icon="next"></i></span></button>
+    <button type="button" class="spot" data-slide="2" aria-label="ФотоСтимул-РГСУ"><span>ФотоСтимул<i data-icon="next"></i></span></button>
+   </div></div>
+  <div class="wrap">
+   <div class="hero-text">
+    <div class="eyebrow"><span class="signal"></span>Научные проекты РГСУ <span class="slash">/</span> 2026–2027</div>
+    <h1>Технологии<br><span>в трихологии</span></h1>
+    <p>Три совместных проекта кафедры дерматовенерологии МВШ и&nbsp;Проектного центра «Технопарк РГСУ»</p>
+    <div class="actions"><button class="primary" data-run><i data-icon="play"></i>Показ за 5 минут</button><button class="textlink" data-slide="0">Листать вручную <i data-icon="right"></i></button></div>
+   </div>
+  </div>
+  <button aria-label="Остановить анимацию" id="motion" class="iconbutton"></button>
+ </section>
+ <section class="wrap" id="projects" aria-label="Три проекта"><div id="cards"></div></section>
+ <section id="compare" class="wrap compare"></section>
+ <section id="economy" class="band"><div class="wrap economy"></div></section>
+ <section id="roadmap"><div class="wrap map"></div></section>
+ <section id="research" class="band"><div class="wrap research"></div></section>
+ <section class="wrap strategy" id="strategy"></section>
+ <section id="meeting" class="band"><div class="wrap minutes"></div></section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="34" height="34"><b>РГСУ</b></a>
+ <p>Материалы для обсуждения. Визуализации показывают концепции проектов.<br>Демонстрация не предназначена для диагностики или назначения лечения.<br><a href="https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf/LeePerrySmith" rel="noopener" target="_blank">Infinite, 3D Head Scan</a> © Lee Perry-Smith, Infinite-Realities. Адаптация геометрии и материалов по <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p>
+ <a href="#top" class="textlink">Наверх <i data-icon="up"></i></a></div></footer>
+<dialog id="deck" aria-label="Показ проектов">
+ <div class="bar">
+  <button class="tobase" aria-label="Выйти из показа" data-exit><img src="assets/mark.svg" alt="" width="34" height="34">РГСУ</button>
+  <div id="chapters" aria-label="Разделы показа"></div>
+  <select id="quick" aria-label="Раздел показа"></select>
+  <button class="iconbutton" data-qr title="QR-код сайта" aria-label="Показать QR-код сайта"><i data-icon="qr"></i></button>
+  <button class="iconbutton" data-full title="На весь экран" aria-label="На весь экран"><i data-icon="full"></i></button>
+  <button class="iconbutton" data-exit title="Закрыть показ" aria-label="Закрыть показ"><i data-icon="x"></i></button>
+ </div>
+ <div id="stage" tabindex="-1"></div>
+ <div class="foot"><div class="counter" aria-live="polite"></div><div id="progress"></div>
+ <div id="clock"><button id="transport" aria-label="Запустить показ на пять минут"></button><button id="stopTour" title="Перейти к ручному показу" aria-label="Перейти к ручному показу" hidden><i data-icon="x"></i></button></div>
+ <div class="arrows"><button type="button" aria-label="Назад" class="outline" id="back"><i data-icon="left"></i></button><button type="button" class="primary" id="forward"></button></div></div>
+</dialog>
+<dialog id="qrdialog" aria-label="Открыть сайт на телефоне">
+ <button class="iconbutton" aria-label="Закрыть" id="qrclose"><i data-icon="x"></i></button>
+ <h3>Открыть на телефоне</h3>
+ <img src="assets/qr.png" width="420" height="420" alt="QR-код главной страницы">
+ <a href="https://step3dlab.github.io/Technopark_project/derma/" target="_blank" rel="noopener">step3dlab.github.io/Technopark_project/derma/</a>
+ <button class="primary slim" id="copylink">Скопировать ссылку</button>
+</dialog>
+<aside id="toast" role="status"></aside><div id="print"></div>
+<noscript>Для интерактивного показа включите JavaScript в браузере.</noscript>
+<!--scripts-->
+</body></html>

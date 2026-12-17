@@ -60,7 +60,7 @@ function frameTour(){
 }
 function toggleTour(){
  if(playState.running){pauseTour();return}
- playState.active=true;playState.running=true;playState.epoch=performance.now()-playState.elapsed*1000;
+ if(!playState.active)prepareTour();playState.active=true;playState.running=true;playState.epoch=performance.now()-playState.elapsed*1000;
  frameTour();timeDisplay()
 }
 $('[data-run]').onclick=()=>{stopTour();toggleTour()};
@@ -71,3 +71,5 @@ deck.addEventListener('click',e=>{if(e.isTrusted&&!e.target.closest('#clock,[dat
 stage.addEventListener('wheel',pauseTour,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseTour()});
 timeDisplay();
 
+
+bindIntent();enableCache();readLink();

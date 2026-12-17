@@ -1,5 +1,23 @@
 'use strict';
 // Interactive silicone phantom and wearable. Head license and transformation notes in assets/head.js.
+// Share the single canvas between slides. Release the GPU after idle time.
+let displayGPU=null,freeDisplay=0;
+function borrowDisplay(T){
+ clearTimeout(freeDisplay);
+ if(!displayGPU||displayGPU.getContext().isContextLost()){
+  displayGPU=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
+ }
+ return displayGPU
+}
+function parkDisplay(renderer){
+ const el=renderer.domElement;
+ el.onpointerdown=el.onpointermove=el.onpointerup=el.onlostpointercapture=el.onwheel=null;
+ el.remove();renderer.renderLists.dispose();
+ freeDisplay=setTimeout(()=>{
+  if(el.isConnected||displayGPU!==renderer)return;
+  renderer.dispose();renderer.forceContextLoss();displayGPU=null
+ },45000)
+}
 function buildModel(host,id,pauseMotion){
  const T=window.THREE,skin=id===1,PI=Math.PI,V=T.Vector3;
  if(!T)throw Error('3D renderer unavailable');
@@ -21,15 +39,7 @@ function buildModel(host,id,pauseMotion){
  const marker=document.createElement('button');marker.className='pin';marker.hidden=true;
  $('.model',host).appendChild(marker);
 
-
-
-
-
-
-
-
-
- const area=$('.model',host),renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+ const area=$('.model',host),renderer=borrowDisplay(T);
  const cv=renderer.domElement;cv.setAttribute('aria-label',skin?'Объёмная модель тренажёра':'Объёмная модель оголовья');area.appendChild(cv);
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.12,60);
  const group=(parent=scene)=>{let o=new T.Group();parent.add(o);return o};
@@ -47,31 +57,37 @@ function buildModel(host,id,pauseMotion){
  for(let [x,y,a,b] of [[50,40,133,214],[390,12,228,140],[692,58,48,274],[270,20,13,290]]){c.fillStyle='white';c.fillRect(x,y,a,b)}
  });studio.mapping=T.EquirectangularReflectionMapping;scene.environment=studio;
  const silver=mat(0xd4dbe8,.155,.93,{envMapIntensity:1.45}),pearl=new T.MeshPhysicalMaterial({color:0xd6dfef,metalness:.34,roughness:.25,clearcoat:.75,clearcoatRoughness:.22}),dark=mat(0x243048,.46,.27);
- const micro=tex(256,256,(c,w,h)=>{let x=c.createImageData(w,h);for(let j=0;j<x.data.length;j+=4){let v=144+random()*110;x.data.set([v,v,v,255],j)}c.putImageData(x,0,0)});micro.colorSpace=T.NoColorSpace;
+ const micro=tex(256,256,(c,w,h)=>{let x=c.createImageData(w,h);for(let j=0;j<x.data.length;j+=4){let v=144+random()*110;x.data[j]=x.data[j+1]=x.data[j+2]=v;x.data[j+3]=255}c.putImageData(x,0,0)});micro.colorSpace=T.NoColorSpace;
  micro.wrapS=micro.wrapT=T.RepeatWrapping;micro.repeat.set(9,3);
  pearl.bumpMap=micro;pearl.bumpScale=.004;
  const shadowMap=tex(256,256,(c,w,h)=>{let g=c.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'#102752cc');g.addColorStop(.44,'#24457574');g.addColorStop(1,'#49668e00');c.fillStyle=g;c.fillRect(0,0,w,h)});
  const shadow=mesh(scene,new T.PlaneGeometry(6.2,1.13),new T.MeshBasicMaterial({map:shadowMap,transparent:true,opacity:.37,depthWrite:false}),0,-1.55,-1);
  function rounded(w,h,d,r){
- let geo=new T.BoxGeometry(w,h,d,22,12,22),a=geo.attributes.position,no=geo.attributes.normal;
+ // Put vertices along the bevel, leaving only two triangles on flat spans.
+ const steps=Math.min(w,h,d)<.08?1:3,segments=steps*2+1;
+ const edge=(v,span)=>{
+  const tick=Math.min(steps,Math.round((.5-Math.abs(v)/span)*segments));
+  return Math.sign(v)*(span*.5-r*tick/steps)
+ };
+ let geo=new T.BoxGeometry(w,h,d,segments,segments,segments),a=geo.attributes.position,no=geo.attributes.normal;
  let p=new V(),v=new V(),n=new V(),max=new V(w/2-r,h/2-r,d/2-r),min=max.clone().negate();
  for(let i=0;i<a.count;i++){
-  p.fromBufferAttribute(a,i);v.copy(p).clamp(min,max);n.subVectors(p,v).normalize();p.copy(v).addScaledVector(n,r);
+  p.fromBufferAttribute(a,i);p.set(edge(p.x,w),edge(p.y,h),edge(p.z,d));v.copy(p).clamp(min,max);n.subVectors(p,v).normalize();p.copy(v).addScaledVector(n,r);
   a.setXYZ(i,p.x,p.y,p.z);no.setXYZ(i,n.x,n.y,n.z)
  }return geo
  }
- function tube(parent,coords,r,m,steps=14){
+ function tube(parent,coords,r,m,steps=11){
  const curve=new T.CatmullRomCurve3(coords.map(v=>new V(...v)));
- return mesh(parent,new T.TubeGeometry(curve,steps,r,7,false),m)
+ return mesh(parent,new T.TubeGeometry(curve,steps,r,6,false),m)
  }
- function oval(parent,p,scale,m){let o=mesh(parent,new T.SphereGeometry(1,16,12),m,...p);o.scale.set(...scale);return o}
+ function oval(parent,p,scale,m){let o=mesh(parent,new T.SphereGeometry(1,12,8),m,...p);o.scale.set(...scale);return o}
  let spread=0,exploded=false,lightOn=true,raf,arrange,auto=!pauseMotion,runTime=0;
  if(skin){
  const base=group(model),fat=group(model),dermis=group(model),top=group(model);
  const hairMat=mat(0x412821,.37,.12),bulb=mat(0xa04028,.5,.02),sheath=mat(0xffc3a3,.62,0);
  const grain=tex(512,512,(c,w,h)=>{
- const data=c.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){
- const v=134+random()*60+Math.sin(x/4+2*Math.sin(y/12))*15+Math.sin((y+x*.65)/2.9)*11;data.data.set([v,v,v,255],(y*w+x)*4)
+ const data=c.createImageData(w,h);for(let y=0;y<h;y++){const phase=2*Math.sin(y/12);for(let x=0;x<w;x++){
+ const v=134+random()*60+Math.sin(x/4+phase)*15+Math.sin((y+x*.65)/2.9)*11;const k=(y*w+x)*4;data.data[k]=data.data[k+1]=data.data[k+2]=v;data.data[k+3]=255}
  }c.putImageData(data,0,0);
  for(let i=0;i<820;i++){let x=random()*w,y=random()*h,r=.45+random()*1.7;c.fillStyle='rgba(80,45,35,.36)';c.beginPath();c.ellipse(x,y,r,r*.61,random()*PI,0,PI*2);c.fill()}
  });grain.colorSpace=T.NoColorSpace;
@@ -83,9 +99,6 @@ function buildModel(host,id,pauseMotion){
  });grain.anisotropy=grainColor.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
  const tissue=(c,r)=>new T.MeshPhysicalMaterial({color:c,roughness:.51,map:grainColor,bumpMap:grain,bumpScale:r*.72,envMapIntensity:.39,clearcoat:.12,clearcoatRoughness:.58,sheen:.12,sheenColor:new T.Color(0xfbb590)});
  focusGroups=[top,dermis,fat];anchors=[[top,.85,.55,1.32],[dermis,.72,.03,1.34],[fat,.4,-.48,1.34]];
-
-
-
 
  mesh(base,rounded(3.66,.28,3,.11),pearl,0,-.89);
  mesh(base,rounded(3.63,.074,2.97,.034),silver,0,-.753);
@@ -107,7 +120,7 @@ function buildModel(host,id,pauseMotion){
  let pts=Array.from({length:95},(_,k)=>[-1.613+k*3.226/94,.292+.02*Math.sin(k*.76)+.009*Math.cos(k*2.4),side*1.337]);
  tube(dermis,pts,.015,join,128)
  }
- const cells=new T.InstancedMesh(new T.SphereGeometry(1,9,7),fatMat,320);let count=0;
+ const cells=new T.InstancedMesh(new T.SphereGeometry(1,8,5),fatMat,320);let count=0;
  for(let side of [-1,1])for(let row=0;row<3;row++)for(let k=0;k<24;k++){
  let t=(k+.42+.21*random())/24,y=-.62+row*.119+random()*.038,sz=.053+.026*random();
  for(let face=0;face<2;face++){
@@ -119,8 +132,6 @@ function buildModel(host,id,pauseMotion){
  let dx=random()*.31+.035,h=.28+random()*.51;
  const strand=tube(top,[[x,.563,z],[x+dx*.21,.57+h*.36,z-.01],[x+dx*.65,.57+h*.8,z-.04],[x+dx*1.45,.56+h,z-.154]],.008+random()*.003,hairMat);
  oval(top,[x,.566,z],[.025,.004,.028],bulb);
-
-
 
  }
  for(let s of [-1,1])for(let i=0;i<4;i++){
@@ -166,8 +177,8 @@ function buildModel(host,id,pauseMotion){
    sim+=dt;const k=smooth((sim-.72)/2.1);
    core.position.y=k*1.57;ring.visible=sim<1.6;ring.scale.setScalar(1+.13*Math.sin(sim*6));
    model.scale.setScalar(.89-.03*k);model.position.y=-.48*k;shadow.position.y=-1.35;
-   if(sim>=.72&&sim<2.9)hint.textContent='2 из 3. Вынутый фрагмент показывает границы материалов.';
-   if(sim>=2.9){hint.textContent='3 из 3. Видны три слоя. Преподаватель сравнивает их границы и целостность образца.';settling=false}
+   if(sim>=.72&&sim<2.9&&hint.textContent[0]!=='2')hint.textContent='2 из 3. Вынутый фрагмент показывает границы материалов.';
+   if(sim>=2.9&&settling){hint.textContent='3 из 3. Видны три слоя. Преподаватель сравнивает их границы и целостность образца.';settling=false}
   }
  };
  
@@ -176,7 +187,7 @@ function buildModel(host,id,pauseMotion){
  const shell=group(model),liner=group(model),emit=group(model),pads=group(model),button=group(shell);
  const a0=-.50,a1=PI+.50;
  function band(parent,rad,thick,depth,fillet,m,start=a0,end=a1){
- let path=[],verts=[],ind=[],uv=[],N=94;
+ let path=[],verts=[],ind=[],uv=[],N=Math.max(2,Math.ceil(21*(end-start)));
  for(let j=0;j<4;j++){
  let k=j*PI/2,x=Math.cos(k+.5*PI/2)>0?1:-1,y=Math.sin(k+.5*PI/2)>0?1:-1;
  for(let i=0;i<=5;i++)path.push([(thick/2-fillet)*x+fillet*Math.cos(k+PI*i/10),(depth/2-fillet)*y+fillet*Math.sin(k+PI*i/10)])
@@ -204,7 +215,7 @@ function buildModel(host,id,pauseMotion){
  const shine=tex(128,128,(c,w,h)=>{let g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.13,'#ff7575');g.addColorStop(.42,'#ff1f385a');g.addColorStop(1,'#ff051000');c.fillStyle=g;c.fillRect(0,0,w,h)});
  const glass=mat(0xdc1031,.25,.35,{emissive:0xff0026,emissiveIntensity:2});
  let glow=new T.SpriteMaterial({map:shine,transparent:true,blending:T.AdditiveBlending,depthWrite:false});
- const cylinder=(pa,r,h,m,y)=>mesh(pa,new T.CylinderGeometry(r,r,h,40),m,0,y,0);
+ const cylinder=(pa,r,h,m,y)=>mesh(pa,new T.CylinderGeometry(r,r,h,r>.15?36:24),m,0,y,0);
  for(let i=0;i<7;i++)for(let j of [-1,1]){
  let a=.28+i*(PI-.56)/6;
  let mount=group(emit);mount.rotation.z=a-PI/2;mount.position.z=.24*j;
@@ -247,6 +258,36 @@ function buildModel(host,id,pauseMotion){
  };
  $('[data-light]',host).onclick=e=>{lightOn=!lightOn;e.currentTarget.setAttribute('aria-pressed',lightOn);dirty=true};
  }
+ // Batch fixed geometry with shared material inside each independent moving part.
+ function batch(parent){
+  const buckets=new Map();
+  for(const child of parent.children){
+   if(child.isGroup)batch(child);
+   if(!child.isMesh||child.isInstancedMesh||!child.geometry.index)continue;
+   if(!buckets.has(child.material))buckets.set(child.material,[]);
+   buckets.get(child.material).push(child)
+  }
+  buckets.forEach((list,material)=>{
+   if(list.length<3)return;
+   const vertices=list.reduce((n,m)=>n+m.geometry.attributes.position.count,0);
+   const faces=list.reduce((n,m)=>n+m.geometry.index.count,0);
+   const pos=new Float32Array(vertices*3),normal=new Float32Array(vertices*3),uv=new Float32Array(vertices*2);
+   const indices=vertices>65535?new Uint32Array(faces):new Uint16Array(faces);
+   let offset=0,first=0;
+   for(const part of list){
+    part.updateMatrix();const geo=part.geometry;geo.applyMatrix4(part.matrix);
+    const a=geo.attributes;pos.set(a.position.array,offset*3);normal.set(a.normal.array,offset*3);if(a.uv)uv.set(a.uv.array,offset*2);
+    for(let k of geo.index.array)indices[first++]=k+offset;
+    offset+=a.position.count;parent.remove(part);geo.dispose()
+   }
+   const geo=new T.BufferGeometry();
+   geo.setAttribute('position',new T.BufferAttribute(pos,3));
+   geo.setAttribute('normal',new T.BufferAttribute(normal,3));
+   geo.setAttribute('uv',new T.BufferAttribute(uv,2));
+   geo.setIndex(new T.BufferAttribute(indices,1));mesh(parent,geo,material)
+  })
+ }
+ batch(model);
  const autoBtn=$('[data-auto]',host),explodeBtn=$('[data-explode]',host);
  function spin(val){auto=val;autoBtn.innerHTML=icon(val?'pause':'play');autoBtn.title=val?'Остановить вращение':'Вращать модель';autoBtn.setAttribute('aria-label',autoBtn.title);autoBtn.setAttribute('aria-pressed',val)}
  const partButtons=$$('[data-part]',host);
@@ -274,7 +315,8 @@ function buildModel(host,id,pauseMotion){
  $('[data-home]',host).onclick=()=>{yaw=initYaw;pitch=initPitch;target=1;spin(false);split(false);teach(!skin);if(!skin&&!lightOn)$('[data-light]',host).click()};
  function size(){
  let w=area.clientWidth,h=area.clientHeight;if(w<1||h<1)return;
- renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1,Math.sqrt(1900000/w/h)));renderer.setSize(w,h,false);cv.style.width='100%';cv.style.height='100%';
+ const small=matchMedia('(pointer:coarse)').matches||window.innerWidth<800;
+ renderer.setPixelRatio(Math.min(small?1.6:1.85,window.devicePixelRatio||1,Math.sqrt((small?550000:1250000)/w/h)));renderer.setSize(w,h,false);cv.style.width='100%';cv.style.height='100%';
  cam.aspect=w/h;cam.position.z=Math.max((skin?4.86:4.51)/(2*Math.tan(cam.fov*PI/360)),(skin?5.75:5.48)/(cam.aspect*2*Math.tan(cam.fov*PI/360)));cam.updateProjectionMatrix();dirty=true
  }
  let ro=new ResizeObserver(size);ro.observe(area);size();
@@ -298,9 +340,12 @@ function buildModel(host,id,pauseMotion){
  if(obj)partButtons[focusGroups.indexOf(obj)].click()
  };
  cv.onlostpointercapture=e=>pointers.delete(e.pointerId);
- cv.addEventListener('wheel',e=>{e.preventDefault();target=clamp(target*Math.exp(-e.deltaY*.0012),.62,1.86);dirty=true},{passive:false});
+ cv.onwheel=e=>{e.preventDefault();target=clamp(target*Math.exp(-e.deltaY*.0012),.62,1.86);dirty=true};
+ let onscreen=true;
+ const watch=new IntersectionObserver(es=>{onscreen=es[0].isIntersecting;if(onscreen)dirty=true});
+ watch.observe(area);
  function draw(t){raf=requestAnimationFrame(draw);
- if(t-prev<25||document.hidden)return;
+ if(!onscreen||document.hidden||(!dirty&&t-prev<30))return;
  let dt=Math.min(.18,(t-prev)/1000);prev=t;
  if(!dirty&&!auto&&!settling&&Math.abs(spread-Number(exploded))<.001&&Math.abs(target-zoom)<.001)return;
  dirty=false;
@@ -312,5 +357,5 @@ function buildModel(host,id,pauseMotion){
   }
  }
  raf=requestAnimationFrame(draw);
- return ()=>{cancelAnimationFrame(raf);ro.disconnect();scene.traverse(obj=>{obj.geometry?.dispose();obj.material?.dispose()});textures.forEach(t=>t.dispose());renderer.dispose();renderer.forceContextLoss()}
+ return ()=>{cancelAnimationFrame(raf);ro.disconnect();watch.disconnect();scene.traverse(obj=>{obj.geometry?.dispose();obj.material?.dispose()});textures.forEach(t=>t.dispose());parkDisplay(renderer)}
 }

@@ -12,7 +12,10 @@ let src = read('index.html'),
   scripts = []
 src = src
   .replace(/<script defer src="([^"]+)"><\/script>\n/g, (_, p) => {
-    const text = read(p).replaceAll('mark.svg', logo)
+    const text = read(p)
+      .replaceAll('mark.svg', logo)
+      .replaceAll('ridge.webp', () => inline('ridge.webp', 'image/webp'))
+      .replaceAll('grit.webp', () => inline('grit.webp', 'image/webp'))
     scripts.push('<script>\n' + text.replace(/<\/script/gi, '<\\/script') + '\n</script>')
     return ''
   })

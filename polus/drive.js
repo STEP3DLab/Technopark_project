@@ -245,6 +245,7 @@ function hub() {
         )
         .join('') +
       '</div></div><div class="panel row between dispatch"><div><h3 id="station"></h3><p class="muted small" id="goal"></p></div><div class="row">' +
+      (S.sequence ? '' : btn('База в 3D', 'playWorld')) +
       next(S.sequence ? 'К заданию' : 'За руль', S.sequence ? 'direct' : 'ride') +
       btn(S.sequence ? 'За руль' : 'К заданию', S.sequence ? 'ride' : 'direct') +
       btn('Автопилот', 'auto') +

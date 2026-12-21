@@ -293,7 +293,17 @@ function transfer() {
 }
 actions.transfer = transfer
 actions.download = () => {
-  const portable = { ...S, pic: '', trips: arr(null), notes: false, episode: '', auto: false }
+  const portable = {
+    ...S,
+    polar: undefined,
+    roam: undefined,
+    goSite: undefined,
+    pic: '',
+    trips: arr(null),
+    notes: false,
+    episode: '',
+    auto: false,
+  }
   const url = URL.createObjectURL(
     new Blob([JSON.stringify({ format: 'polus-7-v1', data: portable })], { type: 'application/json' }),
   )

@@ -1033,7 +1033,11 @@ const HangarUI = (() => {
         return
       const d =
         ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'KeyW', 'KeyD', 'KeyS', 'KeyA'].indexOf(e.code) % 4
-      if (e.code === 'Escape') return menu()
+      if (e.code === 'Escape') {
+        e.preventDefault()
+        if (!e.repeat) menu()
+        return
+      }
       if ((e.code === 'Enter' || e.code === 'Space') && e.target.closest?.('button')) return
       if (e.code === 'KeyE' || e.code === 'Enter') {
         e.preventDefault()

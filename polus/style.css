@@ -4185,3 +4185,32 @@ body:has(#hangar) {
     display: none;
   }
 }
+
+@media (min-width: 901px) {
+  .splash .portable {
+    display: flex;
+    margin-top: 15px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .portable button:not([data-act='openBays']) {
+    display: none;
+  }
+  .portable [data-act='openBays'] {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    color: #d8f2ff;
+  }
+  .portable [data-act='openBays']::after {
+    content: '→';
+    font-size: 19px;
+    color: #ff935e;
+  }
+  .portable [data-act='openBays']:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+.portable {flex-wrap:wrap; row-gap:8px}

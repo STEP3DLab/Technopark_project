@@ -6,9 +6,9 @@ const Basin = (() => {
     tau = 2 * pi,
     { cos, sin, sqrt, hypot } = Math
   const sites = [
-    [-36, -14, '#ff8b47', '01', 'АНГАР'],
-    [0, -48, '#75e8ff', '02', 'СВЯЗЬ'],
-    [36, -14, '#c9a5ff', '03', 'СТУДИЯ'],
+    [-36, -14, '#ff8b47', 'М', 'МОБОТ'],
+    [0, -48, '#75e8ff', '01', 'МАТЕМАТИКА'],
+    [36, -14, '#c9a5ff', '02', 'ДИЗАЙН'],
   ]
   const surveys = [
     [-15, 6],
@@ -764,7 +764,23 @@ const Basin = (() => {
       batch(p)
       const o = mesh(p, new T.OctahedronGeometry(0.3), paint(blue, true), 0, 2.23, 0)
       const l = gleam(p, 0, 1.7, 0, blue, 2.3)
-      return { o, l }
+      const ice = group(p)
+      for (let k = 0; k < 9; k++) {
+        let a = (k * tau) / 9
+        const spike = mesh(
+          ice,
+          new T.OctahedronGeometry(0.31),
+          paint(k % 2 ? '#80ffdf' : '#56c6ed', true),
+          1.1 * cos(a),
+          0.16,
+          1.1 * sin(a),
+        )
+        spike.scale.set(0.74, 0.9 + (k % 4) * 0.45, 0.8)
+        spike.rotation.z = 0.36 * cos(a)
+      }
+      label(ice, 0, 2.34, 0, 1.65, 0.54, 'ЛЁД  ✓', '#092838', '#78ffe0')
+      gleam(ice, 0, 1.93, 0, '#53ffbb', 1.9)
+      return { o, l, ice }
     })
     function light(t, x, y, z, scans) {
       sky.position.copy(cam.position)
@@ -772,7 +788,9 @@ const Basin = (() => {
       sun.position.copy(sun.target.position).add(dir)
       rotors.forEach((r, j) => (r.rotation.y = t * 0.23 + j * 1.87))
       lamps.forEach((r, j) => (r.material.opacity = 0.24 + Math.pow(Math.max(0, cos(t * 3 + j)), 8) * 0.76))
-      devices.forEach(({ o, l }, i) => {
+      devices.forEach(({ o, l, ice }, i) => {
+        ice.visible = scans[i]
+        if (ice.visible) ice.rotation.y = Math.atan2(x - surveys[i][0], z - surveys[i][1])
         o.visible = l.visible = !scans[i]
         o.rotation.y = t * 1.66
         o.position.y = 2.26 + sin(t * 2 + i) * 0.1

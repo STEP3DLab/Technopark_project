@@ -140,15 +140,17 @@ const originalProgram = () => [
   [0, 1],
   [1, 1],
 ]
-const orders = ['ИПД', 'ИДП', 'ПИД', 'ПДИ', 'ДИП', 'ДПИ'],
+const legacyOrders = ['ИПД', 'ИДП', 'ПИД', 'ПДИ', 'ДИП', 'ДПИ']
+const normalizeOrder = (v) => (legacyOrders.includes(v) ? v.replace('И', '') : v)
+const orders = ['ПД', 'ДП'],
   arr = (val = -1) => [val, val, val]
 let guest = new URLSearchParams(location.search).get('guest') === '1'
-const requested = new URLSearchParams(location.search).get('order')
+const requested = normalizeOrder(new URLSearchParams(location.search).get('order'))
 function fresh() {
   return {
     stage: 'new',
     six: {
-      task: 0,
+      task: 2,
       complete: Array(6).fill(false),
       ratings: Array(6).fill(-1),
       math: [0, 0],
@@ -210,6 +212,7 @@ let S = fresh(),
 try {
   const old = guest ? null : JSON.parse(localStorage.getItem(key))
   if (old && old.avatar && old.skipped) S = old
+  if (S.six) normalizeRoute(S)
   if (!Array.isArray(S.ready3)) S.ready3 = arr(false)
   if (['new', 'launch'].includes(S.stage) && orders.includes(requested)) S.sequence = requested
 } catch {
@@ -222,7 +225,23 @@ let page = 'home',
   toastID,
   cleanup = () => {},
   dialog3d = false
-const total = () => S.done.filter(Boolean).length
+// Reserve indexes 0 and 1 for reading previous saves. They are not playable.
+function normalizeRoute(s) {
+  s.sequence = normalizeOrder(s.sequence)
+  if (s.six.task < 2) {
+    s.six.task = 2
+    if (s.stage === 'lab') s.stage = 'hub'
+  }
+  if (s.six.pick < 2) s.six.pick = -1
+  s.done[0] = s.skipped[0] = false
+  s.pre[0] = -1
+  s.order = s.order.filter((v) => v > 0)
+  s.six.complete[0] = s.six.complete[1] = false
+  s.six.ratings[0] = s.six.ratings[1] = -1
+  return s
+}
+const total = () => S.done.slice(S.six ? 1 : 0).filter(Boolean).length
+const required = () => (S.six ? 2 : 3)
 function save() {
   if (!memory && !guest)
     try {
@@ -272,7 +291,9 @@ function header(home = false) {
         level() +
         ' · ' +
         total() +
-        '/3</span></span></button>'
+        '/' +
+        required() +
+        '</span></span></button>'
       : '') +
     (home ? btn(ic('hat') + 'Наставнику', 'guide') : ib('help', 'controls', 'Справка')) +
     ib(sound ? 'sound' : 'muted', 'sound', sound ? 'Выключить звук' : 'Включить звук') +
@@ -354,7 +375,7 @@ function brief() {
     heading(
       'Брифинг  /  01',
       'На краю ледяной шапки',
-      'После бури геологам нужен лёд для анализа. Помоги с техникой, расчётами и обустройством станции. Начни с тренировки прыжка.',
+      'После бури геологам нужен лёд для анализа. Найди датчик, выполни расчёты и обустрой станцию. Начни с тренировки прыжка.',
     ) +
       '<div class="split"><div class="panel"><h2>Где прыжок выше?</h2><p class="muted small">Задай одинаковую начальную скорость для двух прыжков. Посмотри, как сила тяжести изменит полёт.</p><div class="jumpviz">' +
       ['Земля', 'Марс']
@@ -398,7 +419,7 @@ function jump(run = true) {
 function pilotObj() {
   return Studio.pilot(
     S.avatar,
-    S.done.map((x, i) => x && !S.skipped[i]),
+    S.done.map((x, i) => (S.six && i === 0 ? !!S.polar?.scans?.some(Boolean) : x && !S.skipped[i])),
   )
 }
 function refreshPic() {
@@ -415,7 +436,12 @@ function avatar() {
       '<div class="split"><div class="sticky">' +
       viewer(calls[a.name]) +
       '<div class="note">' +
-      loot.map((x, i) => (S.done[i] && !S.skipped[i] ? '✓ ' : '○ ') + x).join(' &nbsp; · &nbsp; ') +
+      loot
+        .map(
+          (x, i) =>
+            ((S.six && i === 0 ? S.polar?.scans?.some(Boolean) : S.done[i] && !S.skipped[i]) ? '✓ ' : '○ ') + x,
+        )
+        .join(' &nbsp; · &nbsp; ') +
       '</div></div><div class="panel">' +
       field(
         'Позывной',
@@ -447,10 +473,14 @@ function profile() {
     calls[S.avatar.name] + ' · Уровень ' + level(),
     '<p>' +
       total() +
-      ' из 3 лабораторий пройдено. Итоги миссии откроются после финального опроса.</p><h3>Снаряжение</h3><ul>' +
+      ' из ' +
+      required() +
+      ' лабораторий пройдено. Итоги миссии откроются после финального опроса.</p><h3>Снаряжение</h3><ul>' +
       [
         ...(S.kit >= 0 ? ['В рюкзаке — ' + kits[S.kit]] : []),
-        ...loot.map((v, i) => v + ' · ' + (S.skipped[i] ? 'без работы' : S.done[i] ? 'получено' : names[i])),
+        ...loot.flatMap((v, i) =>
+          S.six && i === 0 ? [] : v + ' · ' + (S.skipped[i] ? 'без работы' : S.done[i] ? 'получено' : names[i]),
+        ),
       ]
         .map((v) => '<li>' + v + '</li>')
         .join('') +
@@ -467,12 +497,20 @@ function profile() {
 function go(dest) {
   names[1] = S.six ? 'Математика' : 'Программирование'
   if (S.six && ['predict', 'reflect'].includes(dest)) dest = 'lab'
+  if (S.six && dest === 'lab' && S.i === 0) dest = 'hub'
+  if (dest === 'world' && S.six && S.stage === 'new' && !S.sequence) {
+    S.started = Date.now()
+    S.session = Math.random().toString(36).slice(2, 8).toUpperCase()
+    S.stage = 'hub'
+    S.quick = true
+    S.format = 'self'
+  }
   if (dest !== page) {
     clearTimeout(toastID)
     $('#toast').classList.remove('on')
   }
   if (dest === 'predict' && S.quick && !S.sequence && HangarUI.handles('lab')) dest = 'lab'
-  if (dest === 'hub' && S.roam && !S.sequence && total() < 3) {
+  if (dest === 'hub' && S.roam && !S.sequence && total() < required()) {
     S.stage = 'hub'
     if (S.goSite >= 0 && S.goSite < 3 && !S.done[S.goSite]) {
       S.i = S.goSite
@@ -492,12 +530,16 @@ function go(dest) {
   cleanup = () => {}
   Studio.clear()
   page = dest
-  if (!['home', 'world', 'refit', 'outpost'].includes(dest) && !editing) {
+  if (!['home', 'world', 'refit', 'outpost', 'club', 'mobot', 'gallery', 'arcade'].includes(dest) && !editing) {
     S.stage = dest
     save()
   }
   const render = {
     world: Polar.field,
+    club: Club.screen,
+    mobot: Mobot.screen,
+    gallery: Gallery.screen,
+    arcade: Arcade.screen,
     refit: Outpost.session,
     outpost: Outpost.screen,
     home,
@@ -590,7 +632,7 @@ const actions = {
     go(d)
   },
   hub() {
-    if (total() === 3) go('choice')
+    if (total() === required()) go('choice')
     else go('hub')
   },
   stopLog() {
@@ -681,7 +723,8 @@ const esc = (v) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
-const level = () => 1 + S.done.filter((d, i) => d && !S.skipped[i]).length
+const level = () =>
+  1 + (S.six && S.polar?.scans?.some(Boolean) ? 1 : 0) + S.done.filter((d, i) => d && !S.skipped[i]).length
 const row = (...args) => '<div class="actions">' + args.join('') + '</div>'
 const anchor = (txt, path) => `<a class="btn" href="${path}" download>${txt}${ic('down')}</a>`
 const offline = () =>
@@ -689,7 +732,7 @@ const offline = () =>
     ? '<span class="good">Автономная версия</span>'
     : anchor('Курс без интернета', 'Polus-7.html')
 function phaseBar() {
-  const steps = ['Подготовка', S.six ? 'Шесть проб' : 'Три пробы', 'Выбор', 'Разбор', 'Продолжение']
+  const steps = ['Подготовка', S.six ? 'Четыре пробы' : 'Три пробы', 'Выбор', 'Разбор', 'Продолжение']
   let idx = ['hub', 'drive', 'predict', 'lab', 'reflect'].includes(page)
     ? 1
     : page === 'choice'
@@ -714,21 +757,21 @@ function home() {
  <div class="splash">
  <div class="coords"><i></i> МАРС <span>/</span> МИССИЯ «ПЕРЕЗАПУСК»</div>
  <h1 aria-label="Полюс-7"><svg aria-hidden="true" viewBox="0 0 6121 750" style="height:auto;width:100%;overflow:visible;stroke:none"><g transform="translate(0 750) scale(1 -1)"><path transform="translate(0 0)" fill="#fff" d="M870 750V0H652V656L750 558H187L285 656V0H68V750Z"/><path transform="translate(915 0)" fill="#fff" d="M484 -17Q349 -17 248.5 32.0Q148 81 92.0 169.5Q36 258 36 375Q36 492 92.0 580.5Q148 669 248.5 718.0Q349 767 484 767Q618 767 718.5 718.0Q819 669 875.0 580.5Q931 492 931 375Q931 258 875.0 169.5Q819 81 718.5 32.0Q618 -17 484 -17ZM484 177Q554 177 605.0 201.0Q656 225 684.0 269.5Q712 314 712 375Q712 436 684.0 480.5Q656 525 605.0 549.0Q554 573 484 573Q413 573 362.0 549.0Q311 525 283.5 480.5Q256 436 256 375Q256 314 283.5 269.5Q311 225 362.0 201.0Q413 177 484 177Z"/><path transform="translate(1860 0)" fill="#fff" d="M193 750H936V0H719V656L817 558H315L406 629Q413 565 416.0 506.5Q419 448 419 396Q419 251 392.5 160.0Q366 69 310.0 26.5Q254 -16 163 -16Q124 -16 85.0 -7.5Q46 1 14 18V198Q58 181 95 181Q159 181 187.0 238.5Q215 296 215 427Q215 491 209.5 571.0Q204 651 193 750Z"/><path transform="translate(2842 0)" fill="#fff" d="M818 -17Q685 -17 586.0 32.0Q487 81 432.0 169.5Q377 258 377 375Q377 492 432.0 580.5Q487 669 586.0 718.0Q685 767 818 767Q951 767 1051.0 718.0Q1151 669 1206.5 580.5Q1262 492 1262 375Q1262 258 1206.5 169.5Q1151 81 1051.0 32.0Q951 -17 818 -17ZM68 0V750H285V0ZM190 285V477H489V285ZM818 178Q888 178 938.0 201.5Q988 225 1015.0 269.5Q1042 314 1042 375Q1042 436 1015.0 480.5Q988 525 938.0 549.0Q888 573 818 573Q749 573 699.0 549.0Q649 525 622.0 480.5Q595 436 595 375Q595 314 622.0 269.5Q649 225 699.0 201.5Q749 178 818 178Z"/><path transform="translate(4118 0)" fill="#fff" d="M907 316Q896 217 838.5 142.0Q781 67 687.5 25.0Q594 -17 474 -17Q342 -17 244.0 32.0Q146 81 91.0 169.5Q36 258 36 375Q36 492 91.0 580.5Q146 669 244.0 718.0Q342 767 474 767Q594 767 687.5 725.0Q781 683 838.5 608.5Q896 534 907 434H688Q679 480 651.0 512.5Q623 545 578.0 562.0Q533 579 473 579Q406 579 357.0 554.5Q308 530 282.0 484.0Q256 438 256 375Q256 312 282.0 266.0Q308 220 357.0 195.5Q406 171 473 171Q533 171 578.0 187.5Q623 204 651.0 236.5Q679 269 688 316Z"/><path transform="translate(5033 0)" fill="#ff7839" d="M54 434H320V265H54Z"/><path transform="translate(5384 0)" fill="#ff7839" d="M121 0 533 639 532 579H14V750H732V577L371 0Z"/></g></svg></h1>
- <p>${guest ? 'Гостевая игра. Прогресс исчезнет после перезагрузки.' : 'После бури база работает на резерве. Подними ровер, разгадай сигнал и обустрой базу. Три направления, шесть коротких проб.'}</p>
+ <p>${guest ? 'Гостевая игра. Прогресс исчезнет после перезагрузки.' : 'Найди лёд вместе с Искрой, расшифруй сигнал и обустрой дом на Марсе. Два направления, четыре короткие пробы.'}</p>
  <div class="startline">${freshStart && !S.sequence ? btn('К заданиям', 'openBays', true, 'play') + btn('На Марс', 'playWorld', false, 'up') : btn(call, freshStart ? 'openBays' : 'start', true, 'play') + btn('На Марс', 'playWorld', false, 'up')}</div>
- <div class="routesNow">${!S.six ? '<button data-act="guestRun">Шесть новых проб без сохранения</button>' : ''}${Outpost.open() ? '<button data-act="outpost">Моя база</button>' : ''}${freshStart ? '<button data-act="start">Полный курс</button>' : S.quick && !S.order.length ? '<button data-act="toFull">Полный курс</button>' : ''}${separate}<button data-act="transfer">Мой прогресс</button></div>
+ <div class="routesNow">${!S.six ? '<button data-act="guestRun">Четыре новые пробы без сохранения</button>' : ''}${Outpost.open() ? '<button data-act="outpost">Моя база</button>' : ''}${freshStart ? '<button data-act="start">Полный курс</button>' : S.quick && !S.order.length ? '<button data-act="toFull">Полный курс</button>' : ''}${separate}<button data-act="transfer">Мой прогресс</button></div>
  </div>
  <button data-act="model" class="locator"><i></i><span>${ic('cube')} РОВЕР Р-07</span></button>
  </main>
- <section class="footlabs" aria-label="Станции"><div class="sectLabel">${S.six ? 'Шесть проб' : 'Три задания'} <i></i><b>${S.six ? S.six.complete.filter(Boolean).length + ' / 6' : total() + ' / 3'}</b></div>
- <div class="stationlist">${names.map((v, i) => `<button data-act="intro${i}"><span class="symbol">${ic(glyph[i])}</span><span><small>${S.done[i] ? (S.skipped[i] ? 'Пропущено' : 'Готово') : ['Ровер и энергия', 'Тетрадь и логика', 'Логотип и интерьер'][i]}</small><strong>${v}</strong></span>${ic('up')}</button>`).join('')}</div></section></div>`
+ <section class="footlabs" aria-label="Станции"><div class="sectLabel">${S.six ? 'Четыре пробы' : 'Три задания'} <i></i><b>${S.six ? S.six.complete.slice(2).filter(Boolean).length + ' / 4' : total() + ' / 3'}</b></div>
+ <div class="stationlist">${names.flatMap((v, i) => (S.six && i === 0 ? [] : `<button data-act="intro${i}"><span class="symbol">${ic(S.six && i === 1 ? 'math' : glyph[i])}</span><span><small>${S.done[i] ? (S.skipped[i] ? 'Пропущено' : 'Готово') : ['Ровер и энергия', 'Тетрадь и логика', 'Логотип и интерьер'][i]}</small><strong>${v}</strong></span>${ic('up')}</button>`)).join('')}</div></section></div>`
 }
 function about() {
   dialog(
     'Экспедиция «Полюс-7»',
-    `<p>Игровой курс Технопарка РГСУ для 8–9-х классов. Можно начать с прогулки или открыть любую из шести проб. В каждом направлении две задачи. В группе порядок направлений задаёт наставник.</p>
+    `<p>Игровой курс Технопарка РГСУ для 8–9-х классов. Можно начать с прогулки или открыть любую из четырёх проб. В каждом направлении две задачи. В группе порядок направлений задаёт наставник.</p>
  <h3>Что ты получишь</h3><p>Свои работы и идеи для следующего проекта. Выбор направления зависит от твоих ответов об интересах. Можно пропускать вопросы и передумать.</p>
- <h3>Что сохраняется</h3><p>На этом устройстве остаются работы, ответы и прогресс. Записи поездок включаются только по желанию. Никакие ответы не отправляются наставнику автоматически. На общем компьютере сохрани свой файл и удали сеанс. Не указывай имён и контактов.</p>
+ <h3>Что сохраняется</h3><p>На этом устройстве остаются работы, ответы и прогресс. Публикация рекордов в игротеке добровольная. Игра запоминает найденные датчики, выбор маршрута, способ обзора, замены примеров и подсказки. Траектории мыши и рукописные штрихи не сохраняются. Никакие ответы не отправляются наставнику автоматически. На общем компьютере сохрани свой файл и удали сеанс. Не указывай имён и контактов.</p>
  <p>Методика «Проба с продолжением» проходит подготовку к апробации. Курс не определяет темперамент или пригодность к профессии.</p>
  ${row(btn('Как управлять', 'controls'), btn('Мой прогресс', 'transfer'), offline())}`,
   )
@@ -745,9 +788,9 @@ function guide() {
     'Провести занятие',
     `<p>8–9-е классы · по одному устройству на человека. Для первого знакомства нажмите «К заданиям». Для входного опроса откройте «Полный курс». В классе выберите «С наставником» и один из маршрутов. В автономной версии введите порядок кнопкой.</p>
  <div class="options">${orders.map((o) => `<button class="choice" data-act="link${o}">${o}</button>`).join('')}</div>
- <p class="small" id="groupLink">И — инженерия, П — прикладная математика, Д — дизайн. Нажмите на маршрут, чтобы скопировать ссылку.</p>
- <h3>План на 45 минут</h3><p>5 минут на знакомство и ожидания, по 10 минут на каждую пару проб, 10 минут на обсуждение. Можно пропустить пробу. Дайте попробовать без подсказки, затем предложите помощь. Спросите, что хотелось изменить и к чему хочется вернуться.</p>
- <details><summary>Ориентиры наставника</summary><p>Ровер должен пройти над камнем, панель — поймать свет. В тетради обсудите способ вычисления, в сигналах — найденное правило. Проверьте, читается ли знак. В комнате попросите показать, куда сядет экипаж и что видно с дивана.</p></details>
+ <p class="small" id="groupLink">П — прикладная математика, Д — дизайн. Нажмите на маршрут, чтобы скопировать ссылку.</p>
+ <h3>План на 45 минут</h3><p>5 минут на знакомство, 10 на поиск льда, по 10 на каждую пару проб и 10 на обсуждение. Можно пропустить пробу. Дайте попробовать без подсказки, затем предложите помощь. Спросите, что хотелось изменить и к чему хочется вернуться.</p>
+ <details><summary>Ориентиры наставника</summary><p>На Марсе попробуйте найти датчик по карте или с Искрой. В тетради обсудите способ вычисления, в сигналах — найденное правило. Проверьте, читается ли знак. В комнате попросите показать, куда сядет экипаж и что видно с дивана.</p></details>
  <p>Отметки об интересе добровольны. Успех в задаче, почерк, движения, темп и стоимость мебели не определяют профессию или темперамент. Для общего устройства используйте режим без сохранения. Участник может забрать свою работу файлом.</p>
  ${row(offline(), btn('Печать плана', 'print'))}`,
   )
@@ -766,7 +809,7 @@ orders.forEach(
     }),
 )
 function launch() {
-  layout(`<div class="wrap">${heading('Старт / Полюс-7', 'Как ты проходишь миссию?', 'В каждом режиме доступны все три станции. Оценок за скорость нет.')}<div class="panel"><h2>Самостоятельно</h2><p class="muted">Сам выбирай дорогу и темп. В лабораториях можно экспериментировать, брать подсказки и видеть, что меняется.</p>${row(next('Свободный маршрут', 'free'))}</div><div class="panel"><h2>С наставником</h2><p class="muted">В классе или онлайн. Выбери порядок, который дал ведущий. И — инженерия, П — прикладная математика, Д — дизайн.</p><div class="options orderSet">${orders.map((o) => `<button data-order="${o}" class="choice" aria-pressed="${S.sequence === o}">${o}</button>`).join('')}</div>${row(btn('Начать занятие', 'group', true, 'right', S.sequence ? '' : 'disabled'))}</div>
+  layout(`<div class="wrap">${heading('Старт / Полюс-7', 'Как ты проходишь миссию?', 'В каждом режиме доступны обе студии. Оценок за скорость нет.')}<div class="panel"><h2>Самостоятельно</h2><p class="muted">Сам выбирай дорогу и темп. В лабораториях можно экспериментировать, брать подсказки и видеть, что меняется.</p>${row(next('Свободный маршрут', 'free'))}</div><div class="panel"><h2>С наставником</h2><p class="muted">В классе или онлайн. Выбери порядок, который дал ведущий. П — прикладная математика, Д — дизайн.</p><div class="options orderSet">${orders.map((o) => `<button data-order="${o}" class="choice" aria-pressed="${S.sequence === o}">${o}</button>`).join('')}</div>${row(btn('Начать занятие', 'group', true, 'right', S.sequence ? '' : 'disabled'))}</div>
  <p class="note">${guest ? 'Ответы хранятся до перезагрузки.' : 'Ответы сохраняются только в этом браузере.'} Не пиши имя, школу и контакты. Можно пропустить любой вопрос или обсудить его вслух. В конце сохрани работу и очисти общее устройство.</p></div>`)
   $$('[data-order]').forEach(
     (b) =>

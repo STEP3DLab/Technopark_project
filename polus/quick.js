@@ -13,6 +13,7 @@ function startQuick(i = -1) {
   S.quick = true
   S.roam = false
   S.goSite = -1
+  if (S.six && i === 0) i = -1
   if (i >= 0 && !S.done[i]) {
     S.i = i
     return go('lab')
@@ -91,9 +92,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(location.search)
   if (params.get('labs') === '1') {
     const id = params.get('station'),
-      task = ['engineering', 'solar', 'math', 'logic', 'design', 'room'].indexOf(id === 'code' ? 'math' : id)
+      task = id ? [null, null, 'math', 'logic', 'design', 'room'].indexOf(id === 'code' ? 'math' : id) : -1
     const i = Math.floor(task / 2)
-    if (S.six && task >= 0 && !S.sequence && (S.stage === 'new' || S.quick)) {
+    if (S.six && task >= 2 && !S.sequence && (S.stage === 'new' || S.quick)) {
       S.six.task = task
       if (S.done[i]) return Workshop.open(task)
     }

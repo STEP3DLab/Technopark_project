@@ -1,18 +1,144 @@
 // Local single-digit handwriting. Compare the actual ink to geometric templates,
 // independent of stroke order and drawing direction. The pupil confirms the guess.
 const Notebook = (() => {
-  const examples = [
-    ['1 + 2', 3, 'Добавь к одному ещё два. Можно нарисовать точки на листе.'],
-    ['8 − 3', 5, 'Нарисуй восемь точек и зачеркни три.'],
-    ['2 × 3 + 1', 7, 'Сначала умножь 2 на 3, потом добавь 1.'],
-    ['(9 + 3) ÷ 2', 6, 'Сначала сложи числа в скобках. Раздели результат на две равные части.'],
+  const topics = [
+    'Сложение',
+    'Уравнения',
+    'Геометрия',
+    'Проценты',
+    'Шаг',
+    'Умножение',
+    'Чередование',
+    'Сумма соседей',
   ]
-  const series = [
-    ['0, 2, 4', 6, 'Прибавляй 2', 'Каждое число на два больше предыдущего.'],
-    ['1, 2, 4', 8, 'Удваивай', 'Каждый раз умножай число на два.'],
-    ['1, 4, 3, 6', 5, 'Чередуй +3 и −1', 'Сначала прибавь три, потом вычти один. Повтори обе команды.'],
-    ['1, 1, 2, 3, 5', 8, 'Сложи два последних', 'Сложи два последних числа, чтобы получить следующее.'],
+  // Fixed families keep the method, the number of steps and a single digit answer.
+  const bank = [
+    [
+      [1, 2],
+      [3, 1],
+      [2, 5],
+      [4, 2],
+      [3, 5],
+      [2, 3],
+    ].map(([a, b]) => [a + ' + ' + b, a + b, 'Нарисуй две группы точек и сосчитай все точки.']),
+    [
+      [8, 3],
+      [9, 2],
+      [7, 4],
+      [9, 5],
+      [8, 2],
+      [6, 4],
+    ].map(([a, b]) => [
+      'x + ' + b + ' = ' + a,
+      a - b,
+      'Вычти ' + b + ' из ' + a + '. Проверь ответ подстановкой.',
+    ]),
+    [28, 20, 36, 24, 16, 32].map((p) => [
+      'P = ' + p,
+      p / 4,
+      'У квадрата четыре равные стороны. Раздели периметр на четыре.',
+    ]),
+    [24, 16, 28, 12, 36, 20].map((p) => ['25% от ' + p, p / 4, '25% — это четверть. Раздели число на четыре.']),
+    [
+      [0, 2],
+      [1, 2],
+      [3, 1],
+      [2, 2],
+      [5, 1],
+      [3, 2],
+    ].map(([a, b]) => [
+      [a, a + b, a + 2 * b].join(', '),
+      a + 3 * b,
+      'Равные шаги',
+      'Каждый раз прибавляй ' + b + '.',
+    ]),
+    [
+      [1, 2, 4, 8],
+      [2, 4, 8, 6],
+      [3, 6, 2, 4],
+      [4, 8, 6, 2],
+      [6, 2, 4, 8],
+      [7, 4, 8, 6],
+    ].map((ns) => [
+      ns.slice(0, 3).join(', '),
+      ns[3],
+      'Удвой, оставь единицы',
+      'Умножай на два. У двузначного числа оставь только последнюю цифру.',
+    ]),
+    [
+      [1, 3, 1],
+      [2, 4, 2],
+      [1, 4, 1],
+      [3, 3, 2],
+      [2, 4, 1],
+      [3, 4, 2],
+    ].map(([a, b, c]) => [
+      [a, a + b, a + b - c, a + 2 * b - c].join(', '),
+      a + 2 * (b - c),
+      'Два шага',
+      'Чередуй +' + b + ' и −' + c + '.',
+    ]),
+    [
+      [1, 1],
+      [1, 2],
+      [2, 1],
+      [1, 3],
+      [3, 1],
+      [2, 3],
+    ].map(([a, b], i) =>
+      i === 0
+        ? ['1, 1, 2, 3, 5', 8, 'Сумма пары', 'Сложи два последних числа.']
+        : [[a, b, a + b].join(', '), a + 2 * b, 'Сумма пары', 'Сложи два последних числа.'],
+    ),
   ]
+  function clean(x) {
+    return bank.map((group, i) => {
+      const src = x?.[i]
+      const take = (key, max = 99999, def = 0) =>
+        Number.isInteger(src?.[key]) && src[key] >= 0 && src[key] <= max ? src[key] : def
+      return {
+        variant: take('variant', group.length - 1),
+        swaps: take('swaps'),
+        hints: take('hints'),
+        checks: take('checks'),
+        solved: take('solved', group.length - 1, -1),
+        seen: src?.seen === true,
+      }
+    })
+  }
+  function report(x) {
+    let rows = clean(x.book)
+    const sum = (k) => rows.reduce((a, b) => a + b[k], 0)
+    return (
+      '<details class="wRecord"><summary>Тетрадь · замен ' +
+      sum('swaps') +
+      ' · подсказок ' +
+      sum('hints') +
+      '</summary>' +
+      rows
+        .map((r, i) => {
+          if (!r.seen) return ''
+          const t = bank[i][r.solved < 0 ? r.variant : r.solved]
+          return (
+            '<p><b>' +
+            topics[i] +
+            ' · ' +
+            t[0] +
+            '</b> · ' +
+            (r.solved >= 0 ? 'решено, ответ ' + t[1] : 'в работе') +
+            '<br>Проверок ' +
+            r.checks +
+            ' · замен ' +
+            r.swaps +
+            ' · подсказок ' +
+            r.hints +
+            '</p>'
+          )
+        })
+        .join('') +
+      '<p>Замены не считаются ошибками. Здесь учтены все попытки и показан последний решённый вариант каждой темы.</p></details>'
+    )
+  }
   const data = [
     ['40 11 04 07 29 69 98 94 81 60 40', '60 11 04 07 29 69 98 95 81 60', '50 21 04 18 59 88 94 71 50'],
     ['18 50 59', '04 50 59 99', '40 49', '05 50 69'],
@@ -173,8 +299,10 @@ const Notebook = (() => {
   }
   function start(w, n) {
     const logic = n === 3,
-      tasks = logic ? series : examples,
+      book = (w.x.book = clean(w.x.book)),
       k = n - 2
+    const tasks = bank.slice(k * 4, k * 4 + 4).map((g, j) => g[book[k * 4 + j].variant])
+    const rec = () => book[4 * k + i]
     let i = w.x.math[k] % 4,
       solved = false
     w.frame(`<div class="paperWrap"><div class="paper"><canvas id="draft" aria-label="Черновик для решения"></canvas><div class="pHead"><strong>${logic ? 'Сигнал' : 'Пример'} <span id="pNum"></span> / 4</strong><div id="pProgress"></div></div>
@@ -183,6 +311,23 @@ const Notebook = (() => {
     <div class="pBottom"><span id="pRule"></span><small>ПОЛЮС 07</small></div></div>
     <div class="calc"><div class="pRead"><label for="answer">Ответ</label><input id="answer" type="text" inputmode="none" autocomplete="off" maxlength="40" placeholder="?" aria-label="Число или выражение">${w.tool('del', 'erase', 'Стереть символ')}</div>
     <div id="mathPad">${[1, 2, 3, '+', 4, 5, 6, '−', 7, 8, 9, '×', '(', 0, ')', '÷'].map((s) => w.act('type' + s, s, typeof s === 'string' ? 'operator' : '')).join('')}</div></div></div>`)
+    $('#wTools').innerHTML = w.act(
+      'swap',
+      ic('restart') + 'Другой пример',
+      '',
+      'title="Та же тема и тот же уровень"',
+    )
+    w.binds.swap = () => {
+      if (solved || pointer != null) return
+      let r = rec(),
+        group = bank[k * 4 + i]
+      r.variant = (r.variant + 1) % group.length
+      r.swaps = Math.min(r.swaps + 1, 99999)
+      tasks[i] = group[r.variant]
+      refresh()
+      w.note('Тот же уровень · без штрафа')
+      w.fx('step')
+    }
     const d = $('#digit'),
       draft = $('#draft'),
       a = $('#answer')
@@ -193,10 +338,15 @@ const Notebook = (() => {
       auto = false
     function refresh() {
       const t = tasks[i]
-      $('#pNum').textContent = i + 1
+      $('.pHead strong').textContent = topics[k * 4 + i] + ' · Ур. ' + (i + 1)
+      rec().seen = true
+      $('[data-w=swap]').disabled = false
+      w.save()
       $('#pProgress').innerHTML = tasks.map((_, j) => `<i class="${j <= i ? 'lit' : ''}"></i>`).join('')
-      $('#problem').textContent = t[0] + (logic ? ',' : ' =')
-      $('#pRule').textContent = logic ? (i < 2 ? t[2] : 'Угадай правило · ? для подсказки') : ''
+      $('#problem').textContent = t[0] + (logic ? ',' : i === 1 || i === 2 ? '' : ' =')
+      $('#pRule').textContent = logic
+        ? t[2]
+        : ['Найди сумму', 'Найди x', 'Найди сторону квадрата', 'Найди часть числа'][i]
       $('#scratch').textContent = 'Черновик'
       a.value = ''
       auto = false
@@ -209,6 +359,11 @@ const Notebook = (() => {
       draw()
       w.note('')
       w.hint(t.at(-1))
+      const help = w.binds.help
+      w.binds.help = () => {
+        rec().hints = Math.min(99999, rec().hints + 1)
+        help()
+      }
       w.run('Проверить', check)
     }
     function ink(el, strokes) {
@@ -340,7 +495,7 @@ const Notebook = (() => {
       if (auto) a.select()
     })
     w.keys((e) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') {
         e.preventDefault()
         w.binds.run()
         return
@@ -360,6 +515,8 @@ const Notebook = (() => {
       const val = value(a.value),
         t = tasks[i]
       if (!Number.isFinite(val)) return w.note('Введи число или законченное выражение.')
+      rec().checks = Math.min(99999, rec().checks + 1)
+      w.save()
       if (Math.abs(t[1] - val) > 1e-8) {
         w.fx('hit')
         a.select()
@@ -367,6 +524,8 @@ const Notebook = (() => {
         return w.note(logic ? t[3] : 'Ещё попытка. ' + t[2])
       }
       solved = true
+      rec().solved = rec().variant
+      $('[data-w=swap]').disabled = true
       a.readOnly = true
       $('.paperWrap').classList.add('solved')
       if (!w.x.complete[n]) w.x.math[k] = i + 1
@@ -382,7 +541,10 @@ const Notebook = (() => {
         )
       w.fx('ping')
       w.save()
-      w.note(logic ? 'Верно! ' + t[3] : 'Верно! ' + t[0] + ' = ' + t[1], true)
+      w.note(
+        logic ? 'Верно! ' + t[3] : 'Верно! ' + (i === 1 ? 'x' : i === 2 ? 'Сторона' : t[0]) + ' = ' + t[1],
+        true,
+      )
       w.run('Дальше', () => {
         i++
         a.readOnly = false
@@ -391,5 +553,5 @@ const Notebook = (() => {
     }
     refresh()
   }
-  return { start, cover, recognize, value }
+  return { start, cover, recognize, value, clean, report, bank }
 })()

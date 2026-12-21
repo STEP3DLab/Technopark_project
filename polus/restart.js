@@ -49,7 +49,7 @@ const Restart = (() => {
   function badge(w, art) {
     if (!art) return null
     return w.texture(448, 448, (g, W, H) => {
-      if (art.grid === 16) return Pixel.paint(g, art, W)
+      if ([16, 32].includes(art.grid)) return Pixel.paint(g, art, W)
       g.fillStyle = inks[art.bg]
       g.fillRect(0, 0, W, H)
       g.fillStyle = inks[art.ink]
@@ -291,7 +291,66 @@ const Restart = (() => {
     cyl(root, iron, -0.129, 0.232, 0, 0.012, 0.115)
     ball(root, glow, -0.129, 0.297, 0, 0.026)
     const pulse = gleam(root, 0, 0, 0.255, ice, 0.34)
+    // +Z is always the front. The dark rear panel and two directional stripes
+    // remain distinguishable at a distance, even when the light is behind the pilot.
+    const back = group(root, 0, 0, -0.19)
+    box(back, '#182235', 0, 0, 0, 0.439, 0.242, 0.079, 0.038)
+    for (const s of [-1, 1]) {
+      box(back, orange, s * 0.189, 0, -0.042, 0.034, 0.148, 0.015, 0.007)
+      for (let j = 0; j < 2; j++) {
+        const h = 0.064 - j * 0.083
+        rod(back, glow, [0, h, -0.048], [s * 0.096, h - 0.049, -0.048], 0.016)
+      }
+      box(root, orange, s * 0.224, -0.043, -0.107, 0.05, 0.11, 0.08, 0.021)
+    }
+
+    batch(back)
+    const mouth = group(face, 0, -0.049, 0.105)
+    for (let s of [-1, 1]) rod(mouth, glow, [s * 0.042, 0.016, 0], [0, 0, 0], 0.006)
+    const little = group(root, 0.117, 0.175, -0.015)
+    cyl(little, iron, 0, 0.043, 0, 0.009, 0.084)
+    const lamp = ball(little, paint('#ffad53', true), 0, 0.093, 0, 0.023)
+    const faceLight = gleam(little, 0, 0.1, 0, '#ffd68b', 0.135)
+    const jets = rotors.map((o) => gleam(o.parent, 0, -0.075, 0, ice, 0.208))
     batch(root)
+    function pilot(t, x, y, z, heading, bank, flying, phase, age, calm, car) {
+      const arrival = phase === 'arrive',
+        waiting = phase === 'wait'
+      const pulseAge = arrival ? Math.max(0, 1 - age / 1.28) : 0
+      const salute = calm ? 0 : pulseAge * Math.sin(age * 10.4)
+      const tilt = calm ? 0 : Math.sin(t * 2.4)
+      const bob = calm ? 0 : (flying ? 0.052 : 0.102) * tilt + 0.23 * Math.abs(salute)
+      root.position.set(x, y + bob, z)
+      root.scale.setScalar(car ? 1.78 : 1.37)
+      root.rotation.set(
+        (flying ? -0.18 : 0.12) + salute * 0.21,
+        heading,
+        calm ? 0 : -bank * 0.62 + tilt * 0.05 + salute * 0.34,
+        'YXZ',
+      )
+      const wink = !calm && t % 4.1 < 0.13
+      for (let i = 0; i < eyes.length; i++) {
+        const eye = eyes[i],
+          happy = arrival && i === 1 && age > 0.34 && age < 0.75 && !calm
+        eye.scale.y = wink || happy ? 0.008 : arrival ? 0.037 : 0.052
+        eye.position.x = (i ? 1 : -1) * 0.081 + limitEye(bank * 0.048)
+        eye.rotation.z = arrival ? (i ? 1 : -1) * 0.19 : 0
+      }
+      mouth.scale.setScalar(arrival ? 1.25 : waiting ? 1 : 0.66)
+      pulse.material.opacity = calm ? 0.4 : 0.36 + 0.18 * sin(t * 4)
+      little.rotation.z = calm ? -0.16 : salute * 0.59 - 0.19 + 0.14 * tilt
+      faceLight.material.opacity = calm ? 0.6 : 0.65 + 0.29 * sin(t * 7)
+      lamp.scale.setScalar(arrival ? 0.034 : 0.024)
+      rotors.forEach((o, i) => {
+        o.rotation.y = (i ? 1 : -1) * t * (flying ? 27 : 16)
+        o.parent.rotation.z = (i ? 1 : -1) * (0.045 + Math.abs(salute) * 0.75)
+        jets[i].material.opacity = flying ? 0.99 : 0.64
+      })
+    }
+    function limitEye(q) {
+      return Math.max(-0.016, Math.min(0.016, q))
+    }
+
     let init = false
     function follow(t, dt, x, y, z, yaw, ride, calm, look) {
       const dx = cos(yaw),
@@ -314,7 +373,7 @@ const Restart = (() => {
       for (const e of eyes) e.scale.y = 0.05 * (t % 4.5 < 0.12 ? 0.15 : 1)
       rotors.forEach((r, i) => (r.rotation.y = (i ? 1 : -1) * t * 13))
     }
-    return { root, follow }
+    return { root, follow, pilot }
   }
   function build(w, car, pilot, state = work()) {
     const { scene, box, mesh, group, rod, ball, cyl, plate, batch, gleam, shade, label, paint, track } = w
@@ -534,7 +593,7 @@ const Restart = (() => {
     pulse.rotation.x = PI / 2
     const six = S.six && !Outpost.open() ? S.six.complete : null
     if (six?.[5]) Interior.install(w)
-    if (six?.[1]) {
+    if (six && S.polar?.scans?.some(Boolean)) {
       const x = -5.4,
         z = 3.94
       const panel = group(scene, x, ground(x, z), z)
@@ -554,7 +613,7 @@ const Restart = (() => {
     if (six?.[2]) {
       label(dock, 0, 4.85, 0.13, 2.13, 0.39, 'СИГНАЛ  /  ' + (six[3] ? '04' : '02'), ice, dark)
     }
-    const active = six ? six.every(Boolean) : state.count === 3
+    const active = six ? six.slice(2).every(Boolean) : state.count === 3
     const glow = new T.PointLight(ice, 0, 11, 2)
     glow.position.set(6.2, 3.34, 7.41)
     scene.add(glow)
@@ -584,7 +643,7 @@ const Restart = (() => {
       const { calm = false, exact, rise = 1 } = opts
       const amount = active ? rise : 0
       expansion.update(t, dt, calm, rise)
-      glow.intensity = (six?.[1] ? 34 : 0) + (ok[2] ? 21 : 0) + amount * 12
+      glow.intensity = (six && S.polar?.scans?.some(Boolean) ? 34 : 0) + (ok[2] ? 21 : 0) + amount * 12
       column.visible = pulse.visible = amount > 0
       const phase = (t * 0.54) % 1
       column.material.opacity = amount * (0.81 + 0.12 * cos(t * 5))

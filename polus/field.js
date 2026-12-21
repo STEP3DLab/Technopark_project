@@ -54,7 +54,7 @@ const Polar = (() => {
  <canvas id="outdoor" aria-label="Обзор станции. Потяни по экрану, чтобы оглядеться."></canvas><div id="optics"></div><div id="visorGlow"></div>
  <div class="missionHud"><small><i></i>ПОЛЮС-7 <b>/</b> <span id="zone">СЕВЕРНЫЙ СЕКТОР</span></small>
  <button id="objective"><span id="objIcon">${ic('truck')}</span><span><strong id="task"></strong><span id="subtask"></span></span></button></div>
- <button id="toBench" aria-label="Открыть задания">${ic('cube')}${total() === 3 ? 'Результаты' : 'К заданиям'}</button>
+ <button id="toBench" aria-label="Открыть задания">${ic('cube')}${total() === required() ? 'Результаты' : 'К заданиям'}</button>
  <div id="bearing"><div id="ticks"></div><strong></strong></div>
  <div class="quickHud">
  <button id="audioHud" title="Звук" aria-label="Звук">${ic('sound')}</button>
@@ -62,14 +62,14 @@ const Polar = (() => {
  <button id="menuHud" aria-label="Меню" title="Меню и управление">${ic('menu')}</button>
  </div>
  <div id="aim"><i></i></div>
- <div id="pin"><em></em><b></b></div>
+ <button id="pin" aria-label="Найти Искру"><em></em><b></b></button>
  <div id="comm" role="status"></div>
  <button id="mapHud" aria-label="Карта базы"><canvas width="372" height="372" id="radar"></canvas><i>${ic('map')}</i></button>
  <div id="suitHud"><small id="pilotName"></small><div class="oxygen"><i></i></div><div class="dash"><b id="speedHud">00</b> <small>КМ/Ч</small><span id="meters"></span></div></div>
  <div id="driveInfo"></div><div id="keyHud">${shortcuts}<span>Мышью — обзор</span></div>
  <button id="eventHud"></button>
  <div class="touchHud"><div id="pad"><div id="nub"></div></div>
- <button id="hop" aria-label="Прыжок">${ic('jump')}</button><button id="focusC" aria-label="Вернуть камеру">${ic('center')}</button></div>
+ <button id="hop" aria-label="Прыжок">${ic('jump')}</button><button id="focusC" aria-label="Посмотреть на Искру">${ic('center')}</button></div>
  <div id="booting"><span>ПОЛЮС <b>/ 07</b></span><i></i><small>Стыковка со станцией</small></div>
  </main>`
   }
@@ -94,7 +94,16 @@ const Polar = (() => {
       small = innerWidth < 750 || matchMedia('(pointer:coarse)').matches
     const old = S.polar,
       st = old && Array.isArray(old.scans) ? old : reset()
-    let timer,
+    const log = Iskra.clean(S.six?.trek)
+    if (S.six) {
+      S.six.trek = log
+      if (!old) st.scans = [...log.scans]
+      log.scans = st.scans
+      S.polar = st
+    }
+    let autoAim = -1
+    let sampleTimer,
+      timer,
       announcement,
       tex = []
     const hold = new Set()
@@ -107,6 +116,7 @@ const Polar = (() => {
     function quit() {
       disposed = true
       cancelAnimationFrame(frame)
+      clearTimeout(sampleTimer)
       clearTimeout(timer)
       clearTimeout(announcement)
       abort.abort()
@@ -127,6 +137,9 @@ const Polar = (() => {
         'track2',
         'track3',
         'track4',
+        'track7',
+        'track8',
+        'track9',
       ])
         delete actions[name]
       w?.dispose()
@@ -143,7 +156,7 @@ const Polar = (() => {
       ready = false
       cancelAnimationFrame(frame)
       mix.dispose()
-      panel.innerHTML = `<section class="noView"><h1>Включи 3D-графику</h1><p>Для прогулки по базе нужен WebGL. Открой игру в браузере с аппаратным ускорением или продолжи по карте, где доступны все три пробы.</p>${row(btn('Пройти по карте', 'flatRoute', true), btn('На главную', 'home'))}</section>`
+      panel.innerHTML = `<section class="noView"><h1>Включи 3D-графику</h1><p>Для прогулки по базе нужен WebGL. Открой игру в браузере с аппаратным ускорением или продолжи по карте, где доступны все пробы.</p>${row(btn('Пройти по карте', 'flatRoute', true), btn('На главную', 'home'))}</section>`
     }
     actions.flatRoute = () => {
       S.roam = false
@@ -217,14 +230,15 @@ const Polar = (() => {
       grace = 0,
       zoom = 1,
       candidate,
-      chosen = -1,
+      chosen = Number.isInteger(st.goal) && st.goal >= 0 && st.goal <= 9 ? st.goal : -1,
+      nav,
+      route,
       near = '',
       intro = 1,
       landing = !old && !calm && !S.sequence && total() === 0,
       base,
       gaze = 0,
       inspectTill = 0,
-      guideTill = 0,
       hintAt = 9,
       cue = -1,
       lastAction = 0,
@@ -260,9 +274,13 @@ const Polar = (() => {
       announcement = setTimeout(() => e.classList.remove('talk'), 3200)
     }
     const recenter = () => {
-      st.look = st.riding ? st.cyaw : st.yaw
+      const p = near === 'scan' ? point(candidate) : route?.pos
+      log.assist = true
+      if (near === 'scan') autoAim = candidate
+      const [x, z] = xy()
+      st.look = p && hypot(p[0] - x, p[1] - z) > 0.4 ? atan2(p[0] - x, z - p[1]) : st.riding ? st.cyaw : st.yaw
       st.tilt = 0.191
-      manual = 0
+      manual = 2.8
       zoom = 1
       intro = 1
     }
@@ -283,13 +301,13 @@ const Polar = (() => {
       stopInput()
       dialog(
         'Пауза',
-        `<p>Пилот ${calls[S.avatar.name]} · Ур. ${level()} · ${S.six && !Outpost.open() ? 'Готово проб — ' + S.six.complete.filter(Boolean).length + ' из 6' : 'Систем в сети — ' + base.state.count + ' из 3'}</p>
+        `<p>Пилот ${calls[S.avatar.name]} · Ур. ${level()} · ${S.six && !Outpost.open() ? 'Готово проб — ' + S.six.complete.slice(2).filter(Boolean).length + ' из 4' : 'Систем в сети — ' + base.state.count + ' из 3'}</p>
    ${row(next('Продолжить', 'fieldResume'), btn('Карта базы', 'chart'), btn('Скафандр', 'fieldEdit'), btn(Outpost.open() ? 'К отчёту' : 'К пробам', 'fieldCourse'))}
    ${row(btn(calm ? 'Включить эффекты' : 'Спокойная камера', 'fieldCalm'), btn(hd ? 'Графика · высокая' : 'Графика · экономная', 'fieldQuality'))}
    ${row(btn(Outpost.night() ? 'Включить день' : 'Включить ночь', 'fieldNight'), Outpost.open() ? btn('Моя база', 'outpost') : '')}
    <details><summary>Управление и датчики</summary><p><b>Пешком</b> · WASD или стрелки. Shift ускоряет бег. Пробел — прыжок. У ровера нажми E или коснись подсказки, чтобы сесть в кабину.</p>
    <p><b>За рулём</b> · W и S — газ и задний ход. A и D — руль. Пробел — тормоз. На телефоне отклони джойстик вверх и в сторону поворота.</p>
-   <p><b>Камера</b> · Тяни мышью или пальцем. Колесо меняет расстояние. R возвращает камеру за спину. M — карта. Esc — пауза.</p>
+   <p><b>Камера</b> · Тяни мышью или пальцем. Колесо меняет расстояние. R поворачивает камеру к Искре. Подойди к ней, чтобы она полетела вперёд. Ровер плавно тормозит у цели. Чтобы ехать дальше, отпусти газ и нажми снова. M — карта. Esc — пауза.</p>
    <p>Найди три голубых датчика, подойди пешком и сними показания. Это дополнительное задание. Для проб заезжай к воротам лабораторий.</p>
    </details>${row(btn('К месту высадки', 'baseCamp'), btn('На главную', 'home'))}`,
       )
@@ -297,10 +315,11 @@ const Polar = (() => {
     function chart() {
       if (!ready || enter) return
       stopInput()
+      log.map = true
       dialog(
         'Карта базы',
-        `<p>Отметь точку, чтобы увидеть её в визоре. К лаборатории можно подойти пешком или подъехать на ровере.</p><canvas id="bigChart" width="680" height="410"></canvas>
-  <div class="options fieldLinks">${sites.map((s, i) => btn(i + 1 + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i)).join('')}${btn('Ровер', 'track3')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
+        `<p>Найди голубой датчик, поверни к нему камеру и сними показания. Искра ведёт по бирюзовой линии. Любую цель можно сменить.</p><canvas id="bigChart" width="680" height="410"></canvas>
+  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding ? '' : btn('Ровер', 'track3')}${btn('Что? Где? Step3D!', 'track7')}${btn('Игротека', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
   ${row(btn('Вернуться', 'fieldResume'), btn(Outpost.open() ? 'К отчёту' : 'Сразу к пробам', 'fieldCourse', true))}`,
       )
       map($('#bigChart'), true)
@@ -314,14 +333,16 @@ const Polar = (() => {
       ) {
         S.roam = false
         if (i < 0)
-          return S.stage === 'new' ? startQuick() : go(S.finish ? 'result' : total() === 3 ? 'choice' : 'hub')
+          return S.stage === 'new'
+            ? startQuick()
+            : go(S.finish ? 'result' : total() === required() ? 'choice' : 'hub')
         if (S.stage === 'new') return startQuick(i)
         return Workshop.open(i * 2 + (S.six.complete[i * 2] && !S.six.complete[i * 2 + 1] ? 1 : 0))
       }
       if (S.six && S.sequence && ['hub', 'lab', 'choice', 'result'].includes(S.stage)) {
         if (i >= 0 && S.sequence[total()] === 'ИПД'[i])
           return Workshop.open(2 * i + (S.six.complete[2 * i] ? 1 : 0))
-        return go(S.finish ? 'result' : total() === 3 ? 'choice' : 'hub')
+        return go(S.finish ? 'result' : total() === required() ? 'choice' : 'hub')
       }
       if (Outpost.open()) return i < 0 ? go('result') : Outpost.edit(i)
       if (S.stage === 'new' || S.stage === 'launch') {
@@ -370,11 +391,17 @@ const Polar = (() => {
         Object.assign(st, { ...reset(), scans: st.scans })
         vx = vz = carV = lift = vy = 0
         chosen = -1
-        recenter()
+        st.goal = -1
+        nav.reset()
+        route = null
+        st.look = 0
+        st.tilt = 0.191
+        zoom = 1
+        intro = 1
         resume()
       },
     })
-    for (let i = 0; i < 5; i++)
+    for (const i of [0, 1, 2, 3, 4, 7, 8, 9])
       actions['track' + i] = () => {
         chosen =
           i === 4
@@ -386,7 +413,11 @@ const Polar = (() => {
             : i
         resume()
         mix.cue('ping')
-        radio(chosen < 0 ? 'Все датчики опрошены' : 'Ориентир отмечен на карте')
+        if (chosen < 0) return radio('Все датчики опрошены')
+        st.goal = chosen
+        if (log.picks.length < 24) log.picks.push(i)
+        storePos()
+        tell('За мной! Цель — ' + name(chosen) + '.')
       }
     bind(modal, 'close', () => {
       if (!modal.open && paused && page === 'world') resume()
@@ -401,6 +432,7 @@ const Polar = (() => {
     }
     $('#menuHud').onclick = options
     $('#focusC').onclick = recenter
+    $('#pin').onclick = recenter
     function canMove() {
       return ready && !landing && !disposed && !modal.open && !paused && !enter
     }
@@ -414,21 +446,46 @@ const Polar = (() => {
     function interact() {
       if (!canMove() || lift > 0.03) return
       refreshTarget()
+      if (near === 'club') {
+        chosen = -1
+        st.goal = -1
+        storePos()
+        return [Club, Arcade, Gallery][candidate - 7].open('world')
+      }
       if (near === 'lab') {
+        if (candidate === 0 && S.six) {
+          chosen = st.goal = -1
+          storePos()
+          return Mobot.open('world')
+        }
+        chosen = -1
+        st.goal = -1
+        storePos()
         beginCourse(candidate)
         return
       }
       if (near === 'scan') {
+        if (!inView(candidate)) {
+          recenter()
+          return radio('Вижу датчик. Сними показания!')
+        }
+        log.aim[candidate - 4] = autoAim === candidate ? 2 : 1
+        autoAim = -1
         inspectTill = time + 1.58
         scanAge = 0
         beam9.begin(candidate - 4)
         st.scans[candidate - 4] = true
         mix.cue('scan')
+        const count = st.scans.filter(Boolean).length
+        $('#expanse').classList.add('sampleTaken')
+        clearTimeout(sampleTimer)
+        sampleTimer = setTimeout(() => panel.classList.remove('sampleTaken'), 2500)
         storePos()
-        radio(
-          st.scans.every(Boolean) ? 'Все датчики на связи. Карта льда восстановлена.' : texts[candidate - 4],
-        )
-        chosen = -1
+        radio(count === 3 ? '3 из 3 · Карта льда восстановлена!' : count + ' из 3 · ' + texts[candidate - 4])
+        chosen = closest(1, 2)
+        if (chosen < 0) chosen = closest(4, 3)
+        st.goal = chosen
+        storePos()
         return
       }
       if (near === 'ride' || st.riding) {
@@ -491,6 +548,10 @@ const Polar = (() => {
     })
     bind(screen, 'pointermove', (e) => {
       if (e.pointerId !== drag.id || !canMove()) return
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 1) {
+        log[e.pointerType === 'touch' ? 'touch' : 'mouse'] = true
+        autoAim = -1
+      }
       const f = e.pointerType === 'touch' ? 0.0061 : 0.0045
       st.look -= (e.clientX - drag.x) * f
       st.tilt = clamp(st.tilt - (e.clientY - drag.y) * f, -0.245, 1.14)
@@ -575,15 +636,38 @@ const Polar = (() => {
       flakes,
       viewV = new T.Vector3(),
       lookV = new T.Vector3()
-    const point = (i) => (i < 3 ? sites[i] : i === 3 ? [st.cx, st.cz] : surveys[i - 4])
-    const name = (i) => (i < 3 ? names[i] : i === 3 ? 'Ровер' : 'Датчик ' + (i - 3))
-    const color = (i) => (i < 3 ? sites[i][2] : i === 3 ? '#ffba59' : '#67f4fd')
+    const point = (i) =>
+      i >= 7 ? Club.doors[i - 7] : i < 3 ? sites[i] : i === 3 ? [st.cx, st.cz] : surveys[i - 4]
+    const name = (i) =>
+      i >= 7
+        ? ['Клуб Step3D', 'Игротека', 'Галерея'][i - 7]
+        : i === 0 && S.six
+          ? 'Ангар МОБОТ'
+          : i < 3
+            ? names[i]
+            : i === 3
+              ? 'Ровер'
+              : 'Датчик ' + (i - 3)
+    const color = (i) =>
+      i >= 7 ? ['#ffd569', '#78ffce', '#ffb1fd'][i - 7] : i < 3 ? sites[i][2] : i === 3 ? '#ffba59' : '#67f4fd'
     const active = (i) =>
-      i < 3
+      (i === 0 && S.six) ||
+      i >= 7 ||
+      (i < 3
         ? Outpost.open() || (!S.done[i] && (!S.sequence || S.sequence[total()] === 'ИПД'[i]))
         : i === 3
           ? !st.riding
-          : !st.scans[i - 4]
+          : !st.scans[i - 4])
+    const iconFor = (i) =>
+      i >= 7
+        ? ['help', 'grid', 'palette'][i - 7]
+        : i === 3
+          ? 'truck'
+          : i > 3
+            ? 'scan'
+            : i === 1 && S.six
+              ? 'math'
+              : glyph[i]
     function closest(start, count) {
       let k = -1,
         d = Infinity
@@ -597,22 +681,59 @@ const Polar = (() => {
         }
       return k
     }
+    function inView(i) {
+      const [x, z] = point(i)
+      return Math.abs(turn(st.look, atan2(x - st.x, st.z - z))) < 0.67 && st.tilt < 0.95
+    }
     function refreshTarget() {
       const lab = closest(0, 3),
         scan = closest(4, 3)
-      let obj = chosen >= 0 && active(chosen) ? chosen : !st.drove && !st.riding ? 3 : lab !== -1 ? lab : scan
-      const nearSite = lab >= 0 && distance(...sites[lab]) < (st.riding ? 5.3 : 3.64)
-      near = nearSite
+      if (chosen < 0 || !active(chosen)) {
+        const next = closest(S.six ? 1 : 0, S.six ? 2 : 3)
+        chosen =
+          !st.scans.some(Boolean) && !st.drove && !st.riding && total() === 0
+            ? 3
+            : !st.scans.some(Boolean) && total() === 0
+              ? scan
+              : next >= 0
+                ? next
+                : scan >= 0
+                  ? scan
+                  : 7
+      }
+      st.goal = chosen
+      const labClose = lab >= 0 && distance(...sites[lab]) < (st.riding ? 5.3 : 3.64)
+      const entrance = closest(7, 3),
+        atClub = distance(...point(entrance)) < (st.riding ? 5.3 : 3.64)
+      const atScan = scan >= 0 && distance(...point(scan)) < (st.riding ? 5.05 : 2.79)
+      const atCar = !st.riding && distance(st.cx, st.cz) < 3.81
+      near = labClose
         ? 'lab'
-        : !st.riding && scan >= 0 && distance(...point(scan)) < 2.79
-          ? 'scan'
-          : !st.riding && distance(st.cx, st.cz) < 3.81
-            ? 'ride'
-            : st.riding
-              ? 'exit'
-              : ''
-      candidate = nearSite ? lab : near === 'scan' ? scan : near === 'ride' ? 3 : obj
-      if (candidate < 0) candidate = st.riding ? 1 : 3
+        : atClub
+          ? 'club'
+          : atScan && !st.riding
+            ? 'scan'
+            : atCar
+              ? 'ride'
+              : st.riding
+                ? 'exit'
+                : ''
+      candidate =
+        near === 'lab'
+          ? lab
+          : near === 'club'
+            ? entrance
+            : near === 'scan'
+              ? scan
+              : near === 'ride'
+                ? 3
+                : chosen
+      return (
+        (near === 'lab' && lab === chosen) ||
+        (atClub && chosen === entrance) ||
+        (atScan && scan === chosen) ||
+        (atCar && chosen === 3)
+      )
     }
     function map(canvas, big = false) {
       const g = canvas.getContext('2d'),
@@ -636,7 +757,7 @@ const Polar = (() => {
       const proj = (a, b) => {
         const X = a - (big ? 0 : x),
           Z = b - (big ? -7 : z)
-        return [f * (X * c + Z * s), f * (Z * c - X * s)]
+        return [(big ? 6.6 : f) * (X * c + Z * s), f * (Z * c - X * s)]
       }
       function stroke(a, b, u, v, width, col) {
         g.beginPath()
@@ -655,35 +776,72 @@ const Polar = (() => {
         stroke(...proj(a, b), ...proj(c, d), 17, '#7692a585')
         stroke(...proj(a, b), ...proj(c, d), 2, '#c2dcf254')
       }
-      if (active(candidate)) stroke(...proj(x, z), ...proj(...point(candidate)), 3, color(candidate))
+      if (route?.path?.length && !route.arrived) {
+        let prev = [x, z]
+        for (const p of route.path) {
+          stroke(...proj(...prev), ...proj(...p), big ? 3 : 5, '#6beaf4')
+          prev = p
+        }
+        if (route.pos) {
+          let [u, v] = proj(...route.pos)
+          g.fillStyle = '#73ffff'
+          g.beginPath()
+          g.arc(u, v, 7, 0, tau)
+          g.fill()
+        }
+      }
       g.textAlign = 'center'
       g.textBaseline = 'middle'
-      if (base?.sign) {
+      if (base?.sign && !big) {
         const [sx, sz] = proj(7.8, 5.4)
         const size = big ? 27 : 22
         g.fillStyle = '#f8e7ce'
         g.fillRect(sx - size / 2 - 2, sz - size / 2 - 2, size + 4, size + 4)
         g.drawImage(base.sign.image, sx - size / 2, sz - size / 2, size, size)
       }
-      for (let j = 0; j < 7; j++) {
+      for (let j = 0; j < 10; j++) {
         if (!active(j) && j > 2) continue
         let [a, b] = proj(...point(j)),
           f2 = !big ? Math.max(1, hypot(a, b) / 161) : 1
         a /= f2
         b /= f2
         g.beginPath()
-        g.arc(a, b, j < 3 ? 17 : 10, 0, tau)
+        g.arc(a, b, j < 3 || j >= 7 ? 17 : 10, 0, tau)
         g.fillStyle = active(j) ? color(j) : '#7a9e91'
         g.fill()
-        if (j < 3) {
+        if (j < 3 || j >= 7) {
           g.font = 'bold 23px Arial'
           g.fillStyle = '#08111b'
-          g.fillText((Outpost.open() ? base.state.ok[j] : S.done[j]) ? '✓' : j + 1, a, b + 1)
+          g.fillText(
+            j >= 7
+              ? ['?', 'И', 'Г'][j - 7]
+              : j === 0 && S.six
+                ? 'М'
+                : (Outpost.open() ? base.state.ok[j] : S.done[j])
+                  ? '✓'
+                  : j + (S.six ? 0 : 1),
+            a,
+            b + 1,
+          )
         }
         if (big) {
-          g.font = 'bold 17px Arial'
+          const left = [0, 4, 7, 9].includes(j)
+          const center = j === 1
+          let label = name(j)
+          if (j === 0 && S.six) label = 'МОБОТ'
+          g.font = 'bold 18px Arial'
+          g.save()
+          g.textAlign = center ? 'center' : left ? 'right' : 'left'
+          const width = g.measureText(label).width
+          const dx = center ? 0 : left ? -23 : 23
+          const tx = clamp(a + dx, -W / 2 + 8 + (left ? width : 0), W / 2 - 8 - (left ? 0 : width))
+          const ty = clamp(b + (center ? 33 : j === 3 ? 17 : 0), -H / 2 + 16, H / 2 - 16)
+          g.lineWidth = 5
+          g.strokeStyle = '#0c1727'
+          g.strokeText(label, tx, ty)
           g.fillStyle = 'white'
-          g.fillText(name(j), a, b + (j < 3 ? 31 : 24))
+          g.fillText(label, tx, ty)
+          g.restore()
         }
       }
       if (!big) {
@@ -791,8 +949,8 @@ const Polar = (() => {
             mix.cue('start')
             st.look = st.cyaw
             st.tilt = 0.219
-            if (chosen === 3 || chosen < 0) chosen = closest(0, 3)
-            radio('Выбери цель на мини-карте или езжай к любым воротам.')
+            if (chosen === 3 || chosen < 0) chosen = st.scans.some(Boolean) ? closest(1, 2) : closest(4, 3)
+            tell('За мной! Выбрать другую цель можно на карте.')
           } else {
             st.x = x
             st.z = z
@@ -843,6 +1001,8 @@ const Polar = (() => {
             radio('Камень пройден. Просвет — ' + kit.gap + ' см.')
           }
         }
+        carV = nav.park(dt, carV, a, st.cyaw, st.cx, st.cz)
+        if (abs(carV) > 0.5) log.wheel = true
         const step = carV * dt
         ;[st.cx, st.cz] = resolve(st.cx + sin(st.cyaw) * step, st.cz - cos(st.cyaw) * step, 1.72, true)
         if (manual <= 0 && drag.id == null) {
@@ -1022,7 +1182,7 @@ const Polar = (() => {
 
     function tell(line) {
       radio('Искра  ·  ' + line)
-      guideTill = time + 2.4
+
       mix.cue('guide', 0.86, 0.51)
     }
     function skipIntro() {
@@ -1031,7 +1191,7 @@ const Polar = (() => {
       $('#landing7')?.remove()
       base.capsule.set(10)
       hintAt = time + 13
-      tell('Я рядом. Садись в ровер или выбери задание.')
+      tell('Я Искра! Ищем лёд. Подойди ко мне.')
     }
     function descent(t, dt) {
       base.capsule.set(t)
@@ -1041,10 +1201,10 @@ const Polar = (() => {
         mix.cue(['descent', 'land', 'door', 'guide'][step], 1, -0.33)
         $('#landing7 h2').textContent = ['Перезапуск', 'Касание', 'Шлюз открыт', 'Верни базу в строй'][step]
         $('#landing7 p').textContent = [
-          'Буря вывела из строя три системы станции.',
+          'После бури пропала карта подземного льда.',
           'Северный полюс Марса',
           'Искра, встречай пилота.',
-          'Верни свет, расшифруй сигнал и обустрой базу.',
+          'За рулём или пешком доберись до датчика.',
         ][step]
       }
       if (t > 1.7 && t < 2.84) {
@@ -1179,21 +1339,13 @@ const Polar = (() => {
         if (time >= 6.55) skipIntro()
       } else {
         base.drone.root.visible = !enter
-        base.drone.follow(time, dt, x, y, z, st.look, st.riding, calm, time < guideTill)
+        const arrived = refreshTarget()
+        if (!enter) route = nav.step(time, dt, [x, z], chosen, point(chosen), arrived, speed, calm)
         if (speed > 0.36) lastAction = time
-        if (time > hintAt && time - lastAction > 6 && total() < 3) {
-          const guide = near === 'lab' ? 0 : near === 'ride' ? 1 : near === 'scan' ? 2 : st.riding ? 3 : 4
-          if (guide !== lastTip) {
-            tell(
-              [
-                'Здесь вход. Нажми E или коснись подсказки.',
-                'Нажми E или кнопку посадки.',
-                'Сними показания датчика.',
-                'Выбери лабораторию на мини-карте.',
-                'Кнопка «К заданиям» откроет мастерскую.',
-              ][guide],
-            )
-            lastTip = guide
+        if (time > hintAt && time - lastAction > 6 && !enter && !arrived) {
+          if (lastTip !== chosen) {
+            tell('Я подожду! ' + (st.riding ? 'Поехали за мной.' : 'Подойди ко мне и пойдём дальше.'))
+            lastTip = chosen
           }
           hintAt = time + 21
         }
@@ -1238,53 +1390,82 @@ const Polar = (() => {
 
       refreshTarget()
       const [x, z] = xy(),
-        [a, b] = point(candidate)
+        [a, b] = point(chosen)
       const m = Math.round(distance(a, b)),
         c = color(candidate)
-      const mode = [st.riding, near, candidate, !!enter, lift > 0.03, st.scans.filter(Boolean).length].join()
+      const align = near === 'scan' && !inView(candidate)
+      const parkScan = st.riding && candidate >= 4 && candidate <= 6 && m < 5.35
+      const mode = [
+        align,
+        parkScan,
+        st.riding,
+        near,
+        candidate,
+        !!enter,
+        lift > 0.03,
+        st.scans.filter(Boolean).length,
+      ].join()
       if (mode !== lastMode) {
         lastMode = mode
         panel.classList.toggle('riding', st.riding)
         panel.style.setProperty('--goal', c)
-        $('#objIcon').innerHTML = ic(candidate === 3 ? 'truck' : candidate > 3 ? 'scan' : glyph[candidate])
+        $('#objIcon').innerHTML = ic(iconFor(candidate))
         update(
           '#task',
           near === 'lab'
-            ? 'Войти в лабораторию'
-            : near === 'scan'
-              ? 'Снять показания'
-              : near === 'ride'
-                ? 'Сесть в ровер'
-                : candidate === 3
-                  ? 'Доберись до ровера'
-                  : candidate > 3
-                    ? 'Найди датчик'
-                    : name(candidate),
+            ? candidate === 0 && S.six
+              ? 'Открыть ангар'
+              : 'Войти в лабораторию'
+            : near === 'club'
+              ? 'Войти · ' + name(candidate)
+              : candidate >= 7
+                ? name(candidate)
+                : near === 'scan'
+                  ? align
+                    ? 'Наведи на датчик'
+                    : 'Снять показания'
+                  : near === 'ride'
+                    ? 'Сесть в ровер'
+                    : candidate === 3
+                      ? 'За Искрой к роверу'
+                      : candidate > 3
+                        ? parkScan
+                          ? 'Выйди из ровера'
+                          : 'Найди датчик ' + (candidate - 3)
+                        : name(candidate),
         )
         update(
           '#subtask',
           candidate < 3
             ? near === 'lab'
-              ? names[candidate]
+              ? name(candidate)
               : st.riding
                 ? 'Подъедь к воротам'
                 : 'Подойди к воротам'
-            : candidate === 3
-              ? 'Подойди и сядь за руль'
-              : 'Ледяное плато   /   Сканирование',
+            : candidate >= 7
+              ? ['Что? Где? Step3D!', 'Игры и рекорды', 'Скульптура и лепка'][candidate - 7]
+              : candidate === 3
+                ? 'Ищем датчик льда'
+                : align
+                  ? 'Поверни камеру или нажми E'
+                  : parkScan
+                    ? 'Подойди к огню пешком'
+                    : 'Поиск льда · ' + st.scans.filter(Boolean).length + ' из 3',
         )
-        pin.firstElementChild.innerHTML = ic(
-          candidate === 3 ? 'truck' : candidate > 3 ? 'scan' : glyph[candidate],
-        )
+        pin.firstElementChild.innerHTML = ic(iconFor(candidate))
         $('#hop').innerHTML = ic(st.riding ? 'stop' : 'jump')
         $('#hop').setAttribute('aria-label', st.riding ? 'Тормоз' : 'Прыжок')
         const event = $('#eventHud')
         event.hidden = !near || !!enter || lift > 0.03
         event.innerHTML =
           '<kbd>E</kbd>' +
-          ({ exit: 'Выйти', ride: 'Сесть за руль', lab: 'Войти · ' + name(candidate), scan: 'Снять показания' }[
-            near
-          ] || '')
+          ({
+            club: 'Войти · ' + name(candidate),
+            exit: 'Выйти',
+            ride: 'Сесть за руль',
+            lab: 'Войти · ' + name(candidate),
+            scan: align ? 'Навести камеру' : 'Снять показания',
+          }[near] || '')
         $('#keyHud').innerHTML =
           (st.riding
             ? tip('W S', 'Газ / назад') +
@@ -1294,19 +1475,23 @@ const Polar = (() => {
               tip('M', 'Карта')
             : shortcuts) + '<span>Тяни мышью для обзора</span>'
       }
-      const projection = viewV
-        .set(a, ground(a, b) + (candidate === 3 ? 3.2 : candidate > 3 ? 2.78 : 6.25), b)
-        .project(cam)
-      let nx = projection.x,
-        ny = projection.y
-      const behind = projection.z > 1,
-        side = behind ? sign(turn(st.look, atan2(a - x, z - b))) : sign(nx)
-      const off = abs(nx) > 0.89 || behind
-      pin.hidden = !!(near && near !== 'exit') || !!enter || intro < 0.65
-      pin.classList.toggle('off', off)
-      pin.style.left = (off ? 50 + side * (phone ? 39 : 45) : 50 + nx * 50) + '%'
-      pin.style.top = (off ? 47 : clamp(50 - ny * 50 - 3, phone ? 29 : 18, 70)) + '%'
-      update('#pin b', m + ' м')
+      if (route?.pos) {
+        const drone = base.drone.root
+        const projection = viewV.copy(drone.position).project(cam)
+        const behind = projection.z > 1 || projection.z < -1
+        const side = behind
+          ? sign(turn(st.look, atan2(drone.position.x - x, z - drone.position.z))) || 1
+          : sign(projection.x)
+        const off = behind || Math.abs(projection.x) > 0.86 || Math.abs(projection.y) > 0.83
+        pin.hidden = !!enter || intro < 0.65 || route.arrived
+        pin.classList.toggle('off', off)
+        pin.style.left = (off ? 50 + side * (phone ? 39 : 45) : clamp(50 + projection.x * 50, 10, 90)) + '%'
+        pin.style.top =
+          (off ? 48 : clamp(50 - projection.y * 50 - (phone ? 5.9 : 7), phone ? 23 : 15, 68)) + '%'
+        pin.dataset.side = side > 0 ? 'right' : 'left'
+        pin.setAttribute('aria-label', 'Найти Искру. ' + name(chosen) + ', ' + m + ' м')
+        update('#pin b', off ? (side > 0 ? 'Искра ›' : '‹ Искра') : m + ' м')
+      } else pin.hidden = true
       let flare = lookV.set(0.38, 0.102, -0.926).normalize().transformDirection(cam.matrixWorldInverse)
       const k = clamp((-flare.z - 0.795) * 4.7, 0, 1)
       $('#visorGlow').style.opacity = k * 0.63 * (1 - night)
@@ -1403,6 +1588,9 @@ const Polar = (() => {
         beam9 = Frontier.scanner(w, pilot)
         car = EVA.vehicle(w)
         base = Restart.build(w, car, pilot)
+        Club.place(w)
+        if (S.six?.clay) Gallery.install(w)
+        nav = Iskra.create(w, base.drone, st, tell)
         if (landing) {
           panel.classList.add('landing7')
           panel.insertAdjacentHTML(
@@ -1427,7 +1615,7 @@ const Polar = (() => {
         fail()
       })
   }
-  return { field }
+  return { field, reset }
 })()
 actions.playWorld = () => go('world')
 if (

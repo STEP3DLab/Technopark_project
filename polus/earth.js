@@ -260,8 +260,8 @@ function finishEarth(good) {
 function transfer() {
   dialog(
     'Мой прогресс',
-    `<p>${guest ? 'Гостевой сеанс исчезнет при перезагрузке. Файл можно сохранить вручную.' : 'Ответы и работы остаются в этом браузере.'} Чтобы продолжить на другом устройстве, сохрани личный файл, а затем открой его здесь. Файл содержит ответы и рисунки. Записи движения в него не входят.</p>
- ${S.stage !== 'new' ? `<div class="note">Сеанс ${esc(S.session || 'без кода')} · пройдено станций ${total()} из 3</div>${row(next('Продолжить', 'start'), btn('Сохранить файл', 'download', false, 'down'))}` : ''}
+    `<p>${guest ? 'Гостевой сеанс исчезнет при перезагрузке. Файл можно сохранить вручную.' : 'Ответы и работы остаются в этом браузере.'} Чтобы продолжить на другом устройстве, сохрани личный файл, а затем открой его здесь. Файл содержит ответы, работы и отметки о выборе пути и обзора. Рекорды игротеки остаются отдельно.</p>
+ ${S.stage !== 'new' ? `<div class="note">Сеанс ${esc(S.session || 'без кода')} · пройдено станций ${total()} из ${required()}</div>${row(next('Продолжить', 'start'), btn('Сохранить файл', 'download', false, 'down'))}` : ''}
  <label class="import">Открыть сохранённый файл<input type="file" accept=".json,application/json" id="resumeFile"></label>
  <p id="loadMsg" role="status"></p><p class="small">Храни файл у себя. Сброс на устройстве не удаляет скачанные копии. На общем компьютере удали скачанный файл после переноса.</p>
  ${row(offline(), S.stage === 'new' ? '' : btn('Удалить сеанс', 'reset'))}`,
@@ -384,11 +384,18 @@ function cleanSession(packet) {
       'earth',
     ].includes(raw.stage),
   )
-  ok(orders.includes(raw.sequence) || raw.sequence === '')
+  ok((raw.six && orders.includes(raw.sequence)) || legacyOrders.includes(raw.sequence) || raw.sequence === '')
   if (raw.sequence)
-    ok(raw.done.every((val, i) => val === raw.sequence.indexOf('ИПД'[i]) < raw.done.filter(Boolean).length))
+    ok(
+      raw.done.every(
+        (val, i) =>
+          val ===
+          (raw.sequence.includes('ИПД'[i]) && raw.sequence.indexOf('ИПД'[i]) < raw.done.filter(Boolean).length),
+      ),
+    )
   ok(num(raw.finish, 8640000000000000) && num(raw.started, 8640000000000000))
-  if (['choice', 'final', 'plan', 'result', 'earth'].includes(raw.stage)) ok(r.done.every(Boolean))
+  if (['choice', 'final', 'plan', 'result', 'earth'].includes(raw.stage))
+    ok(r.done.slice(raw.six ? 1 : 0).every(Boolean))
   if (['earth', 'result'].includes(raw.stage)) ok(raw.finish > 0)
   for (const k of [
     'stage',
@@ -407,6 +414,10 @@ function cleanSession(packet) {
   r.quick = raw.quick === true && !r.sequence
   r.quickStep = num(raw.quickStep, 2) ? raw.quickStep : 0
   r.six = raw.six ? Workshop.clean(raw.six, r) : null
+  if (r.six) {
+    normalizeRoute(r)
+    if (r.six.trek.scans.some(Boolean)) r.polar = { ...Polar.reset(), scans: [...r.six.trek.scans] }
+  }
   if (raw.base7) r.base7 = Outpost.clean(raw.base7)
   r.ready3 = arr(false).map((_, i) => raw.ready3?.[i] === true)
   Object.keys(r.avatar).forEach((k, j) => {
@@ -428,7 +439,7 @@ function cleanSession(packet) {
     num(a.color, 5) &&
       num(a.bg, 7) &&
       num(a.ink, 7) &&
-      (a.grid === 16 ? !!r.six && Pixel.valid(a) : pixels(a.pixels)) &&
+      ([16, 32].includes(a.grid) ? !!r.six && Pixel.valid(a) : pixels(a.pixels)) &&
       num(a.tests, 99999) &&
       num(a.best, 3) &&
       list(

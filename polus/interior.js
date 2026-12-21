@@ -1,5 +1,46 @@
 // Coordinates are tenths of a metre, measured from the centre of a 6 x 5 m module.
 const Interior = (() => {
+  const themes = [
+    {
+      name: 'Закат',
+      wood: '#b67043',
+      wall: '#f1d5bc',
+      left: '#485151',
+      rug: '#254552',
+      sofa: '#c9542d',
+      trim: '#ee9b64',
+      gold: '#fdb661',
+      floor: ['#d8a575', '#d09463', '#d5a37c', '#cc926a'],
+      sky: '#38418c',
+      sky2: '#ffb981',
+    },
+    {
+      name: 'Север',
+      wood: '#d2ae7c',
+      wall: '#c7e1da',
+      left: '#375466',
+      rug: '#d9b985',
+      sofa: '#137076',
+      trim: '#3da699',
+      gold: '#e2b35e',
+      floor: ['#e2c89f', '#f3dbb8', '#edcfb1', '#dfc29d'],
+      sky: '#173b84',
+      sky2: '#8ee9f1',
+    },
+    {
+      name: 'Ночь',
+      wood: '#905f56',
+      wall: '#4b426b',
+      left: '#312847',
+      rug: '#713665',
+      sofa: '#6754bf',
+      trim: '#a595de',
+      gold: '#ef87ab',
+      floor: ['#705359', '#825857', '#795452', '#865d56'],
+      sky: '#130e46',
+      sky2: '#ce5ca5',
+    },
+  ]
   const T = THREE,
     types = ['Диван', 'Телевизор', 'Стол'],
     prices = [
@@ -65,7 +106,8 @@ const Interior = (() => {
     ],
   ]
   const plan = (i) => plans[i].map(([id, x, z, r]) => ({ id, x, z, r, v: 0 }))
-  function build(canvas, preview = false, world = null) {
+  function build(canvas, preview = false, world = null, theme = S.six?.theme || 0) {
+    const style = themes[theme] || themes[0]
     let renderer, ctx
     const gl =
       canvas?.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: preview }) ||
@@ -77,7 +119,7 @@ const Interior = (() => {
     const graphite = '#222c41',
       ivory = '#ebe5d7',
       orange = '#ff7143',
-      wood = '#ce8d56',
+      wood = style.wood,
       ice = '#95f3ff'
     const items = new Map(),
       materials = new Map(),
@@ -99,6 +141,10 @@ const Interior = (() => {
         materials.set(col, new T.MeshStandardMaterial({ color: col, roughness: 0.79 }))
       const m = new T.Mesh(shape, materials.get(col) || col)
       m.position.set(x, y, z)
+      if (!m.material.transparent) {
+        m.receiveShadow = true
+        m.castShadow = y > 0.08
+      }
       p.add(m)
       return m
     }
@@ -149,8 +195,8 @@ const Interior = (() => {
     }
     function windowView(g) {
       let sky = g.createLinearGradient(0, 0, 0, 256)
-      sky.addColorStop(0, '#334797')
-      sky.addColorStop(0.7, '#ffba90')
+      sky.addColorStop(0, style.sky)
+      sky.addColorStop(0.7, style.sky2)
       sky.addColorStop(1, '#f5673e')
       g.fillStyle = sky
       g.fillRect(0, 0, 512, 256)
@@ -181,39 +227,86 @@ const Interior = (() => {
     box(scene, graphite, 0, -0.19, 0, 6.4, 0.34, 5.4, 0.13)
     box(scene, '#9494a1', 0, -0.067, 0, 6.24, 0.11, 5.25, 0.04)
     for (let j = 0; j < 16; j++)
-      box(
-        scene,
-        ['#d89f74', '#e9bd8a', '#ddab76', '#e5b683'][j % 4],
-        0,
-        -0.026,
-        (j - 7.5) * 0.312,
-        6,
-        0.049,
-        0.308,
-        0.008,
-      )
+      box(scene, style.floor[j % 4], 0, -0.026, (j - 7.5) * 0.312, 6, 0.049, 0.308, 0.008)
     box(scene, '#ba704a', 0, -0.184, 2.709, 4.97, 0.046, 0.015)
     box(scene, ice, 3.206, -0.18, 0, 0.01, 0.05, 3.9)
     for (const p of [back, left]) {
       const d = p === back ? 2.58 : 3.08,
         width = p === back ? 6.28 : 5.22
-      box(p, p === back ? '#d4dee4' : '#93aabd', 0, 1.35, -d, width, 2.8, 0.16, 0.045)
+      box(p, p === back ? style.wall : style.left, 0, 1.35, -d, width, 2.8, 0.16, 0.045)
       box(p, graphite, 0, 2.75, -d, width + 0.07, 0.105, 0.21, 0.033)
       box(p, graphite, 0, 0.105, -d + 0.11, width, 0.21, 0.1)
       box(p, '#ffe6ac', 0, 2.59, -d + 0.106, width, 0.08, 0.066)
-      for (let j = -2; j <= 2; j++) box(p, '#7e8c9c', j, 1.3, -d + 0.083, 0.018, 2.59, 0.01)
+      for (let j = 0; j < 18; j++)
+        box(
+          p,
+          j % 3 ? wood : style.floor[2],
+          (p === back ? 1.34 : 0.88) + j * 0.088,
+          1.34,
+          -d + 0.109,
+          0.061,
+          2.5,
+          0.063,
+          0.009,
+        )
+      for (let j = 0; j < 11; j++)
+        box(
+          p,
+          j % 3 ? wood : style.floor[1],
+          -width / 2 + 0.14 + j * 0.086,
+          1.34,
+          -d + 0.109,
+          0.06,
+          2.5,
+          0.063,
+          0.009,
+        )
+      box(p, new T.MeshBasicMaterial({ color: '#ffedb5' }), 0, 2.565, -d + 0.164, width - 0.27, 0.036, 0.02)
       for (const s of [-1, 1]) box(p, graphite, s * (width / 2 - 0.08), 1.34, -d, 0.16, 2.88, 0.23, 0.04)
     }
+    box(back, wood, -0.45, 0.91, -2.34, 4.29, 0.088, 0.31, 0.036)
     box(back, graphite, -0.5, 1.73, -2.43, 3.92, 1.61, 0.2, 0.093)
     decal(back, -0.5, 1.73, -2.316, 3.67, 1.38, windowView)
     for (let x of [-1.52, 0.56]) box(back, '#24334b', x, 1.73, -2.294, 0.075, 1.49, 0.06)
-    decal(back, 2.11, 1.82, -2.43, 1.32, 0.89, (g) => {
-      g.fillStyle = '#26354c'
-      g.font = 'bold 210px Arial'
-      g.fillText('07', 62, 202)
-      g.fillStyle = '#ff6830'
-      g.fillRect(320, 38, 39, 158)
+    box(back, graphite, 2.14, 1.69, -2.365, 1.19, 1.64, 0.12, 0.035)
+    decal(back, 2.14, 1.69, -2.298, 1.09, 1.54, (g) => {
+      g.fillStyle = '#f5ebd2'
+      g.fillRect(0, 0, 512, 256)
+      g.scale(1, 0.355)
+      g.fillStyle = style.sofa
+      g.beginPath()
+      g.arc(258, 289, 181, 0, 7)
+      g.fill()
+      for (let j = 0; j < 11; j++) {
+        g.fillStyle = style.left
+        g.fillRect(0, 303 + j * 21, 512, 10)
+      }
+      if (Pixel.valid(S.art) && S.art.pixels.length) {
+        g.save()
+        g.translate(109, 119)
+        Pixel.paint(g, S.art, 292)
+        g.restore()
+      }
+      g.font = 'bold 60px Arial'
+      g.fillStyle = style.left
+      g.fillText('M A R S', 107, 652)
     })
+    // Layered glass pendants and a warm pool of light in the reading corner.
+    for (let i = 0; i < 3; i++) {
+      const x = -2.35 + 0.35 * i,
+        z = -1.77 + 0.13 * i,
+        y = 1.75 + i * 0.23
+      tube(back, graphite, x, (2.76 + y) / 2, z, 0.015, 0.015, 2.76 - y)
+      tube(back, style.gold, x, y + 0.087, z, 0.083, 0.13, 0.135)
+      mesh(
+        back,
+        new T.SphereGeometry(0.14, 20, 16),
+        new T.MeshBasicMaterial({ color: '#fff5c0' }),
+        x,
+        y - 0.04,
+        z,
+      )
+    }
     for (let y of [1.34, 2.14]) {
       box(left, graphite, -0.32, y, -2.83, 2.7, 0.09, 0.41, 0.025)
       for (let j = 0; j < 6; j++)
@@ -248,13 +341,52 @@ const Interior = (() => {
       leaf.rotation.x = 0.39 + (j % 4) * 0.18
     }
     // Flat woven rug. No collision with movable pieces.
-    box(scene, '#405376', 0.15, 0.005, 0, 3.72, 0.014, 3.02)
-    for (let s of [-1, 1])
-      for (let j of [0, 1])
-        box(scene, j ? ivory : '#eb9254', 0.15, 0.014, s * (1.39 - j * 0.084), 3.69, 0.002, 0.042)
+    decal(
+      scene,
+      0.08,
+      0.014,
+      0,
+      4.39,
+      3.59,
+      (g) => {
+        g.beginPath()
+        g.roundRect(6, 6, 500, 244, 26)
+        g.clip()
+        g.fillStyle = style.rug
+        g.fillRect(0, 0, 512, 256)
+        for (let i = 0; i < 15; i++) {
+          g.lineWidth = i === 1 ? 13 : 2.3
+          g.strokeStyle = i % 4 === 0 ? style.gold : '#faecd2a8'
+          g.beginPath()
+          g.ellipse(63, 206, 60 + i * 20, 38 + i * 12, 0, 0, 7)
+          g.stroke()
+        }
+        g.fillStyle = style.sofa
+        g.beginPath()
+        g.arc(450, 26, 73, 0, 7)
+        g.fill()
+        for (let i = 0; i < 512; i += 2) {
+          g.fillStyle = '#ffffff11'
+          g.fillRect(i, 0, 1, 256)
+        }
+        g.strokeStyle = '#fee9cd'
+        g.lineWidth = 1.6
+        g.beginPath()
+        g.roundRect(17, 12, 478, 232, 20)
+        g.stroke()
+      },
+      true,
+    )
+    const gold = style.gold
+    for (let i = 0; i < 13; i++)
+      box(scene, wood, (i % 2 ? -1 : 1) * (1.82 + (i % 3) * 0.33), -0.0005, (i - 6) * 0.312, 0.015, 0.002, 0.31)
+    for (let i = 0; i < 4; i++) {
+      const x = -2.945 + 0.009 * i
+      box(scene, style.gold, x, 0.15, 0.35, 0.054, 0.031, 4.05)
+    }
     function furnish(p, id, v) {
       const chocolate = '#553d38',
-        accent = v ? '#12687c' : '#ed7141'
+        accent = v ? '#23415d' : style.sofa
       const [width, depth] = dim[id].map((x) => x * 0.1)
       shadow(p, width, depth)
       if (id === 0) {
@@ -263,20 +395,10 @@ const Interior = (() => {
         box(p, accent, 0, 0.65, -0.382, 2.35, 0.81, 0.323, 0.132)
         for (let s of [-1, 1]) {
           box(p, accent, s * 1.065, 0.491, 0.057, 0.263, 0.69, 0.96, 0.108)
-          box(p, v ? '#229eac' : '#ff9365', s * 0.462, 0.537, 0.122, 0.921, 0.232, 0.81, 0.081)
-          box(p, v ? '#188998' : '#fd874c', s * 0.465, 0.818, -0.18, 0.923, 0.591, 0.253, 0.098).rotation.x =
+          box(p, v ? '#408493' : style.trim, s * 0.462, 0.537, 0.122, 0.921, 0.232, 0.81, 0.081)
+          box(p, v ? '#307281' : style.trim, s * 0.465, 0.818, -0.18, 0.923, 0.591, 0.253, 0.098).rotation.x =
             -0.14
-          const cushion = box(
-            p,
-            s < 0 ? '#ffd663' : '#fff6d6',
-            s * 0.672,
-            0.808,
-            0.086,
-            0.456,
-            0.427,
-            0.182,
-            0.09,
-          )
+          const cushion = box(p, s < 0 ? gold : '#fff6d6', s * 0.672, 0.808, 0.086, 0.456, 0.427, 0.182, 0.09)
           cushion.rotation.set(-0.25, 0, 0.26 * s)
         }
       } else if (id === 1) {
@@ -295,13 +417,23 @@ const Interior = (() => {
           g.fillRect(0, 0, 512, 256)
           g.fillStyle = '#fff'
           g.font = 'bold 53px Arial'
-          g.fillText('ПОЛЮС  07', 84, 152)
+          if (Pixel.valid(S.art) && S.art.pixels.length) {
+            g.translate(165, 37)
+            Pixel.paint(g, S.art, 180)
+          } else g.fillText('ПОЛЮС  07', 84, 152)
         })
         box(p, ice, 0.57, 0.646, 0.05, 0.094, 0.012, 0.012)
       } else {
-        for (let s of [-1, 1])
-          for (let z of [-0.29, 0.29]) box(p, graphite, s * 0.58, 0.24, z, 0.062, 0.475, 0.058, 0.018)
-        box(p, v ? ivory : wood, 0, 0.486, 0, 1.38, 0.103, 0.78, 0.045)
+        if (v) {
+          tube(p, wood, 0, 0.24, 0, 0.306, 0.409, 0.45)
+          for (let j = 0; j < 32; j++) {
+            let a = (j * Math.PI) / 16
+            tube(p, gold, Math.sin(a) * 0.37, 0.23, Math.cos(a) * 0.37, 0.017, 0.02, 0.39)
+          }
+        } else
+          for (let s of [-1, 1])
+            for (let z of [-0.29, 0.29]) box(p, graphite, s * 0.58, 0.24, z, 0.062, 0.475, 0.058, 0.018)
+        box(p, v ? ivory : wood, 0, 0.486, 0, 1.38, 0.12, 0.78, 0.059)
         box(p, '#3f669e', -0.333, 0.571, 0.082, 0.414, 0.055, 0.283, 0.018).rotation.y = 0.27
         box(p, ivory, -0.32, 0.603, 0.08, 0.371, 0.02, 0.225).rotation.y = 0.27
         tube(p, '#ffd452', 0.38, 0.623, -0.125, 0.091, 0.071, 0.173)
@@ -351,10 +483,23 @@ const Interior = (() => {
     }
     scene.add(new T.HemisphereLight('#fff6ed', '#c5c4ee', 1.95))
     const sun = new T.DirectionalLight('#fff3dd', 2.12)
-    sun.position.set(3, 7, 4)
+    sun.position.set(3, 7, 2)
+    if (renderer) {
+      renderer.shadowMap.enabled = true
+      renderer.shadowMap.type = T.PCFSoftShadowMap
+      sun.castShadow = true
+      sun.shadow.mapSize.set(preview ? 512 : 1024, preview ? 512 : 1024)
+      Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 0.4, far: 18 })
+      sun.shadow.normalBias = 0.022
+      sun.shadow.bias = -0.00034
+    }
     scene.add(sun)
     const warm = new T.PointLight('#ffab68', 4, 6)
-    warm.position.set(-1, 2, -1)
+    warm.position.set(-1.84, 1.97, -1.39)
+    warm.intensity = 6.6
+    const side = new T.PointLight(style.sky2, 5, 5)
+    side.position.set(1.3, 2.1, -1.74)
+    scene.add(side)
     scene.add(warm)
     function resize() {
       W = preview ? canvas.width : canvas.clientWidth
@@ -377,7 +522,7 @@ const Interior = (() => {
     function render(room, sel, dir = 0) {
       if (!W || !H) return
       angle = 0.67 + (dir * Math.PI) / 2
-      camera.position.set(Math.sin(angle) * 10, 9.32, Math.cos(angle) * 10)
+      camera.position.set(Math.sin(angle) * 10, 7.2, Math.cos(angle) * 10)
       camera.lookAt(0, 0, 0)
       camera.updateMatrixWorld()
       const box3 = new T.Box3()
@@ -387,7 +532,7 @@ const Interior = (() => {
             box3.expandByPoint(new T.Vector3(x, y, z).applyMatrix4(camera.matrixWorldInverse))
       const mid = box3.getCenter(new T.Vector3()),
         s = box3.getSize(new T.Vector3())
-      const h = Math.max((s.x * H) / W, s.y) * (preview ? 0.471 : 0.511)
+      const h = Math.max((s.x * H) / W, s.y) * (preview ? 0.463 : 0.489)
       Object.assign(camera, {
         left: mid.x - (h * W) / H,
         right: mid.x + (h * W) / H,
@@ -472,6 +617,7 @@ const Interior = (() => {
         }
       })
       tex.forEach((t) => t.dispose())
+      sun.shadow.dispose?.()
       renderer?.dispose()
       renderer?.forceContextLoss()
     }
@@ -481,7 +627,7 @@ const Interior = (() => {
   let cached
   function cover(c) {
     const room = S.six.room.length ? S.six.room : plan(0)
-    const key = JSON.stringify(room),
+    const key = JSON.stringify([room, S.six.theme, S.art.tones]),
       g = c.getContext('2d')
     const grad = g.createLinearGradient(0, 0, 480, 236)
     grad.addColorStop(0, '#683e86')
@@ -508,12 +654,13 @@ const Interior = (() => {
       sel = room.at(-1)?.id ?? -1,
       dir = 0,
       drag,
+      theme = w.x.theme || 0,
       layouts = 0,
       stack = []
     const { act, tool, binds } = w
     w.frame(
       `<div class="rStage"><canvas id="living" tabindex="0" aria-label="Жилой модуль в 3D. Перетащи мебель или выбери её и нажми на пол. Стрелки для перемещения."></canvas>
-    <div class="rHud"><div id="budget"></div>${tool('view', 'flip', 'Повернуть комнату', 'wPuck')}</div>
+    <div class="rHud"><div id="budget"></div><div class="rThemes">${themes.map((t, i) => act('theme' + i, '', '', `style="--sw:${t.trim};--wall:${t.left}" title="${t.name}" aria-label="${t.name}"`)).join('')}</div>${tool('view', 'flip', 'Повернуть комнату', 'wPuck')}</div>
     <div class="catalog">${types.map((t, i) => act('item' + i, `<svg viewBox="0 0 40 32"><path d="${['M6 14V9Q6 5 10 5H30Q34 5 34 9V14M2 25V14H9V20H31V14H38V25ZM7 25V28M33 25V28M20 5V20', 'M3 4H37V24H3ZM20 24V28M12 28H28M9 10H20', 'M4 9H36V15H4ZM8 15V28M32 15V28M4 9L9 4H31L36 9'][i]}"/></svg><span>${t}<small></small></span>`)).join('')}</div></div>`,
       tool('undo', 'undo', 'Отменить') +
         act(
@@ -526,8 +673,24 @@ const Interior = (() => {
         act('variant', 'Модель', '', 'aria-label="Сменить модель"') +
         tool('remove', 'trash', 'Убрать предмет'),
     )
-    const canvas = $('#living'),
+    let canvas = $('#living'),
       scene = build(canvas)
+    themes.forEach(
+      (v, i) =>
+        (binds['theme' + i] = () => {
+          if (theme === i) return
+          theme = i
+          scene.dispose()
+          const next = canvas.cloneNode(false)
+          canvas.replaceWith(next)
+          ro.unobserve(canvas)
+          canvas = next
+          scene = build(canvas, false, null, theme)
+          wire()
+          ro.observe(canvas)
+          refresh('Интерьер «' + v.name + '»')
+        }),
+    )
     const current = () => room.find((p) => p.id === sel)
     const render = () => scene.render(room, sel, dir)
     function remember(snapshot = room) {
@@ -535,8 +698,10 @@ const Interior = (() => {
       if (stack.length > 50) stack.shift()
     }
     function refresh(msg = '') {
+      $$('.rThemes button').forEach((b, i) => b.setAttribute('aria-pressed', theme === i))
       render()
       if (!w.x.complete[5]) {
+        w.x.theme = theme
         w.x.room = copy(room)
         w.save()
       }
@@ -643,34 +808,37 @@ const Interior = (() => {
         refresh()
       }
     }
-    w.on(canvas, 'pointerdown', (e) => {
-      if (drag || e.button !== 0) return
-      const p = scene.hit(e, room)
-      if (p.id != null) sel = p.id
-      const q = current()
-      if (!q) return w.note('Сначала выбери предмет внизу.')
-      e.preventDefault()
-      canvas.setPointerCapture(e.pointerId)
-      drag = { id: e.pointerId, dx: q.x - p.x, dz: q.z - p.z, before: copy(room), empty: p.id == null }
-      refresh()
-    })
-    function point(e) {
-      if (!drag || drag.id !== e.pointerId || !current()) return
-      const p = scene.hit(e, room)
-      const result = move(current(), p.x + (drag.empty ? 0 : drag.dx), p.z + (drag.empty ? 0 : drag.dz))
-      w.note(result ? '' : 'Здесь стоит другой предмет.')
-      render()
+    function wire() {
+      w.on(canvas, 'pointerdown', (e) => {
+        if (drag || e.button !== 0) return
+        const p = scene.hit(e, room)
+        if (p.id != null) sel = p.id
+        const q = current()
+        if (!q) return w.note('Сначала выбери предмет внизу.')
+        e.preventDefault()
+        canvas.setPointerCapture(e.pointerId)
+        drag = { id: e.pointerId, dx: q.x - p.x, dz: q.z - p.z, before: copy(room), empty: p.id == null }
+        refresh()
+      })
+      function point(e) {
+        if (!drag || drag.id !== e.pointerId || !current()) return
+        const p = scene.hit(e, room)
+        const result = move(current(), p.x + (drag.empty ? 0 : drag.dx), p.z + (drag.empty ? 0 : drag.dz))
+        w.note(result ? '' : 'Здесь стоит другой предмет.')
+        render()
+      }
+      w.on(canvas, 'pointermove', point)
+      function release(e) {
+        if (!drag || drag.id !== e.pointerId) return
+        if (e.type === 'pointerup') point(e)
+        if (JSON.stringify(room) !== JSON.stringify(drag.before)) remember(drag.before)
+        drag = null
+        refresh()
+      }
+      w.on(canvas, 'pointerup', release)
+      w.on(canvas, 'pointercancel', release)
     }
-    w.on(canvas, 'pointermove', point)
-    function release(e) {
-      if (!drag || drag.id !== e.pointerId) return
-      if (e.type === 'pointerup') point(e)
-      if (JSON.stringify(room) !== JSON.stringify(drag.before)) remember(drag.before)
-      drag = null
-      refresh()
-    }
-    w.on(canvas, 'pointerup', release)
-    w.on(canvas, 'pointercancel', release)
+    wire()
     w.keys((e) => {
       if (e.code === 'KeyR') return binds.rotate()
       let v = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key],
@@ -689,6 +857,7 @@ const Interior = (() => {
       if (room.length !== 3)
         return w.note('Добавь ещё — ' + types.filter((_, j) => !room.some((p) => p.id === j)).join(', ') + '.')
       if (!ready(room)) return w.note('Сэкономь ' + (cost(room) - 100) + ' монет. Замени дорогую модель.')
+      w.x.theme = theme
       w.x.room = copy(room)
       sel = -1
       render()

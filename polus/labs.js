@@ -5,7 +5,7 @@ function emblem() {
     c = document.createElement('canvas')
   c.width = c.height = 448
   const g = c.getContext('2d')
-  if (a.grid === 16) {
+  if ([16,32].includes(a.grid)) {
     Pixel.paint(g, a, 448)
     return c
   }

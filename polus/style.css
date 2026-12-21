@@ -5123,3 +5123,505 @@ dialog#modal.film7 {
     transform: translateY(8px);
   }
 }
+
+body:has(#base7) {
+  overflow: hidden;
+}
+#base7 {
+  --v: clamp(16px, 3.25vmin, 50px);
+  --panelWidth: clamp(320px, 29vw, 415px);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #071322 var(--cover) center/cover;
+  color: #f8faff;
+  user-select: none;
+}
+#baseVista,
+.horizon7 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#baseVista {
+  touch-action: none;
+  cursor: grab;
+}
+#baseVista:active {
+  cursor: grabbing;
+}
+.horizon7 {
+  background:
+    linear-gradient(180deg, #041121d9, transparent 25%, transparent 78%, #06142592),
+    linear-gradient(-90deg, #00122f6b, transparent 55%);
+  pointer-events: none;
+}
+#base7 header {
+  position: absolute;
+  inset: max(env(safe-area-inset-top), var(--v)) var(--v) auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  width: auto;
+  background: none;
+}
+#base7 header div {
+  margin-right: auto;
+  text-shadow: 0 2px 10px #040914;
+}
+#base7 small {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  font-weight: 750;
+  color: #a9eafa;
+}
+#base7 h1 {
+  font-size: clamp(21px, 3.6vmin, 38px);
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 2px 0;
+}
+#base7 button {
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  padding: 0 16px;
+  min-height: 46px;
+  border: 1px solid #ffffff42;
+  background: #091725c9;
+  color: #f2f5f9;
+  font-weight: 650;
+  font-size: 14px;
+  line-height: 1.25;
+}
+#base7 button:hover:not(:disabled) {
+  border-color: #bfeaff;
+}
+#base7 button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#base7 svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+#base7 .lens7 {
+  width: 46px;
+  padding: 0;
+}
+#baseFocus,
+#baseWait,
+#basePulse {
+  position: absolute;
+  left: var(--v);
+  right: calc(3 * var(--v) + var(--panelWidth));
+  pointer-events: none;
+}
+#baseFocus {
+  top: 12%;
+  bottom: 9%;
+}
+#baseWait,
+#basePulse {
+  width: fit-content;
+  max-width: calc(100% - 44px);
+  margin: auto;
+  top: 46%;
+  padding: 12px 18px;
+  font-size: 15px;
+  text-align: center;
+  background: #061322e3;
+  border-radius: 14px;
+}
+#basePulse {
+  opacity: 0;
+  top: auto;
+  bottom: 5%;
+  transition: opacity 0.27s ease;
+  color: #abffe5;
+}
+#basePulse.visible {
+  opacity: 1;
+}
+#baseDeck {
+  position: absolute;
+  top: 54%;
+  transform: translateY(-50%);
+  right: var(--v);
+  width: var(--panelWidth);
+  padding: 19px 20px;
+  background: linear-gradient(145deg, #15253af7, #071223f5);
+  border: 1px solid #c2dbfe42;
+  box-shadow: 0 25px 64px #00122f5e;
+  border-radius: 25px;
+  max-height: calc(100% - 130px);
+  overflow: auto;
+}
+#baseHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+#baseHeader small {
+  text-transform: uppercase;
+  font-size: 11px;
+}
+#baseHeader button,
+#baseInfo button {
+  font-size: 13px;
+  color: #d6e3f6;
+  border: 0;
+  background: transparent;
+  min-height: 34px;
+  padding: 0;
+  cursor: pointer;
+}
+#baseRows {
+  display: grid;
+  gap: 8px;
+}
+#baseRows .module7 {
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 73px;
+  text-align: left;
+  justify-content: flex-start;
+  background: #9fb6e60c;
+  border-color: #aacafd26;
+}
+#baseRows .module7[aria-pressed='true'] {
+  border-color: var(--module7);
+  background: color-mix(in srgb, var(--module7) 13%, transparent);
+}
+#baseRows .module7 i,
+#baseRows .module7 em {
+  color: var(--module7);
+  display: grid;
+  place-items: center;
+}
+#baseRows .module7 i {
+  padding: 11px;
+  background: color-mix(in srgb, var(--module7) 13%, transparent);
+  border-radius: 13px;
+}
+#baseRows .module7 span {
+  flex: 1;
+}
+#baseRows .module7 em.done7 {
+  color: #7cffce;
+}
+#baseRows .module7 b {
+  display: block;
+  line-height: 1.15;
+  font-size: 16px;
+}
+#baseRows .module7 small {
+  display: block;
+  color: #cad5e7;
+  line-height: 1.25;
+  font-size: 12px;
+  letter-spacing: 0;
+  margin-top: 4px;
+  font-weight: 450;
+}
+#baseInfo p {
+  color: #d5deea;
+  font-size: 14px;
+  line-height: 1.42;
+  margin: 16px 0 13px;
+}
+#baseInfo > div {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#baseInfo button {
+  color: #9bebff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin: -8px 0 10px;
+}
+.baseMain {
+  display: flex;
+  gap: 9px;
+}
+#base7 #primary7 {
+  background: #ff813f;
+  border-color: transparent;
+  color: #111824;
+  flex: 1;
+  font-size: 15px;
+}
+#base7 #primary7:hover {
+  background: #ff9c60;
+}
+.refitNote {
+  color: #dbeaf9;
+  font-size: 14px;
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 590px) {
+  #base7 {
+    --v: 10px;
+    --panelWidth: clamp(256px, 36vw, 320px);
+  }
+  #baseDeck {
+    padding: 10px 13px;
+    top: auto;
+    bottom: 10px;
+    transform: none;
+    max-height: calc(100% - 76px);
+    border-radius: 18px;
+  }
+  #baseRows {
+    gap: 4px;
+  }
+  #baseRows .module7 {
+    min-height: 42px;
+    padding: 5px 10px;
+  }
+  #baseRows .module7 i {
+    padding: 6px;
+  }
+  #baseRows .module7 b {
+    font-size: 14px;
+  }
+  #baseRows .module7 small {
+    font-size: 11px;
+    margin-top: 1px;
+  }
+  #base7 h1 {
+    font-size: 18px;
+  }
+  #baseHeader {
+    margin: 0 0 4px;
+  }
+  #baseHeader button {
+    min-height: 28px;
+  }
+  #baseInfo p {
+    margin: 7px 0;
+    font-size: 12px;
+  }
+  #base7 .baseMain button {
+    font-size: 13px;
+    padding: 0 9px;
+    min-height: 38px;
+  }
+  #base7 #baseInfo button {
+    font-size: 11px;
+    margin: -4px 0 2px;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  #base7 {
+    --v: 15px;
+  }
+  #base7 header {
+    gap: 9px;
+  }
+  #base7 header small {
+    font-size: 9px;
+    letter-spacing: 0.02em;
+  }
+  #base7 header button {
+    font-size: 12px;
+    min-height: 42px;
+    padding: 0 10px;
+  }
+  #base7 header .lens7 {
+    width: 42px;
+  }
+  #baseDeck {
+    transform: none;
+    top: auto;
+    inset: auto 0 0;
+    width: auto;
+    max-height: 50%;
+    padding: 14px var(--v) max(18px, env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+  }
+  #baseRows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #baseRows .module7 {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: left;
+    padding: 11px 9px;
+    gap: 9px;
+    position: relative;
+  }
+  #baseRows .module7 em {
+    position: absolute;
+    right: 8px;
+    top: 12px;
+  }
+  #baseRows .module7 i {
+    padding: 0;
+    background: none;
+  }
+  #baseRows .module7 b {
+    font-size: clamp(12px, 3.5vw, 15px);
+  }
+  #baseRows .module7 small {
+    font-size: 11px;
+  }
+  #baseRows .module7 span {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #baseHeader {
+    margin-bottom: 6px;
+  }
+  #baseInfo p {
+    font-size: 13px;
+    margin: 10px 0;
+  }
+  #baseFocus {
+    top: 13%;
+    right: var(--v);
+    bottom: calc(var(--deck7, 310px) + 35px);
+  }
+  #baseWait,
+  #basePulse {
+    right: var(--v);
+    top: 29%;
+  }
+  #basePulse {
+    top: auto;
+    bottom: calc(var(--deck7, 310px) + 8px);
+    font-size: 13px;
+  }
+  #base7 #primary7,
+  #base7 #walk7 {
+    font-size: 14px;
+    min-height: 46px;
+  }
+}
+@media (max-width: 370px) {
+  #base7 {
+    --v: 10px;
+  }
+  #base7 header small {
+    display: none;
+  }
+  #base7 header {
+    gap: 6px;
+  }
+  #base7 header h1 {
+    font-size: 17px;
+  }
+  #base7 header #day7 {
+    font-size: 11px;
+    padding: 0 7px;
+  }
+  #baseRows .module7 {
+    padding: 8px 6px;
+  }
+  #baseDeck {
+    padding: 8px 10px 12px;
+  }
+  #baseRows .module7 b {
+    font-size: 11px;
+  }
+  #baseHeader button {
+    min-height: 28px;
+  }
+}
+
+#time7 {
+  position: absolute;
+  bottom: var(--v);
+  left: var(--v);
+  right: calc(3 * var(--v) + var(--panelWidth));
+  width: max-content;
+  margin: auto;
+  padding: 4px;
+  display: flex;
+  background: #091522e8;
+  box-shadow: 0 6px 18px #0002;
+  border: 1px solid #fff3;
+  border-radius: 28px;
+}
+#time7 button {
+  border: none;
+  border-radius: 22px;
+  font-size: 13px;
+  background: none;
+  min-height: 36px;
+  padding: 0 16px;
+  color: #dde6f1;
+}
+#time7 button[aria-pressed='true'] {
+  background: #d9f1ff;
+  color: #081d31;
+}
+#time7 ~ #basePulse {
+  bottom: calc(var(--v) + 54px);
+}
+#base7 #baseHeader button {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 4px 8px;
+}
+#base7 #baseInfo button {
+  font-size: 13px;
+  padding: 2px 0;
+  min-height: 34px;
+  border: none;
+  background: none;
+  color: #adeaff;
+}
+@media (max-aspect-ratio: 11/10) {
+  #time7 {
+    right: var(--v);
+    bottom: calc(var(--deck7, 310px) + 8px);
+  }
+  #time7 ~ #basePulse {
+    bottom: calc(var(--deck7, 310px) + 56px);
+  }
+  #base7:has(#time7) #baseFocus {
+    bottom: calc(var(--deck7, 310px) + 59px);
+  }
+}
+@media (max-height: 620px), (max-width: 370px) {
+  #time7 button {
+    min-height: 30px;
+    font-size: 12px;
+    padding: 0 13px;
+  }
+  #base7 #baseHeader button {
+    font-size: 11px;
+    min-height: 25px;
+  }
+  #base7 #baseInfo button {
+    font-size: 11px;
+    min-height: 29px;
+    margin: 0;
+  }
+  #base7 #baseInfo > div {
+    gap: 4px;
+  }
+  #base7 #baseHeader small {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+}

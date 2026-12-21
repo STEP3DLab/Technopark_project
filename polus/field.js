@@ -113,6 +113,7 @@ const Polar = (() => {
       mix.dispose()
       if (ready && page === 'world') storePos()
       for (let name of [
+        'fieldNight',
         'fieldResume',
         'chart',
         'fieldEdit',
@@ -200,7 +201,8 @@ const Polar = (() => {
       }
     }
     if (!document.fullscreenEnabled) $('#bigger').style.display = 'none'
-    let prev = 0,
+    let night = +Outpost.night(),
+      prev = 0,
       time = 0,
       stepCycle = 0,
       vx = 0,
@@ -278,8 +280,9 @@ const Polar = (() => {
       dialog(
         'Пауза',
         `<p>Пилот ${calls[S.avatar.name]} · Ур. ${level()} · Систем в сети — ${base.state.count} из 3</p>
-   ${row(next('Продолжить', 'fieldResume'), btn('Карта базы', 'chart'), btn('Скафандр', 'fieldEdit'), btn('К пробам', 'fieldCourse'))}
+   ${row(next('Продолжить', 'fieldResume'), btn('Карта базы', 'chart'), btn('Скафандр', 'fieldEdit'), btn(Outpost.open() ? 'К отчёту' : 'К пробам', 'fieldCourse'))}
    ${row(btn(calm ? 'Включить эффекты' : 'Спокойная камера', 'fieldCalm'), btn(hd ? 'Графика · высокая' : 'Графика · экономная', 'fieldQuality'))}
+   ${row(btn(Outpost.night() ? 'Включить день' : 'Включить ночь', 'fieldNight'), Outpost.open() ? btn('Моя база', 'outpost') : '')}
    <details><summary>Управление и датчики</summary><p><b>Пешком</b> · WASD или стрелки. Shift ускоряет бег. Пробел — прыжок. У ровера нажми E или коснись подсказки, чтобы сесть в кабину.</p>
    <p><b>За рулём</b> · W и S — газ и задний ход. A и D — руль. Пробел — тормоз. На телефоне отклони джойстик вверх и в сторону поворота.</p>
    <p><b>Камера</b> · Тяни мышью или пальцем. Колесо меняет расстояние. R возвращает камеру за спину. M — карта. Esc — пауза.</p>
@@ -293,12 +296,13 @@ const Polar = (() => {
       dialog(
         'Карта базы',
         `<p>Отметь точку, чтобы увидеть её в визоре. К лаборатории можно подойти пешком или подъехать на ровере.</p><canvas id="bigChart" width="680" height="410"></canvas>
-  <div class="options fieldLinks">${sites.map((s, i) => btn(i + 1 + ' · ' + names[i] + (S.done[i] ? ' ✓' : ''), 'track' + i)).join('')}${btn('Ровер', 'track3')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
-  ${row(btn('Вернуться', 'fieldResume'), btn('Сразу к пробам', 'fieldCourse', true))}`,
+  <div class="options fieldLinks">${sites.map((s, i) => btn(i + 1 + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i)).join('')}${btn('Ровер', 'track3')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
+  ${row(btn('Вернуться', 'fieldResume'), btn(Outpost.open() ? 'К отчёту' : 'Сразу к пробам', 'fieldCourse', true))}`,
       )
       map($('#bigChart'), true)
     }
     function beginCourse(i) {
+      if (Outpost.open()) return i < 0 ? go('result') : Outpost.edit(i)
       if (S.stage === 'new' || S.stage === 'launch') {
         if (S.sequence) return go('launch')
         return startQuick(i)
@@ -313,6 +317,10 @@ const Polar = (() => {
       }
     }
     Object.assign(actions, {
+      fieldNight: () => {
+        Outpost.toggle()
+        resume()
+      },
       fieldResume: resume,
       chart,
       fieldEdit: () => {
@@ -549,7 +557,7 @@ const Polar = (() => {
     const color = (i) => (i < 3 ? sites[i][2] : i === 3 ? '#ffba59' : '#67f4fd')
     const active = (i) =>
       i < 3
-        ? !S.done[i] && (!S.sequence || S.sequence[total()] === 'ИПД'[i])
+        ? Outpost.open() || (!S.done[i] && (!S.sequence || S.sequence[total()] === 'ИПД'[i]))
         : i === 3
           ? !st.riding
           : !st.scans[i - 4]
@@ -647,7 +655,7 @@ const Polar = (() => {
         if (j < 3) {
           g.font = 'bold 23px Arial'
           g.fillStyle = '#08111b'
-          g.fillText(S.done[j] ? '✓' : j + 1, a, b + 1)
+          g.fillText((Outpost.open() ? base.state.ok[j] : S.done[j]) ? '✓' : j + 1, a, b + 1)
         }
         if (big) {
           g.font = 'bold 17px Arial'
@@ -1130,7 +1138,8 @@ const Polar = (() => {
       cam.fov = ease(cam.fov, (phone ? 66 : 54) + Math.min(11, speed * 1.31) - entry * 7, fade(5, dt))
       cam.updateProjectionMatrix()
       cam.updateMatrixWorld()
-      const robotSound = base.update(time, dt, { calm })
+      night = ease(night, +Outpost.night(), calm ? 1 : fade(2.2, dt))
+      const robotSound = base.update(time, dt, { calm, night })
       if (landing) {
         descent(time, dt)
         if (time >= 6.55) skipIntro()
@@ -1266,7 +1275,7 @@ const Polar = (() => {
       update('#pin b', m + ' м')
       let flare = lookV.set(0.38, 0.102, -0.926).normalize().transformDirection(cam.matrixWorldInverse)
       const k = clamp((-flare.z - 0.795) * 4.7, 0, 1)
-      $('#visorGlow').style.opacity = k * 0.63
+      $('#visorGlow').style.opacity = k * 0.63 * (1 - night)
       if (time < nextDraw) return
       nextDraw = time + 0.088
       map($('#radar'))

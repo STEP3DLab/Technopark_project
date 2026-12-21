@@ -24,7 +24,7 @@ const Restart = (() => {
       S.done[i] && !S.skipped[i] ? v : null,
     )
     const ok = parts.map((v, i) => !!v && workSuccess(i))
-    return { parts, ok, count: ok.filter(Boolean).length }
+    return Outpost.activeState(parts, ok)
   }
   // Re-evaluate individual steps, including the precise stop at the map boundary.
   function pathFor(code) {
@@ -314,15 +314,14 @@ const Restart = (() => {
     }
     return { root, follow }
   }
-  function build(w, car, pilot) {
+  function build(w, car, pilot, state = work()) {
     const { scene, box, mesh, group, rod, ball, cyl, plate, batch, gleam, shade, label, paint, track } = w
-    const state = work(),
-      {
-        parts: [eng, code, art],
-        ok,
-      } = state
+    const {
+      parts: [eng, code, art],
+      ok,
+    } = state
     const sign = badge(w, art),
-      delivery = code ? courier(w, code, ok[1]) : null
+      delivery = code || Outpost.open() ? courier(w, code, ok[1]) : null
     const drone = guide(w),
       capsule = lander(w),
       beamParts = []
@@ -401,12 +400,62 @@ const Restart = (() => {
       car.radius = radius
     }
     // Independent circuits. A test that did not pass stays in amber diagnostic mode.
-    const lamps = []
+    const lamps = [],
+      waves = []
+    const spillMap = w.texture(128, 128, (g) => {
+      const blur = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+      blur.addColorStop(0, '#ffffffe8')
+      blur.addColorStop(0.48, '#ffffff63')
+      blur.addColorStop(1, '#ffffff00')
+      g.fillStyle = blur
+      g.fillRect(0, 0, 128, 128)
+    })
+    // Conform the light pools to the terrain, including the slopes at the gates.
+    function pool(x, z, width, depth, color) {
+      const surf = new T.PlaneGeometry(width, depth, 7, 7)
+      surf.rotateX(-PI / 2)
+      const p = surf.attributes.position
+      for (let n = 0; n < p.count; n++) p.setY(n, ground(x + p.getX(n), z + p.getZ(n)) + 0.092)
+      const o = mesh(
+        scene,
+        surf,
+        track(
+          new T.MeshBasicMaterial({
+            map: spillMap,
+            color,
+            transparent: true,
+            blending: T.AdditiveBlending,
+            depthWrite: false,
+          }),
+        ),
+        x,
+        0,
+        z,
+      )
+      o.receiveShadow = o.castShadow = false
+      return o
+    }
+    const pools = []
+    const driver = new T.SpotLight(0xffe6bc, 0, 23, 0.585, 0.54, 1.66)
+    car.body.add(driver)
+    car.body.add(driver.target)
+    driver.position.set(0, 1.55, -2.36)
+    driver.target.position.set(0, 0, -8)
+    const deckGlow = new T.PointLight(0x5edbff, 0, 7, 2)
+    deckGlow.position.set(-8.6, 3.14, 10.3)
+    scene.add(deckGlow)
+    pools.push([pool(0, 18, 8, 8, '#ffab66'), 0.39], [pool(6.6, 6.7, 8, 8, ice), ok[2] ? 0.5 : 0.086])
+
     for (let j = 0; j < 3; j++) {
       const [x, z] = Basin.sites[j],
         d = hypot(x, z),
         yaw = atan2(-x, -z)
       const bay = group(scene, x, ground(x, z), z)
+      pools.push([pool(x * 0.95, z * 0.95, 10, 10, ok[j] ? colors3[j] : orange), ok[j] ? 0.62 : 0.24])
+      if (ok[j]) {
+        const dot = gleam(scene, 0, 0, 0, colors3[j], 2.81)
+        waves.push({ dot, x, z, j })
+      }
       bay.rotation.y = yaw
       for (let s of [-1, 1]) {
         const color = ok[j] ? colors3[j] : orange
@@ -517,7 +566,17 @@ const Restart = (() => {
       pulse.position.y = 16.9 + phase * 6
       beamParts.forEach((h, j) => (h.material.opacity = amount * (0.93 - 0.18 * j)))
       lamps.forEach(({ halo, j }) => (halo.material.opacity = ok[j] ? 0.92 : 0.24 + 0.19 * sin(t * 2.32 + j)))
-      w.atmosphere?.(calm ? 0 : t, amount)
+      const night = opts.night ?? +Outpost.night()
+      driver.intensity = night * 72
+      deckGlow.intensity = night * (ok[1] ? 12 : 5)
+      for (const [o, power] of pools) o.material.opacity = power * night
+      for (const { dot, x, z, j } of waves) {
+        const fraction = (t * 0.31 + j * 0.171) % 1
+        dot.visible = !calm
+        dot.position.set(x * fraction, ground(x * fraction, z * fraction) + 0.22, z * fraction)
+        dot.material.opacity = (0.26 + night * 0.62) * Math.sin(Math.PI * fraction)
+      }
+      w.atmosphere?.(calm ? 0 : t, amount, night)
       return delivery?.move(t, exact)
     }
     return { update, drone, state, delivery, sign, capsule, target }
@@ -556,7 +615,7 @@ const Restart = (() => {
   }
   function reportButtons() {
     const state = work()
-    return `<div class="rebootCard noprint"><div><small>МИССИЯ  /  ПЕРЕЗАПУСК</small><strong>${phase(3, state)[0]}</strong></div><div class="rebootChips">${['Ровер', 'Доставка', 'Зарядка'].map((s, j) => (state.parts[j] ? `<button type="button" data-act="replayWork${j}" class="${state.ok[j] ? 'powered' : ''}" aria-label="Повторить показ. ${s}">${ic('play')} ${s} · ${state.ok[j] ? 'в сети' : 'проверка'}</button>` : `<span>${s} · резерв</span>`)).join('')}</div><div class="actions">${btn('Посмотреть финал', 'stationFilm', true, 'play') + btn('Гулять по базе', 'playWorld')}</div></div>`
+    return `<div class="rebootCard noprint"><div><small>МИССИЯ  /  ПЕРЕЗАПУСК</small><strong>${phase(3, state)[0]}</strong></div>${S.base7?.installed?.some(Boolean) ? '<p class="refitNote">На базе есть улучшения. В отчёте сохранены первые результаты.</p>' : ''}<div class="rebootChips">${['Ровер', 'Доставка', 'Зарядка'].map((s, j) => (state.parts[j] ? `<button type="button" data-act="replayWork${j}" class="${state.ok[j] ? 'powered' : ''}" aria-label="Повторить показ. ${s}">${ic('play')} ${s} · ${state.ok[j] ? 'в сети' : 'проверка'}</button>` : `<span>${s} · резерв</span>`)).join('')}</div><div class="actions">${btn(state.count === 3 ? 'Моя база' : 'Починить базу', 'outpost', true, 'cube') + btn('Финал', 'stationFilm', false, 'play') + btn('На Марс', 'playWorld')}</div></div>`
   }
   let playing = false
   function play(k = 3, manual = false) {
@@ -621,7 +680,9 @@ const Restart = (() => {
           ? 'ПОЛЯРНАЯ БАЗА   /   МАРС'
           : k === 3
             ? 'СИСТЕМА 0' + (shot + 1) + '  /  ' + names[shot]
-            : 'УРОВЕНЬ ' + level() + '   /   ' + loot[shot]
+            : S.base7?.installed?.[shot]
+              ? 'МОЯ БАЗА   /   ' + names[shot]
+              : 'УРОВЕНЬ ' + level() + '   /   ' + loot[shot]
       $('#dialogTitle').textContent = lines[n][0]
       modal.querySelector('.filmLine p').textContent = lines[n][1]
       modal.style.setProperty('--signal', colors3[shot] || green)

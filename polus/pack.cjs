@@ -8,7 +8,7 @@ const surface = inline('pole.webp', 'image/webp')
 const css = read('style.css')
   .replaceAll('pole.webp', surface)
   .replaceAll('fork.webp', inline('fork.webp', 'image/webp'))
-let src = read('index.html').replaceAll('?v=revive7', ''),
+let src = read('index.html').replaceAll('?v=orbit8', ''),
   scripts = []
 src = src
   .replace(/<script defer src="([^"]+)"><\/script>\n/g, (_, p) => {

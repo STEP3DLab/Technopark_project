@@ -402,6 +402,7 @@ function cleanSession(packet) {
   r.format = r.sequence ? 'class' : 'self'
   r.quick = raw.quick === true && !r.sequence
   r.quickStep = num(raw.quickStep, 2) ? raw.quickStep : 0
+  if (raw.base7) r.base7 = Outpost.clean(raw.base7)
   r.ready3 = arr(false).map((_, i) => raw.ready3?.[i] === true)
   Object.keys(r.avatar).forEach((k, j) => {
     ok(num(raw.avatar[k], [11, 3, 3, 4, 5, 2, 2][j]))

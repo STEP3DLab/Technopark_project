@@ -12,7 +12,11 @@ const HangarUI = (() => {
       (f && !f.complete && !(f.startedDay != null && f.startedDay < 11 && diffDay() >= 11 && diffDay() <= 17))
     )
   }
-  function start(dest) {
+  const currentRecord = () => S
+  function start(dest, refit = null) {
+    // Keep workshop edits scoped to this renderer. Never replace the curriculum record.
+    const S = refit?.state || currentRecord()
+    const persist = refit ? refit.store : save
     root.innerHTML = `<main id="hangar" aria-label="Игровая мастерская">
   <canvas id="flightdeck" aria-label="Трёхмерный стенд. Для управления можно использовать кнопки панели."></canvas>
   <div class="hmShade"></div><div id="zoneBox"></div>
@@ -300,7 +304,7 @@ const HangarUI = (() => {
         drag = null
       }
       mixer.cue(win ? 'link' : 'hit')
-      save()
+      persist()
       paint()
     }
     function launch(step = false) {
@@ -363,13 +367,13 @@ const HangarUI = (() => {
         dirty = true
         return
       }
-      save()
+      persist()
       paint()
     }
     function flushStroke() {
       if (!strokePending) return
       strokePending = false
-      save()
+      persist()
       paint()
     }
     function setRoute(list) {
@@ -449,7 +453,7 @@ const HangarUI = (() => {
     }
 
     function speedy() {
-      return quickMode() && !earth
+      return (!!refit || quickMode()) && !earth
     }
     let wrapup = false,
       guide = false,
@@ -518,7 +522,7 @@ const HangarUI = (() => {
       return 'Повторное касание стирает клетку'
     }
     function checkPanel() {
-      const won = workSuccess(idx)
+      const won = refit ? refit.passes() : workSuccess(idx)
       const summary =
         idx === 0
           ? `${snapshot().gap} см просвета · ${snapshot().cost} ед. энергии`
@@ -529,6 +533,22 @@ const HangarUI = (() => {
       if (!won || idx === 2) body += status(result)
       if (idx === 2)
         body += `<div class="line3">${button('Ближе', 'near', !far)}${button('Дальше', 'far', far)}</div>`
+      if (refit) {
+        body += note(
+          won && Outpost.isDemo()
+            ? 'Установи вариант и посмотри, что изменится на базе.'
+            : won
+              ? 'Установи вариант на базе. Исходная работа останется в отчёте.'
+              : 'Прежняя версия остаётся на базе. Можно вернуться к черновику позже.',
+        )
+        return {
+          body,
+          foot: won
+            ? button('Изменить', 'revise') + primary('Установить', 'install')
+            : button('На базу', 'toHub') + primary('Исправить', 'revise'),
+          hint: won ? 'Проверка пройдена' : 'Попробуй ещё раз',
+        }
+      }
       body += `<div class="reaction"><b>Было интересно?</b>${buttons(['1', '2', '3', '4', '5'], 'post', S.post[idx])}<div><span>Нет</span><span>Очень</span></div></div>`
       return {
         body,
@@ -636,7 +656,9 @@ const HangarUI = (() => {
       if (scene === 'lab') {
         return {
           ...simpleLab(),
-          cap: `${wrapup ? 'Проверка' : guest ? 'Гость' : 'Практика'}   /   ${total() + 1} из 3`,
+          cap: refit
+            ? 'МОЯ БАЗА  /  РЕМОНТ'
+            : `${wrapup ? 'Проверка' : guest ? 'Гость' : 'Практика'}   /   ${total() + 1} из 3`,
           titleText: names[idx],
         }
       }
@@ -944,7 +966,7 @@ const HangarUI = (() => {
         if (leave)
           sky.firstElementChild.insertAdjacentHTML(
             'beforebegin',
-            icon('back', leave, scene === 'hub' ? 'На главную' : 'К заданиям'),
+            icon('back', leave, scene === 'hub' ? 'На главную' : refit ? 'На базу' : 'К заданиям'),
           )
         if (scene === 'lab' && wrapup && idx === 0) hint = 'Вращай ровер, чтобы рассмотреть сборку'
         if (scene === 'lab' && wrapup && idx === 2) hint = 'Посмотри на знак с двух расстояний'
@@ -970,7 +992,7 @@ const HangarUI = (() => {
       }
       if (k === 'topics' && !a.includes(S.priority)) S.priority = -1
       if (n < 3) idx = n
-      save()
+      persist()
       paint()
     }
     function choose(n) {
@@ -1035,6 +1057,23 @@ const HangarUI = (() => {
       dialog('Как играть', html + row(btn('Понятно', 'close', true)))
     }
     function menu() {
+      if (refit && Outpost.isDemo())
+        return dialog(
+          'Демонстрация',
+          '<p>Можно менять технику и проверять свои решения. При выходе изменения исчезнут.</p>' +
+            row(btn('Продолжить', 'close', true), btn('На базу', 'outpost')),
+        )
+      if (refit)
+        return dialog(
+          'Ремонт базы',
+          '<p>Можешь менять решения и устанавливать их после проверки. Ответы в профориентационном отчёте не изменятся.</p><p>' +
+            (guest
+              ? 'В гостевом режиме черновик исчезнет после перезагрузки.'
+              : 'Черновик сохранён в этой игре.') +
+            '</p>' +
+            row(btn('Продолжить', 'close', true), btn('На базу', 'outpost'), btn('Сохранить файл', 'download')),
+        )
+
       const trials = ['lab', 'predict', 'reflect'].includes(scene)
       dialog(
         'Экспедиция «Полюс-7»',
@@ -1063,7 +1102,7 @@ const HangarUI = (() => {
         idx += back ? -1 : 1
         if (speedy() && scene === 'final') {
           S.quickStep = idx
-          save()
+          persist()
         }
         review = scene === 'final' && idx === 2
         rebuild()
@@ -1101,7 +1140,11 @@ const HangarUI = (() => {
           return speedy() && hub ? actions.welcome() : help()
         case 'front':
           return go('home')
+        case 'install':
+          if (refit && wrapup) refit.install()
+          return
         case 'toHub':
+          if (refit) return refit.leave()
           S.roam = false
           return actions.hub()
         case 'clue':
@@ -1110,7 +1153,7 @@ const HangarUI = (() => {
             guide = true
             S.hint[idx] = Math.min(2, S.hint[idx] + 1)
           }
-          save()
+          persist()
           paint()
           return
         case 'fullIntro':
@@ -1122,7 +1165,7 @@ const HangarUI = (() => {
           wrapup = false
           far = false
           S.ready3[idx] = false
-          save()
+          persist()
           resetRun()
           paint(true)
           return
@@ -1136,7 +1179,7 @@ const HangarUI = (() => {
           )
           $('#journal').onchange = (e) => {
             S.notes = e.target.checked
-            save()
+            persist()
           }
           return
         case 'preSkip':
@@ -1147,7 +1190,7 @@ const HangarUI = (() => {
           return choose(j + 3)
         case 'priority':
           S.priority = S.priority === j ? -1 : j
-          save()
+          persist()
           return notes()
         case 'earthStart':
         case 'ownTask':
@@ -1166,7 +1209,7 @@ const HangarUI = (() => {
           return go('hub')
         case 'world':
           S.roam = true
-          save()
+          persist()
           return go('world')
         case 'ride':
         case 'enter':
@@ -1177,6 +1220,7 @@ const HangarUI = (() => {
         case 'reflect':
           return go(k)
         case 'earn':
+          if (refit) return
           if (speedy()) {
             S.roam = false
             S.ready3[idx] = false
@@ -1184,7 +1228,7 @@ const HangarUI = (() => {
           S.done[idx] = true
           S.skipped[idx] = false
           refreshPic()
-          save()
+          persist()
           mixer.cue('link')
           const prize = 'Уровень ' + level() + ' · ' + loot[idx]
           if (speedy()) award = prize
@@ -1280,7 +1324,7 @@ const HangarUI = (() => {
             if (quizLock) return
             quizLock = true
             S.quiz[idx] = j
-            save()
+            persist()
             paint()
             quickTimer = setTimeout(
               () => {
@@ -1296,7 +1340,7 @@ const HangarUI = (() => {
           S[k][idx] = j
           break
       }
-      save()
+      persist()
       paint()
     }
     // A tyre can be fitted by tap, keyboard, or by carrying the live part onto the chassis.
@@ -1510,7 +1554,7 @@ const HangarUI = (() => {
         return
       }
       if (wrapup) {
-        if (/^[12345]$/.test(e.key)) dispatch('post:' + (Number(e.key) - 1))
+        if (!refit && /^[12345]$/.test(e.key)) dispatch('post:' + (Number(e.key) - 1))
         return
       }
       if (scene !== 'lab' && !earth) return
@@ -1724,10 +1768,11 @@ const HangarUI = (() => {
       if (speedy() && scene === 'hub' && S.order.length && !S.done[S.i]) idx = S.i
       if ((scene === 'predict' || scene === 'lab') && !S.order.includes(idx)) {
         S.order.push(idx)
-        save()
+        if (!refit) persist()
       }
       if (scene === 'reflect' && idx === 2) review = true
       if (
+        !refit &&
         scene === 'lab' &&
         idx === 1 &&
         S.code.history.length &&
@@ -1735,7 +1780,13 @@ const HangarUI = (() => {
       )
         result = currentCode().text
       if (!['hub', 'choice'].includes(scene)) award = ''
-      if (speedy() && scene === 'lab' && S.ready3[idx] && [currentEng(), currentCode(), currentArt()][idx]) {
+      if (
+        !refit &&
+        speedy() &&
+        scene === 'lab' &&
+        S.ready3[idx] &&
+        [currentEng(), currentCode(), currentArt()][idx]
+      ) {
         wrapup = true
         review = idx === 2
         if (idx === 1) runStep = trace().path.length - 1
@@ -1753,6 +1804,12 @@ const HangarUI = (() => {
       if (disposed) return
       console.warn('3D workshop:', err)
       flat = true
+      if (refit && Outpost.isDemo()) return Outpost.visit()
+      if (refit) {
+        go('result')
+        toast('Нет 3D-графики. Отчёт сохранён.')
+        return
+      }
       go(scene)
       toast('3D недоступно. Включён облегчённый режим.')
     }

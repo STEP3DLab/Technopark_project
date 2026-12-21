@@ -294,8 +294,9 @@ const Basin = (() => {
     sun.shadow.bias = -0.00032
     sun.shadow.normalBias = 0.025
     sun.shadow.radius = 2
-    scene.add(new T.HemisphereLight(0xbdd8ff, 0xcf9888, 1.42))
-    link(scene, new T.DirectionalLight(0xe0efff, 0.59), -5, 3, 7)
+    const skyFill = new T.HemisphereLight(0xbdd8ff, 0xcf9888, 1.42)
+    scene.add(skyFill)
+    const rimLight = link(scene, new T.DirectionalLight(0xe0efff, 0.59), -5, 3, 7)
     const skyMap = track(tex[0]),
       dirt = track(tex[1])
     for (let m of [skyMap, dirt]) {
@@ -340,11 +341,22 @@ const Basin = (() => {
             photo: { value: skyMap },
             clock: { value: 0 },
             energy: { value: 0 },
+            night: { value: 0 },
             grain: { value: dirt },
           },
           vertexShader:
             'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-          fragmentShader: `uniform sampler2D photo,grain;uniform float clock,energy; varying vec3 v;
+          fragmentShader: `uniform sampler2D photo,grain;uniform float clock,energy,night; varying vec3 v;
+     float starNoise(vec2 p){
+       vec3 q=fract(p.xyx*vec3(.11369,.13787,.19647));
+       q+=dot(q,q.yzx+19.19);
+       return fract((q.x+q.y)*q.z);
+     }
+     float stars(vec2 p){
+       vec2 uv=fract(p)-.5;float key=starNoise(floor(p));
+       return step(.89,key)*(.26+.74*key)*(1.-smoothstep(.01,.135,length(uv+vec2(fract(key*152.),fract(key*387.))*.5-.25)));
+     }
+
      void main(){vec3 d=normalize(v);float h=asin(d.y);
       float az=atan(d.x,-d.z);float u=.632+az/3.14159265;
       float t=.285+h*.93;
@@ -357,6 +369,18 @@ const Basin = (() => {
       float cloud=smoothstep(.17,.52,dust)*smoothstep(.012,.17,h)*(1.-smoothstep(.15,.63,h));
       col=mix(col,vec3(.87,.42,.212),cloud*(.19-.13*energy));
       col+=vec3(1.,.71,.46)*(.112*pow(a,120.)+.51*pow(a,1330.)+2.4*pow(a,28000.));
+      if(night>.001){
+        float horizon=smoothstep(.048,.27,h);
+        vec2 polar=d.xz/(1.+max(.0,d.y));
+        float sparkle=stars(polar*183.)*.67+stars(polar*309.)*.41;
+        float band=exp(-abs(dot(d,normalize(vec3(.38,.4,.69))))*12.);
+        vec3 skyBlue=mix(vec3(.046,.07,.15),vec3(.002,.005,.025),smoothstep(.05,.78,h));
+        vec3 twilight=col*vec3(.025,.059,.142)+vec3(.003,.009,.022);
+        vec3 evening=mix(twilight,skyBlue,horizon*.97);
+        evening+=horizon*(vec3(.24,.51,.96)*band*dust*.33+vec3(.8,.91,1.)*sparkle);
+        evening+=vec3(.16,.046,.04)*exp(-abs(h-.082)*14.)*pow(a,4.);
+        col=mix(col,evening,night);
+      }
       gl_FragColor=vec4(col,1.);
       #include <colorspace_fragment>
      }`,
@@ -739,13 +763,24 @@ const Basin = (() => {
         o.position.y = 2.26 + sin(t * 2 + i) * 0.1
       })
     }
-    function atmosphere(t, energy) {
+    const keyDay = new T.Color(0xffd8a9),
+      keyNight = new T.Color(0x95c4ff),
+      floorDay = new T.Color(0xcf9888),
+      floorNight = new T.Color(0x47558a)
+    const twilight = new T.Color(0x203862)
+    function atmosphere(t, energy, night = 0) {
       const uniforms = sky.material.uniforms
       uniforms.clock.value = t
       uniforms.energy.value = energy
+      uniforms.night.value = night
+      sun.color.lerpColors(keyDay, keyNight, night)
+      skyFill.groundColor.lerpColors(floorDay, floorNight, night)
+      skyFill.intensity = 1.42 - night * 0.91
+      rimLight.intensity = 0.59 - night * 0.29
       sun.intensity = 4.12 + 0.26 * Math.sin(t * 0.23) + energy * 0.56
+      sun.intensity *= 1 - 0.811 * night
       scene.fog.density = 0.0118 + 0.00072 * Math.sin(t * 0.11) - 0.0034 * energy
-      scene.fog.color.setRGB(0.98, 0.59 + 0.084 * energy, 0.432 + 0.129 * energy)
+      scene.fog.color.setRGB(0.98, 0.59 + 0.084 * energy, 0.432 + 0.129 * energy).lerp(twilight, night)
     }
     function dispose() {
       if (sun.shadow.map) sun.shadow.map.dispose()

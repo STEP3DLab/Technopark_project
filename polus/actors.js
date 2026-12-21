@@ -14,17 +14,26 @@ const EVA = (() => {
   function mirrored(w, bronze = false) {
     const m = w.track(
       new T.ShaderMaterial({
-        uniforms: { env: { value: w.skyMap }, tint: { value: new T.Color(bronze ? '#ffbd61' : '#67aecb') } },
+        uniforms: {
+          dusk: { value: 0 },
+          env: { value: w.skyMap },
+          tint: { value: new T.Color(bronze ? '#ffbd61' : '#67aecb') },
+        },
         vertexShader: `varying vec3 norm,eye;void main(){
  vec4 pos=modelMatrix*vec4(position,1.);
  eye=normalize(pos.xyz-cameraPosition);
  norm=normalize(mat3(modelMatrix)*normal);
  gl_Position=projectionMatrix*viewMatrix*pos;}`,
-        fragmentShader: `uniform sampler2D env;uniform vec3 tint;varying vec3 norm,eye;
+        fragmentShader: `uniform sampler2D env;uniform float dusk;uniform vec3 tint;varying vec3 norm,eye;
  void main(){vec3 n=normalize(norm),e=normalize(eye);vec3 r=reflect(e,n);
  float u=atan(r.x,-r.z)/3.14159265+.632,v=clamp(.295+asin(r.y)*.78,.025,.999);
  vec3 col=texture2D(env,vec2(u,v)).rgb;
- float f=pow(1.-abs(dot(e,n)),3.);
+ float f=pow(clamp(1.-abs(dot(e,n)),0.,1.),3.);
+ float sheen=pow(max(0.,dot(r,normalize(vec3(.38,.106,-.926)))),150.);
+ float strip=1.-smoothstep(.0,.025,abs(r.y-.37));
+ vec3 light=mix(vec3(1.,.71,.36),vec3(.34,.74,1.),dusk);
+ col*=mix(vec3(1.),vec3(.085,.161,.303),dusk);
+ col+=light*(.15*strip+sheen*2.)+vec3(.06,.173,.227)*f;
  gl_FragColor=vec4(tint*(col*(.23+.58*smoothstep(-.35,.14,r.y))+.016)+f*.49,1.);
  #include <colorspace_fragment>
  }`,
@@ -214,7 +223,6 @@ const EVA = (() => {
       for (let e of [upper, fore, thigh, shin, foot]) batch(e)
       limbs.push({ s, upper, fore, thigh, shin, foot })
     }
-    rod(chest, seal, [-0.176, 0.58, 0.266], [-0.176, 0.91, 0.266], 0.007)
     if (S.done[2] && !S.skipped[2])
       for (let k = 0; k < 3; k++) box(chest, '#ffca54', 0.1, 0.464 - k * 0.018, 0.404, 0.068, 0.008, 0.008)
     if (S.done[0] && !S.skipped[0]) {
@@ -241,71 +249,156 @@ const EVA = (() => {
             0.011,
           ).rotation.z = s * 0.37
     }
+
+    // EVA gait follows travelled distance. A contact interval and a return arc drive each leg.
+    const aerial = group(chest, -0.179, 0.562, 0.267)
+    cyl(aerial, carbon, 0, 0.071, 0, 0.018, 0.16)
+    cyl(aerial, silver, 0, 0.261, 0, 0.007, 0.29)
+    cyl(aerial, trim, 0, 0.431, 0, 0.015, 0.064)
+    const tip = gleam(aerial, 0, 0.47, 0, '#ff945d', 0.155)
+    for (const side of [-1, 1]) {
+      box(helmet, trim, side * 0.141, 0.08, 0.159, 0.025, 0.113, 0.032, 0.009).rotation.y = side * 0.61
+      box(chest, steel, side * 0.152, 0.325, 0.399, 0.019, 0.302, 0.018, 0.006)
+      box(chest, led, side * 0.151, 0.428, 0.411, 0.011, 0.101, 0.012)
+      for (let j = 0; j < 3; j++)
+        box(helmet, carbon, side * 0.08, 0.077 + j * 0.019, 0.204 - j * 0.006, 0.063, 0.009, 0.013).rotation.y =
+          side * 0.38
+      for (let j = 0; j < 4; j++) box(chest, seal, side * 0.194, 0.28 + j * 0.034, 0.318, 0.041, 0.012, 0.022)
+    }
+    // The ice and life-support strips are readable even in low light.
+    const pad = group(limbs[0].fore, -0.105, -0.137, -0.008)
+    const wrist = gleam(pad, -0.025, 0.008, 0.007, '#51ddff', 0.36)
+    const ring = mesh(pad, new T.TorusGeometry(0.108, 0.003, 5, 36), led, -0.054, 0.005, 0.01)
+    ring.rotation.y = pi / 2
+    const glint = gleam(helmet, 0.1, 0.107, -0.246, '#ffe9bd', 0.195)
+    const ankles = limbs.map(() => new T.Vector3())
     batch(chest)
     batch(helmet)
     batch(hips)
-    function pose(t, phase, move, air, impact, turn, drive = 0, inspect = 0) {
-      const sprint = Math.max(0, move * 2 - 1),
-        stride = Math.min(1, move * 2),
-        breathe = 0.005 * sin(t * 2.69)
-      const bob = (-cos(phase * 2) * 0.037 - 0.037) * stride * (1 - air)
-      hips.position.y = 0.986 + bob + breathe - 0.16 * impact - 0.15 * drive
-      hips.rotation.z = turn * 0.085
+    function pose(t, phase, move, air, impact, turn, drive = 0, inspect = 0, motion = {}) {
+      const { bank = 0, vertical = 0, night = 0, terrain = false, brake = 0, calm = false } = motion
+      const sprint = clamp((move - 0.465) / 0.535, 0, 1),
+        stride = Math.min(1, move * 2.13)
+      const onGround = 1 - air,
+        walk = stride * onGround
+      const breath = sin(t * 2.72)
+      const launch = clamp(vertical / 3.08, 0, 1),
+        descent = clamp(-vertical / 3.08, 0, 1)
+      const tuck = air * (1 - 0.76 * descent)
+      const crouch = 0.179 * impact + 0.133 * drive + 0.066 * brake
+      const beat = sin(phase * 2 - 0.64)
+      hips.position.y = 0.987 + 0.006 * breath + walk * (-0.052 - beat * (0.032 + 0.019 * sprint)) - crouch
+      hips.position.x = walk * (0.044 - 0.016 * sprint) * sin(phase + 0.37)
+      hips.rotation.set(0, 0.12 * walk * cos(phase - 0.44), -0.049 * bank - 0.021 * walk * sin(phase))
       chest.rotation.set(
-        -0.048 - 0.173 * move - 0.17 * impact - 0.195 * drive + 0.017 * sin(t * 2.69),
-        sin(phase + 0.96) * stride * 0.159,
-        -0.022 * cos(phase + 0.36) * stride,
+        -0.025 -
+          0.224 * move -
+          0.34 * impact -
+          0.238 * drive +
+          0.019 * breath -
+          0.12 * inspect -
+          0.081 * tuck +
+          0.145 * brake,
+        -hips.rotation.y - 0.139 * walk * cos(phase - 0.69) - turn * 0.19 + inspect * 0.24,
+        -0.04 * walk * cos(phase + 0.47) - 0.205 * bank,
       )
       helmet.rotation.set(
-        0.032 + move * 0.131 - 0.042 * sin(t * 1.4),
-        -0.55 * chest.rotation.y + turn * 0.36 + 0.068 * sin(t * 0.79),
-        -turn * 0.04,
+        0.029 + 0.174 * move - 0.038 * sin(t * 1.44) - 0.413 * inspect - 0.134 * impact - 0.11 * descent * air,
+        -0.65 * (hips.rotation.y + chest.rotation.y) - turn * 0.47 + 0.054 * sin(t * 0.78) + 0.353 * inspect,
+        0.078 * bank + 0.026 * walk * cos(phase),
       )
-      // Shift weight to the planted foot and turn toward the wrist display.
-      hips.position.x = 0.038 * stride * sin(phase + 0.42) * (1 - air)
-      hips.rotation.y = 0.12 * sin(phase + 0.44) * stride * (1 - air)
-      chest.rotation.y -= hips.rotation.y * 0.82
-      chest.rotation.x -= 0.19 * impact + 0.11 * inspect
-      helmet.rotation.y += inspect * 0.31
-      helmet.rotation.x -= inspect * 0.36 + 0.13 * impact
-      for (let { s, upper, fore, thigh, shin, foot } of limbs) {
-        const p = (((phase / tau + (s > 0 ? 0.5 : 0)) % 1) + 1) % 1,
-          stance = 0.54 - sprint * 0.19
-        const swing = clamp((p - stance) / (1 - stance), 0, 1),
-          lift = sin(swing * pi)
-        let f = (p < stance ? 1 - (2 * p) / stance : -cos(swing * pi)) * (0.266 + 0.076 * sprint) * stride
-        let h = lift * (0.15 + 0.215 * sprint) * stride
-        f = f * (1 - air) + air * (s > 0.1 ? 0.3 : -0.245)
-        h = h * (1 - air) + air * (s > 0 ? 0.315 : 0.185)
-        const d = hips.position.y - 0.143 - h,
-          k = acos(clamp(hypot(f, d) / 0.877, 0.25, 1)),
-          hip = atan2(f, d) + k
-        thigh.rotation.set(hip, 0, s * (0.076 - 0.057 * stride + 0.084 * air))
-        shin.rotation.x = -k * 2
-        foot.rotation.x = -hip + 2 * k - 0.46 * lift * stride - 0.25 * air
-        upper.rotation.x =
-          0.055 - move * 0.29 - ((0.81 * f) / 0.34) * stride - air * (0.4 + 0.23 * s) - drive * 0.42
-        upper.rotation.z = s * (0.143 + 0.056 * move + air * 0.8)
-        fore.rotation.x = 0.25 + move * 0.94 + 0.11 * sin(phase) * s + 0.045 * sin(t * 2) - air * 0.41
-        upper.rotation.y = -s * 0.146 * stride
-        fore.rotation.z = -s * 0.091 * stride
-        if (s < 0) {
-          upper.rotation.x += 0.5 * inspect
-          fore.rotation.x += 1.12 * inspect
-          fore.rotation.z += 0.95 * inspect
-          upper.rotation.z += 0.17 * inspect
-        }
-        foot.rotation.x -= 0.35 * lift * sprint + 0.14 * impact
+      tip.material.opacity = 0.64 + 0.3 * cos(t * 5)
+      aerial.rotation.x =
+        0.054 * walk * sin(phase * 2 - 1.31) + 0.242 * impact + 0.161 * move + 0.14 * air * descent
+      aerial.rotation.z = 0.126 * bank + 0.05 * walk * cos(phase - 0.61)
+      wrist.material.opacity = 0.12 + inspect * 0.84
+      ring.visible = inspect > 0.39 && !calm
+      ring.scale.setScalar(inspect * (0.9 + 0.1 * cos(t * 9)))
+      glint.material.opacity = 0.2 + night * 0.4 + Math.pow(Math.max(0, cos(t * 0.81)), 12) * 0.4
+      lens.uniforms.dusk.value = night
+      const yaw = -root.rotation.y,
+        cy = cos(yaw),
+        sy = sin(yaw)
+      const floor = Basin.ground(root.position.x, root.position.z)
+      let grounded = hips.position.y
+      for (const [index, { s }] of limbs.entries()) {
+        const p = (((phase / tau + (s > 0 ? 0.5 : 0)) % 1) + 1) % 1
+        const length = 1.75 + move * 1.31,
+          stance = (0.715 + sprint * 0.075) / length
+        const swing = clamp((p - stance) / (1 - stance), 0, 1)
+        const lift = sin(pi * swing)
+        let f = walk * length * (p < stance ? stance * 0.5 - p : -0.5 * stance * cos(pi * swing))
+        let h = lift * walk * (0.167 + 0.193 * sprint) * (1 + 0.22 * cos(pi * swing))
+        f +=
+          air * (s > 0 ? 0.324 - 0.164 * descent : -0.231 + 0.208 * descent) + drive * (s > 0 ? 0.198 : -0.16)
+        h += tuck * (s > 0 ? 0.354 : 0.205) + drive * (s > 0 ? 0.278 : 0)
+        const at = ankles[index]
+        const x = root.position.x + cy * s * 0.15 + sy * f,
+          z = root.position.z + sy * s * 0.15 - cy * f
+        const offset = terrain ? clamp(Basin.ground(x, z) - floor, -0.128, 0.128) * onGround : 0
+        const slope = terrain
+          ? clamp(
+              atan2(
+                Basin.ground(x + sy * 0.135, z - cy * 0.135) - Basin.ground(x - sy * 0.135, z + cy * 0.135),
+                0.27,
+              ),
+              -0.31,
+              0.31,
+            )
+          : 0
+        const toe = lift * walk * (0.38 + 0.46 * sprint) * (0.63 + 0.45 * cos(pi * swing))
+        at.set(f, 0.147 + h + offset + 0.036 * toe, slope * onGround - toe - air * (0.18 + launch * 0.29))
+        if (air < 0.02) grounded = Math.min(grounded, at.y + Math.sqrt(Math.max(0.1, 0.873 ** 2 - f * f)))
       }
-      shadow.position.set(
-        root.position.x,
-        Basin.ground(root.position.x, root.position.z) + 0.044,
-        root.position.z,
-      )
-      shadow.material.opacity = 0.74 - air * 0.6
+      hips.position.y = grounded
+      for (const [index, { s, upper, fore, thigh, shin, foot }] of limbs.entries()) {
+        const ankle = ankles[index],
+          f = ankle.x,
+          d = hips.position.y - ankle.y
+        // Analytic two-link solution uses the actual lengths of thigh and shin.
+        const a = 0.442,
+          b = 0.435,
+          r = clamp(hypot(f, d), 0.15, a + b - 0.0001)
+        const hip = atan2(f, d) + acos(clamp((r * r + a * a - b * b) / (2 * a * r), -1, 1))
+        const knee = acos(clamp((r * r - a * a - b * b) / (2 * a * b), -1, 1))
+        const spread = s * (0.069 - 0.041 * walk + 0.101 * air + 0.108 * impact)
+        thigh.rotation.set(hip, 0, spread)
+        shin.rotation.x = -knee
+        foot.rotation.set(ankle.z - hip + knee, 0, -spread)
+        const pump = s * cos(phase - 0.842) * walk
+        upper.rotation.set(
+          -0.013 -
+            0.323 * move +
+            pump * (0.611 + 0.343 * sprint) -
+            air * (0.203 + s * 0.272) -
+            drive * 0.32 +
+            0.29 * impact,
+          -s * (0.19 * walk + 0.143 * air) - 0.165 * bank,
+          s *
+            (0.131 +
+              0.095 * move +
+              air * (0.88 - 0.27 * launch) +
+              0.29 * impact +
+              0.061 * breath * (1 - stride)) +
+            0.129 * bank,
+        )
+        fore.rotation.set(
+          0.256 + move * 0.905 + 0.19 * pump + 0.053 * sin(t * 2.22) - air * 0.232 + 0.35 * drive,
+          0,
+          -s * 0.155 * walk,
+        )
+        if (s < 0) {
+          upper.rotation.x += 0.535 * inspect + 0.794 * drive
+          fore.rotation.x += 1.058 * inspect
+          fore.rotation.z += 0.998 * inspect
+          upper.rotation.z += 0.19 * inspect
+        }
+      }
+      shadow.position.set(root.position.x, floor + 0.044, root.position.z)
+      shadow.material.opacity = 0.74 - air * 0.61
       shadow.visible = root.visible
     }
-    return { root, pose, shadow }
+    return { root, pose, shadow, helmet, pad, limbs, hips, chest }
   }
 
   function vehicle(w) {

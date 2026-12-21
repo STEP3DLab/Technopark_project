@@ -21,7 +21,9 @@ const HangarUI = (() => {
   <canvas id="flightdeck" aria-label="Трёхмерный стенд. Для управления можно использовать кнопки панели."></canvas>
   <div class="hmShade"></div><div id="zoneBox"></div>
   <div id="skybar"></div><div id="gesture"></div>
-  <section id="console3" aria-label="Управление"><div id="bayMeters"></div><div id="touchbar"></div></section>
+  <section id="console3" aria-label="Управление">
+  <button id="watch9" type="button" hidden aria-pressed="false"><span id="relayTag">ВИД БАЗЫ</span><span id="relayStatus"></span><span id="relayZoom" aria-hidden="true">⛶</span></button>
+  <div id="bayMeters"></div><div id="touchbar"></div></section>
   <div id="wake">ПОЛЮС–7 <span>Подключаем мастерскую…</span></div></main>`
     window.scrollTo(0, 0)
     const canvas = $('#flightdeck'),
@@ -298,6 +300,7 @@ const HangarUI = (() => {
         result = 'Что видно издалека?'
       }
       if (speedy()) {
+        if (idx !== 0 && !reduce && !S.calm) showRange(true)
         S.ready3[idx] = true
         wrapup = true
         guide = false
@@ -324,6 +327,7 @@ const HangarUI = (() => {
         if (earth && f().diameter < 0) return toast('Выбери колёса')
         mode = 'lift'
         progress = 0
+        if (speedy() && !reduce && !S.calm) showRange(true)
       } else if (idx === 1) {
         if (!steps().length) return toast('Добавь стрелку или нарисуй путь')
         sim = trace()
@@ -358,6 +362,7 @@ const HangarUI = (() => {
       progress = -1
     }
     function edited() {
+      if (expanded && idx === 1) showRange(false)
       lastInput = performance.now()
       helpStage = 0
       guide = false
@@ -977,6 +982,10 @@ const HangarUI = (() => {
       meters.innerHTML = body
       meters.scrollTop = fresh ? 0 : y
       bar.innerHTML = foot
+      monitorEnabled = scene === 'lab'
+      monitor.hidden = !monitorEnabled
+      screen.classList.toggle('hasRelay', monitorEnabled)
+      layoutPending = true
       canvas.style.cursor = hub ? 'pointer' : idx === 0 ? 'grab' : testing && !review ? 'crosshair' : 'default'
     }
 
@@ -1161,6 +1170,7 @@ const HangarUI = (() => {
         case 'quickPickAgain':
           return actions[k]()
         case 'revise':
+          showRange(false)
           review = false
           wrapup = false
           far = false
@@ -1269,6 +1279,7 @@ const HangarUI = (() => {
         case 'w':
         case 'd':
           if (mode) return
+          if (!earth && S.eng[k] !== j) mixer.cue(k === 'w' ? 'wheel' : 'hydraulic', 0.73)
           if (earth) f().diameter = j
           else S.eng[k] = j
           return edited()
@@ -1434,6 +1445,10 @@ const HangarUI = (() => {
     }
     on(canvas, 'pointerdown', (e) => {
       if (!room || drag || e.button !== 0) return
+      if (expanded) {
+        showRange(false)
+        return
+      }
       mixer.unlock()
       canvas.setPointerCapture(e.pointerId)
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, h: S.eng.h, angle, moved: false }
@@ -1504,6 +1519,16 @@ const HangarUI = (() => {
         return
       const d =
         ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'KeyW', 'KeyD', 'KeyS', 'KeyA'].indexOf(e.code) % 4
+      if (e.code === 'KeyV' && monitorEnabled && !e.repeat) {
+        e.preventDefault()
+        showRange(!expanded)
+        return
+      }
+      if (e.code === 'Escape' && expanded) {
+        e.preventDefault()
+        showRange(false)
+        return
+      }
       if (e.code === 'Escape') {
         e.preventDefault()
         if (!e.repeat) menu()
@@ -1589,6 +1614,64 @@ const HangarUI = (() => {
       }
     })
 
+    // The telescope shares a single GL context with the workbench.
+    const monitor = $('#watch9'),
+      panel = $('#console3'),
+      status9 = $('#relayStatus')
+    let expanded = false,
+      screenRect,
+      screenBox,
+      monitorEnabled = false,
+      layoutPending = true
+    function showRange(open) {
+      expanded = !!open && scene === 'lab'
+      layoutPending = true
+      monitor.setAttribute('aria-pressed', expanded)
+      monitor.setAttribute('aria-label', expanded ? 'Вернуться к стенду' : 'Развернуть вид базы')
+      $('#relayTag').textContent = expanded ? 'К СТЕНДУ' : 'ВИД БАЗЫ'
+      $('#relayZoom').textContent = expanded ? '↩' : '⛶'
+      $('#hangar').classList.toggle('broadcast', expanded)
+      dirty = true
+    }
+    function layoutFeed() {
+      layoutPending = false
+      if (!monitorEnabled) return
+      const css = getComputedStyle(panel),
+        p = getComputedStyle(meters)
+      const maxH = css.maxHeight.endsWith('%')
+        ? (innerHeight * parseFloat(css.maxHeight)) / 100
+        : css.maxHeight.endsWith('px')
+          ? parseFloat(css.maxHeight)
+          : panel.clientHeight
+      const natural =
+        Array.from(meters.children).reduce((n, j) => n + j.offsetHeight, 0) +
+        parseFloat(p.paddingTop) +
+        parseFloat(p.paddingBottom) +
+        Math.max(meters.childElementCount - 1, 0) * (parseFloat(p.rowGap) || 0)
+      const avail = maxH - natural - bar.offsetHeight - 4
+      const h = Math.floor(clamp(avail, 38, Math.min(189, monitor.clientWidth * 0.5)))
+      monitor.style.height = h + 'px'
+      monitor.classList.toggle('mini9', h < 106)
+      screenRect = monitor.getBoundingClientRect()
+      screenBox = zone.getBoundingClientRect()
+      if (h < 106)
+        screenRect = {
+          left: screenRect.left,
+          top: screenRect.top,
+          height: h,
+          width: Math.round(Math.min(h * 1.88, screenRect.width * 0.39)),
+        }
+      monitor.style.setProperty('--sample', screenRect.width + 'px')
+    }
+    function statusFeed({ line, success }) {
+      if (status9.textContent !== line) status9.textContent = line
+      monitor.classList.toggle('ready9', success)
+    }
+    on(monitor, 'click', () => {
+      mixer.unlock()
+      mixer.cue('ping', 0.6)
+      showRange(!expanded)
+    })
     function draw(dt) {
       const s = reduce ? 0.75 : dt
       room.keypad(keyCount(), S[keyfield()]?.[idx], idx, s)
@@ -1621,7 +1704,29 @@ const HangarUI = (() => {
         if (review) room.view(far ? 13.6 : 8.15, far ? 8 : 4.94, 1.66, 0.21, s)
         else room.view(6.94, 5.45, 2.25, 0.123, scene === 'lab' || earth ? 1 : s)
       }
-      room.render()
+      if (layoutPending) layoutFeed()
+      room.render(
+        monitorEnabled
+          ? {
+              idx,
+              t,
+              dt,
+              calm: reduce || !!S.calm,
+              rect: screenRect,
+              zone: screenBox,
+              large: expanded,
+              progress,
+              checked: !!(result || wrapup) && !mode,
+              moving: !!mode,
+              far,
+              eng: idx === 0 ? snapshot() : null,
+              art: idx === 2 ? artStats() : null,
+              code: idx === 1 ? trace() : null,
+              run: idx === 1 ? routeFrame() : null,
+              update: statusFeed,
+            }
+          : null,
+      )
       dirty = false
     }
     // Wait for the player. Keep both difficulty and unassisted classroom prompts unchanged.
@@ -1698,7 +1803,7 @@ const HangarUI = (() => {
     function loop(now) {
       if (disposed || !room || !model) return
       raf = requestAnimationFrame(loop)
-      const elapsed = Math.min(0.22, (now - last) * 0.001)
+      const elapsed = Math.min(0.45, (now - last) * 0.001)
       last = now
       if (document.hidden || modal.open) return
       nudge(now)
@@ -1706,22 +1811,26 @@ const HangarUI = (() => {
       if (mode && !codePaused) {
         timer += elapsed
         if (mode === 'lift') {
-          progress = timer / 1.65
+          progress = timer / 2.05
           if (progress >= 1) finishTest()
-        } else if (timer >= 0.39) advance()
+        } else if (timer >= 0.39) {
+          const remainder = timer - 0.39
+          advance()
+          if (mode) timer = remainder
+        }
         dirty = true
       }
       if (!dirty && (reduce || now - drawTime < (drag ? 15 : 32))) return
       const active = !!mode && !codePaused
       mixer.tick(active ? (idx === 0 ? 9 : 4) : 0, active, 0, false)
       const dt = Math.min(0.16, (now - drawTime) * 0.001)
-      if (!reduce && dt < 0.159) {
-        frameCost = frameCost * 0.86 + dt * 0.14
-        if (frameCost > 0.059 && ren.getPixelRatio() > 0.77) lagFrames++
+      if ((!reduce || active) && dt > 0 && !modal.open) {
+        frameCost = dt >= 0.159 ? 0.16 : frameCost * 0.86 + dt * 0.14
+        if (frameCost > 0.059 && (ren.shadowMap.enabled || ren.getPixelRatio() > 0.7)) lagFrames++
         else lagFrames = Math.max(0, lagFrames - 1)
-        if (lagFrames >= 15) {
+        if (lagFrames >= (frameCost > 0.135 ? 3 : 15)) {
           lagFrames = frameCost = 0
-          ren.setPixelRatio(Math.max(0.75, ren.getPixelRatio() * 0.8))
+          ren.setPixelRatio(Math.max(0.68, ren.getPixelRatio() * (dt >= 0.159 ? 0.69 : 0.83)))
           ren.shadowMap.enabled = false
           resize()
         }
@@ -1737,6 +1846,7 @@ const HangarUI = (() => {
       paint(true)
     }
     function change(dest) {
+      showRange(false)
       clearFit()
       lastInput = performance.now()
       helpStage = 0
@@ -1796,6 +1906,7 @@ const HangarUI = (() => {
     }
     function resize() {
       if (room && !disposed) {
+        layoutPending = true
         room.resize(canvas, zone)
         dirty = true
       }

@@ -5625,3 +5625,221 @@ body:has(#base7) {
     letter-spacing: 0.03em;
   }
 }
+
+/* Live surface view in the workshop, rendered through one scissored WebGL canvas. */
+#hangar.hasRelay #console3 {
+  background: transparent;
+}
+#hangar.hasRelay #bayMeters {
+  background: linear-gradient(135deg, #172436, #0b1524);
+}
+#hangar.hasRelay #touchbar {
+  background: #0c1828;
+}
+#hangar #watch9[hidden] {
+  display: none;
+}
+#hangar #watch9 {
+  flex: none;
+  display: block;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(0deg, #030d1dd9, transparent 32%);
+  overflow: hidden;
+  width: 100%;
+  height: 68px;
+  min-height: 0;
+  color: white;
+  border: none;
+  border-bottom: 1px solid #bcd8fc33;
+  cursor: zoom-in;
+  text-align: left;
+  line-height: 1.2;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  touch-action: manipulation;
+}
+#hangar #watch9:hover {
+  outline: 1px solid #a1dcff;
+  outline-offset: -2px;
+}
+#relayZoom,
+#relayTag,
+#relayStatus {
+  position: absolute;
+  z-index: 1;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.2;
+}
+#relayZoom,
+#relayTag {
+  top: 10px;
+  padding: 5px 8px;
+  background: #061426dc;
+  border: 1px solid #c8d3ff38;
+  border-radius: 9px;
+}
+#relayZoom {
+  right: 10px;
+  font-size: 17px;
+  line-height: 1;
+}
+#relayTag {
+  left: 12px;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  font-weight: 700;
+}
+#relayTag:before {
+  display: inline-block;
+  content: '';
+  height: 6px;
+  width: 6px;
+  margin-right: 6px;
+  background: #ffa767;
+  border-radius: 100%;
+}
+.ready9 #relayTag:before {
+  background: #77ffbd;
+}
+#relayStatus {
+  left: 14px;
+  bottom: 8px;
+  font-weight: 650;
+  text-shadow: 0 1px 3px #03101e;
+}
+#hangar #watch9.mini9 {
+  background: linear-gradient(90deg, transparent calc(var(--sample) - 12px), #112842 var(--sample));
+}
+#watch9.mini9 #relayTag {
+  left: calc(var(--sample) + 8px);
+  top: calc(50% - 16px);
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 9px;
+}
+#watch9.mini9 #relayStatus {
+  left: calc(var(--sample) + 8px);
+  bottom: calc(50% - 16px);
+  font-size: 12px;
+}
+#watch9.mini9 #relayZoom {
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  font-size: 16px;
+  padding: 4px 5px;
+}
+#hangar.broadcast #watch9 {
+  cursor: zoom-out;
+  background: linear-gradient(120deg, #123450, #10213a);
+  height: 51px !important;
+}
+#hangar.broadcast #watch9 #relayTag {
+  top: 50%;
+  left: 9px;
+  transform: translateY(-50%);
+  background: #b7e7ff;
+  color: #0a2039;
+  letter-spacing: 0;
+  font-size: 11px;
+  padding: 8px;
+}
+#hangar.broadcast #watch9 #relayTag:before,
+#hangar.broadcast #relayZoom {
+  display: none;
+}
+#hangar.broadcast #watch9 #relayStatus {
+  left: 104px;
+  bottom: 50%;
+  transform: translateY(50%);
+  font-size: 13px;
+}
+#hangar.broadcast #gesture {
+  font-size: 0;
+}
+#hangar.broadcast #gesture:before {
+  display: none;
+}
+#hangar.broadcast #gesture:after {
+  content: 'Коснись сцены, чтобы вернуться к стенду';
+  font-size: clamp(12px, 1.18vw, 17px);
+  background: #061426c9;
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+@media (max-height: 520px), (max-width: 365px) {
+  #watch9.mini9 #relayStatus,
+  #hangar.broadcast #watch9 #relayStatus {
+    font-size: 11px;
+  }
+  #hangar.broadcast #watch9 {
+    height: 38px !important;
+  }
+}
+
+@media (max-width: 780px) and (orientation: portrait) {
+  #hangar.hasRelay {
+    --g3: 7px;
+    --padding3: 11px;
+    --btn3: 36px;
+    --sheet3: clamp(283px, 47dvh, 451px);
+  }
+  #hangar.hasRelay #bayMeters {
+    padding: 11px 13px;
+    gap: 7px;
+  }
+  #hangar.hasRelay .fastStats > div {
+    padding: 0.46em 0.53em;
+  }
+  #hangar.hasRelay .tint3 {
+    font-size: 13px;
+  }
+  #hangar.hasRelay #watch9.mini9 #relayStatus {
+    font-size: 12px;
+  }
+  #hangar.hasRelay #bayMeters h2 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 370px) and (orientation: portrait) {
+  #hangar.hasRelay {
+    --btn3: 33px;
+    --sheet3: clamp(284px, 48dvh, 389px);
+  }
+  #hangar.hasRelay #bayMeters {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  #hangar.hasRelay #bayMeters h2 {
+    font-size: 16px;
+  }
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  #hangar.hasRelay #bayMeters {
+    gap: 6px;
+    padding: 9px 12px;
+  }
+  #hangar.hasRelay #watch9.mini9 #relayStatus {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 355px) and (orientation: portrait) {
+  #hangar.hasRelay {
+    --sheet3: clamp(311px, 51dvh, 380px);
+  }
+  #hangar.hasRelay #gesture,
+  #hangar.broadcast #gesture:after {
+    font-size: 11px;
+  }
+  #hangar.hasRelay #watch9.mini9 #relayStatus {
+    font-size: 11px;
+  }
+  #hangar.hasRelay .rig3 {
+    gap: 5px;
+  }
+}

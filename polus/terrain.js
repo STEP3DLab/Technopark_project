@@ -369,6 +369,10 @@ const Basin = (() => {
       float cloud=smoothstep(.17,.52,dust)*smoothstep(.012,.17,h)*(1.-smoothstep(.15,.63,h));
       col=mix(col,vec3(.87,.42,.212),cloud*(.19-.13*energy));
       col+=vec3(1.,.71,.46)*(.112*pow(a,120.)+.51*pow(a,1330.)+2.4*pow(a,28000.));
+      float duskRay=pow(a,4.)*(1.-smoothstep(.03,.62,h));
+      float scatter=texture2D(grain,wind*1.38+vec2(clock*.0018,.2)).r;
+      col+=vec3(1.,.51,.29)*duskRay*(.061+.145*scatter);
+      col+=vec3(.44,.64,.9)*pow(a,1200.)*.29;
       if(night>.001){
         float horizon=smoothstep(.048,.27,h);
         vec2 polar=d.xz/(1.+max(.0,d.y));
@@ -419,7 +423,7 @@ const Basin = (() => {
         sun,
         rand,
       }
-    const segments = small ? 98 : 166
+    const segments = small ? 142 : 207
     const field = track(new T.PlaneGeometry(248, 248, segments, segments))
     field.rotateX(-pi / 2)
     const ct = [],
@@ -438,7 +442,14 @@ const Basin = (() => {
     field.setAttribute('color', new T.Float32BufferAttribute(ct, 3))
     field.computeVertexNormals()
     const landMat = track(
-      new T.MeshPhongMaterial({ map: dirt, vertexColors: true, shininess: 7, specular: 0x282631 }),
+      new T.MeshPhongMaterial({
+        map: dirt,
+        vertexColors: true,
+        shininess: 9,
+        specular: 0x190f0a,
+        bumpMap: small ? null : dirt,
+        bumpScale: 0.024,
+      }),
     )
     landMat.onBeforeCompile = (shader) => {
       shader.fragmentShader = shader.fragmentShader.replace(
@@ -449,7 +460,11 @@ const Basin = (() => {
     vec3 fat=texture2D(map,vMapUv*.238).rgb;
     vec3 mixAlbedo=(layer*.76+detail*.44)*(vec3(.63)+fat*1.18);
     float frost=smoothstep(.22,.56,fat.r+layer.g*.48);
-    diffuseColor.rgb*=mix(mixAlbedo,mixAlbedo.bbb*vec3(1.26,1.62,2.12)+.19,frost*.75);
+    vec2 basin=vMapUv*5.;
+    float ridges=sin(5.8*basin.x-4.3*basin.y+6.*fat.r+sin(.78*basin.x+.14*basin.y));
+    float ripple=mix(.91,1.06,.5+.5*ridges);
+    vec3 soil=mixAlbedo*vec3(1.22,.89,.69)*ripple;
+    diffuseColor.rgb*=mix(soil,mixAlbedo.bbb*vec3(1.26,1.54,1.91)+.16,frost*.52);
    `,
       )
     }

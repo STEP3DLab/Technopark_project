@@ -168,6 +168,7 @@ const Hangar = (() => {
     batch(bgEarth)
     bgEarth.visible = false
     const spot = group(scene)
+    let relay
     const hangar = new Map()
     function layer(k, create) {
       if (!hangar.has(k)) {
@@ -767,7 +768,25 @@ const Hangar = (() => {
       cam,
       scene,
       dispose: w.dispose,
-      render: () => ren.render(scene, cam),
+      render(feed) {
+        if (!feed) {
+          ren.render(scene, cam)
+          return
+        }
+        const { rect, large, zone, idx, t, dt, calm, update } = feed
+        if (!relay) relay = Frontier.range(w, ren, tex[1])
+        const summary = relay.update(idx, t, dt, feed, calm)
+        update(summary)
+        if (large)
+          relay.render(
+            { left: 0, top: 0, width: ren.domElement.clientWidth, height: ren.domElement.clientHeight },
+            zone,
+          )
+        else {
+          ren.render(scene, cam)
+          if (rect.height >= 36) relay.render(rect)
+        }
+      },
     }
   }
   return { build }

@@ -230,7 +230,11 @@ const Polar = (() => {
       lastAction = 0,
       lastTip = -1,
       rockHint = 0,
-      throttle = 0
+      throttle = 0,
+      bank9 = 0,
+      brake9 = 0,
+      scanAge = 10,
+      beam9
     const joystick = { id: null, x: 0, y: 0 },
       drag = { id: null },
       nub = $('#nub'),
@@ -398,7 +402,9 @@ const Polar = (() => {
         return
       }
       if (near === 'scan') {
-        inspectTill = time + 1.26
+        inspectTill = time + 1.58
+        scanAge = 0
+        beam9.begin(candidate - 4)
         st.scans[candidate - 4] = true
         mix.cue('scan')
         storePos()
@@ -739,7 +745,9 @@ const Polar = (() => {
       if (mag > 0.1 || hold.has('Space')) intro = 1
       manual -= dt
       grace -= dt
-      hit *= exp(-10 * dt)
+      hit *= exp(-7.1 * dt)
+      brake9 *= exp(-7 * dt)
+      bank9 *= exp(-5 * dt)
       bump *= exp(-9 * dt)
       if (enter) {
         enter.t += dt / 0.97
@@ -847,7 +855,12 @@ const Polar = (() => {
         const speed = hypot(x - st.x, z - st.z) / dt
         st.x = x
         st.z = z
-        if (speed > 0.18) st.yaw += turn(st.yaw, atan2(vx, -vz)) * fade(14, dt)
+        if (speed > 0.18) {
+          const diff = turn(st.yaw, atan2(vx, -vz))
+          bank9 = ease(bank9, clamp(diff * 2.64, -1, 1) * animMove, fade(14, dt))
+          st.yaw += diff * fade(12.2, dt)
+        }
+        brake9 = Math.max(brake9, unit((animMove - speed / 5.67) * 2.1))
         if (manual <= 0 && drag.id == null && north > 0.28 && Math.abs(right) < 0.08)
           st.tilt = ease(st.tilt, 0.191, fade(3, dt))
         if (lift > 0 || vy > 0) {
@@ -868,8 +881,9 @@ const Polar = (() => {
           stepCycle += (speed * dt * tau) / (1.75 + unit(speed / 5.67) * 1.31)
           if (Math.floor(stepCycle / pi) !== Math.floor(cycle / pi) && speed > 0.4) {
             const r = Math.floor(stepCycle / pi) % 2 ? 0.141 : -0.141
-            const xx = x + cos(st.yaw) * r,
-              zz = z + sin(st.yaw) * r
+            const reach = (0.358 + 0.037 * unit((speed - 2.7) / 3)) * unit(speed / 2.6)
+            const xx = x + cos(st.yaw) * r + sin(st.yaw) * reach,
+              zz = z + sin(st.yaw) * r - cos(st.yaw) * reach
             mix.cue('step', 0.66 + speed * 0.093, r * 1.9)
             dust(xx, zz, boost ? 2 : 1)
             printBoot(xx, zz, st.yaw)
@@ -1088,7 +1102,10 @@ const Polar = (() => {
         clamp(turn(st.yaw, st.look), -0.66, 0.66),
         poseDoor,
         gaze,
+        { vertical: vy, terrain: !enter, brake: brake9, bank: bank9, calm, night },
       )
+      scanAge += dt
+      beam9.update(time, scanAge, night, calm)
       cameraCar = ease(cameraCar, enter ? (enter.exit ? 1 - enter.t : enter.t) : st.riding ? 1 : 0, fade(6, dt))
       const vehicle = cameraCar
       intro = Math.min(1, intro + dt * 0.43)
@@ -1105,7 +1122,7 @@ const Polar = (() => {
       const uX = pivotX + cos(angle) * shoulder,
         uZ = pivotZ + sin(angle) * shoulder
       const uY = ground(pivotX, pivotZ) + 1.236 + vehicle * 0.41 + lift * 0.64 + spring + entry * 0.215
-      let len = (3.66 + vehicle * 4.17 - entry * 1.24 + speed * 0.052) * zoom
+      let len = (3.41 + vehicle * 4.42 - entry * 1.24 + speed * 0.052) * zoom
       const tilt = st.tilt - entry * 0.187
       const flat = cos(tilt),
         pitch = sin(tilt)
@@ -1134,7 +1151,7 @@ const Polar = (() => {
         Z = uZ - dirZ * len * flat
       cam.position.set(X, Math.max(ground(X, Z) + 0.31, uY + pitch * len), Z)
       cam.lookAt(uX, uY, uZ)
-      if (!calm) cam.rotateZ(st.riding ? -0.013 * steer : 0.002 * sin(stepCycle) * animMove)
+      if (!calm) cam.rotateZ(st.riding ? -0.013 * steer : 0.002 * sin(stepCycle) * animMove + bank9 * 0.017)
       cam.fov = ease(cam.fov, (phone ? 66 : 54) + Math.min(11, speed * 1.31) - entry * 7, fade(5, dt))
       cam.updateProjectionMatrix()
       cam.updateMatrixWorld()
@@ -1366,6 +1383,7 @@ const Polar = (() => {
         cam = w.cam
         scene = w.scene
         pilot = EVA.pilot(w, S.avatar)
+        beam9 = Frontier.scanner(w, pilot)
         car = EVA.vehicle(w)
         base = Restart.build(w, car, pilot)
         if (landing) {

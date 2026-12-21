@@ -320,6 +320,8 @@ const Restart = (() => {
       parts: [eng, code, art],
       ok,
     } = state
+    const expansion = Frontier.install(w, state)
+    const climate = Frontier.environment(w, car)
     const sign = badge(w, art),
       delivery = code || Outpost.open() ? courier(w, code, ok[1]) : null
     const drone = guide(w),
@@ -557,6 +559,7 @@ const Restart = (() => {
     function update(t, dt, opts = {}) {
       const { calm = false, exact, rise = 1 } = opts
       const amount = active ? rise : 0
+      expansion.update(t, dt, calm, rise)
       glow.intensity = (ok[2] ? 21 : 0) + amount * 12
       column.visible = pulse.visible = amount > 0
       const phase = (t * 0.54) % 1
@@ -567,6 +570,7 @@ const Restart = (() => {
       beamParts.forEach((h, j) => (h.material.opacity = amount * (0.93 - 0.18 * j)))
       lamps.forEach(({ halo, j }) => (halo.material.opacity = ok[j] ? 0.92 : 0.24 + 0.19 * sin(t * 2.32 + j)))
       const night = opts.night ?? +Outpost.night()
+      climate.update(t, calm, night, state.count)
       driver.intensity = night * 72
       deckGlow.intensity = night * (ok[1] ? 12 : 5)
       for (const [o, power] of pools) o.material.opacity = power * night
@@ -579,7 +583,7 @@ const Restart = (() => {
       w.atmosphere?.(calm ? 0 : t, amount, night)
       return delivery?.move(t, exact)
     }
-    return { update, drone, state, delivery, sign, capsule, target }
+    return { update, drone, state, delivery, sign, capsule, target, expansion }
   }
 
   const phase = (k, state) => {

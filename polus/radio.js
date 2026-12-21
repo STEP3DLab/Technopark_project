@@ -127,6 +127,11 @@ function suitAudio() {
   function cue(id, k = 1, pan = 0) {
     if (!ctx || !on || muted || dead) return
     switch (id) {
+      case 'hydraulic':
+        hiss(1184, 0.068 * k, 0.29, 1.33, 0.01, 0.035, pan)
+        tone(120, 315, 0.039 * k, 0.27, 0, 'triangle', 0.09, 0.025, pan)
+        tone(155, 65, 0.099 * k, 0.093, 0.26, 'sine', 0.13, 0.004, pan)
+        break
       case 'descent':
         tone(92, 31, 0.21, 2.6, 0, 'triangle', 0.06, 0.5)
         hiss(318, 0.32, 2.69, 0.72, 0, 0.65, pan)

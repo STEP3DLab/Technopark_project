@@ -142,6 +142,7 @@ const originalProgram = () => [
 ]
 const orders = ['ИПД', 'ИДП', 'ПИД', 'ПДИ', 'ДИП', 'ДПИ'],
   arr = (val = -1) => [val, val, val]
+let guest = new URLSearchParams(location.search).get('guest') === '1'
 const requested = new URLSearchParams(location.search).get('order')
 function fresh() {
   return {
@@ -189,16 +190,19 @@ function fresh() {
     plan: '',
     format: '',
     session: '',
+    quick: false,
+    quickStep: 0,
+    ready3: arr(false),
     follow: null,
   }
 }
 let S = fresh(),
   memory = false
 try {
-  const old = JSON.parse(localStorage.getItem(key))
+  const old = guest ? null : JSON.parse(localStorage.getItem(key))
   if (old && old.avatar && old.skipped) S = old
+  if (!Array.isArray(S.ready3)) S.ready3 = arr(false)
   if (['new', 'launch'].includes(S.stage) && orders.includes(requested)) S.sequence = requested
-  localStorage.setItem(key, JSON.stringify(S))
 } catch {
   memory = true
 }
@@ -211,7 +215,7 @@ let page = 'home',
   dialog3d = false
 const total = () => S.done.filter(Boolean).length
 function save() {
-  if (!memory)
+  if (!memory && !guest)
     try {
       localStorage.setItem(key, JSON.stringify(S))
     } catch {
@@ -452,6 +456,11 @@ function profile() {
   )
 }
 function go(dest) {
+  if (dest !== page) {
+    clearTimeout(toastID)
+    $('#toast').classList.remove('on')
+  }
+  if (dest === 'predict' && S.quick && !S.sequence && HangarUI.handles('lab')) dest = 'lab'
   if (dest === 'hub' && S.roam && !S.sequence && total() < 3) {
     S.stage = 'hub'
     if (S.goSite >= 0 && S.goSite < 3 && !S.done[S.goSite]) {
@@ -587,7 +596,7 @@ const actions = {
     cleanup = () => {}
     S = fresh()
     try {
-      localStorage.removeItem(key)
+      if (!guest) localStorage.removeItem(key)
     } catch {}
     go('home')
   },
@@ -607,6 +616,14 @@ document.addEventListener('click', (e) => {
   }
   if (a?.startsWith('intro')) {
     let i = +a[5]
+    if (!S.sequence && !S.done[i] && (S.stage === 'new' || (S.quick && ['hub', 'lab'].includes(S.stage))))
+      return startQuick(i)
+    if (S.done[i] && S.finish) return go('result')
+    if (S.done[i])
+      return dialog(
+        names[i],
+        '<p>' + esc(fact(i)) + '</p>' + row(btn('Закрыть', 'close'), btn('Продолжить', 'start', true)),
+      )
     dialog(
       names[i],
       '<p>' +
@@ -662,20 +679,25 @@ function phaseBar() {
   return `<div class="phases" aria-label="Этапы экспедиции">${steps.map((v, j) => `<span class="${j < idx ? 'past' : j === idx ? 'now' : ''}"><i></i><b>${j + 1} / ${v}</b></span>`).join('')}</div>`
 }
 function home() {
+  const freshStart = S.stage === 'new'
+  const call = freshStart ? 'К заданиям' : S.stage === 'result' ? 'Мой результат' : 'Продолжить'
+  const separate = guest
+    ? '<button data-act="exitGuest">Выйти из гостевой игры</button>'
+    : '<button data-act="guestRun">Без сохранения</button>'
   document.body.dataset.scene = 'home'
   root.innerHTML = `<div class="landing"><div class="pole"></div>${header(true)}
  <main class="front">
  <div class="splash">
  <div class="coords"><i></i> МАРС <span>/</span> СЕВЕРНЫЙ ПОЛЮС</div>
  <h1 aria-label="Полюс-7"><svg aria-hidden="true" viewBox="0 0 6121 750" style="height:auto;width:100%;overflow:visible;stroke:none"><g transform="translate(0 750) scale(1 -1)"><path transform="translate(0 0)" fill="#fff" d="M870 750V0H652V656L750 558H187L285 656V0H68V750Z"/><path transform="translate(915 0)" fill="#fff" d="M484 -17Q349 -17 248.5 32.0Q148 81 92.0 169.5Q36 258 36 375Q36 492 92.0 580.5Q148 669 248.5 718.0Q349 767 484 767Q618 767 718.5 718.0Q819 669 875.0 580.5Q931 492 931 375Q931 258 875.0 169.5Q819 81 718.5 32.0Q618 -17 484 -17ZM484 177Q554 177 605.0 201.0Q656 225 684.0 269.5Q712 314 712 375Q712 436 684.0 480.5Q656 525 605.0 549.0Q554 573 484 573Q413 573 362.0 549.0Q311 525 283.5 480.5Q256 436 256 375Q256 314 283.5 269.5Q311 225 362.0 201.0Q413 177 484 177Z"/><path transform="translate(1860 0)" fill="#fff" d="M193 750H936V0H719V656L817 558H315L406 629Q413 565 416.0 506.5Q419 448 419 396Q419 251 392.5 160.0Q366 69 310.0 26.5Q254 -16 163 -16Q124 -16 85.0 -7.5Q46 1 14 18V198Q58 181 95 181Q159 181 187.0 238.5Q215 296 215 427Q215 491 209.5 571.0Q204 651 193 750Z"/><path transform="translate(2842 0)" fill="#fff" d="M818 -17Q685 -17 586.0 32.0Q487 81 432.0 169.5Q377 258 377 375Q377 492 432.0 580.5Q487 669 586.0 718.0Q685 767 818 767Q951 767 1051.0 718.0Q1151 669 1206.5 580.5Q1262 492 1262 375Q1262 258 1206.5 169.5Q1151 81 1051.0 32.0Q951 -17 818 -17ZM68 0V750H285V0ZM190 285V477H489V285ZM818 178Q888 178 938.0 201.5Q988 225 1015.0 269.5Q1042 314 1042 375Q1042 436 1015.0 480.5Q988 525 938.0 549.0Q888 573 818 573Q749 573 699.0 549.0Q649 525 622.0 480.5Q595 436 595 375Q595 314 622.0 269.5Q649 225 699.0 201.5Q749 178 818 178Z"/><path transform="translate(4118 0)" fill="#fff" d="M907 316Q896 217 838.5 142.0Q781 67 687.5 25.0Q594 -17 474 -17Q342 -17 244.0 32.0Q146 81 91.0 169.5Q36 258 36 375Q36 492 91.0 580.5Q146 669 244.0 718.0Q342 767 474 767Q594 767 687.5 725.0Q781 683 838.5 608.5Q896 534 907 434H688Q679 480 651.0 512.5Q623 545 578.0 562.0Q533 579 473 579Q406 579 357.0 554.5Q308 530 282.0 484.0Q256 438 256 375Q256 312 282.0 266.0Q308 220 357.0 195.5Q406 171 473 171Q533 171 578.0 187.5Q623 204 651.0 236.5Q679 269 688 316Z"/><path transform="translate(5033 0)" fill="#ff7839" d="M54 434H320V265H54Z"/><path transform="translate(5384 0)" fill="#ff7839" d="M121 0 533 639 532 579H14V750H732V577L371 0Z"/></g></svg></h1>
- <p>Исследуй полярную базу пешком и за рулём ровера. Испытай себя в трёх профессиях и выбери свой следующий проект.</p>
- <div class="startline">${btn('Играть в 3D', 'playWorld', true, 'play')}${btn(S.stage === 'new' ? 'Начать экспедицию' : S.stage === 'result' ? (S.finish && diffDay() >= 11 && (!S.follow?.complete || S.follow.day < 11) ? 'Вторая встреча' : 'Мои результаты') : 'Продолжить', 'start', false, 'right')}</div>
- <div class="portable"><button data-act="openBays">Сразу к пробам</button><button data-act="about">Об экспедиции</button><button data-act="transfer">Мой прогресс</button></div>
+ <p>${guest ? 'Гостевая игра. Прогресс исчезнет после перезагрузки.' : 'Собери ровер, добудь лёд и придумай знак для станции. Выбери, с чего начать.'}</p>
+ <div class="startline">${btn(call, freshStart ? 'openBays' : 'start', true, 'play')}${btn('На Марс', 'playWorld', false, 'up')}</div>
+ <div class="routesNow">${freshStart ? '<button data-act="start">Полный курс</button>' : S.quick && !S.order.length ? '<button data-act="toFull">Полный курс</button>' : ''}${separate}<button data-act="transfer">Мой прогресс</button></div>
  </div>
  <button data-act="model" class="locator"><i></i><span>${ic('cube')} РОВЕР Р-07</span></button>
  </main>
- <section class="footlabs" aria-label="Станции"><div class="sectLabel">Практические пробы <i></i><b>01 — 03</b></div>
- <div class="stationlist">${names.map((v, i) => `<button data-act="intro${i}"><span class="symbol">${ic(glyph[i])}</span><span><small>${S.done[i] ? (S.skipped[i] ? 'Пропущено' : 'Готово') : 'Станция 0' + (i + 1)}</small><strong>${v}</strong></span>${ic('up')}</button>`).join('')}</div></section></div>`
+ <section class="footlabs" aria-label="Станции"><div class="sectLabel">Три задания <i></i><b>${total()} / 3</b></div>
+ <div class="stationlist">${names.map((v, i) => `<button data-act="intro${i}"><span class="symbol">${ic(glyph[i])}</span><span><small>${S.done[i] ? (S.skipped[i] ? 'Пропущено' : 'Готово') : ['Настроить ровер', 'Доставить лёд', 'Создать знак'][i]}</small><strong>${v}</strong></span>${ic('up')}</button>`).join('')}</div></section></div>`
 }
 function about() {
   dialog(
@@ -690,7 +712,7 @@ function about() {
 function controls() {
   dialog(
     'Управление',
-    `<p>В режиме «Играть в 3D» используй WASD или джойстик. Shift ускоряет бег. Пробел — прыжок или тормоз. E — действие. M — карта. Для обзора тяни по экрану. На телефоне удобнее повернуть экран горизонтально.</p><p>Для быстрого входа нажми «Сразу к пробам». В мастерской нажимай на объекты мышью или пальцем. Выбирай ответ на объёмном пульте или цифрой на клавиатуре. E выполняет основное действие, Esc открывает меню.</p><p>Потяни кузов вверх или вниз. Коснись колеса для смены диаметра. Проведи путь по клеткам от старта или нажми на блок, чтобы изменить число повторов. В редакторе знака рисуй по клеткам и проверь результат издалека.</p><h3>Дорога</h3><p>Выбери знак лаборатории и нажми «За руль». Можно сразу попасть в лабораторию. В пути используй кнопки на экране или клавиатуру.</p><ul><li>↑ / W — газ, ↓ / S — тормоз.</li><li>← → / A D — руль. Пробел — прыжок.</li><li>P — пауза. Автопилот довезёт до конца.</li></ul><p>Штрафов за время и ошибки нет. У каждого задания есть подсказка и возможность ответить устно. Чтобы вернуться на главный экран, нажми логотип или выбери «На главную» в меню паузы.</p>${row(btn('Об экспедиции', 'about'), btn('Мой прогресс', 'transfer'), btn('Наставнику', 'guide'))}`,
+    `<p>На Марсе используй WASD или джойстик. Shift ускоряет бег. Пробел — прыжок или тормоз. E — действие. M — карта. Для обзора тяни по экрану. На телефоне удобнее повернуть экран горизонтально.</p><p>Нажми «К заданиям» или сразу открой нужную станцию внизу. В мастерской нажимай на объекты мышью или пальцем. Выбирай ответ на объёмном пульте или цифрой на клавиатуре. E выполняет основное действие, Esc открывает меню.</p><p>Потяни кузов вверх или вниз. Коснись колеса для смены диаметра. Проведи путь по клеткам от старта или нажми на блок, чтобы изменить число повторов. В редакторе знака рисуй по клеткам и проверь результат издалека.</p><h3>Дорога</h3><p>Выбери знак лаборатории и нажми «За руль». Можно сразу попасть в лабораторию. В пути используй кнопки на экране или клавиатуру.</p><ul><li>↑ / W — газ, ↓ / S — тормоз.</li><li>← → / A D — руль. Пробел — прыжок.</li><li>P — пауза. Автопилот довезёт до конца.</li></ul><p>Штрафов за время и ошибки нет. У каждого задания есть подсказка и возможность ответить устно. Чтобы вернуться на главный экран, нажми логотип или выбери «На главную» в меню паузы.</p>${row(btn('Об экспедиции', 'about'), btn('Мой прогресс', 'transfer'), btn('Наставнику', 'guide'))}`,
   )
 }
 function guide() {
@@ -722,7 +744,7 @@ orders.forEach(
 )
 function launch() {
   layout(`<div class="wrap">${heading('Старт / Полюс-7', 'Как ты проходишь миссию?', 'В каждом режиме доступны все три станции. Оценок за скорость нет.')}<div class="panel"><h2>Самостоятельно</h2><p class="muted">Сам выбирай дорогу и темп. В лабораториях можно экспериментировать, брать подсказки и видеть, что меняется.</p>${row(next('Свободный маршрут', 'free'))}</div><div class="panel"><h2>С наставником</h2><p class="muted">В классе или онлайн. Выбери порядок, который дал ведущий. И — инженерия, П — программирование, Д — дизайн.</p><div class="options orderSet">${orders.map((o) => `<button data-order="${o}" class="choice" aria-pressed="${S.sequence === o}">${o}</button>`).join('')}</div>${row(btn('Начать занятие', 'group', true, 'right', S.sequence ? '' : 'disabled'))}</div>
- <p class="note">Ответы сохраняются только в этом браузере. Не пиши имя, школу и контакты. Можно пропустить любой вопрос или обсудить его вслух. В конце сохрани работу и очисти общее устройство.</p></div>`)
+ <p class="note">${guest ? 'Ответы хранятся до перезагрузки.' : 'Ответы сохраняются только в этом браузере.'} Не пиши имя, школу и контакты. Можно пропустить любой вопрос или обсудить его вслух. В конце сохрани работу и очисти общее устройство.</p></div>`)
   $$('[data-order]').forEach(
     (b) =>
       (b.onclick = () => {
@@ -734,6 +756,7 @@ function launch() {
   )
 }
 function startRoute(group) {
+  S.quick = false
   S.roam = !group
   S.goSite = -1
   S.format = group ? 'class' : 'self'

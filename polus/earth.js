@@ -260,7 +260,7 @@ function finishEarth(good) {
 function transfer() {
   dialog(
     'Мой прогресс',
-    `<p>Ответы и работы остаются в этом браузере. Чтобы продолжить на другом устройстве, сохрани личный файл, а затем открой его здесь. Файл содержит ответы и рисунки. Записи движения в него не входят.</p>
+    `<p>${guest ? 'Гостевой сеанс исчезнет при перезагрузке. Файл можно сохранить вручную.' : 'Ответы и работы остаются в этом браузере.'} Чтобы продолжить на другом устройстве, сохрани личный файл, а затем открой его здесь. Файл содержит ответы и рисунки. Записи движения в него не входят.</p>
  ${S.stage !== 'new' ? `<div class="note">Сеанс ${esc(S.session || 'без кода')} · пройдено станций ${total()} из 3</div>${row(next('Продолжить', 'start'), btn('Сохранить файл', 'download', false, 'down'))}` : ''}
  <label class="import">Открыть сохранённый файл<input type="file" accept=".json,application/json" id="resumeFile"></label>
  <p id="loadMsg" role="status"></p><p class="small">Храни файл у себя. Сброс на устройстве не удаляет скачанные копии. На общем компьютере удали скачанный файл после переноса.</p>
@@ -399,6 +399,9 @@ function cleanSession(packet) {
   ])
     r[k] = raw[k]
   r.format = r.sequence ? 'class' : 'self'
+  r.quick = raw.quick === true && !r.sequence
+  r.quickStep = num(raw.quickStep, 2) ? raw.quickStep : 0
+  r.ready3 = arr(false).map((_, i) => raw.ready3?.[i] === true)
   Object.keys(r.avatar).forEach((k, j) => {
     ok(num(raw.avatar[k], [11, 3, 3, 4, 5, 2, 2][j]))
     r.avatar[k] = raw.avatar[k]

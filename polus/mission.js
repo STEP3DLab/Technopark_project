@@ -54,6 +54,8 @@ const HangarUI = (() => {
       sim = null,
       progress = -1,
       sub = 0
+    let frameCost = 0,
+      lagFrames = 0
     let timer = 0,
       runStep = 0,
       codePaused = false,
@@ -291,6 +293,12 @@ const HangarUI = (() => {
         win = true
         result = 'Что видно издалека?'
       }
+      if (speedy()) {
+        S.ready3[idx] = true
+        wrapup = true
+        guide = false
+        drag = null
+      }
       mixer.cue(win ? 'link' : 'hit')
       save()
       paint()
@@ -346,7 +354,19 @@ const HangarUI = (() => {
       progress = -1
     }
     function edited() {
+      guide = false
       resetRun()
+      if (drag) {
+        strokePending = true
+        dirty = true
+        return
+      }
+      save()
+      paint()
+    }
+    function flushStroke() {
+      if (!strokePending) return
+      strokePending = false
       save()
       paint()
     }
@@ -363,7 +383,10 @@ const HangarUI = (() => {
         start = earth ? 12 : 20
       if (cell < 0 || drag?.last === cell) return
       drag.last = cell
-      if (cell === start && first) return setRoute([])
+      if (cell === start && first) {
+        if (steps().length) undoPath = steps()
+        return setRoute([])
+      }
       let r = trace(),
         a = r.path.at(-1),
         list = steps().slice(0, r.path.length - 1)
@@ -372,6 +395,23 @@ const HangarUI = (() => {
       const dx = (cell % n) - (a % n),
         dy = Math.floor(cell / n) - Math.floor(a / n)
       if (dx && dy) {
+        if (!first && Math.abs(dx) + Math.abs(dy) === 2) {
+          const u = dx > 0 ? 1 : 3,
+            v = dy > 0 ? 2 : 0,
+            blocked = earth ? [1, 7, 8, 14] : rocks
+          const options =
+            list.at(-1) === v
+              ? [
+                  [v, u],
+                  [u, v],
+                ]
+              : [
+                  [u, v],
+                  [v, u],
+                ]
+          const turns = options.filter(([k]) => !blocked.includes(a + axis[k][0] + axis[k][1] * n))
+          if (turns.length === 1) return setRoute(list.concat(turns[0]))
+        }
         if (first) toast('Веди от ровера по клеткам без диагоналей')
         return
       }
@@ -405,6 +445,213 @@ const HangarUI = (() => {
       if (idx === 1) return f().runs.some((a) => a.join() === steps().join())
       return review
     }
+
+    function speedy() {
+      return quickMode() && !earth
+    }
+    let wrapup = false,
+      guide = false,
+      quickTimer = 0,
+      quizLock = false,
+      award = '',
+      undoPath = null,
+      strokePending = false
+    function selectRows(chooseMany) {
+      const picks = selected()
+      return `<div class="directList">${names
+        .map((name, n) => {
+          const done = !chooseMany && S.done[n],
+            chosen = chooseMany && picks.includes(n)
+          const status = done
+            ? S.skipped[n]
+              ? 'Пропущено'
+              : 'Готово'
+            : !chooseMany && S.order.includes(n)
+              ? 'Продолжить'
+              : stationJobs[n]
+          return button(
+            `<span class="jobIcon">${ic(glyph[n])}</span><span class="jobText"><b>${name}</b><small>${status}</small></span><span class="jobNext">${ic(done || chosen ? 'check' : chooseMany ? 'plusQ' : 'right')}</span>`,
+            'select:' + n,
+            chosen,
+            'jobRow ' + (idx === n && !chooseMany ? 'focusJob' : ''),
+            `style="--tag:${stationColors[n]}" ${done ? 'disabled' : ''}`,
+          )
+        })
+        .join('')}</div>`
+    }
+    const promptText = [
+      [
+        'Потяни ровер вверх. Подключи все 6 колёс.',
+        'Увеличь только подъём и проверь расход.',
+        'Проверь колёса 34 см с подъёмом 8 см и полным приводом.',
+      ],
+      [
+        'Запусти маршрут и найди, где он обрывается.',
+        'Нажми на второй блок. Как изменится путь?',
+        'Три шага вверх вместо двух помогут объехать камень.',
+      ],
+      [
+        'Рисуй пальцем или мышью. Повтори штрих, чтобы стереть.',
+        'Нарисуй крупный силуэт внутри рамки.',
+        'Нажми «Образец» и измени цвет или форму молнии.',
+      ],
+    ]
+    function stationGuide() {
+      if (guide) return promptText[idx][Math.max(1, S.hint[idx])]
+      if (idx === 0) {
+        const a = snapshot()
+        if (a.gap < 15) return 'Потяни кузов вверх или увеличь колёса'
+        if (!a.d) return 'Включи привод на все 6 колёс'
+        if (a.cost > 102) return 'Уменьши расход до 102 единиц'
+        return 'Всё готово. Испытай ровер!'
+      }
+      if (idx === 1) {
+        if (mode === 'run')
+          return codePaused ? 'Ровер на паузе. Продолжи или сделай один шаг.' : 'Проследи за ровером'
+        if (!steps().length) return 'Веди от оранжевой клетки к кристаллу и флагу'
+        if (S.code.runs && trace().error) return 'Нажми на блок, чтобы изменить число шагов'
+        return S.code.runs ? 'Запусти новый путь' : 'Нажми «Пуск» и посмотри, где остановится ровер'
+      }
+      if (!currentPixels().length) return 'Проведи пальцем или мышью по клеткам'
+      return 'Повторное касание стирает клетку'
+    }
+    function checkPanel() {
+      const won = workSuccess(idx)
+      const summary =
+        idx === 0
+          ? `${snapshot().gap} см просвета · ${snapshot().cost} ед. энергии`
+          : idx === 1
+            ? `Шагов — ${steps().length} · блоков — ${commands().length}`
+            : `${S.art.pixels.length} клеток · контраст ${fmt(artStats().ratio)} к 1`
+      let body = `<div class="feedbackTop ${won ? 'positive' : ''}">${ic(won ? 'check' : 'restart')}<div><h2>${won ? ['Ровер прошёл!', 'Лёд на базе!', 'Знак готов!'][idx] : 'Можно доработать'}</h2><small>${summary}</small></div></div>`
+      if (!won || idx === 2) body += status(result)
+      if (idx === 2)
+        body += `<div class="line3">${button('Ближе', 'near', !far)}${button('Дальше', 'far', far)}</div>`
+      body += `<div class="reaction"><b>Было интересно?</b>${buttons(['1', '2', '3', '4', '5'], 'post', S.post[idx])}<div><span>Нет</span><span>Очень</span></div></div>`
+      return {
+        body,
+        foot:
+          button(won ? 'Изменить' : 'Ещё раз', 'revise', false, won ? '' : 'prime3') +
+          button((total() === 2 ? 'К выбору' : 'Готово') + ic('right'), 'earn', false, won ? 'prime3' : ''),
+        hint: won ? 'Можно продолжить или улучшить работу' : 'Попробуй ещё раз или заверши пробу',
+      }
+    }
+    function simpleLab() {
+      if (wrapup) return checkPanel()
+      const retry = idx === 0 ? S.eng.tests.length > 0 : idx === 1 ? S.code.runs > 0 : S.art.tests > 0
+      let body = '',
+        foot = '',
+        hint = stationGuide()
+      const clue = button(
+        ic('help') + (guide ? (S.hint[idx] === 2 ? 'Скрыть' : 'Ещё') : 'Подсказка'),
+        'clue',
+        guide,
+        'clueButton',
+      )
+      if (idx === 0) {
+        const a = snapshot()
+        body =
+          title('Проехать над камнем') +
+          `<div class="fastStats">${[
+            ['Просвет', a.gap + ' см', 'от 15 см', a.gap >= 15],
+            ['Привод', a.d ? '6 из 6' : '4 из 6', 'все 6', a.d],
+            ['Расход', String(a.cost), 'до 102', a.cost <= 102],
+          ]
+            .map(
+              ([label, value, target, ok]) =>
+                `<div class="${ok ? 'ok' : ''}"><small>${label}</small><b>${value}${ok ? ic('check') : ''}</b><small>${target}</small></div>`,
+            )
+            .join('')}</div>` +
+          `<div class="rig3">Колёса${buttons(['34 см', '40 см', '46 см'], 'w', a.w)}Подъём${buttons(['0 см', '4 см', '8 см'], 'h', a.h)}Привод${buttons(['4 колеса', '6 колёс'], 'd', a.d)}</div>`
+        if (mode) hint = 'Идёт проверка…'
+        foot =
+          (retry ? icon('card', 'trialLog', 'Сравнить сборки') : '') +
+          clue +
+          primary(mode ? 'Проверка…' : 'Испытать', 'try', !!mode)
+      } else if (idx === 1) {
+        const cmd = commands(),
+          busy = mode === 'run'
+        const n = steps().length
+        body =
+          title('Забери лёд и доедь до флага') +
+          `<div class="code3">${cmd.map(([d, k], i) => button(arrows[d] + ' ×' + k, 'block:' + i, busy && sim.blocks[runStep] === i, '', `aria-label="Блок ${i + 1}, ${arrows[d]}, шагов ${k}"`)).join('') || 'Начни с ровера'}</div>` +
+          (busy
+            ? status(
+                `Шаг ${Math.min(n, runStep + 1)} из ${n}${sim.found >= 0 && runStep >= sim.found ? ' · Лёд взят' : ''}`,
+              )
+            : note(
+                n
+                  ? 'Коснись блока, чтобы изменить число шагов.'
+                  : 'Рисуй путь по клеткам или добавляй стрелки.',
+              )) +
+          buttons(arrows, 'arrow', -1, 'keys3') +
+          `<div class="line3">${button(!steps().length && undoPath ? 'Вернуть' : 'Отменить', 'undo') + button('Очистить', 'clear') + button('Исходный', 'original')}</div>`
+        foot = clue + button('Шаг', 'step') + primary(busy ? (codePaused ? 'Дальше' : 'Пауза') : 'Пуск', 'try')
+      } else {
+        const a = artStats(),
+          n = a.pixels.length
+        body =
+          title('Создай знак зарядки') +
+          `<div class="fastStats"><div class="${n >= 6 && n <= 22 ? 'ok' : ''}"><small>Клетки</small><b>${n}</b><small>от 6 до 22</small></div><div class="${a.free ? 'ok' : ''}"><small>Край</small><b>${a.free ? 'Чисто' : 'Занят'}</b><small>оставь пустым</small></div><div class="${a.ratio >= 3 ? 'ok' : ''}"><small>Контраст</small><b>${a.ratio.toFixed(1).replace('.', ',')}</b><small>от 3 к 1</small></div></div>`
+        for (const k of ['ink', 'bg']) {
+          body += `<div class="tint3">${k === 'ink' ? 'Знак' : 'Фон'}<div class="line3">${inks.map((c, i) => button('', k + ':' + i, a[k] === i, 'paint3', `style="--ink:${c}" aria-label="${k === 'ink' ? 'Знак' : 'Фон'}, цвет ${i + 1}"`)).join('')}</div></div>`
+        }
+        body += `<div class="line3">${button('Отменить', 'undo') + button('Очистить', 'clear') + button('Образец', 'bolt')}</div>`
+        foot = clue + primary('Проверить', 'try')
+      }
+      return { body, foot, hint }
+    }
+    function quickPage() {
+      const asMap = scene === 'hub',
+        asPick = scene === 'choice',
+        asPlan = scene === 'plan'
+      if (asMap || asPick || asPlan) {
+        const cap = asMap
+          ? `${guest ? 'Гость' : 'Полюс–7'}  /  Готово ${total()} из 3`
+          : asPick
+            ? 'Финал  /  Твой выбор'
+            : 'После разбора'
+        const titleText = asMap ? 'Ангар 07' : asPick ? 'Что дальше?' : 'Мой план'
+        const hint =
+          award || (asMap ? 'Коснись модели или выбери задание' : 'Можно выбрать до двух направлений')
+        let body =
+          title(asMap ? (total() ? 'Куда дальше?' : 'С чего хочешь начать?') : 'Что хочется повторить?') +
+          selectRows(!asMap)
+        let foot = ''
+        if (asMap) {
+          foot = button(ic('hat') + 'Пилот', 'edit') + button(ic('cube') + 'На Марс', 'world')
+          if (!S.order.length && !total()) foot += button('С опросом', 'fullIntro')
+        } else {
+          const list = selected()
+          body += `<div class="line3">${button('Своя тема', 'other:0', list.includes(3)) + button('Ещё думаю', 'other:1', list.includes(4))}</div>`
+          foot =
+            (asPlan || list.length
+              ? button(asPlan ? 'Записать план' : list.includes(3) ? 'Описать' : 'Почему?', 'notes')
+              : '') + primary(asPlan ? 'Мой отчёт' : 'Дальше', asPlan ? 'complete' : 'lock')
+        }
+        return { cap, titleText, hint, body, foot }
+      }
+      if (scene === 'lab') {
+        return {
+          ...simpleLab(),
+          cap: `${wrapup ? 'Проверка' : guest ? 'Гость' : 'Практика'}   /   ${total() + 1} из 3`,
+          titleText: names[idx],
+        }
+      }
+      if (scene === 'final') {
+        return {
+          cap: `Самопроверка   /   ${idx + 1} из 3`,
+          titleText: names[idx],
+          hint: 'Нажми на ответ или на номер на пульте',
+          body: title(quiz[idx][0]) + answerButtons(quiz[idx][1], 'quiz', S.quiz[idx]),
+          foot:
+            (idx ? icon('back', 'prev', 'Назад') : icon('back', 'quickPickAgain', 'Вернуться к выбору')) +
+            button('Пропустить', 'quiz:3') +
+            button('К результату', 'complete'),
+        }
+      }
+    }
+
     function labPanel() {
       let body = '',
         foot = '',
@@ -542,7 +789,9 @@ const HangarUI = (() => {
         j = i + 1
       const testing = scene === 'lab' || (earth && !hub)
       const line = (s) => `<div class="line3">${s}</div>`
-      if (hub) {
+      const short = speedy() ? quickPage() : null
+      if (short) ({ body, foot, hint, cap, titleText } = short)
+      else if (hub) {
         const pre = scene === 'pre',
           map = scene === 'hub',
           plan = scene === 'plan'
@@ -681,9 +930,23 @@ const HangarUI = (() => {
           foot = (i ? icon('back', 'prev', 'Назад') : '') + primary(i === 2 ? 'К разбору' : 'Далее', 'next')
         }
       }
+      const screen = $('#hangar')
+      screen.classList.toggle('swift', !!short)
+      screen.classList.toggle('finished3', !!wrapup)
+      screen.dataset.task = hub ? 'station' : String(idx)
       const hue = ['#ff935e', '#6fe7fc', '#d7a0ff'][i] || '#ffba77'
       $('#hangar').style.setProperty('--glow3', earth ? '#ffbd78' : hue)
       sky.innerHTML = `<div><small>${cap}</small><h1>${titleText}</h1></div><div class="skyTools">${icon(audioOn ? 'sound' : 'muted', 'audio', audioOn ? 'Выключить звук' : 'Включить звук')}${icon('help', 'help', 'Управление и помощь')}${icon('pause', 'pauseGame', 'Меню')}</div>`
+      if (short) {
+        const leave = scene === 'hub' ? 'front' : scene === 'lab' ? 'toHub' : null
+        if (leave)
+          sky.firstElementChild.insertAdjacentHTML(
+            'beforebegin',
+            icon('back', leave, scene === 'hub' ? 'На главную' : 'К заданиям'),
+          )
+        if (scene === 'lab' && wrapup && idx === 0) hint = 'Вращай ровер, чтобы рассмотреть сборку'
+        if (scene === 'lab' && wrapup && idx === 2) hint = 'Посмотри на знак с двух расстояний'
+      }
       gest.textContent = hint
       const y = meters.scrollTop
       meters.innerHTML = body
@@ -710,7 +973,13 @@ const HangarUI = (() => {
     function choose(n) {
       if (scene === 'hub' && (S.done[n] || (S.sequence && n !== assignee)))
         return toast(S.done[n] ? 'Эта станция уже пройдена' : 'Следующая станция — ' + names[assignee])
-      if (scene === 'choice' || scene === 'plan') return chooseTopic(n)
+      if (scene === 'choice' || scene === 'plan') {
+        const add = n === 3 && !selected().includes(3)
+        chooseTopic(n)
+        if (add && selected().includes(3)) notes()
+        return
+      }
+      if (speedy() && scene === 'hub') return startQuick(n)
       idx = n
       rebuild()
     }
@@ -766,11 +1035,15 @@ const HangarUI = (() => {
       const trials = ['lab', 'predict', 'reflect'].includes(scene)
       dialog(
         'Экспедиция «Полюс-7»',
-        `<p>${calls[S.avatar.name]} · Уровень ${level()} · Пройдено ${total()} из 3</p><p>${memory ? 'Хранилище недоступно. Не закрывай вкладку.' : 'Прогресс сохраняется на этом устройстве.'}</p>` +
+        `<p>${calls[S.avatar.name]} · Уровень ${level()} · Пройдено ${total()} из 3</p><p>${guest ? 'Гостевая игра. При перезагрузке прогресс исчезнет.' : memory ? 'Хранилище недоступно. Не закрывай вкладку.' : 'Прогресс сохраняется на этом устройстве.'}</p>` +
           row(btn('Продолжить', 'close', true), btn('Пилот', 'edit'), btn('Управление', 'labHelp')) +
           (trials ? row(btn('На базу', 'backHub'), btn('Оставить без оценки', 'skipAsk')) : '') +
           (earth ? row(btn('Другая задача', 'redoEarth'), btn('К отчёту', 'report')) : '') +
-          row(btn('Сохранить файл', 'download'), btn('На главную', 'home')),
+          row(
+            btn('Сохранить файл', 'download'),
+            btn('На главную', 'home'),
+            guest ? btn('Выйти', 'exitGuest') : '',
+          ),
       )
     }
     function nextPage(back) {
@@ -782,7 +1055,13 @@ const HangarUI = (() => {
         return
       }
       if (back || idx < 2) {
+        clearTimeout(quickTimer)
+        quizLock = false
         idx += back ? -1 : 1
+        if (speedy() && scene === 'final') {
+          S.quickStep = idx
+          save()
+        }
         review = scene === 'final' && idx === 2
         rebuild()
         return
@@ -813,7 +1092,34 @@ const HangarUI = (() => {
         case 'pauseGame':
           return menu()
         case 'help':
-          return help()
+          return speedy() && hub ? actions.welcome() : help()
+        case 'front':
+          return go('home')
+        case 'toHub':
+          S.roam = false
+          return actions.hub()
+        case 'clue':
+          if (guide && S.hint[idx] === 2) guide = false
+          else {
+            guide = true
+            S.hint[idx] = Math.min(2, S.hint[idx] + 1)
+          }
+          save()
+          paint()
+          return
+        case 'fullIntro':
+        case 'edit':
+        case 'quickPickAgain':
+          return actions[k]()
+        case 'revise':
+          review = false
+          wrapup = false
+          far = false
+          S.ready3[idx] = false
+          save()
+          resetRun()
+          paint(true)
+          return
         case 'pilot':
           dialog(
             'Пилот и рюкзак',
@@ -832,7 +1138,7 @@ const HangarUI = (() => {
         case 'select':
           return choose(j)
         case 'other':
-          return chooseTopic(j + 3)
+          return choose(j + 3)
         case 'priority':
           S.priority = S.priority === j ? -1 : j
           save()
@@ -865,13 +1171,20 @@ const HangarUI = (() => {
         case 'reflect':
           return go(k)
         case 'earn':
+          if (speedy()) {
+            S.roam = false
+            S.ready3[idx] = false
+          }
           S.done[idx] = true
           S.skipped[idx] = false
           refreshPic()
           save()
           mixer.cue('link')
-          toast('Уровень ' + level() + ' · ' + loot[idx])
-          return actions.hub()
+          const prize = 'Уровень ' + level() + ' · ' + loot[idx]
+          if (speedy()) award = prize
+          const leave = actions.hub()
+          if (!S.quick) toast(prize)
+          return leave
         case 'notes':
           return notes()
         case 'review':
@@ -880,6 +1193,8 @@ const HangarUI = (() => {
             knowledge() + evidence() + tripNotes() + row(btn('Далее', 'close', true)),
           )
         case 'lock':
+          S.quickStep = 0
+          return actions.lock()
         case 'complete':
         case 'report':
         case 'redoEarth':
@@ -919,7 +1234,15 @@ const HangarUI = (() => {
         case 'undo':
         case 'clear':
         case 'bolt':
-          if (idx === 1) return setRoute(k === 'undo' ? steps().slice(0, -1) : [])
+          if (idx === 1) {
+            if (k === 'clear' && steps().length) undoPath = steps()
+            if (k === 'undo' && !steps().length && undoPath) {
+              const last = undoPath
+              undoPath = null
+              return setRoute(last)
+            }
+            return setRoute(k === 'undo' ? steps().slice(0, -1) : [])
+          }
           if (k === 'undo') {
             if (undos.length) replacePixels(undos.pop())
           } else {
@@ -945,6 +1268,23 @@ const HangarUI = (() => {
         case 'future':
         case 'testAnswer':
         case 'quiz':
+          if (k === 'quiz' && speedy()) {
+            if (quizLock) return
+            quizLock = true
+            S.quiz[idx] = j
+            save()
+            paint()
+            quickTimer = setTimeout(
+              () => {
+                quizLock = false
+                if (disposed || scene !== 'final' || modal.open) return
+                if (idx === 2) return actions.complete()
+                nextPage(false)
+              },
+              reduce ? 120 : 320,
+            )
+            return
+          }
           S[k][idx] = j
           break
       }
@@ -956,10 +1296,11 @@ const HangarUI = (() => {
       let dx = e.clientX - drag.x,
         dy = e.clientY - drag.y
       if (Math.hypot(dx, dy) > 6) drag.moved = true
-      if (hub || review) return
+      if (hub || review || (wrapup && idx !== 0)) return
       if (idx === 0) {
-        angle = drag.angle + dx * 0.013
-        if (!mode && scene === 'lab' && drag.moved) {
+        if (drag.moved && !drag.axis) drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
+        if (drag.axis === 'x' || scene !== 'lab') angle = drag.angle + dx * 0.013
+        if (!mode && !wrapup && scene === 'lab' && drag.axis === 'y') {
           const h = clamp(drag.h - Math.round(dy / clamp(zone.clientHeight * 0.13, 27, 64)), 0, 2)
           if (h !== S.eng.h) dispatch('h:' + h)
         }
@@ -978,9 +1319,15 @@ const HangarUI = (() => {
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, h: S.eng.h, angle, moved: false }
       pointer(e, true)
     })
-    on(canvas, 'pointermove', (e) => pointer(e))
+    on(canvas, 'pointermove', (e) => {
+      if (!drag) return
+      const events = e.getCoalescedEvents?.() || []
+      if (events.length > 1 && idx !== 0) for (const p of events.slice(-16)) pointer(p)
+      else pointer(e)
+    })
     on(canvas, 'pointerup', (e) => {
       if (!drag || drag.id !== e.pointerId) return
+      flushStroke()
       const click = !drag.moved
       drag = null
       if (!click || !room) return
@@ -997,6 +1344,7 @@ const HangarUI = (() => {
         if (i >= 0) dispatch('select:' + i)
       } else if (
         idx === 0 &&
+        !wrapup &&
         !mode &&
         (scene === 'lab' || earth) &&
         room.pick(
@@ -1009,6 +1357,7 @@ const HangarUI = (() => {
       }
     })
     on(canvas, 'lostpointercapture', () => {
+      flushStroke()
       drag = null
     })
     on(document, 'click', (e) => {
@@ -1040,6 +1389,16 @@ const HangarUI = (() => {
       }
       if ((e.code === 'Enter' || e.code === 'Space') && e.target.closest?.('button')) return
       if (e.code === 'KeyE' || e.code === 'Enter') {
+        if (speedy() && scene === 'hub') {
+          e.preventDefault()
+          if (!e.repeat) choose(idx)
+          return
+        }
+        if (speedy() && scene === 'final') {
+          e.preventDefault()
+          if (!e.repeat) dispatch('quiz:' + (S.quiz[idx] >= 0 ? S.quiz[idx] : 3))
+          return
+        }
         e.preventDefault()
         if (!e.repeat) {
           const run = earth && !hub && (!currentTested() || mode)
@@ -1059,12 +1418,21 @@ const HangarUI = (() => {
             n = (n + (d === 1 || d === 2 ? 1 : 2)) % 3
             if (scene !== 'hub' || (!S.done[n] && (!S.sequence || assignee === n))) break
           }
+          if (speedy() && scene === 'hub') {
+            idx = n
+            paint()
+            return
+          }
           if (scene === 'choice' || scene === 'plan') {
             $('#bayMeters [data-do="select:' + n + '"]').focus()
             idx = n
             dirty = true
           } else choose(n)
         }
+        return
+      }
+      if (wrapup) {
+        if (/^[12345]$/.test(e.key)) dispatch('post:' + (Number(e.key) - 1))
         return
       }
       if (scene !== 'lab' && !earth) return
@@ -1140,6 +1508,7 @@ const HangarUI = (() => {
       const elapsed = Math.min(0.22, (now - last) * 0.001)
       last = now
       if (document.hidden || modal.open) return
+      if (strokePending) flushStroke()
       if (mode && !codePaused) {
         timer += elapsed
         if (mode === 'lift') {
@@ -1152,6 +1521,17 @@ const HangarUI = (() => {
       const active = !!mode && !codePaused
       mixer.tick(active ? (idx === 0 ? 9 : 4) : 0, active, 0, false)
       const dt = Math.min(0.16, (now - drawTime) * 0.001)
+      if (!reduce && dt < 0.159) {
+        frameCost = frameCost * 0.86 + dt * 0.14
+        if (frameCost > 0.059 && ren.getPixelRatio() > 0.77) lagFrames++
+        else lagFrames = Math.max(0, lagFrames - 1)
+        if (lagFrames >= 15) {
+          lagFrames = frameCost = 0
+          ren.setPixelRatio(Math.max(0.75, ren.getPixelRatio() * 0.8))
+          ren.shadowMap.enabled = false
+          resize()
+        }
+      }
       if (!reduce || active) t += dt
       drawTime = now
       draw(dt)
@@ -1163,6 +1543,10 @@ const HangarUI = (() => {
       paint(true)
     }
     function change(dest) {
+      clearTimeout(quickTimer)
+      quizLock = false
+      guide = false
+      wrapup = false
       scene = dest
       earth = scene === 'earth'
       document.body.dataset.scene = scene
@@ -1171,6 +1555,8 @@ const HangarUI = (() => {
       far = false
       drag = null
       undos = []
+      undoPath = null
+      strokePending = false
       angle = 2.08
       resetRun()
       assignee = nextIndex()
@@ -1181,7 +1567,9 @@ const HangarUI = (() => {
           : ['pre', 'final', 'choice', 'plan'].includes(scene)
             ? 0
             : S.i
-      if (scene === 'predict' && !S.order.includes(idx)) {
+      if (speedy() && scene === 'final') idx = S.quickStep || 0
+      if (speedy() && scene === 'hub' && S.order.length && !S.done[S.i]) idx = S.i
+      if ((scene === 'predict' || scene === 'lab') && !S.order.includes(idx)) {
         S.order.push(idx)
         save()
       }
@@ -1193,6 +1581,13 @@ const HangarUI = (() => {
         JSON.stringify(currentCode().cmd) === JSON.stringify(S.code.cmd)
       )
         result = currentCode().text
+      if (!['hub', 'choice'].includes(scene)) award = ''
+      if (speedy() && scene === 'lab' && S.ready3[idx] && [currentEng(), currentCode(), currentArt()][idx]) {
+        wrapup = true
+        review = idx === 2
+        if (idx === 1) runStep = trace().path.length - 1
+        result = idx === 2 && workSuccess(idx) ? 'Видно, что здесь зарядка?' : fact(idx)
+      }
       if (room) rebuild()
     }
     function resize() {
@@ -1211,6 +1606,7 @@ const HangarUI = (() => {
     const watcher = new ResizeObserver(resize)
     live = { change, help }
     cleanup = () => {
+      clearTimeout(quickTimer)
       disposed = true
       live = null
       watcher.disconnect()
@@ -1260,21 +1656,3 @@ const HangarUI = (() => {
   actions.labHelp = () => live?.help()
   return { active: () => !!live, handles, start, change: (d) => live.change(d) }
 })()
-actions.openBays = () => {
-  if (!['new', 'launch'].includes(S.stage)) {
-    if (S.stage === 'hub') {
-      S.roam = false
-      S.goSite = -1
-    }
-    return actions.start()
-  }
-  S.roam = false
-  S.goSite = -1
-  S.format = S.sequence ? 'class' : 'self'
-  S.session = Math.random().toString(36).slice(2, 8).toUpperCase()
-  S.started = Date.now()
-  refreshPic()
-  go('pre')
-}
-if (new URLSearchParams(location.search).get('labs') === '1')
-  document.addEventListener('DOMContentLoaded', actions.openBays)

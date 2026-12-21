@@ -162,7 +162,7 @@ const projects = [
     'Запрограммируй робота на складе',
     'Разработчик проверяет поведение робота в разных условиях. Он воспроизводит сбой, исправляет код и повторяет старый тест.',
     'Лист 5 × 5 клеток, фишка и выписанные команды или файл Python из этой пробы',
-    'Перенеси поле на бумагу. С — старт, ◆ — груз, ⚑ — склад, × — стеллаж. Доставь груз на склад. После погрузки заедь в четвёртую клетку второй строки. Считай строки сверху, а клетки слева.', 
+    'Перенеси поле на бумагу. С — старт, ◆ — груз, ⚑ — склад, × — стеллаж. Доставь груз на склад. После погрузки заедь в четвёртую клетку второй строки. Считай строки сверху, а клетки слева.',
     'Закрой четвёртую клетку второй строки. Найди место сбоя старой программы. Проложи обход и запусти оба маршрута на каждой из карт.',
     'Два маршрута и таблица из четырёх запусков. В технопарке можно заменить закрытую клетку сигналом датчика.',
   ],
@@ -177,7 +177,7 @@ const projects = [
 ]
 function miniProject(i) {
   const [title, role, tools, make, check, product] = projects[i]
-  return `<details><summary>Проект на 15 минут · ${title}</summary><p>${role}</p><p><b>Подготовь</b> · ${tools}.</p><p><b>5 мин</b> · ${make}</p>${i===1?diagram(5,rocks,20,11,4):''}<p><b>7 мин</b> · ${check}</p><p><b>3 мин</b> · ${product}</p></details>`
+  return `<details><summary>Проект на 15 минут · ${title}</summary><p>${role}</p><p><b>Подготовь</b> · ${tools}.</p><p><b>5 мин</b> · ${make}</p>${i === 1 ? diagram(5, rocks, 20, 11, 4) : ''}<p><b>7 мин</b> · ${check}</p><p><b>3 мин</b> · ${product}</p></details>`
 }
 function recs() {
   const x = S.revised
@@ -245,6 +245,7 @@ function datePlus(days) {
   return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
 }
 function result() {
+  if (quickMode()) return quickReport()
   const f = S.follow
   layout(`<div class="report">${heading('Личный отчёт / Полюс-7 · ' + S.session, 'Что я беру с собой', 'Твои впечатления и решения относятся к этим заданиям. Выбор профессии остаётся открытым.')}
  <div class="split"><article class="panel"><span class="eyebrow">После разбора</span><h2>${topicText(S.revised)}</h2><p>До разбора · ${S.topics.map((i) => (i === 3 ? esc(S.initialOwn || topics[3]) : topics[i])).join(' + ') || 'Без ответа'}</p>

@@ -1,4 +1,4 @@
-const polarTextures = ['ridge.webp','grit.webp']
+const polarTextures = ['ridge.webp', 'grit.webp']
 // Real time EVA layer. Saving a position never overwrites unfinished course work.
 const Polar = (() => {
   const T = THREE,
@@ -54,6 +54,7 @@ const Polar = (() => {
  <canvas id="outdoor" aria-label="Обзор станции. Потяни по экрану, чтобы оглядеться."></canvas><div id="optics"></div><div id="visorGlow"></div>
  <div class="missionHud"><small><i></i>ПОЛЮС-7 <b>/</b> <span id="zone">СЕВЕРНЫЙ СЕКТОР</span></small>
  <button id="objective"><span id="objIcon">${ic('truck')}</span><span><strong id="task"></strong><span id="subtask"></span></span></button></div>
+ <button id="toBench" aria-label="Открыть задания">${ic('cube')}${total() === 3 ? 'Результаты' : 'К заданиям'}</button>
  <div id="bearing"><div id="ticks"></div><strong></strong></div>
  <div class="quickHud">
  <button id="audioHud" title="Звук" aria-label="Звук">${ic('sound')}</button>
@@ -72,6 +73,7 @@ const Polar = (() => {
  <div id="booting"><span>ПОЛЮС <b>/ 07</b></span><i></i><small>Стыковка со станцией</small></div>
  </main>`
   }
+  let calm = reduce
   function field() {
     hud()
     const panel = $('#expanse'),
@@ -115,6 +117,7 @@ const Polar = (() => {
         'fieldEdit',
         'fieldCourse',
         'fieldQuality',
+        'fieldCalm',
         'baseCamp',
         'flatRoute',
         'track0',
@@ -213,7 +216,7 @@ const Polar = (() => {
       candidate,
       chosen = -1,
       near = '',
-      intro = old || reduce ? 1 : 0,
+      intro = old || calm ? 1 : 0,
       throttle = 0
     const joystick = { id: null, x: 0, y: 0 },
       drag = { id: null },
@@ -265,11 +268,12 @@ const Polar = (() => {
         'Пауза',
         `<p>Полярная станция · ${calls[S.avatar.name]} · Ур. ${level()}</p>
    ${row(next('Продолжить', 'fieldResume'), btn('Карта базы', 'chart'), btn('Скафандр', 'fieldEdit'), btn('К пробам', 'fieldCourse'))}
-   <p><b>Пешком</b> · WASD или стрелки. Shift ускоряет бег. Пробел — прыжок. У ровера нажми E или коснись подсказки, чтобы сесть в кабину.</p>
+   ${row(btn(calm ? 'Включить эффекты' : 'Спокойная камера', 'fieldCalm'), btn(hd ? 'Графика · высокая' : 'Графика · экономная', 'fieldQuality'))}
+   <details><summary>Управление и датчики</summary><p><b>Пешком</b> · WASD или стрелки. Shift ускоряет бег. Пробел — прыжок. У ровера нажми E или коснись подсказки, чтобы сесть в кабину.</p>
    <p><b>За рулём</b> · W и S — газ и задний ход. A и D — руль. Пробел — тормоз. На телефоне отклони джойстик вверх и в сторону поворота.</p>
    <p><b>Камера</b> · Тяни мышью или пальцем. Колесо меняет расстояние. R возвращает камеру за спину. M — карта. Esc — пауза.</p>
    <p>Найди три голубых датчика, подойди пешком и сними показания. Это дополнительное задание. Для проб заезжай к воротам лабораторий.</p>
-   ${row(btn(hd ? 'Графика · высокая' : 'Графика · экономная', 'fieldQuality'), btn('К месту высадки', 'baseCamp'), btn('На главную', 'home'))}`,
+   </details>${row(btn('К месту высадки', 'baseCamp'), btn('На главную', 'home'))}`,
       )
     }
     function chart() {
@@ -286,16 +290,10 @@ const Polar = (() => {
     function beginCourse(i) {
       if (S.stage === 'new' || S.stage === 'launch') {
         if (S.sequence) return go('launch')
-        S.roam = i >= 0
-        S.format = 'self'
-        S.started = Date.now()
-        S.session = Math.random().toString(36).slice(2, 8).toUpperCase()
-        S.goSite = i
-        refreshPic()
-        go('pre')
+        return startQuick(i)
       } else if (S.stage === 'hub' && !S.sequence && i >= 0 && !S.done[i]) {
         S.i = i
-        S.roam = true
+        S.roam = !S.quick
         S.auto = false
         go('predict')
       } else {
@@ -311,6 +309,16 @@ const Polar = (() => {
         go('avatar')
       },
       fieldCourse: () => beginCourse(-1),
+      fieldCalm: () => {
+        calm = !calm
+        if (calm) {
+          intro = 1
+          plumes.forEach((o) => (o.visible = false))
+          prints.forEach((o) => (o.visible = false))
+        }
+        resume()
+        radio(calm ? 'Спокойная камера. Следы и пыль отключены.' : 'Динамическая камера')
+      },
       fieldQuality: () => {
         hd = !hd
         resize()
@@ -341,8 +349,14 @@ const Polar = (() => {
     bind(modal, 'close', () => {
       if (!modal.open && paused && page === 'world') resume()
     })
+    $('#toBench').onclick = () => {
+      if (ready && !enter) beginCourse(-1)
+    }
     $('#mapHud').onclick = chart
-    $('#objective').onclick = chart
+    $('#objective').onclick = () => {
+      if (near && near !== 'exit') interact()
+      else chart()
+    }
     $('#menuHud').onclick = options
     $('#focusC').onclick = recenter
     function canMove() {
@@ -510,7 +524,12 @@ const Polar = (() => {
     const point = (i) => (i < 3 ? sites[i] : i === 3 ? [st.cx, st.cz] : surveys[i - 4])
     const name = (i) => (i < 3 ? names[i] : i === 3 ? 'Ровер' : 'Датчик ' + (i - 3))
     const color = (i) => (i < 3 ? sites[i][2] : i === 3 ? '#ffba59' : '#67f4fd')
-    const active = (i) => (i < 3 ? !S.done[i] : i === 3 ? !st.riding : !st.scans[i - 4])
+    const active = (i) =>
+      i < 3
+        ? !S.done[i] && (!S.sequence || S.sequence[total()] === 'ИПД'[i])
+        : i === 3
+          ? !st.riding
+          : !st.scans[i - 4]
     function closest(start, count) {
       let k = -1,
         d = Infinity
@@ -741,12 +760,12 @@ const Polar = (() => {
         }
         wheel += step
         animMove = 0
-        if (abs(carV) > 1 && time - aStamp > 0.071) {
+        if (abs(carV) > 1 && time - aStamp > 0.106) {
           aStamp = time
           for (let j of [-1.18, 1.18]) {
             let x = st.cx + j * cos(st.cyaw) - 1.57 * sin(st.cyaw),
               z = st.cz + j * sin(st.cyaw) + 1.57 * cos(st.cyaw)
-            dust(x, z, abs(carV) > 8 ? 3 : 1)
+            dust(x, z, abs(carV) > 8 ? 2 : 1)
           }
         }
       } else {
@@ -772,7 +791,7 @@ const Polar = (() => {
             lift = 0
             vy = 0
             mix.cue('land')
-            dust(x, z, 10)
+            dust(x, z, 6)
             hit = 1
             bump = 0.091
           }
@@ -786,7 +805,7 @@ const Polar = (() => {
             const xx = x + cos(st.yaw) * r,
               zz = z + sin(st.yaw) * r
             mix.cue('step', 0.66 + speed * 0.093, r * 1.9)
-            dust(xx, zz, boost ? 3 : 2)
+            dust(xx, zz, boost ? 2 : 1)
             printBoot(xx, zz, st.yaw)
           }
         }
@@ -798,13 +817,16 @@ const Polar = (() => {
       pidx = 0,
       spur = 0
     function printBoot(x, z, theta) {
+      if (calm) return
       const o = prints[pidx++ % prints.length]
+      o.userData.born = time
+      o.material.opacity = 0.39
       o.visible = true
       o.position.set(x, ground(x, z) + 0.029, z)
       o.rotation.set(-pi / 2, 0, -theta)
     }
     function dust(x, z, n) {
-      if (!ready) return
+      if (!ready || calm) return
       for (let i = 0; i < n; i++) {
         let o = plumes[spur++ % plumes.length],
           k = st.riding ? 0.66 : 0.32
@@ -819,20 +841,27 @@ const Polar = (() => {
       }
     }
     function effects(dt, x, z) {
+      for (const o of prints) {
+        if (!o.visible) continue
+        const age = time - o.userData.born
+        o.material.opacity = 0.39 * Math.pow(1 - clamp((age - 0.28) / 1.9, 0, 1), 1.35)
+        if (age >= 2.18 || calm) o.visible = false
+      }
       for (let o of plumes)
         if (o.visible) {
           let d = o.userData
-          d.t += dt * 0.86
+          d.t += dt * 1.14
           if (d.t > 1) {
             o.visible = false
             continue
           }
           o.scale.setScalar(d.s * (1 + d.t * 4.5))
-          o.material.opacity = 0.67 * (1 - d.t) ** 2
+          o.material.opacity = 0.44 * (1 - d.t) ** 2
           o.position.x += d.vx * dt
           o.position.z += d.vz * dt
           o.position.y += dt * 0.36
         }
+      flakes.visible = !calm
       flakes.position.set(x, 0, z)
       flakes.rotation.y = time * 0.012
     }
@@ -867,14 +896,14 @@ const Polar = (() => {
         for (let j = 2; j < 10; j++) g.fillRect(2, j * 8, 44, 5)
         g.fillRect(3, 2, 42, 9)
       })
-      for (let j = 0; j < 28; j++) {
+      for (let j = 0; j < 6; j++) {
         let o = w.plate(scene, 0, 0, 0, 0.179, 0.315, map)
         o.material.opacity = 0.62
         o.visible = false
         prints.push(o)
       }
       const pts = []
-      for (let i = 0; i < 480; i++) pts.push(w.rand() * 51 - 25, w.rand() * 12, w.rand() * 51 - 25)
+      for (let i = 0; i < 215; i++) pts.push(w.rand() * 51 - 25, w.rand() * 12, w.rand() * 51 - 25)
       const geo = w.track(new T.BufferGeometry())
       geo.setAttribute('position', new T.Float32BufferAttribute(pts, 3))
       flakes = new T.Points(
@@ -926,9 +955,9 @@ const Polar = (() => {
         dirZ = -cos(angle)
       const pivotX = vehicle === 1 ? cx : ease(st.x, cx, vehicle),
         pivotZ = ease(st.z, cz, vehicle)
-      const spring = reduce
+      const spring = calm
         ? 0
-        : sin(stepCycle * 2) * 0.022 * animMove * (1 - height) + bump * cos(time * 38) * 0.44
+        : sin(stepCycle * 2) * 0.012 * animMove * (1 - height) + bump * cos(time * 30) * 0.25
       const shoulder = (phone ? 0.164 : 0.49) * (1 - vehicle)
       const uX = pivotX + cos(angle) * shoulder,
         uZ = pivotZ + sin(angle) * shoulder
@@ -962,7 +991,7 @@ const Polar = (() => {
         Z = uZ - dirZ * len * flat
       cam.position.set(X, Math.max(ground(X, Z) + 0.31, uY + pitch * len), Z)
       cam.lookAt(uX, uY, uZ)
-      if (!reduce) cam.rotateZ(st.riding ? -0.025 * steer : 0.006 * sin(stepCycle) * animMove)
+      if (!calm) cam.rotateZ(st.riding ? -0.013 * steer : 0.002 * sin(stepCycle) * animMove)
       cam.fov = ease(cam.fov, (phone ? 66 : 54) + Math.min(11, speed * 1.31) - entry * 7, fade(5, dt))
       cam.updateProjectionMatrix()
       cam.updateMatrixWorld()
@@ -981,6 +1010,8 @@ const Polar = (() => {
       if (e.textContent !== text) e.textContent = text
     }
     function headsUp(speed) {
+      panel.classList.toggle('onMove', speed > 1.35)
+
       refreshTarget()
       const [x, z] = xy(),
         [a, b] = point(candidate)
@@ -1009,9 +1040,13 @@ const Polar = (() => {
         update(
           '#subtask',
           candidate < 3
-            ? 'Станция 0' + (candidate + 1) + '  /  ' + (st.riding ? 'Подъедь к воротам' : 'Подойди к воротам')
+            ? near === 'lab'
+              ? names[candidate]
+              : st.riding
+                ? 'Подъедь к воротам'
+                : 'Подойди к воротам'
             : candidate === 3
-              ? 'Р-07   /   Транспорт экипажа'
+              ? 'Подойди и сядь за руль'
               : 'Ледяное плато   /   Сканирование',
         )
         pin.firstElementChild.innerHTML = ic(
@@ -1058,7 +1093,7 @@ const Polar = (() => {
         nd = Math.round(deg / 45) % 8
       update('#bearing strong', degrees[nd] + '  ' + String(Math.round(deg) % 360).padStart(3, '0') + '°')
       $('#ticks').style.backgroundPositionX = -deg * 2 + 'px'
-      update('#meters', st.scans.filter(Boolean).length + ' / 3  ДАТЧ.')
+      update('#meters', st.scans.some(Boolean) ? st.scans.filter(Boolean).length + ' / 3  ДАТЧ.' : '')
       update('#speedHud', String(Math.round(speed * 3.6)).padStart(2, '0'))
       update(
         '#pilotName',
@@ -1161,5 +1196,8 @@ const Polar = (() => {
   return { field }
 })()
 actions.playWorld = () => go('world')
-if (new URLSearchParams(location.search).get('play') === '1')
+if (
+  new URLSearchParams(location.search).get('play') === '1' &&
+  !new URLSearchParams(location.search).has('labs')
+)
   document.addEventListener('DOMContentLoaded', () => go('world'))

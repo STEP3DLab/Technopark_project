@@ -279,7 +279,11 @@ function transfer() {
         S = x
         refreshPic()
         save()
-        go(S.finish && diffDay() >= 11 && (!S.follow?.complete || S.follow.day < 11) ? 'earth' : S.stage)
+        go(
+          !S.six && S.finish && diffDay() >= 11 && (!S.follow?.complete || S.follow.day < 11)
+            ? 'earth'
+            : S.stage,
+        )
       }
       dialog(
         'Восстановить сеанс?',
@@ -402,6 +406,7 @@ function cleanSession(packet) {
   r.format = r.sequence ? 'class' : 'self'
   r.quick = raw.quick === true && !r.sequence
   r.quickStep = num(raw.quickStep, 2) ? raw.quickStep : 0
+  r.six = raw.six ? Workshop.clean(raw.six, r) : null
   if (raw.base7) r.base7 = Outpost.clean(raw.base7)
   r.ready3 = arr(false).map((_, i) => raw.ready3?.[i] === true)
   Object.keys(r.avatar).forEach((k, j) => {
@@ -423,7 +428,7 @@ function cleanSession(packet) {
     num(a.color, 5) &&
       num(a.bg, 7) &&
       num(a.ink, 7) &&
-      pixels(a.pixels) &&
+      (a.grid === 16 ? !!r.six && Pixel.valid(a) : pixels(a.pixels)) &&
       num(a.tests, 99999) &&
       num(a.best, 3) &&
       list(
@@ -433,6 +438,7 @@ function cleanSession(packet) {
         20,
       ),
   )
+  if (r.six?.complete[4]) ok(Pixel.valid(a) && a.pixels.length > 0)
   r.eng = e
   r.code = c
   r.art = a

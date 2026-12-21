@@ -9,7 +9,7 @@ const Outpost = (() => {
     demo = null,
     comparison = false,
     bearing = 0
-  const open = () => !!demo || (!!S.finish && S.done.every(Boolean))
+  const open = () => !!demo || (!S.six && !!S.finish && S.done.every(Boolean))
   const blank = () => ({ night: false, installed: [null, null, null], drafts: [null, null, null] })
   function grade(i, v) {
     if (!v) return null

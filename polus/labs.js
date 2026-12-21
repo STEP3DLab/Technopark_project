@@ -5,6 +5,10 @@ function emblem() {
     c = document.createElement('canvas')
   c.width = c.height = 448
   const g = c.getContext('2d')
+  if (a.grid === 16) {
+    Pixel.paint(g, a, 448)
+    return c
+  }
   g.fillStyle = inks[a.bg]
   g.fillRect(0, 0, 448, 448)
   g.fillStyle = inks[a.ink]
@@ -691,6 +695,7 @@ const currentArt = () =>
 const currentEng = () =>
   S.eng.tests.find((t) => ['w', 'h', 'd'].every((k) => t[k] === S.eng[k])) || S.eng.tests.at(-1)
 function fact(i) {
+  if (S.six) return Workshop.fact(i)
   if (S.skipped[i]) return 'Станция пропущена. Можно попробовать позже.'
   if (i === 0) {
     const t = currentEng()

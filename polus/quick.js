@@ -90,7 +90,13 @@ actions.quickAnswers = () =>
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(location.search)
   if (params.get('labs') === '1') {
-    const i = ['engineering', 'code', 'design'].indexOf(params.get('station'))
+    const id = params.get('station'),
+      task = ['engineering', 'solar', 'math', 'logic', 'design', 'room'].indexOf(id === 'code' ? 'math' : id)
+    const i = Math.floor(task / 2)
+    if (S.six && task >= 0 && !S.sequence && (S.stage === 'new' || S.quick)) {
+      S.six.task = task
+      if (S.done[i]) return Workshop.open(task)
+    }
     if (
       i >= 0 &&
       !S.sequence &&

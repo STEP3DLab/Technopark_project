@@ -283,7 +283,7 @@ const Polar = (() => {
       stopInput()
       dialog(
         'Пауза',
-        `<p>Пилот ${calls[S.avatar.name]} · Ур. ${level()} · Систем в сети — ${base.state.count} из 3</p>
+        `<p>Пилот ${calls[S.avatar.name]} · Ур. ${level()} · ${S.six && !Outpost.open() ? 'Готово проб — ' + S.six.complete.filter(Boolean).length + ' из 6' : 'Систем в сети — ' + base.state.count + ' из 3'}</p>
    ${row(next('Продолжить', 'fieldResume'), btn('Карта базы', 'chart'), btn('Скафандр', 'fieldEdit'), btn(Outpost.open() ? 'К отчёту' : 'К пробам', 'fieldCourse'))}
    ${row(btn(calm ? 'Включить эффекты' : 'Спокойная камера', 'fieldCalm'), btn(hd ? 'Графика · высокая' : 'Графика · экономная', 'fieldQuality'))}
    ${row(btn(Outpost.night() ? 'Включить день' : 'Включить ночь', 'fieldNight'), Outpost.open() ? btn('Моя база', 'outpost') : '')}
@@ -306,6 +306,23 @@ const Polar = (() => {
       map($('#bigChart'), true)
     }
     function beginCourse(i) {
+      if (
+        S.six &&
+        !Outpost.open() &&
+        !S.sequence &&
+        (S.stage === 'new' || ['hub', 'lab', 'choice', 'result'].includes(S.stage))
+      ) {
+        S.roam = false
+        if (i < 0)
+          return S.stage === 'new' ? startQuick() : go(S.finish ? 'result' : total() === 3 ? 'choice' : 'hub')
+        if (S.stage === 'new') return startQuick(i)
+        return Workshop.open(i * 2 + (S.six.complete[i * 2] && !S.six.complete[i * 2 + 1] ? 1 : 0))
+      }
+      if (S.six && S.sequence && ['hub', 'lab', 'choice', 'result'].includes(S.stage)) {
+        if (i >= 0 && S.sequence[total()] === 'ИПД'[i])
+          return Workshop.open(2 * i + (S.six.complete[2 * i] ? 1 : 0))
+        return go(S.finish ? 'result' : total() === 3 ? 'choice' : 'hub')
+      }
       if (Outpost.open()) return i < 0 ? go('result') : Outpost.edit(i)
       if (S.stage === 'new' || S.stage === 'launch') {
         if (S.sequence) return go('launch')
@@ -1027,7 +1044,7 @@ const Polar = (() => {
           'Буря вывела из строя три системы станции.',
           'Северный полюс Марса',
           'Искра, встречай пилота.',
-          'Настрой ровер, доставь лёд и обозначь зарядку.',
+          'Верни свет, расшифруй сигнал и обустрой базу.',
         ][step]
       }
       if (t > 1.7 && t < 2.84) {

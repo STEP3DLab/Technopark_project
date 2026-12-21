@@ -20,6 +20,7 @@ const Restart = (() => {
     green = '#7affca'
   const colors3 = ['#ff985b', '#69eaff', '#dab1ff']
   function work() {
+    if (S.six && !Outpost.open()) return Workshop.installed()
     const parts = [currentEng(), currentCode(), currentArt()].map((v, i) =>
       S.done[i] && !S.skipped[i] ? v : null,
     )
@@ -48,6 +49,7 @@ const Restart = (() => {
   function badge(w, art) {
     if (!art) return null
     return w.texture(448, 448, (g, W, H) => {
+      if (art.grid === 16) return Pixel.paint(g, art, W)
       g.fillStyle = inks[art.bg]
       g.fillRect(0, 0, W, H)
       g.fillStyle = inks[art.ink]
@@ -530,7 +532,29 @@ const Restart = (() => {
       0,
     )
     pulse.rotation.x = PI / 2
-    const active = state.count === 3
+    const six = S.six && !Outpost.open() ? S.six.complete : null
+    if (six?.[5]) Interior.install(w)
+    if (six?.[1]) {
+      const x = -5.4,
+        z = 3.94
+      const panel = group(scene, x, ground(x, z), z)
+      cyl(panel, dark, 0, 0.96, 0, 0.152, 2)
+      cyl(panel, iron, 0, 0.17, 0, 0.82, 0.36)
+      const face = group(panel, 0, 2.27, 0)
+      face.rotation.x = -0.83
+      box(face, shell, 0, 0, 0, 3.46, 1.86, 0.15, 0.055)
+      for (let a = 0; a < 8; a++)
+        for (let b = 0; b < 4; b++)
+          box(face, '#1b3a84', (a - 3.5) * 0.414, (b - 1.5) * 0.426, 0.086, 0.386, 0.405, 0.03)
+      box(face, live(green), 0, -0.914, 0.091, 3.1, 0.069, 0.035)
+      label(panel, 0, 0.84, 0.19, 1.55, 0.46, '100 %', green, dark)
+      batch(face)
+      w.obstacles.push({ x, z, r: 1.66 })
+    }
+    if (six?.[2]) {
+      label(dock, 0, 4.85, 0.13, 2.13, 0.39, 'СИГНАЛ  /  ' + (six[3] ? '04' : '02'), ice, dark)
+    }
+    const active = six ? six.every(Boolean) : state.count === 3
     const glow = new T.PointLight(ice, 0, 11, 2)
     glow.position.set(6.2, 3.34, 7.41)
     scene.add(glow)
@@ -560,7 +584,7 @@ const Restart = (() => {
       const { calm = false, exact, rise = 1 } = opts
       const amount = active ? rise : 0
       expansion.update(t, dt, calm, rise)
-      glow.intensity = (ok[2] ? 21 : 0) + amount * 12
+      glow.intensity = (six?.[1] ? 34 : 0) + (ok[2] ? 21 : 0) + amount * 12
       column.visible = pulse.visible = amount > 0
       const phase = (t * 0.54) % 1
       column.material.opacity = amount * (0.81 + 0.12 * cos(t * 5))

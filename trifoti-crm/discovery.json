@@ -1,14 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-20T20:35:57.004985+00:00",
+  "generated_at": "2026-12-21T13:07:38.760755+00:00",
   "disclaimer": "Discovery candidates only. Verify the official notice, deadline, status and technical specification manually.",
   "sources_attempted": 6,
-  "errors": [
-    {
-      "query": "закупка изготовление макетов 3D моделей Россия",
-      "error": "HTTPError"
-    }
-  ],
+  "errors": [],
   "items": [
     {
       "id": "2e728947453a16056574",

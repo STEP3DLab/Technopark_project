@@ -377,7 +377,7 @@ const EVA = (() => {
       body.rotation.x = 0.027 * accel
       lights.forEach((l, i) => (l.material.opacity = i % 2 ? (accel < 0 ? 1 : 0.56) : 0.76))
     }
-    return { root, animate }
+    return { root, animate, body, treads }
   }
   return { pilot, vehicle }
 })()

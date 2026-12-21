@@ -1,4 +1,5 @@
 // Local, procedural suit mix. All sound is generated on the device after a gesture.
+let polarAudioOn = true
 function suitAudio() {
   let ctx,
     out,
@@ -14,7 +15,7 @@ function suitAudio() {
     beat = 0,
     next = 0,
     breath = 0,
-    on = true,
+    on = polarAudioOn,
     muted = false,
     dead = false
   function amp(v, dest = bus) {
@@ -234,6 +235,7 @@ function suitAudio() {
   }
   function toggle() {
     on = !on
+    polarAudioOn = on
     if (on) unlock()
     pause(muted)
     return on

@@ -40,7 +40,7 @@ const Basin = (() => {
       rim * rim * (3 + 1.1 * sin(x * 0.14) + 1.2 * sin(z * 0.4) + 0.45 * cos(z * 0.6 + x * 0.6))
     )
   }
-  function build(renderer, tex, small) {
+  function build(renderer, tex, small, indoors = false) {
     const scene = new T.Scene(),
       cam = new T.PerspectiveCamera(58, 1, 0.055, 520)
     let seed = 4671
@@ -359,6 +359,7 @@ const Basin = (() => {
     sky.castShadow = false
     sky.renderOrder = -9
     sky.frustumCulled = false
+    if (indoors) return {scene,cam,mesh,track,group,paint,box,ball,rod,cyl,hose,label,plate,texture,shade,gleam,batch,dispose,halo,skyMap,sky,sun,rand}
     const segments = small ? 98 : 166
     const field = track(new T.PlaneGeometry(248, 248, segments, segments))
     field.rotateX(-pi / 2)

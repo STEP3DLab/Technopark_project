@@ -3537,3 +3537,651 @@ body[data-scene='world'] {
     font-size: 12px;
   }
 }
+
+/* 3D workshop. Leave a measured, unobstructed zone for the perspective camera. */
+body:has(#hangar) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+#hangar {
+  --margin3: clamp(18px, 3vw, 58px);
+  --side3: clamp(355px, 31vw, 442px);
+  --glow3: #70dfff;
+  --g3: 14px;
+  --padding3: 23px;
+  --btn3: 44px;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #121c2a;
+  color: #f7fbff;
+  isolation: isolate;
+  font:
+    16px/1.32 'Segoe UI',
+    Arial,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#flightdeck,
+.hmShade,
+#wake {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#flightdeck {
+  touch-action: none;
+  outline: 0;
+  display: block;
+}
+.hmShade {
+  background:
+    linear-gradient(180deg, #050b17dc 0%, transparent 23%, transparent 75%, #060e19b5),
+    linear-gradient(270deg, #040c18c9, transparent 49%);
+  pointer-events: none;
+}
+#zoneBox {
+  position: absolute;
+  left: var(--margin3);
+  right: calc(var(--side3) + 2 * var(--margin3));
+  top: 14%;
+  bottom: 11%;
+  pointer-events: none;
+}
+#skybar {
+  position: absolute;
+  top: var(--margin3);
+  left: var(--margin3);
+  right: var(--margin3);
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  pointer-events: none;
+  gap: 10px;
+}
+#skybar h1,
+#bayMeters h2 {
+  padding: 0;
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.14;
+  letter-spacing: -0.033em;
+  font-weight: 720;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+#skybar h1 {
+  margin-top: 5px;
+  font-size: clamp(24px, 3.25vw, 53px);
+  text-shadow: 0 3px 17px #020918bd;
+}
+#skybar small {
+  font:
+    700 13px/1.18 'Courier New',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--glow3);
+  text-shadow: 0 1px 4px #000;
+}
+.skyTools {
+  pointer-events: auto;
+  display: flex;
+  gap: 7px;
+}
+#hangar button,
+#hangar .code3 b {
+  display: inline-flex;
+  gap: 0.53em;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--btn3);
+  flex: 1 1 0;
+  border-radius: 12px;
+  border: 1px solid #b3cff139;
+  background: #b6d0ee0e;
+  padding: 7px 8px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  transition:
+    border-color 0.16s,
+    background 0.16s;
+}
+#hangar button svg {
+  width: 1.22em;
+  height: 1.22em;
+  flex: none;
+}
+#hangar .ico3 {
+  flex: 0 0 var(--btn3);
+  width: var(--btn3);
+  background: #0d1928e0;
+}
+#gesture {
+  color: #f9fbff;
+  text-shadow: 0 1px 5px #10141d;
+  position: absolute;
+  bottom: 4.7%;
+  left: var(--margin3);
+  right: calc(var(--side3) + 2 * var(--margin3));
+  font-size: clamp(13px, 1.26vw, 19px);
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  text-wrap: balance;
+}
+#console3 {
+  position: absolute;
+  right: var(--margin3);
+  top: 53%;
+  transform: translateY(-50%);
+  width: var(--side3);
+  max-height: 76%;
+  border-radius: 24px;
+  border: 1px solid #b7d1e65e;
+  box-shadow: 0 20px 70px #03070f55;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(140deg, #1a2739f7, #0a1322f7);
+  overflow: hidden;
+}
+#bayMeters {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #7c8eab transparent;
+  gap: var(--g3);
+  padding: var(--padding3);
+}
+#bayMeters > * {
+  flex-shrink: 0;
+}
+#bayMeters h2 {
+  font-size: clamp(21px, 1.7vw, 28px);
+}
+#touchbar {
+  display: flex;
+  flex: none;
+  padding: var(--g3) var(--padding3);
+  gap: 8px;
+  border-top: 1px solid #b6ccdc26;
+}
+#hangar #touchbar button {
+  min-height: calc(var(--btn3) + 4px);
+}
+#hangar .prime3 {
+  flex: 1.45;
+  background: var(--glow3);
+  color: #0c1420;
+  border: 0;
+  font-weight: 750;
+}
+#hangar button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--glow3) 14%, transparent);
+  border-color: var(--glow3);
+  color: var(--glow3);
+}
+#hangar button:hover:not(:disabled) {
+  border-color: #dce9f3;
+  filter: brightness(1.13);
+}
+.line3,
+.code3,
+.tint3,
+.metrics3 {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+#hangar .code3 {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#hangar .code3 > * {
+  flex: 1 0 15%;
+  font-size: 0.94em;
+  padding: 5px;
+  min-height: 37px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#hangar .code3 button {
+  color: #adf8ff;
+  border-color: #476779;
+}
+#hangar .code3 button[aria-pressed='true'] {
+  background: #ffc387;
+  color: #161b23;
+}
+#hangar .line3.stack3 {
+  flex-direction: column;
+  gap: 8px;
+}
+#hangar .stack3 button {
+  justify-content: flex-start;
+  flex: auto;
+  text-align: left;
+  padding-inline: 14px;
+}
+#hangar .line3.pairs3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#hangar .predict3 {
+  flex-wrap: wrap;
+}
+#hangar .predict3 button:last-child {
+  flex-basis: 100%;
+}
+#hangar .keys3 button {
+  font-size: 1.5em;
+  line-height: 1;
+}
+#hangar .scale3 b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.97em;
+}
+#hangar .scale3 button {
+  padding: 0;
+}
+#hangar .tiny3,
+#hangar .status3,
+#hangar .metrics3 {
+  color: #c1d2e4;
+  font-size: 0.94em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+#hangar .status3 {
+  color: #e2edf9;
+  padding-left: 11px;
+  border-left: 2px solid var(--glow3);
+}
+.metrics3 > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  white-space: nowrap;
+}
+.metrics3 b {
+  font-size: 1.12em;
+}
+.pass3 {
+  color: #83f5cc;
+}
+.warn3 {
+  color: #ffb58d;
+}
+.rig3 {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 9px;
+  font-size: 0.94em;
+}
+#hangar .rig3 button {
+  padding: 3px;
+}
+#hangar [data-do='exp:1'] {
+  flex-grow: 2.4;
+}
+#hangar [data-do='exp:3'] {
+  flex-grow: 0.6;
+}
+#hangar .tint3 {
+  align-items: center;
+  justify-content: space-between;
+}
+#hangar .tint3 .line3 {
+  width: 83%;
+  gap: 5px;
+}
+#hangar button.paint3 {
+  padding: 0;
+  background: var(--ink);
+  min-height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #bee0ff52;
+}
+#hangar button.paint3[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px #111926,
+    0 0 0 4px var(--glow3);
+  border-color: #0004;
+}
+#hangar textarea {
+  user-select: text;
+  font-size: 16px;
+  min-height: 60px;
+}
+#wake {
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 15px;
+  background: #101a2b;
+  font-size: 1.4em;
+  letter-spacing: 0.2em;
+}
+#wake span {
+  font-size: 15px;
+  color: #bfd5ea;
+  letter-spacing: 0;
+}
+@media (max-height: 720px), (max-width: 990px) {
+  #hangar {
+    --g3: 10px;
+    --btn3: 38px;
+    --padding3: 16px;
+    font-size: 14px;
+    --margin3: 18px;
+    --side3: 330px;
+  }
+  #console3 {
+    max-height: 79%;
+    top: 55%;
+    border-radius: 19px;
+  }
+  #bayMeters h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 780px) and (orientation: portrait), (max-aspect-ratio: 1/1) and (max-width: 1030px) {
+  #hangar {
+    --margin3: 14px;
+    --btn3: 39px;
+    --g3: 10px;
+    --padding3: 15px;
+    --sheet3: clamp(315px, 44dvh, 430px);
+    font-size: 14px;
+  }
+  #skybar {
+    top: max(env(safe-area-inset-top), var(--margin3));
+    align-items: center;
+  }
+  #skybar h1 {
+    font-size: clamp(17px, 5.1vw, 28px);
+    margin-top: 3px;
+  }
+  #skybar small {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .skyTools {
+    gap: 5px;
+  }
+  #hangar .skyTools .ico3 {
+    min-height: 36px;
+    width: 36px;
+    flex-basis: 36px;
+  }
+  #console3 {
+    width: auto;
+    top: auto;
+    transform: none;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-bottom: none;
+    border-radius: 22px 22px 0 0;
+    max-height: none;
+    height: var(--sheet3);
+  }
+  #bayMeters {
+    flex: auto;
+  }
+  #bayMeters h2 {
+    font-size: 19px;
+  }
+  #touchbar {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  #zoneBox {
+    left: 4px;
+    right: 4px;
+    top: calc(64px + env(safe-area-inset-top));
+    bottom: calc(var(--sheet3) + 44px);
+  }
+  #gesture {
+    bottom: calc(var(--sheet3) + 10px);
+    left: 10px;
+    right: 10px;
+    font-size: 13px;
+  }
+  .hmShade {
+    background: linear-gradient(#041020e3, transparent 21%, transparent 34%, #0a1423a1 53%);
+  }
+  #hangar .line3.stack3 {
+    gap: 5px;
+  }
+  #hangar .stack3 button {
+    padding-block: 5px;
+  }
+  #hangar .code3 > * {
+    min-height: 34px;
+  }
+  #hangar .tint3 .line3 {
+    max-width: 302px;
+  }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  #hangar {
+    --sheet3: clamp(270px, 46dvh, 336px);
+    --btn3: 34px;
+    --padding3: 11px;
+    --g3: 7px;
+    --margin3: 11px;
+    font-size: 13px;
+  }
+  #bayMeters h2 {
+    font-size: 17px;
+  }
+  #hangar .scale3 b {
+    margin-bottom: 4px;
+  }
+  #hangar .code3 > * {
+    min-height: 30px;
+  }
+  #hangar .stack3 button {
+    padding-block: 3px;
+  }
+}
+@media (max-height: 535px) and (orientation: landscape) {
+  #hangar {
+    --side3: clamp(260px, 39vw, 338px);
+    --margin3: max(9px, env(safe-area-inset-left));
+    --g3: 7px;
+    --btn3: 35px;
+    --padding3: 12px;
+    font-size: 13px;
+  }
+  #skybar {
+    top: 9px;
+    right: calc(var(--side3) + 18px);
+    align-items: start;
+  }
+  #skybar h1 {
+    font-size: clamp(16px, 2.4vw, 23px);
+    margin-top: 2px;
+  }
+  #skybar small {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  #console3 {
+    top: 8px;
+    bottom: 8px;
+    right: max(8px, env(safe-area-inset-right));
+    max-height: none;
+    transform: none;
+  }
+  #bayMeters {
+    flex: 1;
+  }
+  #bayMeters h2 {
+    font-size: 17px;
+  }
+  #zoneBox {
+    top: 52px;
+    bottom: 40px;
+    left: 2px;
+    right: calc(var(--side3) + 14px);
+  }
+  #gesture {
+    bottom: 9px;
+    font-size: 12px;
+  }
+  #hangar .stack3 {
+    gap: 5px;
+  }
+  #hangar .stack3 button {
+    padding-block: 5px;
+  }
+  #hangar .code3 > * {
+    min-height: 32px;
+  }
+  .skyTools {
+    gap: 4px;
+  }
+  #hangar .skyTools .ico3 {
+    min-height: 32px;
+    width: 32px;
+    flex-basis: 32px;
+  }
+}
+@media (max-height: 535px) and (max-width: 699px) and (orientation: landscape) {
+  #skybar h1 {
+    font-size: 15px;
+  }
+  #skybar small {
+    display: none;
+  }
+  #hangar .skyTools .ico3 {
+    min-height: 28px;
+    width: 28px;
+    flex-basis: 28px;
+  }
+  #hangar {
+    --padding3: 8px;
+    --btn3: 31px;
+    --g3: 6px;
+    font-size: 12px;
+  }
+}
+
+#hangar .id3 {
+  color: var(--glow3);
+  font-weight: 700;
+  min-width: 1.5em;
+  text-align: center;
+  border-radius: 5px;
+  border: 1px solid #ffffff3d;
+  line-height: 1.5;
+}
+#bayMeters .stack3 button {
+  align-items: center;
+}
+#hangar .skyTools {
+  flex: none;
+}
+#hangar [data-do='preSkip'] {
+  padding-inline: 4px;
+}
+@media (max-height: 535px), (max-width: 500px) {
+  #hangar .line3.stack3 {
+    gap: 5px;
+  }
+  #hangar .line3.stack3 button {
+    padding: 5px 9px;
+  }
+  #hangar .rig3 {
+    gap: 6px;
+  }
+  #hangar #touchbar button {
+    padding-inline: 4px;
+  }
+  #hangar [data-do='complete'] svg {
+    display: none;
+  }
+  #hangar .code3 > * {
+    padding: 3px;
+  }
+}
+@media (max-width: 360px) {
+  #hangar #touchbar {
+    gap: 5px;
+  }
+  #skybar h1 {
+    font-size: 15px;
+  }
+  #skybar small {
+    font-size: 9px;
+  }
+  #hangar .skyTools .ico3 {
+    min-height: 31px;
+    width: 31px;
+    flex-basis: 31px;
+  }
+  .rig3 .line3 {
+    gap: 4px;
+  }
+}
+
+@media (max-height: 720px) and (orientation: portrait) {
+  #hangar {
+    --sheet3: clamp(298px, 50dvh, 338px);
+    --g3: 6px;
+    --padding3: 10px;
+  }
+  #hangar .line3.stack3 button {
+    padding-block: 3px;
+  }
+  #gesture {
+    font-size: 12px;
+  }
+  #hangar #touchbar button {
+    min-height: 37px;
+  }
+}
+@media (max-height: 630px) and (orientation: portrait) {
+  #hangar {
+    --btn3: 33px;
+    --g3: 5px;
+    --padding3: 9px;
+  }
+  #hangar .scale3 b {
+    margin-bottom: 3px;
+  }
+  #hangar #bayMeters h2 {
+    font-size: 16px;
+  }
+  #zoneBox {
+    top: calc(53px + env(safe-area-inset-top));
+    bottom: calc(var(--sheet3) + 39px);
+  }
+}
+@media (orientation: portrait) and (min-height: 721px) and (max-height: 900px) {
+  #hangar {
+    --sheet3: clamp(350px, 46dvh, 410px);
+    --padding3: 14px;
+    --g3: 9px;
+  }
+}
+@media (max-width: 390px) {
+  #hangar #touchbar [data-do='lock'] {
+    font-size: 13px;
+  }
+  #hangar #touchbar [data-do='lock'] svg {
+    display: none;
+  }
+}

@@ -1,3 +1,4 @@
+const polarTextures = ['ridge.webp','grit.webp']
 // Real time EVA layer. Saving a position never overwrites unfinished course work.
 const Polar = (() => {
   const T = THREE,
@@ -1129,7 +1130,7 @@ const Polar = (() => {
         storePos()
       }
     }
-    Promise.all(['ridge.webp', 'grit.webp'].map((url) => new T.TextureLoader().loadAsync(url)))
+    Promise.all(polarTextures.map((url) => new T.TextureLoader().loadAsync(url)))
       .then((maps) => {
         if (disposed) {
           maps.forEach((t) => t.dispose())

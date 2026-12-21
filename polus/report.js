@@ -229,8 +229,10 @@ function plan() {
   updateRecs()
 }
 actions.complete = () => {
-  if (!S.finish) S.finish = Date.now()
+  const initial = !S.finish
+  if (initial) S.finish = Date.now()
   go('result')
+  if (initial) Restart.play()
 }
 function diffDay() {
   const day = (ms) => {
@@ -248,7 +250,7 @@ function result() {
   if (quickMode()) return quickReport()
   const f = S.follow
   layout(`<div class="report">${heading('Личный отчёт / Полюс-7 · ' + S.session, 'Что я беру с собой', 'Твои впечатления и решения относятся к этим заданиям. Выбор профессии остаётся открытым.')}
- <div class="split"><article class="panel"><span class="eyebrow">После разбора</span><h2>${topicText(S.revised)}</h2><p>До разбора · ${S.topics.map((i) => (i === 3 ? esc(S.initialOwn || topics[3]) : topics[i])).join(' + ') || 'Без ответа'}</p>
+ ${Restart.reportButtons()}<div class="split"><article class="panel"><span class="eyebrow">После разбора</span><h2>${topicText(S.revised)}</h2><p>До разбора · ${S.topics.map((i) => (i === 3 ? esc(S.initialOwn || topics[3]) : topics[i])).join(' + ') || 'Без ответа'}</p>
  ${S.priority >= 0 ? '<p>Первая тема до разбора · ' + topics[S.priority] + '</p>' : ''}
  ${S.reason ? '<p>Почему · ' + esc(S.reason) + '</p>' : ''}${S.change ? '<p>Что изменилось · ' + esc(S.change) + '</p>' : ''}
  <div class="sep"></div><h3>Ближайший шаг</h3><p>${esc(S.step) || 'Шаг пока открыт. Можно вернуться к выбору.'}</p><p>${aides[S.aid] || ''}</p>

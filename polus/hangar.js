@@ -247,13 +247,13 @@ const Hangar = (() => {
       return {
         stations,
         update(t, selected, focus, dt, personal) {
-          const art = personal && S.done[2] && !S.skipped[2] && S.art.pixels.length ? S.art : null
+          const art = personal && S.done[2] && !S.skipped[2] ? currentArt() : null
           sign.forEach((tile, i) => {
             const on = (art ? art.pixels : example).includes(i)
             tile.position.z = on ? 0.211 : 0.134
             tile.material = on ? glow(art ? inks[art.ink] : '#e6b6ff') : paint(art ? inks[art.bg] : '#453661')
           })
-          const eng = personal && S.done[0] && !S.skipped[0] ? S.eng : null
+          const eng = personal && S.done[0] && !S.skipped[0] ? currentEng() : null
           const lift = eng?.h || 0,
             delta = (eng?.w || 0) * 0.09
           rover.body.position.y = delta + lift * 0.13
@@ -261,7 +261,7 @@ const Hangar = (() => {
             hub.position.y = 0.585 + delta
             t.scale.set(1, 1 + delta / 0.585, 1 + delta / 0.585)
           }
-          const code = personal && S.done[1] && !S.skipped[1] ? S.code.cmd : null
+          const code = personal && S.done[1] && !S.skipped[1] ? currentCode()?.cmd : null
           blocks.forEach((a, j) => {
             a.rotation.y = pi - ((code?.[j]?.[0] ?? (j === 1 ? 1 : 0)) * pi) / 2
           })
@@ -359,7 +359,14 @@ const Hangar = (() => {
       function carbon() {
         return '#202b39'
       }
+      let fitting = 0,
+        lastW = -1
       function update(t, dt, config, ang, progress, kind) {
+        if (lastW !== config.w && lastW >= 0 && kind === 'lab' && !reduce) fitting = 1
+        lastW = config.w
+        fitting = Math.max(0, fitting - dt * 2.25)
+        for (const b of bogies)
+          b.hub.position.x = b.s * ((earth ? 1.126 : 1.206) + 0.58 * Math.sin(fitting * pi))
         gear.rotation.y = ang
         stand.rotation.y = ang
         const busy = progress >= 0,
@@ -370,6 +377,7 @@ const Hangar = (() => {
         const target = (earth ? 0.05 : 0.0333) * gap + 0.205 - (earth ? 0.585 : 0.515)
         const expo = 1 - Math.exp(-dt * 11)
         body.position.y = lerp(body.position.y, target, expo)
+        if (truck) truck.guards.position.y = Math.max(0, 2 * radius + 0.206 - (1.163 + target))
         body.rotation.x = d * 0.034 * cos(t * 14)
         for (let [j, b] of bogies.entries()) {
           b.hub.position.y = lerp(b.hub.position.y, radius + 0.206, expo)
@@ -694,6 +702,16 @@ const Hangar = (() => {
         1 - ((e.clientY - r.top) / r.height) * 2,
       )
       ray.setFromCamera(uv, cam)
+      // A continuous hit plane covers the seams and ignores the raised pixels.
+      if (items.length === 49) {
+        const local = ray.ray.clone().applyMatrix4(new T.Matrix4().copy(items[0].parent.matrixWorld).invert())
+        const intersection = local.intersectPlane(new T.Plane(v(0, 0, 1), -0.192), v())
+        if (!intersection) return -1
+        const cell = items[1].position.x - items[0].position.x
+        const i = Math.floor(3.5 + intersection.x / cell),
+          j = Math.floor(3.5 - intersection.y / cell)
+        return i >= 0 && i < 7 && j >= 0 && j < 7 ? i + 7 * j : -1
+      }
       const hits = ray.intersectObjects(items, true)
       if (!hits.length) return -1
       let o = hits[0].object

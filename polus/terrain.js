@@ -336,10 +336,15 @@ const Basin = (() => {
         new T.ShaderMaterial({
           side: T.BackSide,
           depthWrite: false,
-          uniforms: { photo: { value: skyMap } },
+          uniforms: {
+            photo: { value: skyMap },
+            clock: { value: 0 },
+            energy: { value: 0 },
+            grain: { value: dirt },
+          },
           vertexShader:
             'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-          fragmentShader: `uniform sampler2D photo; varying vec3 v;
+          fragmentShader: `uniform sampler2D photo,grain;uniform float clock,energy; varying vec3 v;
      void main(){vec3 d=normalize(v);float h=asin(d.y);
       float az=atan(d.x,-d.z);float u=.632+az/3.14159265;
       float t=.285+h*.93;
@@ -347,6 +352,11 @@ const Basin = (() => {
       col=mix(col,vec3(.006,.018,.046),smoothstep(.53,.92,h));
       float a=max(0.,dot(d,normalize(vec3(.38,.106,-.926))));
       col+=vec3(.98,.42,.13)*pow(a,40.)*.2;
+      vec2 wind=d.xz/(.22+max(.0,d.y))*.11+vec2(.003*clock,.0);
+      float dust=texture2D(grain,wind).r*.7+texture2D(grain,wind*2.3+clock*.00081).r*.3;
+      float cloud=smoothstep(.17,.52,dust)*smoothstep(.012,.17,h)*(1.-smoothstep(.15,.63,h));
+      col=mix(col,vec3(.87,.42,.212),cloud*(.19-.13*energy));
+      col+=vec3(1.,.71,.46)*(.112*pow(a,120.)+.51*pow(a,1330.)+2.4*pow(a,28000.));
       gl_FragColor=vec4(col,1.);
       #include <colorspace_fragment>
      }`,
@@ -359,7 +369,32 @@ const Basin = (() => {
     sky.castShadow = false
     sky.renderOrder = -9
     sky.frustumCulled = false
-    if (indoors) return {scene,cam,mesh,track,group,paint,box,ball,rod,cyl,hose,label,plate,texture,shade,gleam,batch,dispose,halo,skyMap,sky,sun,rand}
+    if (indoors)
+      return {
+        scene,
+        cam,
+        mesh,
+        track,
+        group,
+        paint,
+        box,
+        ball,
+        rod,
+        cyl,
+        hose,
+        label,
+        plate,
+        texture,
+        shade,
+        gleam,
+        batch,
+        dispose,
+        halo,
+        skyMap,
+        sky,
+        sun,
+        rand,
+      }
     const segments = small ? 98 : 166
     const field = track(new T.PlaneGeometry(248, 248, segments, segments))
     field.rotateX(-pi / 2)
@@ -635,7 +670,7 @@ const Basin = (() => {
       batch(p)
     }
     for (let i = 0; i < 5; i++) {
-      solar(-11 - i * 5.24, 10 + i * 0.87, 0.11)
+      solar(-15.3 - i * 5.24, 10 + i * 0.87, 0.11)
       solar(11 + i * 5.35, -32 + i * 3.6, -0.38)
     }
     const all = group(scene)
@@ -704,6 +739,14 @@ const Basin = (() => {
         o.position.y = 2.26 + sin(t * 2 + i) * 0.1
       })
     }
+    function atmosphere(t, energy) {
+      const uniforms = sky.material.uniforms
+      uniforms.clock.value = t
+      uniforms.energy.value = energy
+      sun.intensity = 4.12 + 0.26 * Math.sin(t * 0.23) + energy * 0.56
+      scene.fog.density = 0.0118 + 0.00072 * Math.sin(t * 0.11) - 0.0034 * energy
+      scene.fog.color.setRGB(0.98, 0.59 + 0.084 * energy, 0.432 + 0.129 * energy)
+    }
     function dispose() {
       if (sun.shadow.map) sun.shadow.map.dispose()
       owned.forEach((o) => o.dispose?.())
@@ -728,6 +771,7 @@ const Basin = (() => {
       gleam,
       batch,
       light,
+      atmosphere,
       obstacles,
       dispose,
       halo,

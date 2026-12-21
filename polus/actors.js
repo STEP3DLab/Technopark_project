@@ -217,10 +217,34 @@ const EVA = (() => {
     rod(chest, seal, [-0.176, 0.58, 0.266], [-0.176, 0.91, 0.266], 0.007)
     if (S.done[2] && !S.skipped[2])
       for (let k = 0; k < 3; k++) box(chest, '#ffca54', 0.1, 0.464 - k * 0.018, 0.404, 0.068, 0.008, 0.008)
+    if (S.done[0] && !S.skipped[0]) {
+      box(chest, carbon, -0.189, 0.399, 0.385, 0.116, 0.212, 0.068, 0.024)
+      for (let j = 0; j < 4; j++) box(chest, led, -0.189, 0.325 + j * 0.046, 0.422, 0.074, 0.019, 0.014)
+    }
+    if (S.done[1] && !S.skipped[1]) {
+      rod(chest, ash, [0.19, 0.49, 0.272], [0.19, 0.978, 0.298], 0.014)
+      cyl(chest, signal, 0.19, 0.973, 0.298, 0.026, 0.104)
+      ball(chest, led, 0.19, 1.04, 0.298, 0.029)
+      gleam(chest, 0.19, 1.04, 0.298, '#54ffed', 0.227)
+    }
+    if (S.done[2] && !S.skipped[2]) {
+      for (let j = 0; j < 3; j++)
+        for (let s of [-1, 1])
+          box(
+            chest,
+            paint('#ffbe58', true),
+            s * 0.049,
+            0.29 + j * 0.041,
+            0.425,
+            0.117,
+            0.021,
+            0.011,
+          ).rotation.z = s * 0.37
+    }
     batch(chest)
     batch(helmet)
     batch(hips)
-    function pose(t, phase, move, air, impact, turn, drive = 0) {
+    function pose(t, phase, move, air, impact, turn, drive = 0, inspect = 0) {
       const sprint = Math.max(0, move * 2 - 1),
         stride = Math.min(1, move * 2),
         breathe = 0.005 * sin(t * 2.69)
@@ -237,6 +261,13 @@ const EVA = (() => {
         -0.55 * chest.rotation.y + turn * 0.36 + 0.068 * sin(t * 0.79),
         -turn * 0.04,
       )
+      // Shift weight to the planted foot and turn toward the wrist display.
+      hips.position.x = 0.038 * stride * sin(phase + 0.42) * (1 - air)
+      hips.rotation.y = 0.12 * sin(phase + 0.44) * stride * (1 - air)
+      chest.rotation.y -= hips.rotation.y * 0.82
+      chest.rotation.x -= 0.19 * impact + 0.11 * inspect
+      helmet.rotation.y += inspect * 0.31
+      helmet.rotation.x -= inspect * 0.36 + 0.13 * impact
       for (let { s, upper, fore, thigh, shin, foot } of limbs) {
         const p = (((phase / tau + (s > 0 ? 0.5 : 0)) % 1) + 1) % 1,
           stance = 0.54 - sprint * 0.19
@@ -256,6 +287,15 @@ const EVA = (() => {
           0.055 - move * 0.29 - ((0.81 * f) / 0.34) * stride - air * (0.4 + 0.23 * s) - drive * 0.42
         upper.rotation.z = s * (0.143 + 0.056 * move + air * 0.8)
         fore.rotation.x = 0.25 + move * 0.94 + 0.11 * sin(phase) * s + 0.045 * sin(t * 2) - air * 0.41
+        upper.rotation.y = -s * 0.146 * stride
+        fore.rotation.z = -s * 0.091 * stride
+        if (s < 0) {
+          upper.rotation.x += 0.5 * inspect
+          fore.rotation.x += 1.12 * inspect
+          fore.rotation.z += 0.95 * inspect
+          upper.rotation.z += 0.17 * inspect
+        }
+        foot.rotation.x -= 0.35 * lift * sprint + 0.14 * impact
       }
       shadow.position.set(
         root.position.x,
@@ -272,6 +312,7 @@ const EVA = (() => {
     const { scene, group, box, ball, rod, hose, cyl, batch, paint, gleam, shade, label } = w
     const root = group(scene),
       body = group(root),
+      guards = group(body),
       treads = [],
       doors = [],
       lights = [],
@@ -359,25 +400,26 @@ const EVA = (() => {
             6,
           )
         batch(t)
-        box(body, carbon, x, 1.226, z, 0.662, 0.103, 1.24, 0.048)
-        box(body, foam, x, 1.323, z, 0.708, 0.135, 1.22, 0.063)
-        box(body, painted, x + s * 0.354, 1.322, z, 0.02, 0.065, 0.95)
+        box(guards, carbon, x, 1.226, z, 0.662, 0.103, 1.24, 0.048)
+        box(guards, foam, x, 1.323, z, 0.708, 0.135, 1.22, 0.063)
+        box(guards, painted, x + s * 0.354, 1.322, z, 0.02, 0.065, 0.95)
       }
     }
     rod(body, rubber, [0.89, 1.78, 0.552], [0.89, 3.155, 0.768], 0.02)
     cyl(body, signal, 0.89, 3.121, 0.768, 0.023, 0.116)
+    batch(guards)
     batch(body)
     function animate(step, turn, doorAmt, accel, t) {
       for (let { t, hub, i } of treads) {
         hub.rotation.y = i * turn * 0.325
-        t.rotation.x -= step / 0.574
+        t.rotation.x -= step / (hub.position.y || 0.574)
       }
       for (let { s, door } of doors) door.rotation.y = s * doorAmt * 1.07
       body.rotation.z = 0.04 * turn
       body.rotation.x = 0.027 * accel
       lights.forEach((l, i) => (l.material.opacity = i % 2 ? (accel < 0 ? 1 : 0.56) : 0.76))
     }
-    return { root, animate, body, treads }
+    return { root, animate, body, treads, guards }
   }
   return { pilot, vehicle }
 })()

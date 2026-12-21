@@ -75,6 +75,7 @@ const Polar = (() => {
   }
   let calm = reduce
   function field() {
+    calm = S.calm ?? reduce
     hud()
     const panel = $('#expanse'),
       screen = $('#outdoor'),
@@ -216,7 +217,17 @@ const Polar = (() => {
       candidate,
       chosen = -1,
       near = '',
-      intro = old || calm ? 1 : 0,
+      intro = 1,
+      landing = !old && !calm && !S.sequence && total() === 0,
+      base,
+      gaze = 0,
+      inspectTill = 0,
+      guideTill = 0,
+      hintAt = 9,
+      cue = -1,
+      lastAction = 0,
+      lastTip = -1,
+      rockHint = 0,
       throttle = 0
     const joystick = { id: null, x: 0, y: 0 },
       drag = { id: null },
@@ -262,11 +273,11 @@ const Polar = (() => {
       refreshAudio()
     }
     function options() {
-      if (!ready || enter) return
+      if (!ready || enter || landing) return
       stopInput()
       dialog(
         'Пауза',
-        `<p>Полярная станция · ${calls[S.avatar.name]} · Ур. ${level()}</p>
+        `<p>Пилот ${calls[S.avatar.name]} · Ур. ${level()} · Систем в сети — ${base.state.count} из 3</p>
    ${row(next('Продолжить', 'fieldResume'), btn('Карта базы', 'chart'), btn('Скафандр', 'fieldEdit'), btn('К пробам', 'fieldCourse'))}
    ${row(btn(calm ? 'Включить эффекты' : 'Спокойная камера', 'fieldCalm'), btn(hd ? 'Графика · высокая' : 'Графика · экономная', 'fieldQuality'))}
    <details><summary>Управление и датчики</summary><p><b>Пешком</b> · WASD или стрелки. Shift ускоряет бег. Пробел — прыжок. У ровера нажми E или коснись подсказки, чтобы сесть в кабину.</p>
@@ -311,6 +322,8 @@ const Polar = (() => {
       fieldCourse: () => beginCourse(-1),
       fieldCalm: () => {
         calm = !calm
+        S.calm = calm
+        save()
         if (calm) {
           intro = 1
           plumes.forEach((o) => (o.visible = false))
@@ -360,7 +373,7 @@ const Polar = (() => {
     $('#menuHud').onclick = options
     $('#focusC').onclick = recenter
     function canMove() {
-      return ready && !disposed && !modal.open && !paused && !enter
+      return ready && !landing && !disposed && !modal.open && !paused && !enter
     }
     function jump() {
       if (!canMove() || st.riding || lift > 0.001 || vy > 0) return
@@ -377,6 +390,7 @@ const Polar = (() => {
         return
       }
       if (near === 'scan') {
+        inspectTill = time + 1.26
         st.scans[candidate - 4] = true
         mix.cue('scan')
         storePos()
@@ -468,6 +482,15 @@ const Polar = (() => {
     )
     bind(window, 'keydown', (e) => {
       if (modal.open || !ready || e.metaKey || e.ctrlKey || e.altKey) return
+      if (landing) {
+        skipIntro()
+        if (
+          !['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)
+        ) {
+          e.preventDefault()
+          return
+        }
+      }
       const k = e.code
       if (
         [
@@ -604,6 +627,13 @@ const Polar = (() => {
       if (active(candidate)) stroke(...proj(x, z), ...proj(...point(candidate)), 3, color(candidate))
       g.textAlign = 'center'
       g.textBaseline = 'middle'
+      if (base?.sign) {
+        const [sx, sz] = proj(7.8, 5.4)
+        const size = big ? 27 : 22
+        g.fillStyle = '#f8e7ce'
+        g.fillRect(sx - size / 2 - 2, sz - size / 2 - 2, size + 4, size + 4)
+        g.drawImage(base.sign.image, sx - size / 2, sz - size / 2, size, size)
+      }
       for (let j = 0; j < 7; j++) {
         if (!active(j) && j > 2) continue
         let [a, b] = proj(...point(j)),
@@ -748,10 +778,38 @@ const Polar = (() => {
         const a = brake ? 0 : Math.abs(north) > 0.08 ? north : 0
         const limit = a < 0 ? 7 : 16.8
         const dest = limit * a
-        const acc = brake ? 23 : Math.sign(a) * carV < 0 ? 12 : a === 0 ? 4.4 : 6.8
+        const acc = brake
+          ? 23
+          : Math.sign(a) * carV < 0
+            ? 12
+            : a === 0
+              ? 4.4
+              : base.state.parts[0]?.d
+                ? 7.8
+                : 6.8
         throttle = ease(throttle, sign(dest - carV), fade(6, dt))
         carV += clamp(dest - carV, -acc * dt, acc * dt)
         st.cyaw += steer * (1.75 - abs(carV) * 0.033) * dt * clamp(carV / 2, -1, 1)
+        const kit = base.state.parts[0]
+        if (kit && abs(st.cx) < 1.34 && abs(st.cz + 7.5) < 2.5) {
+          const toward = (st.cz + 7.5) * cos(st.cyaw) * carV > 0
+          if (!base.state.ok[0] && toward && abs(st.cz + 7.5) > 1.91) {
+            carV = 0
+            if (rockHint < time) {
+              rockHint = time + 6
+              bump = 0.12
+              mix.cue('hit')
+              tell(
+                (kit.gap < 15 ? 'Мал просвет.' : !kit.d ? 'Не хватает тяги.' : 'Превышен расход.') +
+                  ' Сдай назад и объедь сбоку.',
+              )
+            }
+          } else if (base.state.ok[0] && abs(st.cz + 7.5) < 0.45 && rockHint < time) {
+            rockHint = time + 8
+            mix.cue('sample')
+            radio('Камень пройден. Просвет — ' + kit.gap + ' см.')
+          }
+        }
         const step = carV * dt
         ;[st.cx, st.cz] = resolve(st.cx + sin(st.cyaw) * step, st.cz - cos(st.cyaw) * step, 1.72, true)
         if (manual <= 0 && drag.id == null) {
@@ -923,6 +981,67 @@ const Polar = (() => {
       scene.add(flakes)
     }
 
+    function tell(line) {
+      radio('Искра  ·  ' + line)
+      guideTill = time + 2.4
+      mix.cue('guide', 0.86, 0.51)
+    }
+    function skipIntro() {
+      landing = false
+      panel.classList.remove('landing7')
+      $('#landing7')?.remove()
+      base.capsule.set(10)
+      hintAt = time + 13
+      tell('Я рядом. Садись в ровер или выбери задание.')
+    }
+    function descent(t, dt) {
+      base.capsule.set(t)
+      const step = t < 2.53 ? 0 : t < 3.22 ? 1 : t < 5.21 ? 2 : 3
+      if (cue !== step) {
+        cue = step
+        mix.cue(['descent', 'land', 'door', 'guide'][step], 1, -0.33)
+        $('#landing7 h2').textContent = ['Перезапуск', 'Касание', 'Шлюз открыт', 'Верни базу в строй'][step]
+        $('#landing7 p').textContent = [
+          'Буря вывела из строя три системы станции.',
+          'Северный полюс Марса',
+          'Искра, встречай пилота.',
+          'Настрой ровер, доставь лёд и обозначь зарядку.',
+        ][step]
+      }
+      if (t > 1.7 && t < 2.84) {
+        for (const s of [-1, 1]) dust(s * 3 + sin(t * 11), 21 + cos(t * 4), 2)
+      }
+      const f = easeIn(unit((t - 3.28) / 2.38)),
+        z = 20.31 - 4.31 * f
+      pilot.root.visible = t > 3.13
+      const ramp = unit((z - 16.94) / 3.34)
+      pilot.root.position.set(-0.12, ease(ground(-0.12, z), base.capsule.y + 0.62, ramp), z)
+      pilot.pose(t, f * 13.82, 0.49 * sin(pi * f), 0, 0, -0.28, 0, 0.21 * (1 - f))
+      base.drone.root.visible = t > 3.19
+      base.drone.follow(t, dt, -0.12, ground(-0.12, z) + ramp * 0.62, z, 0, false, false, true)
+      if (t < 2.66) {
+        const f = easeIn(unit(t / 2.66)),
+          d = phone ? 1.45 : 1
+        cam.position.set(-10 * d + f * 3, 5.9 + 2.7 * (1 - f), 23.7 - (14 - 4 * f) * d)
+        cam.lookAt(0, 1.85 + 10 * (1 - unit(t / 2.55)) ** 2, 23.7)
+        cam.fov = phone ? 55 : 48
+      } else {
+        const u = easeIn(unit((t - 2.66) / 0.86)),
+          turn = easeIn(unit((t - 4.35) / 2.16))
+        const a = (1 - turn) * 2.91,
+          d = 6.92 - 3.28 * u + (phone ? 1.35 : 0) * (1 - turn)
+        const py = pilot.root.position.y + 1.18
+        cam.position.set(
+          -0.12 + sin(a) * d + 0.45 * turn,
+          py + 0.58 + 0.56 * turn + 0.36 * (1 - u),
+          z + cos(a) * d,
+        )
+        cam.lookAt(-0.12 + 0.42 * turn, py, z - 0.1)
+        cam.fov = phone ? 66 : 54
+      }
+      cam.updateProjectionMatrix()
+      cam.updateMatrixWorld()
+    }
     function draw(dt) {
       const [x, z] = xy(),
         y = ground(x, z),
@@ -945,7 +1064,23 @@ const Polar = (() => {
       pilot.root.visible = !invisible
       pilot.root.position.set(st.x, ground(st.x, st.z) + lift, st.z)
       pilot.root.rotation.y = -st.yaw
-      pilot.pose(time, stepCycle, animMove, height, hit, clamp(turn(st.yaw, st.look), -0.66, 0.66), poseDoor)
+      const inspect =
+        !st.riding &&
+        !enter &&
+        speed < 0.12 &&
+        height === 0 &&
+        (time < inspectTill || (!calm && time % 15 > 12.6))
+      gaze = ease(gaze, inspect ? 1 : 0, fade(5.4, dt))
+      pilot.pose(
+        time,
+        stepCycle,
+        animMove,
+        height,
+        hit,
+        clamp(turn(st.yaw, st.look), -0.66, 0.66),
+        poseDoor,
+        gaze,
+      )
       cameraCar = ease(cameraCar, enter ? (enter.exit ? 1 - enter.t : enter.t) : st.riding ? 1 : 0, fade(6, dt))
       const vehicle = cameraCar
       intro = Math.min(1, intro + dt * 0.43)
@@ -995,10 +1130,56 @@ const Polar = (() => {
       cam.fov = ease(cam.fov, (phone ? 66 : 54) + Math.min(11, speed * 1.31) - entry * 7, fade(5, dt))
       cam.updateProjectionMatrix()
       cam.updateMatrixWorld()
+      const robotSound = base.update(time, dt, { calm })
+      if (landing) {
+        descent(time, dt)
+        if (time >= 6.55) skipIntro()
+      } else {
+        base.drone.root.visible = !enter
+        base.drone.follow(time, dt, x, y, z, st.look, st.riding, calm, time < guideTill)
+        if (speed > 0.36) lastAction = time
+        if (time > hintAt && time - lastAction > 6 && total() < 3) {
+          const guide = near === 'lab' ? 0 : near === 'ride' ? 1 : near === 'scan' ? 2 : st.riding ? 3 : 4
+          if (guide !== lastTip) {
+            tell(
+              [
+                'Здесь вход. Нажми E или коснись подсказки.',
+                'Нажми E или кнопку посадки.',
+                'Сними показания датчика.',
+                'Выбери лабораторию на мини-карте.',
+                'Кнопка «К заданиям» откроет мастерскую.',
+              ][guide],
+            )
+            lastTip = guide
+          }
+          hintAt = time + 21
+        }
+        const [u, v] = point(candidate >= 0 ? candidate : 3)
+        base.target(
+          u,
+          v,
+          near && near !== 'exit' ? (near === 'lab' ? 1.96 : near === 'ride' ? 2.43 : 0.79) : 0,
+          calm ? 0 : time,
+          color(candidate >= 0 ? candidate : 3),
+        )
+        if (robotSound && base.delivery) {
+          const p = base.delivery.platform.position
+          const q = base.delivery.bot.position,
+            dx = p.x + q.x - x,
+            dz = p.z + q.z - z,
+            dist = hypot(dx, dz)
+          if (dist < 11)
+            mix.cue(
+              robotSound === 'online' || robotSound === 'hit' ? 'guide' : robotSound,
+              0.82 * (1 - dist / 11),
+              clamp((dx * cos(st.look) + dz * sin(st.look)) / Math.max(0.1, dist), -1, 1),
+            )
+        }
+      }
       w.light(time, x, y, z, st.scans)
       ren.render(scene, cam)
       mix.tick(speed, st.riding, height, speed > 3.7)
-      headsUp(speed)
+      if (!landing) headsUp(speed)
     }
     const sqrtSafe = (v) => Math.sqrt(Math.max(0, v))
     let nextDraw = -1,
@@ -1153,7 +1334,7 @@ const Polar = (() => {
           ren.shadowMap.enabled = false
         }
       }
-      let n = dt
+      let n = landing ? 0 : dt
       while (n > 0.000001) {
         let d = Math.min(n, 1 / 90)
         physics(d)
@@ -1177,6 +1358,15 @@ const Polar = (() => {
         scene = w.scene
         pilot = EVA.pilot(w, S.avatar)
         car = EVA.vehicle(w)
+        base = Restart.build(w, car, pilot)
+        if (landing) {
+          panel.classList.add('landing7')
+          panel.insertAdjacentHTML(
+            'beforeend',
+            `<section id="landing7"><button id="skipLanding">Пропустить ${ic('right')}</button><div><small>ПОЛЮС–7   /   ВЫСАДКА</small><h2></h2><p></p></div></section>`,
+          )
+          $('#skipLanding').onclick = skipIntro
+        }
         setupFx()
         bind(window, 'resize', resize)
         resize()

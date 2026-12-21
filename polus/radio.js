@@ -127,6 +127,27 @@ function suitAudio() {
   function cue(id, k = 1, pan = 0) {
     if (!ctx || !on || muted || dead) return
     switch (id) {
+      case 'descent':
+        tone(92, 31, 0.21, 2.6, 0, 'triangle', 0.06, 0.5)
+        hiss(318, 0.32, 2.69, 0.72, 0, 0.65, pan)
+        hiss(1536, 0.17, 2.68, 0.71, 0.27, 1.3, -pan)
+        break
+      case 'online':
+        tone(69, 55, 0.219, 2, 0, 'sine', 0.23, 0.16)
+        ;[220, 329.63, 440, 554.37, 659.25, 880].forEach((f, i) =>
+          tone(f * 0.993, f, 0.07, 2.21, 0.127 * i, 'sine', 0.42, 0.08, i % 2 ? 0.52 : -0.52),
+        )
+        hiss(1103, 0.098, 1.28, 0.81, 0, 0.18)
+        break
+      case 'sample':
+      case 'guide':
+        tone(554, 660, 0.055 * k, 0.147, 0, 'sine', 0.21, 0.011, pan)
+        tone(831, 988, 0.04 * k, 0.25, 0.105, 'sine', 0.24, 0.012, pan)
+        break
+      case 'wheel':
+        hiss(615, 0.094 * k, 0.162, 1.6, 0, 0.013, pan)
+        tone(160, 84, 0.067 * k, 0.12, 0, 'triangle', 0, 0.013, pan)
+        break
       case 'link':
         tone(75, 34, 0.3, 1.11)
         hiss(1700, 0.093, 0.15, 1.23)

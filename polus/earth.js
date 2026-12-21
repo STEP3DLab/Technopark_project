@@ -296,6 +296,7 @@ actions.download = () => {
   const portable = {
     ...S,
     polar: undefined,
+    calm: undefined,
     roam: undefined,
     goSite: undefined,
     pic: '',

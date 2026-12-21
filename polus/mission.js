@@ -354,6 +354,8 @@ const HangarUI = (() => {
       progress = -1
     }
     function edited() {
+      lastInput = performance.now()
+      helpStage = 0
       guide = false
       resetRun()
       if (drag) {
@@ -611,11 +613,11 @@ const HangarUI = (() => {
           : asPick
             ? 'Финал  /  Твой выбор'
             : 'После разбора'
-        const titleText = asMap ? 'Ангар 07' : asPick ? 'Что дальше?' : 'Мой план'
+        const titleText = asMap ? 'Перезапуск' : asPick ? 'Что дальше?' : 'Мой план'
         const hint =
           award || (asMap ? 'Коснись модели или выбери задание' : 'Можно выбрать до двух направлений')
         let body =
-          title(asMap ? (total() ? 'Куда дальше?' : 'С чего хочешь начать?') : 'Что хочется повторить?') +
+          title(asMap ? (total() ? 'Куда дальше?' : 'Верни базу в строй') : 'Что хочется повторить?') +
           selectRows(!asMap)
         let foot = ''
         if (asMap) {
@@ -663,7 +665,7 @@ const HangarUI = (() => {
         tested = earth
           ? f().compare.includes(w)
           : S.eng.tests.some((t) => t.h === a.h && t.w === w && t.d === a.d)
-        hint = earth ? 'Коснись колеса или выбери диаметр' : '↕ Тяни кузов   ·   ↔ Вращай   ·   Нажми на колесо'
+        hint = earth ? 'Коснись колеса или выбери диаметр' : 'Потяни кузов или перенеси колесо с кнопки'
         if (earth) {
           body =
             title('Просвет от 10 см за 9 монет') +
@@ -947,6 +949,7 @@ const HangarUI = (() => {
         if (scene === 'lab' && wrapup && idx === 0) hint = 'Вращай ровер, чтобы рассмотреть сборку'
         if (scene === 'lab' && wrapup && idx === 2) hint = 'Посмотри на знак с двух расстояний'
       }
+      gest.classList.remove('assisted')
       gest.textContent = hint
       const y = meters.scrollTop
       meters.innerHTML = body
@@ -1023,7 +1026,7 @@ const HangarUI = (() => {
         html += `<p>${[
           earth
             ? 'Колёса меняются нажатием или стрелками вверх и вниз.'
-            : 'Вверх и вниз меняют подъём. Влево и вправо поворачивают ровер. Просвет равен половине диаметра плюс подъём минус 9 см. Расход в игре условный.',
+            : 'Перетащи комплект с кнопки диаметра на ровер или нажми на нужный размер. Вверх и вниз меняют подъём. Влево и вправо поворачивают ровер. Просвет равен половине диаметра плюс подъём минус 9 см. Расход в игре условный.',
           'Начни путь на оранжевой клетке. Веди по горизонтали и вертикали. Нажми на блок для изменения повтора от 1 до 4. Чтобы вернуться на шаг, нажми Backspace.',
           'Стрелки двигают курсор. Пробел закрашивает клетку или стирает её. Отмена возвращает предыдущий штрих.',
         ].at(idx)}</p>`
@@ -1073,6 +1076,9 @@ const HangarUI = (() => {
       }
     }
     function dispatch(what) {
+      lastInput = performance.now()
+      helpStage = 0
+      if (fittingDrag) clearFit()
       if (!room || disposed || !what) return
       const [k, v] = what.split(':'),
         j = Number(v)
@@ -1182,8 +1188,10 @@ const HangarUI = (() => {
           mixer.cue('link')
           const prize = 'Уровень ' + level() + ' · ' + loot[idx]
           if (speedy()) award = prize
+          const earned = idx
           const leave = actions.hub()
-          if (!S.quick) toast(prize)
+          if (page !== 'world') Restart.play(earned)
+          if (!S.quick && !modal.open) toast(prize)
           return leave
         case 'notes':
           return notes()
@@ -1291,6 +1299,74 @@ const HangarUI = (() => {
       save()
       paint()
     }
+    // A tyre can be fitted by tap, keyboard, or by carrying the live part onto the chassis.
+    let fittingDrag = null,
+      suppressClick = 0
+    const busyWheel = () => scene !== 'lab' || idx !== 0 || mode || wrapup || modal.open || !model?.bogies
+    function clearFit() {
+      if (!fittingDrag) return
+      fittingDrag.part?.removeFromParent()
+      fittingDrag = null
+      $('#hangar')?.classList.remove('fitWheel')
+      dirty = true
+    }
+    on(meters, 'pointerdown', (e) => {
+      const el = e.target.closest('[data-do^="w:"]')
+      if (!el || busyWheel() || drag || fittingDrag || e.button !== 0) return
+      el.setPointerCapture(e.pointerId)
+      fittingDrag = { el, id: e.pointerId, x: e.clientX, y: e.clientY, w: +el.dataset.do.slice(2) }
+    })
+    on(meters, 'pointermove', (e) => {
+      const a = fittingDrag
+      if (
+        !a ||
+        e.pointerId !== a.id ||
+        busyWheel() ||
+        (Math.hypot(a.x - e.clientX, a.y - e.clientY) < 8 && !a.part)
+      )
+        return
+      if (!a.part) {
+        a.part = model.bogies.find((b) => b.s === 1).t.clone()
+        room.scene.add(a.part)
+        a.part.rotation.set(0, -1.31, 0.02)
+        $('#hangar').classList.add('fitWheel')
+        mixer.unlock()
+        mixer.cue('wheel')
+      }
+      const bounds = canvas.getBoundingClientRect(),
+        cam = room.cam
+      const direction = new THREE.Vector3(
+        ((e.clientX - bounds.x) / bounds.width) * 2 - 1,
+        1 - ((e.clientY - bounds.y) / bounds.height) * 2,
+        0.25,
+      )
+        .unproject(cam)
+        .sub(cam.position)
+        .normalize()
+      const distance = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0)) - 3.05
+      a.part.position.copy(cam.position).addScaledVector(direction, distance)
+      a.part.scale.setScalar(0.82 + a.w * 0.14)
+      a.valid = room.pick(canvas, e, [model.turn]) >= 0 && !e.target.closest('#touchbar')
+      gest.textContent = a.valid ? 'Отпусти, чтобы установить комплект' : 'Перенеси колесо на ровер'
+      dirty = true
+    })
+    on(meters, 'pointerup', (e) => {
+      const a = fittingDrag
+      if (!a || a.id !== e.pointerId) return
+      clearFit()
+      if (!a.part) return
+      suppressClick = performance.now() + 320
+      if (a.valid && !busyWheel()) {
+        dispatch('w:' + a.w)
+        mixer.cue('scan')
+      } else paint()
+    })
+    on(meters, 'lostpointercapture', () => {
+      if (fittingDrag) {
+        clearFit()
+        paint()
+      }
+    })
     function pointer(e, first = false) {
       if (!model || !drag || drag.id !== e.pointerId || modal.open) return
       let dx = e.clientX - drag.x,
@@ -1327,6 +1403,7 @@ const HangarUI = (() => {
     })
     on(canvas, 'pointerup', (e) => {
       if (!drag || drag.id !== e.pointerId) return
+      if (drag.moved && idx === 2) pointer(e)
       flushStroke()
       const click = !drag.moved
       drag = null
@@ -1363,6 +1440,7 @@ const HangarUI = (() => {
     on(document, 'click', (e) => {
       const b = e.target.closest('[data-do]')
       if (b && !b.disabled) {
+        if (e.detail && b.dataset.do.startsWith('w:') && performance.now() < suppressClick) return
         const k = b.dataset.do,
           keys = e.detail === 0 && e.isTrusted
         dispatch(k)
@@ -1481,7 +1559,7 @@ const HangarUI = (() => {
         room.view(7.83, 5.12, 1.34, 0.297, s)
       } else if (idx === 1) {
         model.update(t, s, routeFrame())
-        room.view(earth ? 5.35 : 6.55, earth ? 4.91 : 5.89, 0.15, 1.059, s)
+        room.view(earth ? 5.35 : 6.55, earth ? 4.91 : 5.89, 0.15, 1.059, scene === 'lab' || earth ? 1 : s)
       } else {
         const a = S.art,
           example = scene === 'predict' || (scene === 'final' && !a.pixels.length)
@@ -1497,10 +1575,81 @@ const HangarUI = (() => {
           -0.12,
         )
         if (review) room.view(far ? 13.6 : 8.15, far ? 8 : 4.94, 1.66, 0.21, s)
-        else room.view(6.94, 5.45, 2.25, 0.123, s)
+        else room.view(6.94, 5.45, 2.25, 0.123, scene === 'lab' || earth ? 1 : s)
       }
       room.render()
       dirty = false
+    }
+    // Wait for the player. Keep both difficulty and unassisted classroom prompts unchanged.
+    let lastInput = performance.now(),
+      helpStage = 0
+    function nudge(now) {
+      if (
+        scene !== 'lab' ||
+        !speedy() ||
+        guide ||
+        mode ||
+        drag ||
+        fittingDrag ||
+        wrapup ||
+        review ||
+        helpStage >= 2
+      )
+        return
+      if (now - lastInput < (helpStage ? 19500 : 8600)) return
+      const second = helpStage++ > 0
+      let line = '',
+        key = ''
+      if (idx === 0) {
+        const a = snapshot()
+        if (a.gap < 15) {
+          line = second ? 'Выбери подъём, затем проверь просвет.' : 'Перетащи колесо с кнопки на ровер.'
+          key = second ? 'h:2' : 'w:1'
+        } else if (!a.d) {
+          line = 'Подключи среднюю пару колёс.'
+          key = 'd:1'
+        } else if (a.cost > 102) {
+          line = 'Попробуй колёса поменьше.'
+          key = 'w:' + Math.max(0, a.w - 1)
+        } else {
+          line = 'Теперь можно испытать сборку.'
+          key = 'try'
+        }
+      } else if (idx === 1) {
+        const route = trace()
+        if (route.error && S.code.runs) {
+          const last = route.blocks.at(-1) ?? 0
+          line = 'Сравни блок перед поворотом с картой.'
+          key = 'block:' + last
+        } else if (steps().length) {
+          line = second ? 'Наблюдай за каждым шагом робота.' : 'Проверь программу по шагам.'
+          key = 'step'
+        } else {
+          line = 'Начни с оранжевой клетки внизу слева.'
+          key = 'arrow:1'
+        }
+      } else {
+        const a = artStats()
+        if (!a.pixels.length) {
+          line = second ? 'Попробуй изменить готовый образец.' : 'Проведи по клеткам в центре.'
+          key = second ? 'bolt' : ''
+        } else if (!a.free) {
+          line = 'Коснись закрашенных клеток на краю.'
+        } else if (a.ratio < 3) {
+          line = 'Знак теряется. Смени цвет фона.'
+          key = 'bg:' + (a.ink === 0 ? 1 : 0)
+        } else if (a.pixels.length > 22) line = 'Убери лишнее повторным касанием.'
+        else if (a.pixels.length < 6) line = 'Добавь ещё несколько клеток.'
+        else {
+          line = 'Посмотри, как знак виден издалека.'
+          key = 'try'
+        }
+      }
+      gest.textContent = 'Искра  ·  ' + line
+      gest.classList.add('assisted')
+      document.querySelectorAll('.signalPart').forEach((e) => e.classList.remove('signalPart'))
+      if (key) document.querySelector('[data-do="' + key + '"]')?.classList.add('signalPart')
+      if (!second) mixer.cue('guide', 0.45, 0.32)
     }
     function loop(now) {
       if (disposed || !room || !model) return
@@ -1508,6 +1657,7 @@ const HangarUI = (() => {
       const elapsed = Math.min(0.22, (now - last) * 0.001)
       last = now
       if (document.hidden || modal.open) return
+      nudge(now)
       if (strokePending) flushStroke()
       if (mode && !codePaused) {
         timer += elapsed
@@ -1543,6 +1693,9 @@ const HangarUI = (() => {
       paint(true)
     }
     function change(dest) {
+      clearFit()
+      lastInput = performance.now()
+      helpStage = 0
       clearTimeout(quickTimer)
       quizLock = false
       guide = false
@@ -1619,11 +1772,19 @@ const HangarUI = (() => {
     }
     on(canvas, 'webglcontextlost', fallback)
     on(window, 'resize', resize)
+    on(window, 'polusfilmstart', () => mixer.pause(true))
+    on(window, 'polusfilmstop', () => {
+      if (disposed) return
+      if (audioOn !== polarAudioOn) audioOn = mixer.toggle()
+      mixer.pause(document.hidden)
+      if (room) paint()
+      dirty = true
+    })
     on(modal, 'close', () => {
       dirty = true
     })
     on(document, 'visibilitychange', () => {
-      mixer.pause(document.hidden)
+      mixer.pause(document.hidden || modal.classList.contains('film7'))
       dirty = true
     })
     change(dest)

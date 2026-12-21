@@ -146,7 +146,7 @@ function quickReport() {
     ${info}
     <div class="noprint">${row(btn('Изменить план', 'quickChange'), btn('Сохранить файл', 'download', true, 'down'), btn('Печать', 'print'))}</div>
     </section>
-    <h2>Твои пробы</h2><div class="myLabs">${options}</div>
+    ${Restart.reportButtons()}<h2>Твои пробы</h2><div class="myLabs">${options}</div>
     <div class="actions noprint">${btn('Работы и разбор', 'quickWork') + btn('Самопроверка', 'quickAnswers') + btn('Задачи на Земле', 'returnEarth')}</div>
     <section class="printExtra">${evidence() + knowledge()}</section>
     <p class="noprint summaryFoot">${guest ? 'Гостевая игра. Скачай файл до выхода, если хочешь продолжить.' : memory ? 'Браузер не сохраняет прогресс. Чтобы продолжить позже, скачай файл.' : 'Прогресс хранится в этом браузере. На общем компьютере после занятия удали свой сеанс.'} Рекомендации основаны на твоём выборе и этих заданиях. Они не определяют профессию.</p>

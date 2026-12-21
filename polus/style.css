@@ -4841,3 +4841,285 @@ body:has(#hangar) #toast {
     font-size: 0.94em;
   }
 }
+
+/* Mission camera and in-world service indicators. */
+#expanse.landing7 > :not(#outdoor, #optics, #visorGlow, #booting, #landing7) {
+  display: none !important;
+}
+#landing7,
+dialog#modal.film7 {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  color: white;
+  overflow: hidden;
+  --signal: #ff8953;
+}
+#landing7 {
+  position: absolute;
+  z-index: 35;
+  background: linear-gradient(#03091580, transparent 20%, transparent 56%, #031125d4);
+}
+#modal.film7 {
+  background: #081424 var(--cover) center/cover;
+}
+.film7 canvas,
+.filmWash {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.film7 canvas.exposed {
+  opacity: 1;
+  transition: opacity 0.26s ease-out;
+}
+.filmWash {
+  opacity: 1;
+  background: linear-gradient(#040c1aaa, transparent 25%, transparent 55%, #020919ed);
+}
+.filmTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  top: max(4%, env(safe-area-inset-top));
+  right: 4%;
+  left: 4%;
+}
+.filmTop span,
+#landing7 small,
+.filmLine small {
+  font-size: clamp(10px, 1vw, 14px);
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  font-weight: 800;
+  font-family: monospace;
+}
+.filmTop span {
+  margin-right: auto;
+}
+#skipLanding,
+.filmTop button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  min-width: 44px;
+  height: 45px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 700;
+  background: #041123ba;
+  border: 1px solid #ffffff6b;
+  border-radius: 14px;
+  color: white;
+  padding: 0 14px;
+  cursor: pointer;
+}
+#filmSound {
+  padding: 0;
+}
+#skipLanding {
+  position: absolute;
+  right: 4%;
+  top: max(4%, env(safe-area-inset-top));
+}
+#skipLanding svg,
+.filmTop svg {
+  width: 19px;
+  height: 19px;
+}
+#landing7 > div,
+.filmLine {
+  position: absolute;
+  bottom: max(7%, env(safe-area-inset-bottom));
+  left: 6%;
+  right: 6%;
+  text-shadow: 0 2px 14px #001;
+}
+#landing7 small,
+.filmLine small {
+  color: var(--signal);
+}
+#landing7 h2,
+#modal.film7 h2 {
+  margin: 10px 0 7px;
+  font-size: clamp(26px, min(6vw, 6vh), 74px);
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  line-height: 1.09;
+}
+#landing7 p,
+#modal.film7 p {
+  margin: 0;
+  color: #f2f7ff;
+  font-size: clamp(14px, 1.6vw, 20px);
+  line-height: 1.4;
+}
+.filmRail {
+  margin-top: 22px;
+  height: 3px;
+  background: #d5e8ff38;
+  overflow: hidden;
+}
+.filmRail i {
+  display: block;
+  height: 100%;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.rebootCard {
+  background:
+    linear-gradient(95deg, #08162a 28%, #03132a60),
+    var(--cover) 64% 60% / cover;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid #374461;
+  border-radius: 22px;
+  margin: 24px 0;
+}
+.rebootCard strong {
+  display: block;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.03em;
+}
+.rebootCard small {
+  color: #ffa57c;
+  font-size: 11px;
+  letter-spacing: 0.135em;
+  font-weight: 800;
+}
+.rebootChips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.rebootChips span,
+.rebootChips button {
+  font-size: 12px;
+  background: #191e29eb;
+  color: #ffc38a;
+  border: 1px solid #ffc38a4a;
+  padding: 5px 9px;
+  border-radius: 9px;
+}
+.rebootChips .powered {
+  color: #8dffdd;
+  border-color: #8dffdd42;
+  background: #142e32de;
+}
+@media (max-height: 490px) {
+  #landing7 > div,
+  .filmLine {
+    bottom: 5%;
+  }
+  .filmRail {
+    margin-top: 10px;
+  }
+  #landing7 h2,
+  #modal.film7 h2 {
+    margin: 4px 0;
+  }
+  .filmTop button,
+  #skipLanding {
+    height: 38px;
+  }
+}
+@media (max-width: 465px) {
+  .filmTop span {
+    max-width: 123px;
+  }
+  #skipLanding,
+  .filmTop button {
+    font-size: 13px;
+  }
+  .filmRail {
+    margin-top: 16px;
+  }
+}
+
+#hangar .rig3 [data-do^='w:'] {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+#hangar.fitWheel,
+#hangar.fitWheel button {
+  cursor: grabbing;
+}
+#hangar #gesture.assisted {
+  color: #9ef2ff;
+}
+#hangar .signalPart {
+  box-shadow:
+    0 0 0 2px #83e7ff,
+    0 0 25px #4defff45;
+  animation: signal7 1.9s ease-in-out 2;
+}
+@keyframes signal7 {
+  50% {
+    box-shadow:
+      0 0 0 3px #acffff,
+      0 0 30px #6becff77;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hangar .signalPart {
+    animation: none;
+  }
+  .film7 canvas.exposed {
+    transition: none;
+  }
+}
+
+.rebootChips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  min-height: 42px;
+}
+.rebootChips button svg {
+  width: 15px;
+  height: 15px;
+}
+.rebootChips span {
+  display: inline-flex;
+  align-items: center;
+}
+.rebootChips button:hover,
+.rebootChips button:focus-visible {
+  border-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hangar #flightdeck,
+  #expanse #outdoor {
+    animation: sceneIn 0.42s ease-out;
+  }
+  .filmLine h2 {
+    animation: lineIn 0.47s ease-out;
+  }
+}
+@keyframes sceneIn {
+  from {
+    opacity: 0.15;
+  }
+}
+@keyframes lineIn {
+  from {
+    opacity: 0.08;
+    transform: translateY(8px);
+  }
+}

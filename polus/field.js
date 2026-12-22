@@ -94,6 +94,7 @@ const Polar = (() => {
       small = innerWidth < 750 || matchMedia('(pointer:coarse)').matches
     const old = S.polar,
       st = old && Array.isArray(old.scans) ? old : reset()
+    if (S.six && !st.riding && st.goal === 3) st.goal = -1
     const log = Iskra.clean(S.six?.trek)
     if (S.six) {
       S.six.trek = log
@@ -318,8 +319,8 @@ const Polar = (() => {
       log.map = true
       dialog(
         'Карта базы',
-        `<p>Найди голубой датчик, поверни к нему камеру и сними показания. Искра ведёт по бирюзовой линии. Любую цель можно сменить.</p><canvas id="bigChart" width="680" height="410"></canvas>
-  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding ? '' : btn('Ровер', 'track3')}${btn('Что? Где? Step3D!', 'track7')}${btn('Игротека', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
+        `<p>Выбери, куда пойти. Искра покажет дорогу. В задания можно попасть сразу, без прогулки.</p><canvas id="bigChart" width="680" height="410"></canvas>
+  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding || S.six ? '' : btn('Ровер', 'track3')}${btn('Что? Где? Step3D!', 'track7')}${btn('Игровая комната', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
   ${row(btn('Вернуться', 'fieldResume'), btn(Outpost.open() ? 'К отчёту' : 'Сразу к пробам', 'fieldCourse', true))}`,
       )
       map($('#bigChart'), true)
@@ -640,7 +641,7 @@ const Polar = (() => {
       i >= 7 ? Club.doors[i - 7] : i < 3 ? sites[i] : i === 3 ? [st.cx, st.cz] : surveys[i - 4]
     const name = (i) =>
       i >= 7
-        ? ['Клуб Step3D', 'Игротека', 'Галерея'][i - 7]
+        ? ['Клуб Step3D', 'Игровая комната', 'Галерея'][i - 7]
         : i === 0 && S.six
           ? 'Ангар МОБОТ'
           : i < 3
@@ -690,8 +691,9 @@ const Polar = (() => {
         scan = closest(4, 3)
       if (chosen < 0 || !active(chosen)) {
         const next = closest(S.six ? 1 : 0, S.six ? 2 : 3)
-        chosen =
-          !st.scans.some(Boolean) && !st.drove && !st.riding && total() === 0
+        chosen = S.six && !st.riding
+          ? (next >= 0 ? next : 8)
+          : !st.scans.some(Boolean) && !st.drove && !st.riding && total() === 0
             ? 3
             : !st.scans.some(Boolean) && total() === 0
               ? scan
@@ -1191,7 +1193,7 @@ const Polar = (() => {
       $('#landing7')?.remove()
       base.capsule.set(10)
       hintAt = time + 13
-      tell('Я Искра! Ищем лёд. Подойди ко мне.')
+      tell('Я Искра! Подойди, я покажу дорогу к пробам.')
     }
     function descent(t, dt) {
       base.capsule.set(t)
@@ -1199,12 +1201,12 @@ const Polar = (() => {
       if (cue !== step) {
         cue = step
         mix.cue(['descent', 'land', 'door', 'guide'][step], 1, -0.33)
-        $('#landing7 h2').textContent = ['Перезапуск', 'Касание', 'Шлюз открыт', 'Верни базу в строй'][step]
+        $('#landing7 h2').textContent = ['Перезапуск', 'Касание', 'Шлюз открыт', 'Иди за Искрой'][step]
         $('#landing7 p').textContent = [
-          'После бури пропала карта подземного льда.',
+          'На станции ждут исследователей и дизайнеров.',
           'Северный полюс Марса',
           'Искра, встречай пилота.',
-          'За рулём или пешком доберись до датчика.',
+          'Выбери занятие на карте или следуй за Искрой.',
         ][step]
       }
       if (t > 1.7 && t < 2.84) {

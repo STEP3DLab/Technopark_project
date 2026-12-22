@@ -341,10 +341,11 @@ const Club = (() => {
     const x = S.six || {},
       c = (x.club = clean(x.club))
     const state = { answers: c.answers, i: c.next ? c.answers.length : Math.max(0, c.answers.length - 1) }
-    root.innerHTML = `<main class="ws salon"><header class="wbar"><button class="wPuck" id="cbBack" aria-label="Назад">${ic('back')}</button><b>Что? Где? Step3D!</b><span id="cbScore"></span></header><div class="cbLayout"><div class="cbArt"><canvas aria-label="Стол на шесть секторов. Тяни для обзора." id="cbBoard"></canvas></div><section id="cbQuestion" aria-live="polite"></section></div></main>`
+    root.innerHTML = `<main class="ws salon"><header class="wbar"><button class="wPuck" id="cbBack" aria-label="Назад">${ic('back')}</button><b>Что? Где? Step3D!</b><span id="cbScore"></span></header><div class="cbLayout"><div class="cbArt"><div class="sceneTag12">${ic("flip")} Поверни стол</div><canvas aria-label="Стол на шесть секторов. Тяни для обзора." id="cbBoard"></canvas></div><section id="cbQuestion" aria-live="polite"></section></div></main>`
     const a = table($('#cbBoard'), state),
       ctl = new AbortController(),
       audio = suitAudio()
+    window.scrollTo(0,0)
     $('#cbBack').onclick = () => go(back)
     window.addEventListener(
       'keydown',
@@ -366,7 +367,7 @@ const Club = (() => {
       $('#cbScore').textContent = 'Верно · ' + score + ' / 6'
       const div = $('#cbQuestion')
       div.innerHTML = q
-        ? `<div class="wtag">${i + 1} / 6 &nbsp; · &nbsp; ${q[1]}</div><h1>${q[2]}</h1><div class="cbAnswers">${q[3].map((s, n) => `<button data-ans="${n}" ${ans == null ? '' : 'disabled'} class="${ans == null ? '' : n === q[4] ? 'yes' : n === ans ? 'no' : ''}"><b>${'АБВ'[n]}</b>${s}${ans != null && n === q[4] ? ic('check') : ''}</button>`).join('')}</div>${ans == null ? '' : `<p><b>${ans === q[4] ? 'Точно!' : 'Разберёмся.'}</b> ${q[5]}</p><button id="cbNext" class="wMain">${i === 5 ? 'Итоги' : 'Следующий вопрос'}${ic('right')}</button>`}`
+        ? `<div class="wtag">Вопрос ${i + 1} / 6 &nbsp; · &nbsp; ${q[1]}</div><div class="questTrack">${quiz.map((row,k)=>`<i class="${k===i&&ans==null?'here':c.answers[k]==null?'':c.answers[k]===row[4]?'passed':'missed'}"></i>`).join('')}</div><h1>${q[2]}</h1><div class="cbAnswers">${q[3].map((s, n) => `<button data-ans="${n}" ${ans == null ? '' : 'disabled'} class="${ans == null ? '' : n === q[4] ? 'yes' : n === ans ? 'no' : ''}"><b>${'АБВ'[n]}</b>${s}${ans != null && n === q[4] ? ic('check') : ''}</button>`).join('')}</div>${ans == null ? '' : `<p><b>${ans === q[4] ? 'Точно!' : 'Разберёмся.'}</b> ${q[5]}</p><button id="cbNext" class="wMain">${i === 5 ? 'Итоги' : 'Следующий вопрос'}${ic('right')}</button>`}`
         : `<div class="wtag">Клуб Step3D</div><h1>${score} из 6 верно</h1><p>Какой вопрос ты предложил бы другой команде?</p><button id="cbExit" class="wMain">Вернуться</button> <button id="cbReplay">Ещё раз</button>`
       div.onclick = (e) => {
         let b = e.target.closest('button')

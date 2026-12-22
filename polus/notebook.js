@@ -309,7 +309,7 @@ const Notebook = (() => {
     <div class="equation"><span id="problem"></span><canvas id="digit" width="200" height="240" aria-label="Здесь можно написать цифру от руки"></canvas></div>
     <div class="pHelp"><span id="scratch">Черновик</span>${w.tool('rub', 'undo', 'Отменить штрих') + w.tool('clear', 'trash', 'Очистить лист')}</div>
     <div class="pBottom"><span id="pRule"></span><small>ПОЛЮС 07</small></div></div>
-    <div class="calc"><div class="pRead"><label for="answer">Ответ</label><input id="answer" type="text" inputmode="none" autocomplete="off" maxlength="40" placeholder="?" aria-label="Число или выражение">${w.tool('del', 'erase', 'Стереть символ')}</div>
+    <div class="calc"><div class="formulaBar"><span>Калькулятор</span><b id="formulaCount"></b></div><div class="pRead"><label for="answer">Ответ</label><input id="answer" type="text" inputmode="none" autocomplete="off" maxlength="40" placeholder="?" aria-label="Число или выражение">${w.tool('del', 'erase', 'Стереть символ')}</div>
     <div id="mathPad">${[1, 2, 3, '+', 4, 5, 6, '−', 7, 8, 9, '×', '(', 0, ')', '÷'].map((s) => w.act('type' + s, s, typeof s === 'string' ? 'operator' : '')).join('')}</div></div></div>`)
     $('#wTools').innerHTML = w.act(
       'swap',
@@ -339,6 +339,7 @@ const Notebook = (() => {
     function refresh() {
       const t = tasks[i]
       $('.pHead strong').textContent = topics[k * 4 + i] + ' · Ур. ' + (i + 1)
+      $('#formulaCount').textContent = (i+1) + ' / 4'
       rec().seen = true
       $('[data-w=swap]').disabled = false
       w.save()
@@ -347,7 +348,7 @@ const Notebook = (() => {
       $('#pRule').textContent = logic
         ? t[2]
         : ['Найди сумму', 'Найди x', 'Найди сторону квадрата', 'Найди часть числа'][i]
-      $('#scratch').textContent = 'Черновик'
+      $('#scratch').textContent = 'Черновик · пиши здесь'
       a.value = ''
       auto = false
       lines = []
@@ -533,10 +534,10 @@ const Notebook = (() => {
         return w.success(
           logic
             ? w.x.complete[2]
-              ? 'Сигнал расшифрован. Робот в пути!'
-              : 'Сигнал расшифрован! Для запуска нужны расчёты.'
+              ? 'Сигнал расшифрован!'
+              : 'Все четыре правила найдены!'
             : w.x.complete[3]
-              ? 'Расчёты готовы. Робот в пути!'
+              ? 'Сигнал и расчёты готовы!'
               : 'Четыре верных ответа. Расчёты готовы!',
         )
       w.fx('ping')

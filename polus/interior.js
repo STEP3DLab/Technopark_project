@@ -660,7 +660,7 @@ const Interior = (() => {
     const { act, tool, binds } = w
     w.frame(
       `<div class="rStage"><canvas id="living" tabindex="0" aria-label="Жилой модуль в 3D. Перетащи мебель или выбери её и нажми на пол. Стрелки для перемещения."></canvas>
-    <div class="rHud"><div id="budget"></div><div class="rThemes">${themes.map((t, i) => act('theme' + i, '', '', `style="--sw:${t.trim};--wall:${t.left}" title="${t.name}" aria-label="${t.name}"`)).join('')}</div>${tool('view', 'flip', 'Повернуть комнату', 'wPuck')}</div>
+    <div class="rHud"><div class="fund12"><div id="budget"></div><div class="meter12"><i></i></div></div><div class="rThemes">${themes.map((t, i) => act('theme' + i, '', '', `style="--sw:${t.trim};--wall:${t.left}" title="${t.name}" aria-label="${t.name}"`)).join('')}</div>${tool('view', 'flip', 'Повернуть комнату', 'wPuck')}</div>
     <div class="catalog">${types.map((t, i) => act('item' + i, `<svg viewBox="0 0 40 32"><path d="${['M6 14V9Q6 5 10 5H30Q34 5 34 9V14M2 25V14H9V20H31V14H38V25ZM7 25V28M33 25V28M20 5V20', 'M3 4H37V24H3ZM20 24V28M12 28H28M9 10H20', 'M4 9H36V15H4ZM8 15V28M32 15V28M4 9L9 4H31L36 9'][i]}"/></svg><span>${t}<small></small></span>`)).join('')}</div></div>`,
       tool('undo', 'undo', 'Отменить') +
         act(
@@ -709,9 +709,12 @@ const Interior = (() => {
         obj = current()
       $('#budget').innerHTML = `<i>◉</i>${left < 0 ? 'Сверх бюджета ' + -left : 'Осталось ' + left + ' из 100'}`
       $('#budget').classList.toggle('over', left < 0)
+      $('.meter12 i').style.width = clamp(left, 0, 100) + '%'
+      $('.fund12').classList.toggle('over',left<0)
       $$('.catalog button').forEach((b, i) => {
         const p = room.find((q) => q.id === i)
         b.setAttribute('aria-pressed', i === sel)
+        b.classList.toggle('placed', !!p)
         b.querySelector('small').textContent = (p ? '✓ ' : '+ ') + prices[i][p?.v || 0] + ' монет'
       })
       ;['rotate', 'variant', 'remove'].forEach((s) => ($('[data-w=' + s + ']').disabled = !obj))
@@ -725,7 +728,7 @@ const Interior = (() => {
             ? 'Выбери дорогой предмет и нажми «Проще».'
             : obj
               ? 'Тяни предмет или коснись пола.'
-              : 'Нажми на предмет, чтобы поставить его.'),
+              : 'Выбери мебель внизу, затем перетащи её.'),
       )
     }
     function move(p, x, z) {

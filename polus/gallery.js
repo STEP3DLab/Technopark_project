@@ -184,9 +184,11 @@ const Gallery = (() => {
       stage?.dispose()
       stage = null
       editor = false
+      window.scrollTo(0,0)
       const item = works[idx]
+      const strip = `<div class="exhibits12" role="group" aria-label="Работы в зале">${works.map((work,i)=>`<button data-slide="${i}" title="${work[1]}" aria-label="${work[1]}" aria-pressed="${i===idx}"><img alt=""></button>`).join('')}<button data-slide="4" aria-label="${work?'Мой постамент':'Лепить'}" aria-pressed="${idx===4}">${ic(work?'cube':'plusQ')}</button></div>`
       $('#galNum').textContent = idx + 1 + ' / ' + (work ? 5 : 4)
-      area.innerHTML = `<div class="museumView"><div class="clayWrap">${item ? '<img id="statue">' : '<canvas id="clay"></canvas>'}</div><section><div class="wtag">${item ? item[2] : 'Глина · Полюс-7'}</div><h1>${item ? item[1] : 'Моя скульптура'}</h1>
+      area.innerHTML = `<div class="museumView collection12"><div class="museumPlate"><div class="clayWrap">${item ? '<img id="statue">' : '<canvas id="clay"></canvas>'}</div>${strip}</div><section><div class="wtag">${item ? item[2] : 'Глина · Полюс-7'}</div><h1>${item ? item[1] : 'Моя скульптура'}</h1>
      <p>${item ? item[3] : 'Экспонат на твоём постаменте. Тяни, чтобы осмотреть со всех сторон.'}</p>
      ${item ? `<div class="gameTabs" id="angles">${Array.from({ length: item[4] }, (_, j) => `<button data-view="${j}">Ракурс ${j + 1}</button>`).join('')}</div><a class="credit" href="https://www.metmuseum.org/art/collection/search/${item[0]}" target="_blank" rel="noopener">The Metropolitan Museum of Art · CC0</a>` : ''}
      <div class="galActions"><button id="previous" aria-label="Назад по залу">${ic('back')}</button><button id="upcoming">Дальше ${ic('right')}</button></div>
@@ -199,8 +201,19 @@ const Gallery = (() => {
           idx = 4
           show()
         }
+      const shots = $$('.exhibits12 button')
+      shots.forEach((b,n)=>b.onclick=()=>{
+        if(n===4 && !work) return studio()
+        idx=n
+        angle=0
+        show()
+      })
+      library().then(batch=>works.forEach((t,n)=>shots[n].querySelector('img').src=batch[t[0]+'-0'])).catch(()=>{})
       if (!item) return clay(false)
-      if (idx === 3 && !work) $('#upcoming').textContent = 'В мастерскую'
+      if (idx === 3 && !work) {
+        $('#upcoming').textContent = 'В мастерскую'
+        $('#sculpt').hidden = true
+      }
       const img = $('#statue')
       async function photo() {
         const v = angle
@@ -228,9 +241,10 @@ const Gallery = (() => {
     }
     function studio() {
       editor = true
+      window.scrollTo(0,0)
       stage?.dispose()
       $('#galNum').textContent = 'Лепка'
-      area.innerHTML = `<div class="museumView"><div class="clayWrap"><canvas id="clay" aria-label="Тяни по глине для лепки, по фону для вращения"></canvas></div><section><div class="wtag">Мастерская</div><h1>Живая глина</h1><p>Тяни по глине, чтобы изменить форму. Тяни за фон, чтобы повернуть работу.</p><div class="gameTabs"><button id="more" aria-pressed="true">+ Глина</button><button id="less">− Срезать</button><button id="reverseClay" aria-label="Отмена">${ic('undo')}</button></div><label class="brushSize">Кисть <input type="range" id="brush" min="15" max="55" value="34"></label>
+      area.innerHTML = `<div class="museumView workshop12"><div class="clayWrap"><i id="brushCursor"></i><canvas id="clay" aria-label="Тяни по глине для лепки, по фону для вращения"></canvas></div><section><div class="wtag">Мастерская</div><h1>Живая глина</h1><p>Тяни по глине, чтобы изменить форму. Тяни за фон, чтобы повернуть работу.</p><div class="gameTabs"><button id="more" aria-pressed="true">+ Глина</button><button id="less">− Срезать</button><button id="reverseClay" aria-label="Отмена">${ic('undo')}</button></div><label class="brushSize">Кисть <output id="brushOut">34</output> <input type="range" id="brush" min="15" max="55" value="34"></label>
       <div class="gameTabs">${tints.map((v, i) => `<button class="clayColor" data-tint="${i}" style="background:${v}" aria-label="${['Глина', 'Мрамор', 'Патина', 'Латунь', 'Лаванда'][i]}"></button>`).join('')}</div>
       <p class="credit" id="clayNote">${guest ? 'Гостевой постамент до перезагрузки страницы.' : 'Один постамент в этом браузере. Работу можно изменить позже.'}</p>
       <button class="wMain" id="exhibit">Поставить в зале</button> <button id="galCancel">В зал</button></section></div>`
@@ -324,6 +338,19 @@ const Gallery = (() => {
       })
       on(canvas, 'lostpointercapture', () => (drag = null))
       if (edit) {
+        const cursor = $('#brushCursor'),brush = $('#brush')
+        brush.oninput=()=>$('#brushOut').value=brush.value
+        on(canvas,'pointermove',e=>{
+          const rect=canvas.getBoundingClientRect()
+          cursor.hidden=e.pointerType==='touch'||(!drag && !hit(e)) || !!(drag&&!drag[3])
+          if(cursor.hidden)return
+          cursor.style.left=(e.clientX-rect.left)+'px'
+          cursor.style.top=(e.clientY-rect.top)+'px'
+          cursor.style.width=(rect.height*(+brush.value/100)/(5.9*Math.max(1,1/cam.aspect)*Math.tan(cam.fov*Math.PI/360)))+'px'
+          cursor.style.borderColor=sign>0?'#e0ffff':'#ff9275'
+          cursor.style.opacity=1
+        })
+        on(canvas,'pointerleave',()=>cursor.style.opacity=0)
         $('#more').onclick = $('#less').onclick = (e) => {
           sign = e.currentTarget.id === 'more' ? 1 : -1
           $('#more').setAttribute('aria-pressed', sign === 1)

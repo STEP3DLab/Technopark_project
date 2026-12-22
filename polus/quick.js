@@ -22,6 +22,7 @@ function startQuick(i = -1) {
 }
 actions.openBays = () => {
   if (S.stage === 'new' && !S.sequence) return startQuick()
+  if (S.six && ['hub','lab','choice','result'].includes(S.stage)) return go('hub')
   if (S.stage === 'hub') {
     S.roam = false
     S.goSite = -1
@@ -60,7 +61,7 @@ actions.quickChange = () => go('plan')
 actions.welcome = () =>
   dialog(
     'Как играть',
-    '<p>Выбери любую модель. Можно менять порядок и пробовать несколько раз. В конце выберешь, чем хочется заняться дальше.</p>' +
+    '<p>Выбери любую пробу. Можно менять порядок и пробовать несколько раз. В конце выберешь, чем хочется заняться дальше.</p>' +
       '<p>Пользуйся мышью или пальцем. На клавиатуре — стрелки, E для действия и Esc для меню.</p>' +
       '<p>' +
       (guest

@@ -258,13 +258,16 @@ function finishEarth(good) {
   go('earth')
 }
 function transfer() {
+  let archive
+  try { if (!guest) archive = localStorage.getItem(key + '.archive') } catch {}
+  actions.earlierFile = () => saveWork('archive.json', JSON.stringify({format:'polus-7-v1',data:JSON.parse(archive)}),'application/json')
   dialog(
     'Мой прогресс',
     `<p>${guest ? 'Гостевой сеанс исчезнет при перезагрузке. Файл можно сохранить вручную.' : 'Ответы и работы остаются в этом браузере.'} Чтобы продолжить на другом устройстве, сохрани личный файл, а затем открой его здесь. Файл содержит ответы, работы и отметки о выборе пути и обзора. Рекорды игротеки остаются отдельно.</p>
  ${S.stage !== 'new' ? `<div class="note">Сеанс ${esc(S.session || 'без кода')} · пройдено станций ${total()} из ${required()}</div>${row(next('Продолжить', 'start'), btn('Сохранить файл', 'download', false, 'down'))}` : ''}
  <label class="import">Открыть сохранённый файл<input type="file" accept=".json,application/json" id="resumeFile"></label>
  <p id="loadMsg" role="status"></p><p class="small">Храни файл у себя. Сброс на устройстве не удаляет скачанные копии. На общем компьютере удали скачанный файл после переноса.</p>
- ${row(offline(), S.stage === 'new' ? '' : btn('Удалить сеанс', 'reset'))}`,
+ ${row(offline(), archive ? btn('Архив прежнего курса','earlierFile') : '', S.stage === 'new' ? '' : btn('Удалить сеанс', 'reset'))}`,
   )
   $('#resumeFile').onchange = async (e) => {
     const file = e.target.files[0]

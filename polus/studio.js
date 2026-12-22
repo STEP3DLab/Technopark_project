@@ -4,10 +4,10 @@ const Workshop = (() => {
   const tips = [
     null,
     null,
-    'Напиши цифру в рамке или введи число на клавиатуре.',
+    'Пиши в рамке или набирай ответ на клавиатуре.',
     'Найди правило и впиши следующее число.',
-    'Рисуй по клеткам. Твой знак появится на ровере и в комнате.',
-    'Выбери отделку и расставь три предмета. Бюджет — 100 монет.',
+    'Нарисуй знак по клеткам или выбери шаблон. Он появится в жилом модуле.',
+    'Выбери отделку и расставь три предмета за 100 монет или меньше.',
   ]
   const skills = [null, null, 'Математика', 'Закономерности', 'Графический дизайн', 'Дизайн интерьера']
   const steps = [
@@ -18,6 +18,7 @@ const Workshop = (() => {
     'Сделай знаки для трёх помещений. Покажи их без подписей и проверь, что поймут одноклассники.',
     'Измерь комнату, нарисуй её в масштабе и сравни два варианта расстановки. Проверь ширину прохода.',
   ]
+  const shortTips = [null, null, 'Реши 4 примера', 'Раскрой 4 правила', 'Нарисуй эмблему', 'Расставь мебель']
   const interests = ['Не моё', 'Любопытно', 'Хочу ещё']
   const pair = (i) => [i * 2, i * 2 + 1]
   const count = () => S.six.complete.slice(2).filter(Boolean).length
@@ -228,13 +229,13 @@ const Workshop = (() => {
       )
       $('.wplay').insertAdjacentHTML(
         'beforeend',
-        `<section id="wWon" aria-label="Проба завершена"><div class="wMsg">${ic('check')}<b>${msg}</b></div><div class="wReactions"><small>Как тебе?</small>${interests.map((s, i) => act('rate' + i, s, '', `aria-pressed="${x.ratings[n] === i}"`)).join('')}</div><div class="wgroup">${tool('again', 'restart', 'Попробовать ещё') + act('mars', 'На Марс', 'wMars')}${act('next', (nextN != null ? titles[nextN] : total() === 2 ? 'К итогам' : 'К пробам') + ic('right'), 'wMain')}</div></section>`,
+        `<section id="wWon" aria-label="Проба завершена"><div class="wMsg">${ic('check')}<b>${msg}</b></div><div class="wReactions"><small>Как тебе?</small>${interests.map((s, i) => act('rate' + i, s, '', `aria-pressed="${x.ratings[n] === i}"`)).join('')}</div><div class="wgroup">${tool('again', 'restart', 'Попробовать ещё') + (nextN != null || total() === 2 ? act('hub', 'Все пробы', 'wMars') : '')}${act('next', (nextN != null ? titles[nextN] : total() === 2 ? 'К итогам' : 'К пробам') + ic('right'), 'wMain')}</div></section>`,
       )
       $('#workbench').inert = true
       $('#wWon [data-w=next]').focus({ preventScroll: true })
     }
     const tbar = (back, name, right = '') =>
-      `<div class="wbar">${tool(back, 'back', 'Назад', 'wPuck')}<div class="wcrumb">${name}</div><div class="wgroup">${right}</div></div>`
+      `<div class="wbar">${tool(back, 'back', back === 'home' ? 'На главную' : 'Все занятия', 'wPuck')}<div class="wcrumb">${name}</div><div class="wgroup">${right}</div></div>`
     on(root, 'pointerdown', () => mix.unlock())
     on(root, 'click', (e) => {
       const b = e.target.closest('[data-w]')
@@ -274,19 +275,22 @@ const Workshop = (() => {
       ;[null, null, Notebook, Notebook, Pixel, Interior][n].start(w, n)
       return
     }
-    main.classList.add('wMenu')
+    main.classList.add('wMenu', 'route-' + dest)
     const nav = tbar(
       dest === 'result' ? 'hub' : 'home',
-      `<i></i>Полюс–7<span>${guest ? 'Гость' : count() + ' / 4'}</span>`,
-      act('mars', ic('cube') + 'На Марс', 'wMars') + tool('transfer', 'down', 'Мой прогресс', 'wPuck'),
+      `<i></i>Полюс–7<span>${guest ? 'Гость' : dest==='hub' ? 'База' : count() + ' / 4'}</span>`,
+      (dest === 'hub' ? act('edit', ic('pilot12') + '<span>Пилот · Ур. ' + level() + '</span>', 'wMars pilot12', 'aria-label="Настроить пилота"') : '') + tool('transfer', 'down', 'Мой прогресс', 'wPuck'),
     )
     const card = (n, sub = '') => {
       binds['open' + n] = () => open(n)
       const done = x.complete[n],
         skip = S.done[n >> 1] && !done
+      const lock = !unlocked(n >> 1)
+      const partial = n < 4 ? x.math[n - 2] : n === 4 ? S.art.pixels.length : x.room.length
+      const label = lock ? 'Сначала · ' + names['ИПД'.indexOf(S.sequence[0])] : skip ? 'Пропущено' : done ? 'Готово · открыть' : partial ? ['','','Решено · '+partial+'/4','Решено · '+partial+'/4','Продолжить рисунок','Мебель · '+partial+'/3'][n] : shortTips[n]
       return act(
         'open' + n,
-        `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${done ? ic('check') : skip ? '—' : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${sub || skills[n]}</small></div>${ic('up')}</div>`,
+        `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${sub || label}</small></div>${ic('up')}</div>`,
         'wTile ' + (done ? 'finished' : ''),
         `style="--accent:${tone(n)}" ${unlocked(n >> 1) ? '' : 'disabled'}`,
       )
@@ -311,7 +315,7 @@ const Workshop = (() => {
       }
       main.innerHTML =
         nav +
-        `<div class="wmWrap"><div class="wFlex"><h1>Выбери пробу</h1>${total() === 2 ? act('done', 'Мои итоги' + ic('right'), 'wMain') : act('edit', ic('hat') + 'Пилот · Ур. ' + level(), 'wMars')}</div>
+        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Выбери пробу</h1>${total() === 2 ? act('done', 'Мои итоги' + ic('right'), 'wMain') : Deck.progress(count())}</div>
        <div class="wCols coreFour">${order
          .map(
            (i) =>
@@ -322,8 +326,9 @@ const Workshop = (() => {
                .join('')}</section>`,
          )
          .join('')}</div>
-       <div class="orbitExtras">${act('mars', ic('scan') + 'Поиск льда <small>Марс · ' + (S.polar?.scans?.filter(Boolean).length || 0) + '/3</small>')}${act('club', ic('help') + 'Что? Где? Step3D! <small>Клуб · ' + (x.club?.answers?.length || 0) + '/6</small>')}${act('mobot', ic('truck') + 'МОБОТ <small>Ангар · 3D</small>')}${act('arcade', ic('grid') + 'Игротека <small>Рекорды</small>')}${act('gallery', ic('palette') + 'Галерея <small>Лепка</small>')}</div>
-       <div class="wFlex wSub"><span>${S.sequence ? 'Маршрут группы · ' + S.sequence : 'Выбирай в любом порядке. Можно вернуться и изменить работу.'}</span>${total() < 2 ? act('skip', 'Пропустить · ' + names[order.find((i) => !S.done[i])]) : ''}</div></div>`
+       <div class="deckLabel">Свободное время<span></span></div>
+       <div class="halls12">${Deck.halls(x, act)}</div>
+       <div class="wFlex wSub"><span>${S.sequence ? 'Сначала ' + names['ИПД'.indexOf(S.sequence[0])].toLowerCase() + ', затем ' + names['ИПД'.indexOf(S.sequence[1])].toLowerCase() : 'К любой пробе можно вернуться.'}</span>${total() < 2 ? act('skip', 'Пропустить · ' + names[order.find((i) => !S.done[i])]) : ''}</div></div>`
     } else if (dest === 'pre') {
       main.innerHTML =
         nav +
@@ -337,12 +342,7 @@ const Workshop = (() => {
             }
             return act(
               'pre' + i,
-              ic(i === 1 ? 'math' : glyph[i]) +
-                s +
-                ' · ' +
-                pair(i)
-                  .map((n) => skills[n].toLowerCase())
-                  .join(' и '),
+              ic(i === 1 ? 'math' : glyph[i]) + '<span><b>' + s + '</b><small>' + (i===1?'Решать примеры и искать закономерности':'Создавать знаки и проектировать интерьер') + '</small></span>' + ic('check'),
               '',
               `aria-pressed="${S.pre[i] === 4}"`,
             )
@@ -371,7 +371,7 @@ const Workshop = (() => {
             }
             return act(
               'pick' + n,
-              s + (n === 6 ? '' : `<small>${x.ratings[n] >= 0 ? interests[x.ratings[n]] : ''}</small>`),
+              ic(['','','math','trend12','pen','cube','help'][n]) + '<span>'+s+'</span>' + (n === 6 ? '' : `<small>${x.ratings[n] >= 0 ? interests[x.ratings[n]] : ''}</small>`),
               '',
               `aria-pressed="${x.pick === n}"`,
             )
@@ -392,13 +392,12 @@ const Workshop = (() => {
        ${picks.map((n) => `<p class="wStep"><b>${skills[n]}</b> · ${steps[n]}</p>`).join('')}
        <div class="wTiles coreFour">${titles.map((s, n) => (n < 2 ? '' : card(n, (x.complete[n] ? [null, null, '4 примера', '4 правила', S.art.pixels.length + ' клеток', Interior.cost(x.room) + ' из 100 монет'][n] : 'Пропущено') + (x.ratings[n] >= 0 ? ' · ' + interests[x.ratings[n]] : '')))).join('')}</div>
        ${Notebook.report(x)}${Iskra.report(x)}<p>Рекомендации основаны на твоём выборе и интересе. У игры нет оценки способностей или темперамента.</p>
-       <div class="wgroup wEnd">${x.complete[4] ? act('logo', 'Скачать логотип' + ic('down'), 'wMars') : ''}${act('print', 'Печать', 'wMars')}${act('mars', 'Посмотреть базу' + ic('right'), 'wMain')}</div></div>`
+       <div class="wgroup wEnd">${x.complete[4] ? act('logo', 'Скачать логотип' + ic('down'), 'wMars') : ''}${act('print', 'Печать', 'wMars') + act('hub', 'Все занятия', 'wMars')}${act('mars', 'Посмотреть базу' + ic('right'), 'wMain')}</div></div>`
     }
+    $$('[data-hall]').forEach(c=>Deck.hall(c))
     $$('[data-cover]').forEach((c) => {
       let n = +c.dataset.cover
-      if (n < 4) Notebook.cover(c, n)
-      else if (n === 4) Pixel.cover(c)
-      else Interior.cover(c)
+      Deck.cover(c,n)
     })
   }
   return { start, open, installed, clean, handles, fact }

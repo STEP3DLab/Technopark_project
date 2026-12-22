@@ -71,13 +71,14 @@ const Arcade = (() => {
       `<div class="wbar">${btn(exit, ic('back'), 'wPuck', 'aria-label="Назад"')}<b>${title}</b><span>${C.alias(state.id)}</span></div>`
     function menu() {
       playing = false
+      window.scrollTo(0,0)
       finishRound()
       finishRound = () => {}
       nonce++
-      root.innerHTML = `<main class="ws arcade">${bar('Полюс–7 · Игротека')}<div class="arcWrap">
+      root.innerHTML = `<main class="ws arcade">${bar('Игровая комната')}<div class="arcWrap">
      <div class="wFlex"><h1>Во что сыграем?</h1>${btn('changePilot', 'Сменить игрока')}</div>
      <div class="arcCards">${C.labels.map((s, i) => `<button data-game="${i}" style="--card:${deck[i]}"><canvas width="520" height="208"></canvas><b>${s}</b><small>${['Сыграй белыми против Искры', 'Собери за минимум ходов', 'Соедини четыре одного цвета'][i]}</small><span>${state.players[state.id][i]?.score ? 'Рекорд · ' + state.players[state.id][i].score : 'Играть'} ${ic('play')}</span></button>`).join('')}</div>
-     <section class="arcBoard"><div class="wFlex"><h2>Чемпионы</h2>${btn('refreshBoard', ic('restart'), '', 'aria-label="Обновить рейтинг"')}</div>
+     <section class="arcBoard"><div class="wFlex"><h2>${ic("trophy12")} Чемпионы</h2>${btn('refreshBoard', ic('restart'), '', 'aria-label="Обновить рейтинг"')}</div>
      <div class="gameTabs">${C.labels.map((s, i) => btn('rank' + i, s)).join('')}</div><div id="ranks" aria-live="polite"></div></section>
      <p class="arcInfo">${guest ? 'Гостевая игра. Локальные результаты исчезнут при перезагрузке.' : volatile ? 'Браузер не разрешил сохранение.' : 'Рекорды хранятся в этом браузере.'} В общую таблицу попадают только опубликованные рекорды. У каждого игрока свой автоматически созданный позывной.</p></div></main>`
       $('#arcBack').onclick = () => go(back)
@@ -126,7 +127,7 @@ const Arcade = (() => {
         .sort((a, b) => b.score - a.score)
       const panel = $('#ranks')
       const paint = (title, rows) => {
-        panel.innerHTML = `<div class="rankTitle">${title}</div>${rows.length ? rows.map((r, j) => `<div class="rankRow ${r.pilot === C.alias(state.id) ? 'mine' : ''}"><strong>${rows.findIndex((v) => v.score === r.score) + 1}</strong><b>${esc(r.pilot)}</b><span>${esc(r.score)} очк.</span></div>`).join('') : '<p>Здесь пока нет рекордов. Сыграй первым!</p>'}
+        panel.innerHTML = `<div class="rankTitle">${title}</div>${rows.length ? rows.map((r, j) => `<div class="rankRow ${r.pilot === C.alias(state.id) ? 'mine' : ''}"><strong>${rows.findIndex((v) => v.score === r.score) + 1}</strong><b>${esc(r.pilot)}</b><span>${esc(r.score)} очк.</span></div>`).join('') : '<p class="empty12">Здесь пока нет рекордов. Сыграй первым!</p>'}
          <div class="wFlex rankMine"><b>Мой рекорд · ${best?.score || '—'}</b>${best ? btn('publish', 'Поделиться рекордом') : ''}</div>`
         if (best) $('#publish').onclick = () => publish(i, best)
       }
@@ -177,6 +178,7 @@ const Arcade = (() => {
       nonce++
       current = i
       playing = true
+      window.scrollTo(0,0)
       finishRound()
       const ctl = new AbortController(),
         stops = []
@@ -216,7 +218,7 @@ const Arcade = (() => {
   function cover(c, n) {
     const g = c.getContext('2d')
     const bg = g.createLinearGradient(0, 0, 520, 200)
-    bg.addColorStop(0, ['#86534a', '#385194', '#6b438d'][n])
+    bg.addColorStop(0, ['#c99058', '#2a6193', '#724092'][n])
     bg.addColorStop(1, '#101a33')
     g.fillStyle = bg
     g.fillRect(0, 0, 520, 208)
@@ -231,13 +233,11 @@ const Arcade = (() => {
       g.rotate(-0.13)
       for (let x = -4; x < 4; x++)
         for (let y = -3; y < 3; y++) tile(x * 60, y * 60, 59, 59, (x + y) % 2 ? '#fff2c326' : '#09122433', 1)
-      g.font = '168px serif'
-      g.shadowBlur = 13
-      g.shadowColor = '#1b132e'
-      g.fillStyle = '#ffde90'
-      g.fillText('♞', -159, 62)
-      g.fillStyle = '#fafafa'
-      g.fillText('♜', -8, 75)
+      for (const [kind,white,x,y] of [['n',false,-140,-102],['q',true,-23,-77]]){
+        const icon = new Image()
+        icon.onload=()=>{g.shadowBlur=18;g.shadowColor='#0008';g.drawImage(icon,x,y,171,171)}
+        icon.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(piece(kind,white).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" '))
+      }
     } else if (n === 1) {
       for (let f = 0; f < 3; f++) {
         g.save()
@@ -262,33 +262,50 @@ const Arcade = (() => {
         for (let k = -1; k <= 1; k++) if ((j + 4 * k) % 5) crystal(g, j * 60, k * 55, 52, (j * j + k + 4) % 4)
     }
   }
+  // The same silhouettes on mobile and desktop, independent of local symbol fonts.
+  function piece(kind,white) {
+    const bodies = {
+      p:'M19 34Q25 31 26 24A9 9 0 1 1 38 24Q39 31 45 34L41 37Q40 44 48 49H16Q24 44 23 37Z',
+      b:'M21 34C13 26 23 16 32 10Q37 14 39 17L29 27 32 30 42 20Q50 29 42 34H39Q38 43 48 49H16Q25 42 24 34Z',
+      r:'M15 12H23V19H28V12H36V19H41V12H49V24L43 28 42 40 48 49H16L22 40 21 28 15 24Z',
+      n:'M15 49Q15 42 25 36Q35 31 33 23Q27 26 23 32L15 34 10 28 21 13 19 6 30 10C47 9 54 31 49 49Z',
+      q:'M14 34 9 14 22 25 22 10 31 23 41 10 42 25 55 14 49 34 42 38Q42 44 48 49H16Q22 43 21 38Z',
+      k:'M30 15V11H25V7H30V3H34V7H39V11H34V15Q40 17 39 23C56 15 59 30 43 37L42 40 48 49H16L22 40 21 37C4 30 8 16 25 23Q24 17 30 15Z'
+    }
+    const detail={k:'M21 36Q32 32 43 36M32 23V32',q:'M15 33Q32 27 48 33M21 38H43',n:'M39 17Q46 22 45 36M23 20l2-1M16 28l2-1',b:'M21 34H42M26 38H38',r:'M21 28H43M22 39H42',p:'M23 36H41'}
+    return `<svg viewBox="0 0 64 64" aria-hidden="true" class="token12"><g fill="${white?'#fff8e5':'#142338'}" stroke="${white?'#26374b':'#071522'}" stroke-linejoin="round" stroke-width="2.1"><path d="${bodies[kind]}"/><path d="M16 49H48L52 55Q53 58 49 58H15Q11 58 12 55Z"/></g><path d="${detail[kind]}M18 53H46" fill="none" stroke="${white?'#405064':'#a9c9d9'}" stroke-width="2" stroke-linecap="round"/></svg>`
+  }
+
   function chess({ zone, won, reset }) {
+    const names12={k:'король',q:'ферзь',r:'ладья',b:'слон',n:'конь',p:'пешка'}
     const game = new ChessRules.Chess(),
       log = []
     let selected = null,
       hints = [],
       pending = null
-    zone.innerHTML = `<section class="boardGame"><div id="chessBoard"></div><aside><span class="wtag">Белые · твой ход</span><h2 id="chSay"></h2><p id="chHistory"></p><div id="promo"></div><p>Выбери фигуру и клетку. Чтобы победить, поставь мат. Чем меньше ходов, тем выше результат. Ничья даёт 300 очков.</p>${btn('restartGame', 'Заново')}</aside></section>`
-    const grid = $('#chessBoard'),
-      pieces = 'kqrbnp',
-      glyph = '♚♛♜♝♞♟'
+    zone.innerHTML = `<section class="boardGame chess12"><div class="chMat"><div id="chessBoard"></div><div class="files12">${[...'abcdefgh'].map(s=>'<b>'+s+'</b>').join('')}</div><div class="ranks12">${[...'87654321'].map(s=>'<b>'+s+'</b>').join('')}</div></div><aside><span class="wtag">Белые · твой ход</span><h2 id="chSay"></h2><p id="chHistory"></p><div id="promo"></div><p>Выбери фигуру и клетку. Чтобы победить, поставь мат. Чем меньше ходов, тем выше результат. Ничья даёт 300 очков.</p>${btn('restartGame', 'Заново')}</aside></section>`
+    const grid = $('#chessBoard')
     function render() {
+      const lastFocus = grid.contains(document.activeElement) && document.activeElement.dataset.sq
+      const lastMove=game.history({verbose:true}).at(-1)
       grid.innerHTML = game
         .board()
         .flat()
         .map((p, j) => {
           let sq = 'abcdefgh'[j % 8] + (8 - Math.floor(j / 8)),
-            v = p ? glyph[pieces.indexOf(p.type)] : '',
+            v = p ? piece(p.type,p.color==='w') : '',
             h = hints.some((m) => m.to === sq)
-          return `<button aria-label="${sq} ${v}" data-sq="${sq}" class="${(j + Math.floor(j / 8)) % 2 ? 'dark' : ''} ${selected === sq ? 'select' : ''} ${p?.color === 'w' ? 'white' : ''} ${h ? 'possible' : ''}">${v}</button>`
+          return `<button aria-label="${sq} ${p?(p.color==='w'?'белые, ':'чёрные, ')+names12[p.type]:''}" data-sq="${sq}" class="${[lastMove?.from,lastMove?.to].includes(sq)?'just12':''} ${(j + Math.floor(j / 8)) % 2 ? 'dark' : ''} ${selected === sq ? 'select' : ''} ${p?.color === 'w' ? 'white' : ''} ${h ? 'possible' : ''}">${v}</button>`
         })
         .join('')
+      if(lastFocus)grid.querySelector('[data-sq="'+lastFocus+'"]')?.focus({preventScroll:true})
+      $('.chess12 .wtag').textContent=game.isGameOver()?'Партия окончена':'Ты за белых · ход '+game.moveNumber()
       $('#chSay').textContent = game.inCheck()
         ? 'Шах! Защити короля'
         : selected
           ? 'Куда пойдём?'
           : 'Выбери фигуру'
-      $('#chHistory').textContent = 'Ход ' + game.moveNumber() + ' · ' + game.history().slice(-6).join(' ')
+      $('#chHistory').textContent = game.history().slice(-6).join('   ') || 'Противник · Искра'
     }
     function play(m) {
       log.push(m.from + m.to + (m.promotion || ''))
@@ -311,7 +328,7 @@ const Arcade = (() => {
       if (targets.length) {
         pending = targets
         $('#promo').innerHTML = targets
-          .map((m, i) => btn('prom' + i, glyph[pieces.indexOf(m.promotion)]))
+          .map((m, i) => btn('prom' + i, piece(m.promotion,true), '', 'aria-label="'+names12[m.promotion]+'"'))
           .join('')
         targets.forEach((m, i) => ($('#prom' + i).onclick = () => play(m)))
         return
@@ -459,15 +476,18 @@ const Arcade = (() => {
       when = 0,
       timer,
       done = false
-    zone.innerHTML = `<section class="boardGame gemGame"><div><canvas id="gem" width="360" height="780"></canvas><div class="gemKeys">${['←', '↻', '↓', '→'].map((s, i) => btn('fall' + i, s, '', 'aria-label="' + ['Влево', 'Повернуть', 'Сбросить', 'Вправо'][i] + '"')).join('')}</div></div><aside><div class="wtag" id="gemStep"></div><h2 id="gemScore">0 очков</h2><p>Соедини 4 одинаковых кристалла по вертикали или горизонтали. За цепную реакцию очки умножаются.</p><p>Стрелки двигают пару. ↑ поворачивает, ↓ сбрасывает.</p><div class="gameTabs">${btn('gemGo', 'Старт', 'wMain') + btn('gemAgain', 'Заново')}</div></aside></section>`
+    zone.innerHTML = `<section class="boardGame gemGame"><div><canvas id="gem" width="360" height="780"></canvas><div class="gemKeys">${['←', '↻', '↓', '→'].map((s, i) => btn('fall' + i, s, '', 'aria-label="' + ['Влево', 'Повернуть', 'Сбросить', 'Вправо'][i] + '"')).join('')}</div></div><aside><div class="wtag" id="gemStep"></div><h2 id="gemScore">0 очков</h2><div class="next12">Следующая пара <canvas id="nextPair" width="156" height="72"></canvas></div><p>Соедини четыре кристалла одного цвета по сторонам. Цепочки умножают очки.</p><p>Стрелки двигают пару. ↑ поворачивает, ↓ сбрасывает.</p><div class="gameTabs">${btn('gemGo', 'Старт', 'wMain') + btn('gemAgain', 'Заново')}</div></aside></section>`
     const g = $('#gem').getContext('2d')
     function draw(t) {
+      const next=$('#nextPair').getContext('2d')
+      next.clearRect(0,0,156,72)
+      if (!s.over && s.n<35) C.pair(s.n+1).forEach((v,j)=>crystal(next,38+j*78,36,67,v))
       g.clearRect(0, 0, 360, 780)
       g.fillStyle = '#0b132a'
       g.fillRect(0, 0, 360, 780)
       for (let j = 0; j < 6; j++)
         for (let h = 0; h < 11; h++) {
-          g.fillStyle = '#182140'
+          g.fillStyle = (j+h)%2 ? '#172541' : '#142039'
           g.beginPath()
           g.roundRect(j * 60 + 2, 722 - h * 60, 56, 56, 12)
           g.fill()

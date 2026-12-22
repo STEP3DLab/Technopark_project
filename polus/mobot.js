@@ -87,11 +87,11 @@ const Mobot = (() => {
   }
   function screen() {
     const year = 1986 + edition
-    root.innerHTML = `<main class="ws mh"><header class="wbar"><button class="wPuck" id="mbBack" aria-label="Назад">${ic('back')}</button><b>Ангар · МОБОТ</b><a rel="noopener" target="_blank" href="${base}operator.html?model=${year}">Пост оператора ${ic('up')}</a></header>
+    root.innerHTML = `<main class="ws mh"><header class="wbar"><button class="wPuck" id="mbBack" aria-label="Назад">${ic('back')}</button><b>Ангар · МОБОТ</b><a rel="noopener" target="_blank" href="${base}operator.html?model=${year}">Пульт ${ic('up')}</a></header>
    <div class="mhTools"><button id="mbA" aria-pressed="${!edition}">Ч-ХВ · 1986</button><button id="mbB" aria-pressed="${!!edition}">Ч-ХВ-2 · 1987</button></div>
-   <div class="mhBody"><canvas id="mbCanvas" aria-label="МОБОТ. Вращай обзор мышью или пальцем, масштаб меняется колёсиком."></canvas><span id="mbLoad">Собираем модель…</span>
+   <div class="mhBody"><div class="telemetry12"><i></i> МОБОТ &nbsp; / &nbsp; ${year}</div><div class="gates12" aria-label="Метки маршрута"></div><canvas id="mbCanvas" aria-label="МОБОТ. Вращай обзор мышью или пальцем, масштаб меняется колёсиком."></canvas><span id="mbLoad">Собираем модель…</span>
    <div class="mbCameras"><button id="mbView">Ракурс</button><button id="mbPlus" aria-label="Приблизить">+</button><button id="mbMinus" aria-label="Отдалить">−</button><button id="mbReset" aria-label="Сброс">${ic('restart')}</button></div></div>
-   <section class="mhControl"><div><b id="mbGoal">Доедь до светового круга</b><small>Тяни для обзора · WASD для движения</small></div>
+   <section class="mhControl"><div><b id="mbGoal">Доедь до светового круга</b><small>${matchMedia('(pointer:coarse)').matches ? 'Тяни для обзора · удерживай стрелки' : 'Обзор мышью · движение WASD'}</small></div>
    <div class="mbDrive">${['A', 'W', 'S', 'D'].map((k, i) => `<button data-dir="Key${k}" aria-label="${['Влево', 'Вперёд', 'Назад', 'Вправо'][i]}">${['←', '↑', '↓', '→'][i]}</button>`).join('')}</div>
    <div class="mbSliders">${['Поворот', 'Стрела', 'Ковш'].map((s, i) => `<label>${s}<input id="arm${i}" type="range" min="${i === 0 ? -105 : 0}" max="${i === 0 ? 105 : i === 1 ? 24 : 27}" value="0"></label>`).join('')}</div>
    </section><small class="mbInfo">Учебная реконструкция · движения условны · <a href="${base}?model=${year}#modelView" target="_blank" rel="noopener">Исходная лаборатория и архив</a></small></main>`
@@ -135,7 +135,7 @@ const Mobot = (() => {
       model.position.set(-center.x * scale, -bb.min.y * scale, -center.z * scale)
       car.add(model)
       const h = (size.y * scale) / 2
-      const view = a.orbit(-0.84, 0.36),
+      const view = a.orbit(-0.84, 0.4),
         start = { ...view },
         keys = new Set()
       const white = mat('#fbf2be', true),
@@ -179,6 +179,7 @@ const Mobot = (() => {
         angle = 0
       function message() {
         goal.visible = step < 3
+        $('.gates12').innerHTML = route.map((_,n)=>`<span class="${n<step?'passed':n===step?'here':''}">${n<step?ic('check'):'0'+(n+1)}</span>`).join('')
         if (goal.visible) goal.position.set(route[step][0], 0, route[step][1])
         $('#mbGoal').textContent = [
           'Заедь на метку · 1 / 3',
@@ -196,6 +197,8 @@ const Mobot = (() => {
           node.rotation[axis] = base + ((i ? -1 : 1) * Number(e.target.value) * Math.PI) / 180
         }
       }
+      const driveButtons = $$('[data-dir]')
+      const syncDrive = () => driveButtons.forEach(b=>b.classList.toggle('held',keys.has(b.dataset.dir)))
       const key = (e) =>
         ({ ArrowUp: 'KeyW', ArrowDown: 'KeyS', ArrowLeft: 'KeyA', ArrowRight: 'KeyD' })[e.code] || e.code
       on(window, 'keydown', (e) => {
@@ -204,16 +207,18 @@ const Mobot = (() => {
         if (['KeyW', 'KeyS', 'KeyA', 'KeyD'].includes(key(e))) {
           e.preventDefault()
           keys.add(key(e))
+          syncDrive()
         }
       })
-      on(window, 'keyup', (e) => keys.delete(key(e)))
-      on(window, 'blur', () => keys.clear())
+      on(window, 'keyup', (e) => {keys.delete(key(e)); syncDrive()})
+      on(window, 'blur', () => {keys.clear(); syncDrive()})
       for (const b of $$('[data-dir]')) {
         b.onpointerdown = (e) => {
           b.setPointerCapture(e.pointerId)
           keys.add(b.dataset.dir)
+          syncDrive()
         }
-        b.onlostpointercapture = () => keys.delete(b.dataset.dir)
+        b.onlostpointercapture = () => {keys.delete(b.dataset.dir); syncDrive()}
         b.onpointercancel = b.onpointerup = b.onlostpointercapture
       }
       $('#mbPlus').onclick = () => (view.zoom = Math.min(2.5, view.zoom * 1.21))
@@ -252,7 +257,7 @@ const Mobot = (() => {
           step++
           message()
         }
-        a.look(view, Math.max(8.7, h * 5.3), p.x, h * 0.78, p.z)
+        a.look(view, Math.max(8.1, h * 4.95), p.x, h * 0.78, p.z)
         return true
       })
     }

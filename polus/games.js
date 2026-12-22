@@ -129,7 +129,7 @@ const Pixel = (() => {
     const a = { grid: 32, bg: 0, ink: 2, smooth: false, tones: Array(1024).fill(0), pixels: [] }
     if (valid(S.art)) Object.assign(a, { ink: S.art.ink, smooth: S.art.smooth, tones: upgrade(S.art).tones })
     w.frame(
-      `<div class="designer"><div class="pBoard"><canvas width="768" height="768" id="logoGrid" tabindex="0" aria-label="Поле 32 на 32. Стрелки перемещают курсор, пробел рисует."></canvas></div><div class="artSide"><div class="artLive"><canvas width="224" height="224" id="liveLogo"></canvas><b>ЭМБЛЕМА · 07</b></div><div class="brushes">${tool('pen', 'pencil', 'Карандаш') + tool('fill', 'paint', 'Заливка') + tool('eraser', 'erase', 'Ластик') + tool('soft', 'smooth', 'Сгладить углы')}</div><div id="palette">${inks
+      `<div class="designer"><div class="pBoard"><canvas width="768" height="768" id="logoGrid" tabindex="0" aria-label="Поле 32 на 32. Стрелки перемещают курсор, пробел рисует."></canvas></div><div class="artSide"><div class="artLive"><canvas width="224" height="224" id="liveLogo"></canvas><b>ЭМБЛЕМА · 07</b></div><div class="toolName12">Инструмент</div><div class="brushes">${tool('pen', 'pencil', 'Карандаш') + tool('fill', 'paint', 'Заливка') + tool('eraser', 'erase', 'Ластик') + tool('soft', 'smooth', 'Сгладить углы')}</div><div class="toolName12" id="inkName">Цвет</div><div id="palette">${inks
         .slice(1)
         .map((c, i) =>
           act('ink' + (i + 1), '', '', `style="--ink:${c}" aria-label="${cNames[c]}" title="${cNames[c]}"`),
@@ -137,8 +137,8 @@ const Pixel = (() => {
         .join('')}</div></div></div>`,
       tool('undo', 'undo', 'Отменить') +
         tool('redo', 'redo', 'Повторить') +
-        tool('example', 'palette', 'Шаблоны · молния, планета, ракета') +
-        tool('mirror', 'flip', 'Симметрия слева и справа') +
+        act('example', ic('palette')+'<span>Шаблон</span>', 'template12', 'aria-label="Сменить шаблон" title="Молния, планета, ракета"') +
+        tool('mirror', 'mirror12', 'Симметрия слева и справа') +
         tool('wipe', 'trash', 'Очистить'),
     )
     let mode = 'pen',
@@ -169,6 +169,7 @@ const Pixel = (() => {
       for (const b of $$('.brushes button'))
         b.setAttribute('aria-pressed', b.dataset.w === 'soft' ? a.smooth : b.dataset.w === mode)
       $$('#palette button').forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === a.ink))
+      $('#inkName').textContent = 'Цвет · ' + (cNames[inks[a.ink]] || inks[a.ink])
       $('[data-w=undo]').disabled = !history.length
       $('[data-w=redo]').disabled = !redo.length
     }
@@ -179,7 +180,7 @@ const Pixel = (() => {
         Object.assign(S.art, a, { tones: [...a.tones], pixels: [...a.pixels] })
         w.save()
       }
-      if (done) w.success('Логотип на ровере и станции зарядки!')
+      if (done) w.success('Знак установлен на базе и в комнате!')
     }
     const state = () => ({ tones: [...a.tones], smooth: a.smooth })
     function remember() {
@@ -217,7 +218,7 @@ const Pixel = (() => {
     binds.example = () => {
       remember()
       Object.assign(a, badge(preset))
-      w.note(['Молния', 'Планета', 'Ракета'][preset] + ' · нажми палитру ещё раз для смены')
+      w.note(['Молния', 'Планета', 'Ракета'][preset] + ' · нажми «Шаблон» ещё раз для смены')
       preset = (preset + 1) % 3
       mode = 'pen'
       commit()
@@ -317,12 +318,12 @@ const Pixel = (() => {
       e.preventDefault()
       draw()
     })
-    w.run('На ровер', () => commit(true))
+    w.run('Готово', () => commit(true))
     w.hint(
       'Рисуй карандашом. Ведёрко заполняет область одного цвета, ластик стирает, волна сглаживает края. Палитра внизу меняет шаблон. Круговая стрелка включает зеркальное рисование.',
     )
     draw()
     w.note('32 × 32  ·  Выбери цвет и проведи по полю.')
   }
-  return { paint, svg, start, valid, cover }
+  return { paint, svg, start, valid, badge, cover }
 })()

@@ -1,6 +1,6 @@
 // One small action per scene. Completion, self-reported interest and the final choice stay separate.
 const Workshop = (() => {
-  const titles = [null, null, 'Тетрадь', 'Продолжи ряд', 'Логотип базы', 'Жилой модуль']
+  const titles = Logbook.titles
   const tips = [
     null,
     null,
@@ -18,11 +18,9 @@ const Workshop = (() => {
     'Сделай знаки для трёх помещений. Покажи их без подписей и проверь, что поймут одноклассники.',
     'Измерь комнату, нарисуй её в масштабе и сравни два варианта расстановки. Проверь ширину прохода.',
   ]
-  const shortTips = [null, null, 'Реши 4 примера', 'Раскрой 4 правила', 'Нарисуй эмблему', 'Расставь мебель']
   const interests = ['Не моё', 'Любопытно', 'Хочу ещё']
   const pair = (i) => [i * 2, i * 2 + 1]
-  const count = () => S.six.complete.slice(2).filter(Boolean).length
-  const unlocked = (i) => !S.sequence || S.sequence.indexOf('ИПД'[i]) <= total()
+  const {count, allowed:unlocked} = Logbook
   const tone = (n) => stationColors[n >> 1]
   const act = (key, text, cls = '', attr = '') =>
     `<button class="${cls}" data-w="${key}" ${attr}>${text}</button>`
@@ -108,6 +106,7 @@ const Workshop = (() => {
       throw Error('unfinished')
     return {
       task: x.task,
+      last: num(x.last,5,2) ? x.last : null,
       complete: x.complete,
       ratings: x.ratings,
       math: x.math,
@@ -204,6 +203,7 @@ const Workshop = (() => {
       const n = x.task
       if ($('#wWon')) return
       x.complete[n] = true
+      if (S.polar?.goal===S.i && !S.polar.toArcade) S.polar.goal=-1
 
       let group = pair(S.i)
       S.skipped[S.i] = false
@@ -263,6 +263,7 @@ const Workshop = (() => {
       if (x.task >> 1 !== S.i) x.task = S.i * 2 + (x.complete[S.i * 2] ? 1 : 0)
       const n = x.task,
         i = n >> 1
+      x.last = n
       if (!S.order.includes(i)) S.order.push(i)
       save()
       main.style.setProperty('--accent', tone(n))
@@ -288,19 +289,22 @@ const Workshop = (() => {
     const card = (n, sub = '') => {
       binds['open' + n] = () => open(n)
       const done = x.complete[n],
-        skip = S.done[n >> 1] && !done
+        resume = !done && Logbook.started(n)
       const lock = !unlocked(n >> 1)
-      const partial = n < 4 ? x.math[n - 2] : n === 4 ? S.art.pixels.length : x.room.length
-      const label = lock ? 'Сначала · ' + names['ИПД'.indexOf(S.sequence[0])] : skip ? 'Пропущено' : done ? 'Зачтено · повторить' : partial ? ['','','Решено · '+partial+'/4','Решено · '+partial+'/4','Продолжить рисунок','Мебель · '+partial+'/3'][n] : shortTips[n]
+      const label = Logbook.label(n)
       return act(
         'open' + n,
         `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${sub || label}</small></div>${ic('up')}</div>`,
-        'wTile ' + (done ? 'finished' : ''),
+        'wTile ' + (done ? 'finished' : resume && !lock && !Logbook.paused(n) ? 'draft14' : ''),
         `style="--accent:${tone(n)}" ${unlocked(n >> 1) ? '' : 'disabled'}`,
       )
     }
     if (dest === 'hub') {
-      const order = S.sequence ? [...S.sequence].map((s) => 'ИПД'.indexOf(s)) : [1, 2]
+      const order=Logbook.sections()
+      binds.resume = () => {
+        const n=Logbook.next()
+        if (n) open(n)
+      }
       for (const i of [0, 1, 2, 7, 9]) binds['route' + i] = () => Polar.trip(i)
       binds.done = () => go(S.finish ? 'result' : 'choice')
       binds.skip = () => {
@@ -320,8 +324,8 @@ const Workshop = (() => {
       }
       main.innerHTML =
         nav +
-        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Зачётка</h1><div class="bookTools">${act('camp',ic('map')+'<span>На базу</span>','camp13','aria-label="На главную базу"')}</div>${total() === 2 ? act('done', 'Мои итоги' + ic('right'), 'wMain') : Deck.progress(count())}</div>
-       <p class="bookHint">Нажми на задание или выбери маршрут и доберись до базы с Искрой.</p>
+        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Зачётка</h1><div class="bookTools">${act('camp',ic('map')+'<span>На базу</span>','camp13','aria-label="На главную базу"')}</div>${Deck.progress(count())}</div>
+       ${Logbook.guide(act)}
        <div class="wCols coreFour">${order
          .map(
            (i) =>
@@ -332,9 +336,9 @@ const Workshop = (() => {
                .join('')}</section>`,
          )
          .join('')}</div>
-       <div class="deckLabel">Другие базы<span></span><small>Посещено на Марсе · ${x.visited?.length||0} / 6</small></div>
+       <div class="deckLabel">Другие базы<span></span><small>Марс · ${x.visited?.length||0} из 6 баз</small></div>
        <div class="halls12">${Deck.halls(x, act)}</div>
-       <div class="wFlex wSub"><span>${S.sequence ? 'Сначала ' + names['ИПД'.indexOf(S.sequence[0])].toLowerCase() + ', затем ' + names['ИПД'.indexOf(S.sequence[1])].toLowerCase() : 'К любой пробе можно вернуться.'}</span>${total() < 2 ? act('skip', 'Пропустить · ' + names[order.find((i) => !S.done[i])]) : ''}</div></div>`
+       <div class="wFlex wSub"><span>${S.sequence ? 'Сначала ' + names['ИПД'.indexOf(S.sequence[0])].toLowerCase() + ', затем ' + names['ИПД'.indexOf(S.sequence[1])].toLowerCase() : 'Для итогов достаточно четырёх проб.'}</span>${total() < 2 ? act('skip', 'Пропустить · ' + names[order.find((i) => !S.done[i])]) : ''}</div></div>`
     } else if (dest === 'pre') {
       main.innerHTML =
         nav +

@@ -8748,6 +8748,51 @@ body:is([data-scene=launch],[data-scene=avatar],[data-scene=brief]) :is(.top,.ph
  #modal .fieldLinks .btn{line-height:1.12;padding:5px;font-size:12px;min-height:38px}
  #modal .fieldLinks+.actions{clear:both;justify-content:flex-end;margin-top:10px}
 }
+
+/* Record book and route hints */
+.ws .guide14{position:relative;display:flex;align-items:center;gap:16px;padding:12px 19px 12px 12px;margin:16px 0 0;border:1px solid #65ddff40;border-radius:20px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 4% 95%,#14536d77,transparent 42%),linear-gradient(110deg,#15304aed,#0a182bdd)}
+.guide14:before{content:"";position:absolute;inset:0 0 0 54%;z-index:-1;background:radial-gradient(#95edff30 .95px,transparent 1px) 0 0/12px 12px;mask-image:linear-gradient(110deg,transparent,#000 65%,transparent)}
+.ws .guide14 .guideFace{display:block;width:74px;height:64px;stroke:none;overflow:visible;flex:none;filter:drop-shadow(0 4px 7px #0006)}
+.guide14 div{min-width:0;flex:1}
+.guide14 span{display:block;font:700 11px/1.3 var(--mono12);text-transform:uppercase;letter-spacing:.12em;color:#79f1ff}
+.guide14 b{display:block;font-size:clamp(18px,1.7vw,23px);line-height:1.17;letter-spacing:-.032em;margin:3px 0}
+.ws .guide14 p{color:#c8d9eb;line-height:1.3;font-size:clamp(14px,1.1vw,16px);margin:2px 0;text-wrap:pretty}
+.ws .guide14 .wMain{background:linear-gradient(115deg,#9afaf4,#6cdefb);color:#081b2a;border:none;min-height:46px;flex:none}
+.ws .draft14 .wCap small{color:#ffd18c}
+.ws .draft14 .wArt span{color:#ffd18c;box-shadow:0 0 0 1px #ffd18c69}
+.ws.route-hub .wCols.coreFour{margin:16px 0 21px}
+.ws.salon .wbar{gap:9px}
+.salon #cbScore{text-transform:none;letter-spacing:0}
+@media(prefers-reduced-motion:no-preference){
+ .guideFace{animation:iskraFloat 4.2s ease-in-out infinite}
+ .guideFace .eyes14{transform-origin:56px 51px;animation:iskraBlink 5s linear infinite}
+ @keyframes iskraFloat{50%{transform:translateY(-3px) rotate(3deg)}}
+ @keyframes iskraBlink{0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.1)}}
+}
+@media(max-width:680px){
+ .ws .guide14{display:grid;grid-template-columns:50px 1fr;gap:10px;margin-top:14px;padding:12px 13px;border-radius:16px}
+ .ws .guide14 .guideFace{width:50px;height:49px}
+ .ws .guide14 .wMain{grid-column:1/-1;min-height:40px;font-size:14px;padding:8px}
+ .ws .guide14 p{font-size:13px}
+ .guide14 b{font-size:17px}
+ .guide14 span{font-size:10px}
+ .ws.salon .wbar{gap:8px}
+ .ws.salon .wbar b{font-size:clamp(14px,4vw,18px);line-height:1.2}
+ .ws.salon #cbScore{font-size:12px}
+}
+@media(min-width:850px) and (max-height:815px){
+ .route-hub .wmWrap{margin-top:13px}
+ .ws .deckHead h1{font-size:38px}
+ .ws .guide14{margin-top:12px;padding:9px 15px}
+ .ws .guide14 .guideFace{width:67px;height:54px}
+ .guide14 b{font-size:19px}
+ .ws.route-hub .wCols.coreFour{margin:12px 0}
+ .ws.route-hub .wCap{padding-block:10px}
+ .ws.route-hub .deckLabel{margin-bottom:10px}
+ .route-hub .wArt canvas{height:clamp(86px,16.5dvh,137px)}
+ .route-hub .hall12 canvas{height:clamp(72px,12.5dvh,106px)}
+}
+
 </style>
 </head>
 <body>
@@ -10680,6 +10725,97 @@ function pre() {
     save()
   }
 }
+
+</script>
+<script>
+// Single view of progress for the record book, navigator, and 3D façades.
+// Deliberately separate coursework, visits, optional activities and skipped sections.
+const Logbook = (() => {
+  const club = 'Что? Где? Когда?'
+  const titles = [null, null, 'Тетрадь', 'Продолжи ряд', 'Логотип базы', 'Жилой модуль']
+  const sections = () => S.sequence ? [...S.sequence].map(s => 'ИПД'.indexOf(s)) : [1, 2]
+  const tasks = () => sections().flatMap(i => [i*2, i*2+1])
+  const allowed = i => !S.sequence || sections().indexOf(i) <= total()
+  const done = i => Number(S.six.complete[2*i]) + Number(S.six.complete[2*i+1])
+  const count = () => done(1) + done(2)
+  const paused = n => S.done[n>>1] && !S.six.complete[n]
+  const started = n => {
+    const x = S.six
+    return x.last === n || (n < 4 ? x.math[n-2] > 0 || x.book?.[4*(n-2)]?.seen :
+      n === 4 ? S.art.pixels.length > 0 : x.room.length > 0)
+  }
+  function next() {
+    const x = S.six
+    const open = tasks().filter(n => allowed(n>>1) && !x.complete[n] && !paused(n))
+    if (open.includes(x.last)) return x.last
+    const inProgress = open.find(started)
+    if (inProgress) return inProgress
+    const pair = open.find(n => x.complete[n^1])
+    if (pair) return pair
+    // Free exploration starts with an equal choice between the two disciplines.
+    const preferred = open.filter(n => S.pre[n>>1] === 4)
+    if (preferred.length === 2) return preferred[0]
+    return S.sequence || open.length < 4 ? open[0] : undefined
+  }
+  function station(i) {
+    const x = S.six
+    if (i === 1 || i === 2) {
+      const n = done(i)
+      return {value:n, max:2, sign:'ПРОБЫ   '+n+' / 2', ready:n===2}
+    }
+    if (i === 7) {
+      const n = x.club?.answers?.length || 0
+      return {value:n, max:6, sign:'ВОПРОСЫ   '+n+' / 6', ready:n===6}
+    }
+    const ok = !!(i===8 ? x.played : i===9 ? x.clay?.ops?.length : x.mobotRun)
+    return {value:+ok, max:1, ready:ok, sign:i===0 ? (ok?'МАРШРУТ ✓':'АНГАР') :
+      i===9 ? (ok?'РАБОТА ✓':'ГАЛЕРЕЯ') : (ok?'ПАРТИЯ ✓':'ИГРОВАЯ')}
+  }
+  function hint(n) {
+    const x=S.six
+    if (n<4) return (n===2 ? 'Пример ' : 'Ряд ') + (x.math[n-2]+1) + ' из 4'
+    if (n===4) return S.art.pixels.length ? 'Твой рисунок на месте' : 'Нарисуй эмблему для станции'
+    const cash=100-Interior.cost(x.room)
+    if (cash<0) return 'Сократи расходы на '+(-cash)+' монет'
+    return x.room.length===3 ? 'Проверь расстановку и нажми «Готово»' : 'Мебель · '+x.room.length+' / 3'
+  }
+  function label(n) {
+    if (!allowed(n>>1)) return 'Сначала · ' + names[sections()[0]]
+    if (S.six.complete[n]) return 'Зачтено · повторить'
+    if (paused(n)) return 'Пропущено · открыть'
+    return started(n) ? hint(n) : ['','','Реши 4 примера','Найди 4 правила','Нарисуй эмблему','Расставь мебель'][n]
+  }
+  // A miniature of the guide from the EVA scene. The face is decorative.
+  const face = `<svg class="guideFace" aria-hidden="true" viewBox="0 0 110 94" fill="none">
+    <defs><linearGradient id="shell14" x2=".18" y2="1"><stop stop-color="#fff9e9"/><stop offset=".4" stop-color="#aac9d7"/><stop offset="1" stop-color="#435c76"/></linearGradient>
+    <linearGradient id="visor14" x2=".22" y2="1"><stop stop-color="#234c6a"/><stop offset="1" stop-color="#070f1e"/></linearGradient></defs>
+    <g transform="rotate(-7 55 50)"><path d="M39 26 33 9" stroke="#90b4c9" stroke-width="4"/><circle cx="33" cy="9" r="5" fill="#63fff1"/>
+    <path d="M9 38H102V62H9Z" fill="#27405b"/><rect x="4" y="37" width="17" height="24" rx="6" fill="#f78239"/><rect x="90" y="37" width="16" height="24" rx="6" fill="#ffb855"/>
+    <rect x="14" y="22" width="83" height="58" rx="21" fill="url(#shell14)"/><rect x="20" y="29" width="71" height="43" rx="15" fill="url(#visor14)" stroke="#29394b" stroke-width="4"/>
+    <path d="M27 46Q27 36 39 36H69" stroke="#5785a5" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#78fffc" class="eyes14"><rect x="38" y="43" width="8" height="15" rx="4"/><rect x="66" y="43" width="8" height="15" rx="4"/></g>
+    <path d="M51 57Q56 63 61 57" stroke="#78fffc" stroke-width="3" stroke-linecap="round"/>
+    <rect x="39" y="79" width="32" height="6" rx="3" fill="#19445f"/><rect x="44" y="84" width="22" height="3" rx="2" fill="#8affff"/></g></svg>`
+  function guide(act) {
+    const n=next(), ready=total()===2
+    let text, sub, button=''
+    if (ready) {
+      text=count()===4 ? 'Все четыре пробы готовы' : 'Выполнено проб · '+count()+' из 4'
+      sub=count()===4 ? 'Посмотри свои работы и выбери следующий проект.' : 'К пропущенным заданиям можно вернуться по карточкам.'
+      button=act('done', (S.finish?'Моё портфолио':'К итогам')+ic('right'),'wMain')
+    } else if (n) {
+      text=titles[n]
+      sub=hint(n)
+      button=act('resume', (started(n)?'Продолжить':'Начать')+ic('right'),'wMain')
+    } else {
+      text='С какой пробы начнём?'
+      sub='Нажми на карточку или выбери «Маршрут», и я проведу тебя до базы.'
+    }
+    return `<section class="guide14" aria-label="Подсказка Искры">${face}<div><span>Искра${n?' · '+names[n>>1]:''}</span><b>${text}</b><p>${sub}</p></div>${button}</section>`
+  }
+  return {club,titles,sections,tasks,allowed,done,count,paused,started,next,station,hint,label,face,guide}
+})()
+
 
 </script>
 <script>
@@ -12987,7 +13123,7 @@ function transfer() {
   dialog(
     'Мой прогресс',
     `<p>${guest ? 'Гостевой сеанс исчезнет при перезагрузке. Файл можно сохранить вручную.' : 'Ответы и работы остаются в этом браузере.'} Чтобы продолжить на другом устройстве, сохрани личный файл, а затем открой его здесь. Файл содержит ответы, работы и отметки о выборе пути и обзора. Рекорды игротеки остаются отдельно.</p>
- ${S.stage !== 'new' ? `<div class="note">Сеанс ${esc(S.session || 'без кода')} · пройдено станций ${total()} из ${required()}</div>${row(next('Продолжить', 'start'), btn('Сохранить файл', 'download', false, 'down'))}` : ''}
+ ${S.stage !== 'new' ? `<div class="note">Сеанс ${esc(S.session || 'без кода')} · ${S.six ? 'зачтено проб ' + Logbook.count() + ' из 4' : 'пройдено станций '+total()+' из '+required()}</div>${row(next('Продолжить', 'start'), btn('Сохранить файл', 'download', false, 'down'))}` : ''}
  <label class="import">Открыть сохранённый файл<input type="file" accept=".json,application/json" id="resumeFile"></label>
  <p id="loadMsg" role="status"></p><p class="small">Храни файл у себя. Сброс на устройстве не удаляет скачанные копии. На общем компьютере удали скачанный файл после переноса.</p>
  ${row(offline(), archive ? btn('Архив прежнего курса','earlierFile') : '', S.stage === 'new' ? '' : btn('Удалить сеанс', 'reset'))}`,
@@ -16084,6 +16220,15 @@ const Restart = (() => {
         d = hypot(x, z),
         yaw = atan2(-x, -z)
       const bay = group(scene, x, ground(x, z), z)
+      const course = S.six && !Outpost.open() ? Logbook.station(j) : null
+      if (course) {
+        for (let k=0;k<course.max;k++) {
+          const lit = j===0 ? course.ready : S.six.complete[2*j+k]
+          const x = (k-(course.max-1)/2)*1.9
+          box(bay, live(lit?green:'#3c445a'),x,1.78,-1.25,1.73,.104,.09)
+          if (lit) gleam(bay,x,1.79,-1.07,green,1.12)
+        }
+      }
       pools.push([pool(x * 0.95, z * 0.95, 10, 10, ok[j] ? colors3[j] : orange), ok[j] ? 0.62 : 0.24])
       if (ok[j]) {
         const dot = gleam(scene, 0, 0, 0, colors3[j], 2.81)
@@ -16104,8 +16249,8 @@ const Restart = (() => {
         -1.272,
         3.55,
         0.674,
-        ok[j] ? 'В СЕТИ' : state.parts[j] ? 'ПРОВЕРКА' : 'РЕЗЕРВ',
-        ok[j] ? green : '#ffc080',
+        course ? course.sign : ok[j] ? 'В СЕТИ' : state.parts[j] ? 'ПРОВЕРКА' : 'РЕЗЕРВ',
+        (course ? course.ready : ok[j]) ? green : '#ffc080',
         '#121d29',
       )
       if (ok[j]) {
@@ -17521,7 +17666,7 @@ const Iskra = (() => {
         'Датчики',
         'Датчики',
         'Датчики',
-        'Клуб',
+        Logbook.club,
         'Игротека',
         'Галерея',
       ]
@@ -17907,7 +18052,7 @@ const Polar = (() => {
       dialog(
         'Карта баз',
         `<p>Нажми на базу, и Искра покажет путь. В игровую едем на ровере.</p><canvas id="bigChart" width="680" height="410"></canvas>
-  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding || S.six ? '' : btn('Ровер', 'track3')}${btn('Что? Где? Step3D!', 'track7')}${btn('Игровая · на ровере', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
+  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((S.six ? Logbook.done(i)===2 : Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding || S.six ? '' : btn('Ровер', 'track3')}${btn(Logbook.club, 'track7')}${btn('Игровая · на ровере', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
   ${row(btn('Вернуться', 'fieldResume'),btn('Главная база','baseCamp'), btn(Outpost.open() ? 'К отчёту' : 'Зачётка', 'fieldCourse', true))}`,
       )
       const chart = $('#bigChart')
@@ -18067,6 +18212,7 @@ const Polar = (() => {
           const i = candidate
           stopInput()
           storePos()
+          const suggested = Logbook.next()
           const options = [i*2,i*2+1].map(n=>{
             actions['baseTask'+n] = () => {
               st.toArcade = false
@@ -18074,9 +18220,10 @@ const Polar = (() => {
               storePos()
               Workshop.open(n)
             }
-            return btn(['','','Тетрадь','Продолжи ряд','Логотип базы','Жилой модуль'][n] + (S.six.complete[n]?' ✓':''),'baseTask'+n,!S.six.complete[n])
+            return btn(Logbook.titles[n]+(S.six.complete[n]?' ✓':''),'baseTask'+n,suggested===n)
           })
-          dialog('База · '+name(i), '<p>Выбери задание для зачётки.</p>'+row(...options)+row(btn('Продолжить путь','fieldResume')))
+          const tip=suggested && suggested>>1===i ? Logbook.titles[suggested]+' · '+Logbook.hint(suggested) : 'Зачтено проб · '+Logbook.done(i)+' из 2'
+          dialog('База · '+name(i), '<p>'+tip+'</p>'+row(...options)+row(btn('Продолжить путь','fieldResume')))
           return
         }
         if (candidate === 0 && S.six) {
@@ -18268,7 +18415,7 @@ const Polar = (() => {
       i >= 7 ? Club.doors[i - 7] : i < 3 ? sites[i] : i === 3 ? [st.cx, st.cz] : surveys[i - 4]
     const name = (i) =>
       i >= 7
-        ? ['Клуб Step3D', 'Игровая комната', 'Галерея'][i - 7]
+        ? [Logbook.club, 'Игровая комната', 'Галерея'][i - 7]
         : i === 0 && S.six
           ? 'Ангар МОБОТ'
           : i < 3
@@ -18318,8 +18465,9 @@ const Polar = (() => {
         scan = closest(4, 3)
       if (chosen < 0 || !active(chosen)) {
         let next = closest(S.six ? 1 : 0, S.six ? 2 : 3)
-        if (S.six && S.done[next] && !S.done[3-next] && active(3-next)) next = 3-next
-        chosen = S.six && !st.riding
+        const task = S.six && Logbook.next()
+        if (task && active(task>>1)) next=task>>1
+        chosen = S.six && (task || !st.riding)
           ? (next >= 0 ? next : 8)
           : !st.scans.some(Boolean) && !st.drove && !st.riding && total() === 0
             ? 3
@@ -18454,6 +18602,16 @@ const Polar = (() => {
         g.arc(a, b, j < 3 || j >= 7 ? 17 : 10, 0, tau)
         g.fillStyle = active(j) ? color(j) : '#7a9e91'
         g.fill()
+        if (S.six && (j<3 || j>=7)) {
+          const state = Logbook.station(j)
+          if (state.value) {
+            g.strokeStyle='#72ffbe'
+            g.lineWidth=4
+            g.beginPath()
+            g.arc(a,b,21,-pi/2,tau*state.value/state.max-pi/2)
+            g.stroke()
+          }
+        }
         if (j < 3 || j >= 7) {
           g.font = 'bold 23px Arial'
           g.fillStyle = '#08111b'
@@ -18462,7 +18620,7 @@ const Polar = (() => {
               ? ['?', 'И', 'Г'][j - 7]
               : j === 0 && S.six
                 ? 'М'
-                : (Outpost.open() ? base.state.ok[j] : S.done[j])
+                : (S.six ? Logbook.station(j).ready : Outpost.open() ? base.state.ok[j] : S.done[j])
                   ? '✓'
                   : j + (S.six ? 0 : 1),
             a,
@@ -18475,6 +18633,7 @@ const Polar = (() => {
           let label = name(j)
           if (j === 0 && S.six) label = 'МОБОТ'
           if (j === 8) label = 'Игровая'
+          if (j === 7) label = Logbook.club
           g.font = 'bold 18px Arial'
           g.save()
           g.textAlign = center ? 'center' : left ? 'right' : 'left'
@@ -19076,7 +19235,7 @@ const Polar = (() => {
               ? 'Открыть ангар'
               : 'Войти в лабораторию'
             : near === 'club'
-              ? candidate===8 ? (canPlay()?'Включить компьютер':'Вернуться к роверу') : 'Войти · ' + name(candidate)
+              ? candidate===7 ? Logbook.club : candidate===8 ? (canPlay()?'Включить компьютер':'Вернуться к роверу') : 'Войти · ' + name(candidate)
               : candidate >= 7
                 ? name(candidate)
                 : near === 'scan'
@@ -19102,7 +19261,7 @@ const Polar = (() => {
                 ? 'Подъедь к воротам'
                 : 'Подойди к воротам'
             : candidate >= 7
-              ? ['Что? Где? Step3D!', near==='club'?(canPlay()?'Игровая · ретро-ПК':'Игровая · только на ровере'):(small?'Держи джойстик вперёд':'Удерживай W · за Искрой'), 'Скульптура и лепка'][candidate - 7]
+              ? ['Вопросы · '+ (S.six?.club?.answers?.length||0)+' / 6', near==='club'?(canPlay()?'Игровая · ретро-ПК':'Игровая · только на ровере'):(small?'Держи джойстик вперёд':'Удерживай W · за Искрой'), 'Скульптура и лепка'][candidate - 7]
               : candidate === 3
                 ? st.toArcade ? 'Едем в игровую' : 'Выбор маршрута на карте'
                 : align
@@ -19119,7 +19278,7 @@ const Polar = (() => {
         event.innerHTML =
           '<kbd>E</kbd>' +
           ({
-            club: candidate===8 ? (canPlay()?'Включить ПК':'К роверу') : 'Войти · ' + name(candidate),
+            club: candidate===8 ? (canPlay()?'Включить ПК':'К роверу') : candidate===7 ? 'Войти в клуб' : 'Войти · ' + name(candidate),
             exit: 'Выйти',
             ride: 'Сесть за руль',
             lab: 'Войти · ' + name(candidate),
@@ -22253,7 +22412,7 @@ const Deck = (() => {
   const progress = (n) => `<div class="deckProgress" aria-label="Выполнено ${n} из 4"><b>${n} / 4</b><span>${[0,1,2,3].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span></div>`
   const halls = (x, act) => [
     ['arcade','Игровая комната',x.played ? 'Партия сыграна' : 'Только на ровере','#68efd7',8,x.played],
-    ['club','Что? Где? Step3D!',x.club?.answers?.length ? 'Ответов · '+x.club.answers.length+' / 6' : 'Викторина · 6 вопросов','#b6afff',7,x.club?.answers?.length===6],
+    ['club',Logbook.club,x.club?.answers?.length ? 'Ответов · '+x.club.answers.length+' / 6' : 'Викторина · 6 вопросов','#b6afff',7,x.club?.answers?.length===6],
     ['mobot','Ангар МОБОТ',x.mobotRun?'Маршрут пройден':'Две модели в 3D','#9acaff',0,x.mobotRun],
     ['gallery','Скульптура',x.clay ? 'Мой постамент' : 'Галерея и лепка','#ffcf99',9,x.clay]
   ].map(([id,name,hint,color,i,done])=> `<div class="annex13" style="--accent:${color}">${act(id,
@@ -22401,7 +22560,7 @@ const HallPrints = {"club":"data:image/webp;base64,UklGRkBfAABXRUJQVlA4IDRfAAAwG
 <script>
 // One small action per scene. Completion, self-reported interest and the final choice stay separate.
 const Workshop = (() => {
-  const titles = [null, null, 'Тетрадь', 'Продолжи ряд', 'Логотип базы', 'Жилой модуль']
+  const titles = Logbook.titles
   const tips = [
     null,
     null,
@@ -22419,11 +22578,9 @@ const Workshop = (() => {
     'Сделай знаки для трёх помещений. Покажи их без подписей и проверь, что поймут одноклассники.',
     'Измерь комнату, нарисуй её в масштабе и сравни два варианта расстановки. Проверь ширину прохода.',
   ]
-  const shortTips = [null, null, 'Реши 4 примера', 'Раскрой 4 правила', 'Нарисуй эмблему', 'Расставь мебель']
   const interests = ['Не моё', 'Любопытно', 'Хочу ещё']
   const pair = (i) => [i * 2, i * 2 + 1]
-  const count = () => S.six.complete.slice(2).filter(Boolean).length
-  const unlocked = (i) => !S.sequence || S.sequence.indexOf('ИПД'[i]) <= total()
+  const {count, allowed:unlocked} = Logbook
   const tone = (n) => stationColors[n >> 1]
   const act = (key, text, cls = '', attr = '') =>
     `<button class="${cls}" data-w="${key}" ${attr}>${text}</button>`
@@ -22509,6 +22666,7 @@ const Workshop = (() => {
       throw Error('unfinished')
     return {
       task: x.task,
+      last: num(x.last,5,2) ? x.last : null,
       complete: x.complete,
       ratings: x.ratings,
       math: x.math,
@@ -22605,6 +22763,7 @@ const Workshop = (() => {
       const n = x.task
       if ($('#wWon')) return
       x.complete[n] = true
+      if (S.polar?.goal===S.i && !S.polar.toArcade) S.polar.goal=-1
 
       let group = pair(S.i)
       S.skipped[S.i] = false
@@ -22664,6 +22823,7 @@ const Workshop = (() => {
       if (x.task >> 1 !== S.i) x.task = S.i * 2 + (x.complete[S.i * 2] ? 1 : 0)
       const n = x.task,
         i = n >> 1
+      x.last = n
       if (!S.order.includes(i)) S.order.push(i)
       save()
       main.style.setProperty('--accent', tone(n))
@@ -22689,19 +22849,22 @@ const Workshop = (() => {
     const card = (n, sub = '') => {
       binds['open' + n] = () => open(n)
       const done = x.complete[n],
-        skip = S.done[n >> 1] && !done
+        resume = !done && Logbook.started(n)
       const lock = !unlocked(n >> 1)
-      const partial = n < 4 ? x.math[n - 2] : n === 4 ? S.art.pixels.length : x.room.length
-      const label = lock ? 'Сначала · ' + names['ИПД'.indexOf(S.sequence[0])] : skip ? 'Пропущено' : done ? 'Зачтено · повторить' : partial ? ['','','Решено · '+partial+'/4','Решено · '+partial+'/4','Продолжить рисунок','Мебель · '+partial+'/3'][n] : shortTips[n]
+      const label = Logbook.label(n)
       return act(
         'open' + n,
         `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${sub || label}</small></div>${ic('up')}</div>`,
-        'wTile ' + (done ? 'finished' : ''),
+        'wTile ' + (done ? 'finished' : resume && !lock && !Logbook.paused(n) ? 'draft14' : ''),
         `style="--accent:${tone(n)}" ${unlocked(n >> 1) ? '' : 'disabled'}`,
       )
     }
     if (dest === 'hub') {
-      const order = S.sequence ? [...S.sequence].map((s) => 'ИПД'.indexOf(s)) : [1, 2]
+      const order=Logbook.sections()
+      binds.resume = () => {
+        const n=Logbook.next()
+        if (n) open(n)
+      }
       for (const i of [0, 1, 2, 7, 9]) binds['route' + i] = () => Polar.trip(i)
       binds.done = () => go(S.finish ? 'result' : 'choice')
       binds.skip = () => {
@@ -22721,8 +22884,8 @@ const Workshop = (() => {
       }
       main.innerHTML =
         nav +
-        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Зачётка</h1><div class="bookTools">${act('camp',ic('map')+'<span>На базу</span>','camp13','aria-label="На главную базу"')}</div>${total() === 2 ? act('done', 'Мои итоги' + ic('right'), 'wMain') : Deck.progress(count())}</div>
-       <p class="bookHint">Нажми на задание или выбери маршрут и доберись до базы с Искрой.</p>
+        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Зачётка</h1><div class="bookTools">${act('camp',ic('map')+'<span>На базу</span>','camp13','aria-label="На главную базу"')}</div>${Deck.progress(count())}</div>
+       ${Logbook.guide(act)}
        <div class="wCols coreFour">${order
          .map(
            (i) =>
@@ -22733,9 +22896,9 @@ const Workshop = (() => {
                .join('')}</section>`,
          )
          .join('')}</div>
-       <div class="deckLabel">Другие базы<span></span><small>Посещено на Марсе · ${x.visited?.length||0} / 6</small></div>
+       <div class="deckLabel">Другие базы<span></span><small>Марс · ${x.visited?.length||0} из 6 баз</small></div>
        <div class="halls12">${Deck.halls(x, act)}</div>
-       <div class="wFlex wSub"><span>${S.sequence ? 'Сначала ' + names['ИПД'.indexOf(S.sequence[0])].toLowerCase() + ', затем ' + names['ИПД'.indexOf(S.sequence[1])].toLowerCase() : 'К любой пробе можно вернуться.'}</span>${total() < 2 ? act('skip', 'Пропустить · ' + names[order.find((i) => !S.done[i])]) : ''}</div></div>`
+       <div class="wFlex wSub"><span>${S.sequence ? 'Сначала ' + names['ИПД'.indexOf(S.sequence[0])].toLowerCase() + ', затем ' + names['ИПД'.indexOf(S.sequence[1])].toLowerCase() : 'Для итогов достаточно четырёх проб.'}</span>${total() < 2 ? act('skip', 'Пропустить · ' + names[order.find((i) => !S.done[i])]) : ''}</div></div>`
     } else if (dest === 'pre') {
       main.innerHTML =
         nav +
@@ -24723,7 +24886,7 @@ function Stage(canvas) {
 }
 const Club = (() => {
   const spots = [
-    [-14.5, -10.5, 0.81, 'КЛУБ   /   STEP3D', '?', '#ffe578'],
+    [-14.5, -10.5, 0.81, Logbook.club, '?', '#ffe578'],
     [38, 4.2, -1.37, 'ИГРОВАЯ', '07', '#79f9da'],
     [-11, 24, 2.13, 'ГАЛЕРЕЯ', '✦', '#f5bcfa'],
   ]
@@ -24811,8 +24974,12 @@ const Club = (() => {
       w.cyl(p, wall, 0, 3.91, 0, 0.78, 0.65, 'y', 3.66)
       w.box(p, '#151b3c', 0, 1.43, 2.76, 2.45, 3.02, 0.51, 0.15)
       for (let s of [-1, 1]) w.box(p, glow, s, 1.46, 3.04, 0.048, 2.86, 0.044)
-      w.label(p, 0, 3.41, 3.23, 3.83, 0.72, title, '#261947', tint)
-      w.label(p, 0, 1.67, 3.04, 1.35, 1.45, sign, tint, '#151b3c')
+      w.label(p, 0, 3.41, 3.23, sign==='?'?4.7:3.83, 0.76, title, '#261947', tint)
+      w.label(p, 0, 1.72, 3.04, 1.35, 1.36, sign, tint, '#151b3c')
+      if (S.six) {
+        const status=Logbook.station(sign==='?'?7:9)
+        w.label(p,0,.75,3.05,2.08,.44,status.sign,status.ready?'#75ffc8':tint,'#151b3c')
+      }
       w.gleam(p, 0, 3, 3.33, '#ffe36d', 1.25)
       w.batch(p)
       w.obstacles.push({ x, z, r: 3.05 })
@@ -24941,7 +25108,7 @@ const Club = (() => {
     const x = S.six || {},
       c = (x.club = clean(x.club))
     const state = { answers: c.answers, i: c.next ? c.answers.length : Math.max(0, c.answers.length - 1) }
-    root.innerHTML = `<main class="ws salon"><header class="wbar"><button class="wPuck" id="cbBack" aria-label="Назад">${ic('back')}</button><b>Что? Где? Step3D!</b><span id="cbScore"></span></header><div class="cbLayout"><div class="cbArt"><div class="sceneTag12">${ic("flip")} Поверни стол</div><canvas aria-label="Стол на шесть секторов. Тяни для обзора." id="cbBoard"></canvas></div><section id="cbQuestion" aria-live="polite"></section></div></main>`
+    root.innerHTML = `<main class="ws salon"><header class="wbar"><button class="wPuck" id="cbBack" aria-label="Назад">${ic('back')}</button><b>${Logbook.club}</b><span id="cbScore"></span></header><div class="cbLayout"><div class="cbArt"><div class="sceneTag12">${ic("flip")} Поверни стол</div><canvas aria-label="Стол на шесть секторов. Тяни для обзора." id="cbBoard"></canvas></div><section id="cbQuestion" aria-live="polite"></section></div></main>`
     const a = table($('#cbBoard'), state),
       ctl = new AbortController(),
       audio = suitAudio()
@@ -24968,7 +25135,7 @@ const Club = (() => {
       const div = $('#cbQuestion')
       div.innerHTML = q
         ? `<div class="wtag">Вопрос ${i + 1} / 6 &nbsp; · &nbsp; ${q[1]}</div><div class="questTrack">${quiz.map((row,k)=>`<i class="${k===i&&ans==null?'here':c.answers[k]==null?'':c.answers[k]===row[4]?'passed':'missed'}"></i>`).join('')}</div><h1>${q[2]}</h1><div class="cbAnswers">${q[3].map((s, n) => `<button data-ans="${n}" ${ans == null ? '' : 'disabled'} class="${ans == null ? '' : n === q[4] ? 'yes' : n === ans ? 'no' : ''}"><b>${'АБВ'[n]}</b>${s}${ans != null && n === q[4] ? ic('check') : ''}</button>`).join('')}</div>${ans == null ? '' : `<p><b>${ans === q[4] ? 'Точно!' : 'Разберёмся.'}</b> ${q[5]}</p><button id="cbNext" class="wMain">${i === 5 ? 'Итоги' : 'Следующий вопрос'}${ic('right')}</button>`}`
-        : `<div class="wtag">Клуб Step3D</div><h1>${score} из 6 верно</h1><p>Какой вопрос ты предложил бы другой команде?</p><button id="cbExit" class="wMain">Вернуться</button> <button id="cbReplay">Ещё раз</button>`
+        : `<div class="wtag">${Logbook.club}</div><h1>${score} из 6 верно</h1><p>Какой вопрос ты предложил бы другой команде?</p><button id="cbExit" class="wMain">Вернуться</button> <button id="cbReplay">Ещё раз</button>`
       div.onclick = (e) => {
         let b = e.target.closest('button')
         if (!b || b.disabled) return
@@ -25652,7 +25819,7 @@ const Pulse = (() => {
       for(let j=0;j<3;j++)box(p,gold,s*(1.72+j*.34),3.62,2.91,.12,.38,.06)
     }
     label(p,0,3.55,3.55,3.31,.78,'ИГРОВАЯ','#102437','#75ffde')
-    label(p,0,1.65,3.432,1.35,.45,'Р–07','#19263d','#ffb64f')
+    label(p,0,1.65,3.432,1.55,.45,S.six?.played?'ПАРТИЯ ✓':'Р–07','#19263d','#ffb64f')
     const u=.34
     pixels.forEach((row,j)=>[...row].forEach((c,i)=>{
       if(c==='.')return

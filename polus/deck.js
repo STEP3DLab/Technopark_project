@@ -11,7 +11,7 @@ const Deck = (() => {
   const progress = (n) => `<div class="deckProgress" aria-label="Выполнено ${n} из 4"><b>${n} / 4</b><span>${[0,1,2,3].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span></div>`
   const halls = (x, act) => [
     ['arcade','Игровая комната',x.played ? 'Партия сыграна' : 'Только на ровере','#68efd7',8,x.played],
-    ['club','Что? Где? Step3D!',x.club?.answers?.length ? 'Ответов · '+x.club.answers.length+' / 6' : 'Викторина · 6 вопросов','#b6afff',7,x.club?.answers?.length===6],
+    ['club',Logbook.club,x.club?.answers?.length ? 'Ответов · '+x.club.answers.length+' / 6' : 'Викторина · 6 вопросов','#b6afff',7,x.club?.answers?.length===6],
     ['mobot','Ангар МОБОТ',x.mobotRun?'Маршрут пройден':'Две модели в 3D','#9acaff',0,x.mobotRun],
     ['gallery','Скульптура',x.clay ? 'Мой постамент' : 'Галерея и лепка','#ffcf99',9,x.clay]
   ].map(([id,name,hint,color,i,done])=> `<div class="annex13" style="--accent:${color}">${act(id,

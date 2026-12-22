@@ -357,7 +357,7 @@ const Polar = (() => {
       dialog(
         'Карта баз',
         `<p>Нажми на базу, и Искра покажет путь. В игровую едем на ровере.</p><canvas id="bigChart" width="680" height="410"></canvas>
-  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding || S.six ? '' : btn('Ровер', 'track3')}${btn('Что? Где? Step3D!', 'track7')}${btn('Игровая · на ровере', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
+  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((S.six ? Logbook.done(i)===2 : Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding || S.six ? '' : btn('Ровер', 'track3')}${btn(Logbook.club, 'track7')}${btn('Игровая · на ровере', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
   ${row(btn('Вернуться', 'fieldResume'),btn('Главная база','baseCamp'), btn(Outpost.open() ? 'К отчёту' : 'Зачётка', 'fieldCourse', true))}`,
       )
       const chart = $('#bigChart')
@@ -517,6 +517,7 @@ const Polar = (() => {
           const i = candidate
           stopInput()
           storePos()
+          const suggested = Logbook.next()
           const options = [i*2,i*2+1].map(n=>{
             actions['baseTask'+n] = () => {
               st.toArcade = false
@@ -524,9 +525,10 @@ const Polar = (() => {
               storePos()
               Workshop.open(n)
             }
-            return btn(['','','Тетрадь','Продолжи ряд','Логотип базы','Жилой модуль'][n] + (S.six.complete[n]?' ✓':''),'baseTask'+n,!S.six.complete[n])
+            return btn(Logbook.titles[n]+(S.six.complete[n]?' ✓':''),'baseTask'+n,suggested===n)
           })
-          dialog('База · '+name(i), '<p>Выбери задание для зачётки.</p>'+row(...options)+row(btn('Продолжить путь','fieldResume')))
+          const tip=suggested && suggested>>1===i ? Logbook.titles[suggested]+' · '+Logbook.hint(suggested) : 'Зачтено проб · '+Logbook.done(i)+' из 2'
+          dialog('База · '+name(i), '<p>'+tip+'</p>'+row(...options)+row(btn('Продолжить путь','fieldResume')))
           return
         }
         if (candidate === 0 && S.six) {
@@ -718,7 +720,7 @@ const Polar = (() => {
       i >= 7 ? Club.doors[i - 7] : i < 3 ? sites[i] : i === 3 ? [st.cx, st.cz] : surveys[i - 4]
     const name = (i) =>
       i >= 7
-        ? ['Клуб Step3D', 'Игровая комната', 'Галерея'][i - 7]
+        ? [Logbook.club, 'Игровая комната', 'Галерея'][i - 7]
         : i === 0 && S.six
           ? 'Ангар МОБОТ'
           : i < 3
@@ -768,8 +770,9 @@ const Polar = (() => {
         scan = closest(4, 3)
       if (chosen < 0 || !active(chosen)) {
         let next = closest(S.six ? 1 : 0, S.six ? 2 : 3)
-        if (S.six && S.done[next] && !S.done[3-next] && active(3-next)) next = 3-next
-        chosen = S.six && !st.riding
+        const task = S.six && Logbook.next()
+        if (task && active(task>>1)) next=task>>1
+        chosen = S.six && (task || !st.riding)
           ? (next >= 0 ? next : 8)
           : !st.scans.some(Boolean) && !st.drove && !st.riding && total() === 0
             ? 3
@@ -904,6 +907,16 @@ const Polar = (() => {
         g.arc(a, b, j < 3 || j >= 7 ? 17 : 10, 0, tau)
         g.fillStyle = active(j) ? color(j) : '#7a9e91'
         g.fill()
+        if (S.six && (j<3 || j>=7)) {
+          const state = Logbook.station(j)
+          if (state.value) {
+            g.strokeStyle='#72ffbe'
+            g.lineWidth=4
+            g.beginPath()
+            g.arc(a,b,21,-pi/2,tau*state.value/state.max-pi/2)
+            g.stroke()
+          }
+        }
         if (j < 3 || j >= 7) {
           g.font = 'bold 23px Arial'
           g.fillStyle = '#08111b'
@@ -912,7 +925,7 @@ const Polar = (() => {
               ? ['?', 'И', 'Г'][j - 7]
               : j === 0 && S.six
                 ? 'М'
-                : (Outpost.open() ? base.state.ok[j] : S.done[j])
+                : (S.six ? Logbook.station(j).ready : Outpost.open() ? base.state.ok[j] : S.done[j])
                   ? '✓'
                   : j + (S.six ? 0 : 1),
             a,
@@ -925,6 +938,7 @@ const Polar = (() => {
           let label = name(j)
           if (j === 0 && S.six) label = 'МОБОТ'
           if (j === 8) label = 'Игровая'
+          if (j === 7) label = Logbook.club
           g.font = 'bold 18px Arial'
           g.save()
           g.textAlign = center ? 'center' : left ? 'right' : 'left'
@@ -1526,7 +1540,7 @@ const Polar = (() => {
               ? 'Открыть ангар'
               : 'Войти в лабораторию'
             : near === 'club'
-              ? candidate===8 ? (canPlay()?'Включить компьютер':'Вернуться к роверу') : 'Войти · ' + name(candidate)
+              ? candidate===7 ? Logbook.club : candidate===8 ? (canPlay()?'Включить компьютер':'Вернуться к роверу') : 'Войти · ' + name(candidate)
               : candidate >= 7
                 ? name(candidate)
                 : near === 'scan'
@@ -1552,7 +1566,7 @@ const Polar = (() => {
                 ? 'Подъедь к воротам'
                 : 'Подойди к воротам'
             : candidate >= 7
-              ? ['Что? Где? Step3D!', near==='club'?(canPlay()?'Игровая · ретро-ПК':'Игровая · только на ровере'):(small?'Держи джойстик вперёд':'Удерживай W · за Искрой'), 'Скульптура и лепка'][candidate - 7]
+              ? ['Вопросы · '+ (S.six?.club?.answers?.length||0)+' / 6', near==='club'?(canPlay()?'Игровая · ретро-ПК':'Игровая · только на ровере'):(small?'Держи джойстик вперёд':'Удерживай W · за Искрой'), 'Скульптура и лепка'][candidate - 7]
               : candidate === 3
                 ? st.toArcade ? 'Едем в игровую' : 'Выбор маршрута на карте'
                 : align
@@ -1569,7 +1583,7 @@ const Polar = (() => {
         event.innerHTML =
           '<kbd>E</kbd>' +
           ({
-            club: candidate===8 ? (canPlay()?'Включить ПК':'К роверу') : 'Войти · ' + name(candidate),
+            club: candidate===8 ? (canPlay()?'Включить ПК':'К роверу') : candidate===7 ? 'Войти в клуб' : 'Войти · ' + name(candidate),
             exit: 'Выйти',
             ride: 'Сесть за руль',
             lab: 'Войти · ' + name(candidate),

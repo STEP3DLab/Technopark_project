@@ -514,6 +514,15 @@ const Restart = (() => {
         d = hypot(x, z),
         yaw = atan2(-x, -z)
       const bay = group(scene, x, ground(x, z), z)
+      const course = S.six && !Outpost.open() ? Logbook.station(j) : null
+      if (course) {
+        for (let k=0;k<course.max;k++) {
+          const lit = j===0 ? course.ready : S.six.complete[2*j+k]
+          const x = (k-(course.max-1)/2)*1.9
+          box(bay, live(lit?green:'#3c445a'),x,1.78,-1.25,1.73,.104,.09)
+          if (lit) gleam(bay,x,1.79,-1.07,green,1.12)
+        }
+      }
       pools.push([pool(x * 0.95, z * 0.95, 10, 10, ok[j] ? colors3[j] : orange), ok[j] ? 0.62 : 0.24])
       if (ok[j]) {
         const dot = gleam(scene, 0, 0, 0, colors3[j], 2.81)
@@ -534,8 +543,8 @@ const Restart = (() => {
         -1.272,
         3.55,
         0.674,
-        ok[j] ? 'В СЕТИ' : state.parts[j] ? 'ПРОВЕРКА' : 'РЕЗЕРВ',
-        ok[j] ? green : '#ffc080',
+        course ? course.sign : ok[j] ? 'В СЕТИ' : state.parts[j] ? 'ПРОВЕРКА' : 'РЕЗЕРВ',
+        (course ? course.ready : ok[j]) ? green : '#ffc080',
         '#121d29',
       )
       if (ok[j]) {

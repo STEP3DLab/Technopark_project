@@ -43,7 +43,7 @@ const Pulse = (() => {
       for(let j=0;j<3;j++)box(p,gold,s*(1.72+j*.34),3.62,2.91,.12,.38,.06)
     }
     label(p,0,3.55,3.55,3.31,.78,'ИГРОВАЯ','#102437','#75ffde')
-    label(p,0,1.65,3.432,1.35,.45,'Р–07','#19263d','#ffb64f')
+    label(p,0,1.65,3.432,1.55,.45,S.six?.played?'ПАРТИЯ ✓':'Р–07','#19263d','#ffb64f')
     const u=.34
     pixels.forEach((row,j)=>[...row].forEach((c,i)=>{
       if(c==='.')return

@@ -48,7 +48,7 @@ assert.equal(folio.decide(x).id,5)
 assert.deepEqual([...folio.marks({})],[0,0,0,0,0])
 assert.deepEqual([...folio.marks({projects:[8,5,-1,'4',7]})],[0,5,0,0,7])
 const html=read('Polus-7.html')
-for(const file of ['logbook.js','portfolio.js','studio.js','field.js','club.js','cabin.js','games.js','interior.js','notebook.js']) {
+for(const file of ['logbook.js','portfolio.js','studio.js','field.js','atlas.js','visor.js','club.js','cabin.js','games.js','interior.js','notebook.js']) {
   const source = read(file).replace(/(?:ridge|grit)\.webp/g, f =>
     'data:image/webp;base64,'+fs.readFileSync(__dirname+'/'+f).toString('base64'))
   assert.ok(html.includes(source),file+' differs from the offline bundle')
@@ -57,3 +57,54 @@ for (const file of ['README.md','Polus-7.html']) {
   assert.doesNotMatch(read(file),/Что\?\s*Где\?\s*(Step\s*3D|Степ\s*3Д)/iu)
 }
 console.log('OK · club, routes, visits, skips, choices, project marks, offline build')
+
+// Synthetic headset poses and controller presses. This checks locomotion,
+// not device support, physical comfort or the display's refresh rate.
+async function checkVisor(){
+  const THREE=vm.runInNewContext(read('vendor/three.js')+'\n;THREE',{console:{warn(){}}})
+  const pad=handedness=>({handedness,gamepad:{axes:[0,0,0,0],buttons:[]}})
+  const session=Object.assign(new EventTarget(),{
+    inputSources:[pad('left'),pad('right')],
+    visibilityState:'visible',
+    async end(){this.dispatchEvent(new Event('end'))}
+  })
+  const context={
+    THREE,document:{createElement:()=>({getContext:()=>({})})},
+    navigator:{xr:{requestSession:async type=>{assert.equal(type,'immersive-vr');return session}}},
+    performance
+  }
+  const visor=vm.runInNewContext(read('visor.js')+'\n;Visor',context)
+  const scene=new THREE.Scene(), state={look:.25,x:0,z:1}
+  const ref=new EventTarget()
+  const renderer={shadowMap:{},xr:{
+    getReferenceSpace:()=>ref,setReferenceSpaceType(){},setFramebufferScaleFactor(){},async setSession(){}
+  }}
+  let jumps=0, restored=0
+  const rig=visor.create({scene,state,renderer,resetInput(){},jump(){jumps++},use(){},cycle(){},
+    notify(){},restore(){restored++},start(){},isAlive:()=>true})
+  const pose={transform:{orientation:{x:0,y:0,z:0,w:1},position:{x:0,y:1,z:0}}}
+  const frame={getViewerPose:()=>pose}
+  const [left,right]=session.inputSources.map(s=>s.gamepad)
+  await rig.enter()
+  assert.ok(rig.live && rig.update(frame))
+  left.axes[3]=-1
+  left.buttons[0]={pressed:true}
+  right.axes[2]=.91
+  right.buttons[4]={pressed:true}
+  rig.update(frame)
+  rig.update(frame)
+  assert.ok(rig.run && rig.north>.99)
+  assert.ok(Math.abs(state.look-.25-Math.PI/6)<1e-6)
+  assert.equal(jumps,1)
+  session.visibilityState='hidden'
+  session.dispatchEvent(new Event('visibilitychange'))
+  assert.equal(rig.north,0)
+  assert.equal(rig.update(frame),false)
+  await rig.leave()
+  assert.equal(restored,1)
+  assert.equal(rig.live,false)
+  rig.dispose()
+  assert.equal(scene.children.length,0)
+  console.log('OK · VR inputs, tracking, pause, exit')
+}
+checkVisor().catch(err=>{console.error(err);process.exitCode=1})

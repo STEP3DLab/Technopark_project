@@ -9,7 +9,7 @@ const css = (read('style.css')+'\n'+read('orbit.css'))
   .replaceAll('missions.webp', inline('missions.webp', 'image/webp'))
   .replaceAll('pole.webp', surface)
   .replaceAll('fork.webp', inline('fork.webp', 'image/webp'))
-let src = read('index.html').replaceAll('?v=orbit16', ''),
+let src = read('index.html').replaceAll('?v=eva17', ''),
   scripts = []
 src = src
   .replace(/<script defer src="([^"]+)"><\/script>\n/g, (_, p) => {

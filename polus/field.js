@@ -63,6 +63,8 @@ const Polar = (() => {
     'Датчик передал карту подземного льда.',
   ]
   const svg = {
+    eye17: 'M2 12q10-15 20 0-10 15-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+    vr17: 'M5 5h14q2 0 2.4 2.5l.6 8Q22 19 19 19h-3q-1.5 0-2.3-1.8-1.7-4-3.4 0Q9.5 19 8 19H5q-3 0-3-3.5l.6-8Q3 5 5 5ZM6 11h2m8 0h2',
     scan: 'M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M6 12h12m-6-3v6',
     menu: 'M4 6h16M4 12h16M4 18h16',
     jump: 'M6 10l6-6 6 6M12 4v13M5 21h14',
@@ -85,7 +87,7 @@ const Polar = (() => {
     tip('M', 'Карта')
   function hud() {
     root.innerHTML = `<main id="expanse" aria-label="Полярная база, игра от третьего лица">
- <canvas id="outdoor" aria-label="Обзор станции. Потяни по экрану, чтобы оглядеться."></canvas><div id="optics"></div><div id="visorGlow"></div>
+ <canvas id="outdoor" tabindex="-1" aria-label="Обзор станции. Потяни по экрану, чтобы оглядеться."></canvas><div id="optics"></div><div id="visorGlow"></div>
  <div class="missionHud"><small><i></i>ПОЛЮС-7 <b>/</b> <span id="zone">СЕВЕРНЫЙ СЕКТОР</span></small>
  <button id="objective"><span id="objIcon">${ic('truck')}</span><span><strong id="task"></strong><span id="subtask"></span></span></button></div>
  <button id="toBench" aria-label="Зачётка">${ic('card')}Зачётка</button>
@@ -104,6 +106,10 @@ const Polar = (() => {
  <button id="eventHud"></button>
  <div class="touchHud"><div id="pad"><div id="nub"></div></div>
  <button id="hop" aria-label="Прыжок">${ic('jump')}</button><button id="focusC" aria-label="Посмотреть на Искру">${ic('center')}</button></div>
+ ${MarsAtlas.markup()}
+ <div id="view17"><button id="survey17" title="Обзор баз · M" aria-label="3D-карта баз">${ic('map')}<span>3D-карта</span></button>
+ <button id="eye17" aria-label="Вид из шлема">${ic('eye17')}<span>1-е лицо</span></button>
+ <button id="vr17" aria-label="Войти в VR">${ic('vr17')} VR</button></div>
  <div id="booting"><span>ПОЛЮС <b>/ 07</b></span><i></i><small>Стыковка со станцией</small></div>
  </main>`
   }
@@ -111,6 +117,7 @@ const Polar = (() => {
   function field() {
     calm = S.calm ?? reduce
     hud()
+    let xr=null,atlas=null,globe=null,supported,first=false
     const panel = $('#expanse'),
       screen = $('#outdoor'),
       boot = $('#booting'),
@@ -120,7 +127,6 @@ const Polar = (() => {
     const bind = (el, k, fn, opts = {}) => el.addEventListener(k, fn, { signal: listeners, ...opts })
     let w,
       ren,
-      frame,
       disposed = false,
       paused = false,
       manual = 0,
@@ -128,6 +134,7 @@ const Polar = (() => {
       small = innerWidth < 750 || matchMedia('(pointer:coarse)').matches
     const old = S.polar,
       st = old && Array.isArray(old.scans) ? old : reset()
+    if(!st.riding)st.tilt=clamp(st.tilt,-.245,1.14)
     if (!st.riding && (st.toArcade || st.goal===8) && !byDoor(st)) {
       st.toArcade = true
       st.goal = 3
@@ -153,7 +160,9 @@ const Polar = (() => {
     }
     function quit() {
       disposed = true
-      cancelAnimationFrame(frame)
+      ren?.setAnimationLoop(null)
+      xr?.dispose()
+      atlas?.dispose()
       clearTimeout(sampleTimer)
       clearTimeout(timer)
       clearTimeout(announcement)
@@ -169,7 +178,7 @@ const Polar = (() => {
         'fieldQuality',
         'fieldCalm',
         'baseCamp',
-        'flatRoute',
+        'flatRoute', 'screen17',
         'track0',
         'track1',
         'track2',
@@ -192,13 +201,16 @@ const Polar = (() => {
     function fail() {
       if (disposed) return
       ready = false
-      cancelAnimationFrame(frame)
+      ren?.setAnimationLoop(null)
+      xr?.dispose()
+      atlas?.dispose()
       mix.dispose()
-      panel.innerHTML = `<section class="noView"><h1>Включи 3D-графику</h1><p>Для прогулки по базе нужен WebGL. Открой игру в браузере с аппаратным ускорением или продолжи по карте, где доступны все пробы.</p>${row(btn('Пройти по карте', 'flatRoute', true), btn('На главную', 'home'))}</section>`
+      panel.innerHTML = `<section class="noView"><h1>Включи 3D-графику</h1><p>Для прогулки по базе нужен WebGL. Открой игру в браузере с аппаратным ускорением или продолжи по карте, где доступны все пробы.</p>${row(btn('Пройти по карте', 'flatRoute', true), btn('Меню курса', 'home'))}</section>`
     }
     actions.flatRoute = () => {
       S.roam = false
-      if (S.stage === 'new') go('launch')
+      if (S.six) go('hub')
+      else if (S.stage === 'new') go('launch')
       else actions.start()
     }
     try {
@@ -273,7 +285,7 @@ const Polar = (() => {
       route,
       near = '',
       intro = 1,
-      landing = !old && !calm && !S.sequence && total() === 0,
+      landing = new URLSearchParams(location.search).get('intro')==='1' && !old && !calm && !S.sequence && total() === 0,
       base,
       gaze = 0,
       inspectTill = 0,
@@ -304,6 +316,7 @@ const Polar = (() => {
       return hypot(x - a, z - b)
     }
     function radio(s) {
+      if(xr?.live)xr.caption(s)
       let e = $('#comm')
       if (!e) return
       e.textContent = s
@@ -317,7 +330,7 @@ const Polar = (() => {
       if (near === 'scan') autoAim = candidate
       const [x, z] = xy()
       st.look = p && hypot(p[0] - x, p[1] - z) > 0.4 ? atan2(p[0] - x, z - p[1]) : st.riding ? st.cyaw : st.yaw
-      st.tilt = 0.191
+      st.tilt = first ? .035 : .191
       manual = 2.8
       zoom = 1
       intro = 1
@@ -335,7 +348,7 @@ const Polar = (() => {
       refreshAudio()
     }
     function options() {
-      if (!ready || enter || landing) return
+      if (!ready || enter || landing || xr?.pending || xr?.live || atlas?.active) return
       stopInput()
       dialog(
         'Пауза',
@@ -343,14 +356,150 @@ const Polar = (() => {
    ${row(next('Продолжить', 'fieldResume'), btn('Карта базы', 'chart'), btn('Скафандр', 'fieldEdit'), btn(Outpost.open() ? 'К отчёту' : 'К пробам', 'fieldCourse'))}
    ${row(btn(calm ? 'Включить эффекты' : 'Спокойная камера', 'fieldCalm'), btn(hd ? 'Графика · высокая' : 'Графика · экономная', 'fieldQuality'))}
    ${row(btn(Outpost.night() ? 'Включить день' : 'Включить ночь', 'fieldNight'), Outpost.open() ? btn('Моя база', 'outpost') : '')}
+   ${S.six && !S.sequence && !S.order.length && !total()?row(btn('Начать полный курс','fullIntro')):''}
    <details><summary>Управление и датчики</summary><p><b>Пешком</b> · WASD или стрелки. Shift ускоряет бег. Пробел — прыжок. У ровера нажми E или коснись подсказки, чтобы сесть в кабину.</p>
    <p><b>За рулём</b> · W и S — газ и задний ход. A и D — руль. Пробел — тормоз. На телефоне отклони джойстик вверх и в сторону поворота.</p>
-   <p><b>Камера</b> · Тяни мышью или пальцем. Колесо меняет расстояние. R поворачивает камеру к Искре. Подойди к ней, чтобы она полетела вперёд. Ровер плавно тормозит у цели. Чтобы ехать дальше, отпусти газ и нажми снова. M — карта. Esc — пауза.</p>
+   <p><b>VR</b> · Левый стик — ходьба, левый курок — бег. Правый стик — поворот, правый курок — действие. A — прыжок, X — смена цели, B — выход.</p><p><b>Камера</b> · V меняет вид.  Тяни мышью или пальцем. Колесо меняет расстояние. R поворачивает камеру к Искре. Подойди к ней, чтобы она полетела вперёд. Ровер плавно тормозит у цели. Чтобы ехать дальше, отпусти газ и нажми снова. M — карта. Esc — пауза.</p>
    <p>Найди три голубых датчика, подойди пешком и сними показания. Это дополнительное задание. Для проб заезжай к воротам лабораторий.</p>
-   </details>${row(btn('На главную базу', 'baseCamp'), btn('На главную', 'home'))}`,
+   </details>${row(btn('На главную базу', 'baseCamp'), btn('Меню курса', 'home'))}`,
       )
     }
-    function chart() {
+    const eye=$('#eye17'), vr=$('#vr17')
+    function updateView(){
+      eye.setAttribute('aria-pressed',first)
+      eye.querySelector('span').textContent=first?'3-е лицо':'1-е лицо'
+      eye.title=first?'От третьего лица · V':'От первого лица · V'
+      eye.setAttribute('aria-label',eye.title)
+      panel.classList.toggle('helmet17',first)
+      panel.setAttribute('aria-label','Полярная база · '+(first?'вид из шлема':'вид со стороны'))
+      eye.disabled=vr.disabled=!!(st.riding||enter||xr?.pending)
+    }
+    function cameraMode(value=!first){
+      if(st.riding||enter||xr?.live||xr?.pending||landing||!ready)return
+      if(first===value)return
+      first=value
+      st.tilt=first ? .035 : .191
+      intro=1;zoom=1;manual=1.8
+      updateView()
+      radio(first?'Вид из шлема · тяни для обзора':'Вид от третьего лица')
+    }
+    function releaseVR(){
+      release()
+      vx=vz=0
+      prev=0
+    }
+    function exitAtlas(){
+      atlas?.close()
+      release()
+      prev=0
+      if(screen.isConnected)screen.focus({preventScroll:true})
+    }
+    function chart(){
+      if(!ready||enter||landing||xr?.pending||xr?.live||!atlas)return
+      screen.style.cursor=""
+      if(atlas.active)return exitAtlas()
+      if(modal.open || paused)resume()
+      release();vx=vz=carV=0
+      log.map=true
+      atlas.open(st.toArcade?8:chosen)
+    }
+    function quickVisit(i,second){
+      if(i===8||!active(i))return
+      if(S.six){const visits=S.six.visited ||= [];if(!visits.includes(i))visits.push(i)}
+      exitAtlas()
+      storePos()
+      if (i===1||i===2) {
+        if(!S.six||Outpost.open()||!['lab','hub','choice','result'].includes(S.stage))return beginCourse(i)
+        return Workshop.open(i*2 + Number(second))
+      }
+      ;({0:Mobot,7:Club,9:Gallery})[i].open('world')
+    }
+    function nextGoal(){
+      const ids=[1,2,7,0,9,8,4,5,6].filter(active)
+      const i=ids[(ids.indexOf(chosen)+1)%ids.length]
+      if(i===8){
+        xr.caption('К игровой едем на ровере')
+        st.toArcade=true;chosen=3
+      }else{st.toArcade=false;chosen=i}
+      st.goal=chosen
+      if(log.picks.length<24)log.picks.push(i)
+      route=null
+      storePos()
+    }
+    function xrUse(){
+      if(lift>.03)return
+      refreshTarget()
+      if(near==='scan'){
+        if(!inView(candidate))return xr.caption('Посмотри на датчик')
+        return interact()
+      }
+      if(!near)return nextGoal()
+      if(near==='club' && candidate===8 && !canPlay()){
+        st.toArcade=true;st.goal=chosen=3;return xr.caption('Сначала к роверу')
+      }
+      // The four workshops and the rover still use screen controls.
+      xr.leave(()=>{if(!disposed)interact()})
+    }
+    function vrStatus(){
+      const m=Math.round(distance(...point(chosen)))
+      const action=near==='scan'?'Курок справа · снять показания':
+        near==='ride'?'Курок справа · выйти из VR и сесть в ровер':
+        near==='lab'||near==='club' ? 'Курок справа · открыть на экране':''
+      return {title:name(chosen),meters:m,action}
+    }
+    function unavailable(message){
+      if(disposed||!ready)return
+      stopInput()
+      dialog('Вид из шлема',`<p>${message}</p><p>Для VR открой игру в браузере шлема с WebXR. На обычном экране можно смотреть глазами космонавта. Для обзора тяни мышью или пальцем.</p>`+
+        row(btn('Закрыть','fieldResume'),btn(first?'Вид со стороны':'От первого лица','screen17',true)))
+    }
+    actions.screen17=()=>{resume();cameraMode()}
+    function enterVR(){
+      if(!ready||disposed||landing||st.riding||enter||atlas.active||xr.pending||xr.live||modal.open)return
+      if(!window.isSecureContext || !navigator.xr?.requestSession || supported===false)
+        return unavailable('Этот браузер не обнаружил совместимый VR-шлем.')
+      mix.unlock()
+      storePos()
+      xr.enter()
+      updateView()
+    }
+    if(navigator.xr?.isSessionSupported)
+      navigator.xr.isSessionSupported('immersive-vr').then(ok=>{
+        supported=ok
+        vr.title=ok?'Войти в VR':'VR и вид из шлема'
+        vr.classList.toggle('connected',ok)
+      }).catch(()=>{})
+    eye.onclick=()=>cameraMode()
+    vr.onclick=enterVR
+    $('#survey17').onclick=chart
+    function inVisor(){
+      return first||xr?.live
+    }
+    function setupViews(){
+      globe=MarsAtlas.consoleAtCamp(w,()=>calm)
+      atlas=MarsAtlas.create({scene,screen,state:st,point,name,active,xy,calm:()=>calm,
+        select(i){exitAtlas();actions['track'+i]()},visit:quickVisit,back:exitAtlas,
+        flat(){exitAtlas();flatChart()}})
+      xr=Visor.create({
+        renderer:ren,scene,state:st,resetInput:releaseVR,cycle:nextGoal,
+        start:()=>panel.classList.add("xr17"),
+        jump,use:xrUse,status:vrStatus,
+        notify:text=>{if(!disposed){updateView();radio(text)}},
+        restore(){
+          if(disposed)return
+          st.tilt=first ? .035 : .191
+          panel.classList.remove("xr17")
+          ren.shadowMap.enabled=hd
+          updateView()
+          resize()
+          storePos()
+        },
+        isAlive:()=>!disposed&&ready
+      })
+      updateView()
+    }
+
+    function flatChart() {
       if (!ready || enter) return
       stopInput()
       log.map = true
@@ -486,7 +635,7 @@ const Polar = (() => {
     $('#focusC').onclick = recenter
     $('#pin').onclick = recenter
     function canMove() {
-      return ready && !landing && !disposed && !modal.open && !paused && !enter
+      return ready && !atlas?.active && !landing && !disposed && !modal.open && !paused && !enter
     }
     function jump() {
       if (!canMove() || st.riding || lift > 0.001 || vy > 0) return
@@ -569,6 +718,7 @@ const Polar = (() => {
         return
       }
       if (near === 'ride' || st.riding) {
+        if(first)cameraMode(false)
         const s = sin(st.cyaw),
           c = cos(st.cyaw)
         let side = (st.x - st.cx) * c + (st.z - st.cz) * s < 0 ? -1 : 1
@@ -623,22 +773,35 @@ const Polar = (() => {
     })
     bind(screen, 'contextmenu', (e) => e.preventDefault())
     bind(screen, 'pointerdown', (e) => {
+      if(atlas?.active)return atlas.locate(e)
+      if(xr?.pending||xr?.live)return
       screen.setPointerCapture(e.pointerId)
-      Object.assign(drag, { id: e.pointerId, x: e.clientX, y: e.clientY })
+      Object.assign(drag, { id: e.pointerId, x: e.clientX, y: e.clientY, map:canMove()&&globe?.hit(e,screen), path:0 })
     })
     bind(screen, 'pointermove', (e) => {
+      if(drag.id==null && e.pointerType==='mouse' && canMove()){
+        screen.style.cursor=globe.hit(e,screen)?'pointer':''
+        return
+      }
       if (e.pointerId !== drag.id || !canMove()) return
+      drag.path+=hypot(e.clientX-drag.x,e.clientY-drag.y)
       if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 1) {
         log[e.pointerType === 'touch' ? 'touch' : 'mouse'] = true
         autoAim = -1
       }
       const f = e.pointerType === 'touch' ? 0.0061 : 0.0045
-      st.look -= (e.clientX - drag.x) * f
-      st.tilt = clamp(st.tilt - (e.clientY - drag.y) * f, -0.245, 1.14)
+      st.look += (first?1:-1)*(e.clientX - drag.x) * f
+      st.tilt = first ? clamp(st.tilt+(e.clientY-drag.y)*f,-1.4,1.4) : clamp(st.tilt - (e.clientY - drag.y) * f, -0.245, 1.14)
       drag.x = e.clientX
       drag.y = e.clientY
       manual = 2.55
       intro = 1
+    })
+    bind(screen, 'pointerup', (e) => {
+      if(drag.id===e.pointerId && drag.map && drag.path<9 && canMove()) {
+        screen.style.cursor=''
+        chart()
+      }
     })
     bind(screen, 'lostpointercapture', (e) => {
       if (drag.id === e.pointerId) drag.id = null
@@ -647,13 +810,20 @@ const Polar = (() => {
       screen,
       'wheel',
       (e) => {
+        if(inVisor() || atlas?.active)return
         zoom = clamp(zoom + e.deltaY * 0.00091, 0.61, 1.83)
         e.preventDefault()
       },
       { passive: false },
     )
     bind(window, 'keydown', (e) => {
-      if (modal.open || !ready || e.metaKey || e.ctrlKey || e.altKey) return
+      if (modal.open || !ready || e.metaKey || e.ctrlKey || e.altKey || xr?.pending) return
+      if(atlas?.active)return atlas.key(e)
+      if(xr?.live && !['Space','KeyW','KeyS','KeyA','KeyD','ShiftLeft','ShiftRight','KeyE'].includes(e.code)){
+        if(e.code==='Escape')xr.leave()
+        return
+      }
+      if(e.code==='KeyV'&&!landing){if(!e.repeat)cameraMode();e.preventDefault();return}
       if (landing) {
         skipIntro()
         if (
@@ -689,7 +859,7 @@ const Polar = (() => {
         panel.classList.remove('needTap')
         hold.add(k)
         if (k === 'Space') jump()
-        if (k === 'KeyE') interact()
+        if (k === 'KeyE') xr?.live?xrUse():interact()
         if (k === 'KeyR') recenter()
         if (k === 'KeyM') chart()
         if (k === 'Escape') options()
@@ -698,9 +868,10 @@ const Polar = (() => {
     bind(window, 'keyup', (e) => hold.delete(e.code))
     bind(window, 'blur', () => {
       release()
-      if (ready && !modal.open && !enter) options()
+      if (ready && !modal.open && !enter && !xr?.live && !xr?.pending && !atlas?.active) options()
     })
     bind(document, 'visibilitychange', () => {
+      if(xr?.live||xr?.pending)return
       if (document.hidden) {
         release()
         mix.pause(true)
@@ -1021,12 +1192,12 @@ const Polar = (() => {
     }
     function physics(dt) {
       let right = clamp(
-        forward('KeyD') + forward('ArrowRight') - forward('KeyA') - forward('ArrowLeft') + joystick.x,
+        forward('KeyD') + forward('ArrowRight') - forward('KeyA') - forward('ArrowLeft') + joystick.x + (xr?.right||0),
         -1,
         1,
       )
       let north = clamp(
-        forward('KeyW') + forward('ArrowUp') - forward('KeyS') - forward('ArrowDown') + joystick.y,
+        forward('KeyW') + forward('ArrowUp') - forward('KeyS') - forward('ArrowDown') + joystick.y + (xr?.north||0),
         -1,
         1,
       )
@@ -1142,8 +1313,8 @@ const Polar = (() => {
           }
         }
       } else {
-        const boost = hold.has('ShiftLeft') || hold.has('ShiftRight') || hypot(joystick.x, joystick.y) > 0.83
-        const factor = mag > 0.12 ? (boost ? 5.67 : 2.74) / Math.max(1, mag) : 0
+        const boost = xr?.run || hold.has('ShiftLeft') || hold.has('ShiftRight') || hypot(joystick.x, joystick.y) > 0.83
+        const factor = mag > 0.12 ? (xr?.live ? (boost?3.8:1.65) : (boost ? 5.67 : 2.74)) / Math.max(1, mag) : 0
         const force = fade(lift > 0 ? 1.78 : mag > 0.1 ? 10 : 13, dt)
         const c = cos(st.look),
           s = sin(st.look)
@@ -1160,7 +1331,7 @@ const Polar = (() => {
           st.yaw += diff * fade(12.2, dt)
         }
         brake9 = Math.max(brake9, unit((animMove - speed / 5.67) * 2.1))
-        if (manual <= 0 && drag.id == null && north > 0.28 && Math.abs(right) < 0.08)
+        if (!inVisor() && manual <= 0 && drag.id == null && north > 0.28 && Math.abs(right) < 0.08)
           st.tilt = ease(st.tilt, 0.191, fade(3, dt))
         if (lift > 0 || vy > 0) {
           lift += before - ground(x, z) + vy * dt - 0.5 * G * dt * dt
@@ -1382,7 +1553,7 @@ const Polar = (() => {
       )
       car.animate(wheel, steer, poseDoor, throttle, time)
       wheel = 0
-      pilot.root.visible = !invisible
+      pilot.root.visible = !invisible && (!inVisor()||atlas.active)
       pilot.root.position.set(st.x, ground(st.x, st.z) + lift, st.z)
       pilot.root.rotation.y = -st.yaw
       const inspect =
@@ -1409,51 +1580,59 @@ const Polar = (() => {
       const vehicle = cameraCar
       intro = Math.min(1, intro + dt * 0.43)
       const entry = 1 - easeIn(intro)
-      const angle = st.look + entry * 1.96,
-        dirX = sin(angle),
-        dirZ = -cos(angle)
-      const pivotX = vehicle === 1 ? cx : ease(st.x, cx, vehicle),
-        pivotZ = ease(st.z, cz, vehicle)
-      const spring = calm
-        ? 0
-        : sin(stepCycle * 2) * 0.012 * animMove * (1 - height) + bump * cos(time * 30) * 0.25
-      const shoulder = (phone ? 0.164 : 0.49) * (1 - vehicle)
-      const uX = pivotX + cos(angle) * shoulder,
-        uZ = pivotZ + sin(angle) * shoulder
-      const uY = ground(pivotX, pivotZ) + 1.236 + vehicle * 0.41 + lift * 0.64 + spring + entry * 0.215
-      let len = (3.41 + vehicle * 4.42 - entry * 1.24 + speed * 0.052) * zoom
-      const tilt = st.tilt - entry * 0.187
-      const flat = cos(tilt),
-        pitch = sin(tilt)
-      // Sweep the chase camera back from the shoulder and stop in front of obstacles.
-      for (let o of w.obstacles) {
-        let dx = uX - o.x,
-          dz = uZ - o.z,
-          depth = dx * dirX + dz * dirZ,
-          perp = dx * dirZ - dz * dirX
-        let r = o.r + 0.26
-        if (depth > 0 && depth < len * flat + r && abs(perp) < r)
-          len = Math.min(len, Math.max(0.83, (depth - sqrtSafe(r * r - perp * perp) - 0.16) / flat))
-      }
-      if (!st.riding && !enter && vehicle < 0.06) {
-        for (const f of [-1.34, 0, 1.34]) {
-          const dx = uX - cx - s * f,
-            dz = uZ - cz + c * f,
+      if(!inVisor()){
+        const angle = st.look + entry * 1.96,
+          dirX = sin(angle),
+          dirZ = -cos(angle)
+        const pivotX = vehicle === 1 ? cx : ease(st.x, cx, vehicle),
+          pivotZ = ease(st.z, cz, vehicle)
+        const spring = calm
+          ? 0
+          : sin(stepCycle * 2) * 0.012 * animMove * (1 - height) + bump * cos(time * 30) * 0.25
+        const shoulder = (phone ? 0.164 : 0.49) * (1 - vehicle)
+        const uX = pivotX + cos(angle) * shoulder,
+          uZ = pivotZ + sin(angle) * shoulder
+        const uY = ground(pivotX, pivotZ) + 1.236 + vehicle * 0.41 + lift * 0.64 + spring + entry * 0.215
+        let len = (3.41 + vehicle * 4.42 - entry * 1.24 + speed * 0.052) * zoom
+        const tilt = st.tilt - entry * 0.187
+        const flat = cos(tilt),
+          pitch = sin(tilt)
+        // Sweep the chase camera back from the shoulder and stop in front of obstacles.
+        for (let o of w.obstacles) {
+          let dx = uX - o.x,
+            dz = uZ - o.z,
             depth = dx * dirX + dz * dirZ,
-            across = dx * dirZ - dz * dirX
-          if (depth > 0 && abs(across) < 1.6 && uY + pitch * depth < car.root.position.y + 2.64) {
-            len = Math.min(len, Math.max(0.8, (depth - sqrtSafe(2.56 - across * across) - 0.12) / flat))
+            perp = dx * dirZ - dz * dirX
+          let r = o.r + 0.26
+          if (depth > 0 && depth < len * flat + r && abs(perp) < r)
+            len = Math.min(len, Math.max(0.83, (depth - sqrtSafe(r * r - perp * perp) - 0.16) / flat))
+        }
+        if (!st.riding && !enter && vehicle < 0.06) {
+          for (const f of [-1.34, 0, 1.34]) {
+            const dx = uX - cx - s * f,
+              dz = uZ - cz + c * f,
+              depth = dx * dirX + dz * dirZ,
+              across = dx * dirZ - dz * dirX
+            if (depth > 0 && abs(across) < 1.6 && uY + pitch * depth < car.root.position.y + 2.64) {
+              len = Math.min(len, Math.max(0.8, (depth - sqrtSafe(2.56 - across * across) - 0.12) / flat))
+            }
           }
         }
+        const X = uX - dirX * len * flat,
+          Z = uZ - dirZ * len * flat
+        cam.position.set(X, Math.max(ground(X, Z) + 0.31, uY + pitch * len), Z)
+        cam.lookAt(uX, uY, uZ)
+        if (!calm) cam.rotateZ(st.riding ? -0.013 * steer : 0.002 * sin(stepCycle) * animMove + bank9 * 0.017)
+        cam.fov = ease(cam.fov, (phone ? 66 : 54) + Math.min(11, speed * 1.31) - entry * 7, fade(5, dt))
+        cam.updateProjectionMatrix()
+        cam.updateMatrixWorld()
+      }else{
+        cam.position.set(st.x,ground(st.x,st.z)+1.62+lift,st.z)
+        cam.rotation.set(-st.tilt,-st.look,0,'YXZ')
+        cam.fov=phone?80:73
+        cam.updateProjectionMatrix()
+        cam.updateMatrixWorld()
       }
-      const X = uX - dirX * len * flat,
-        Z = uZ - dirZ * len * flat
-      cam.position.set(X, Math.max(ground(X, Z) + 0.31, uY + pitch * len), Z)
-      cam.lookAt(uX, uY, uZ)
-      if (!calm) cam.rotateZ(st.riding ? -0.013 * steer : 0.002 * sin(stepCycle) * animMove + bank9 * 0.017)
-      cam.fov = ease(cam.fov, (phone ? 66 : 54) + Math.min(11, speed * 1.31) - entry * 7, fade(5, dt))
-      cam.updateProjectionMatrix()
-      cam.updateMatrixWorld()
       night = ease(night, +Outpost.night(), calm ? 1 : fade(2.2, dt))
       const robotSound = base.update(time, dt, { calm, night })
       if (landing) {
@@ -1493,10 +1672,20 @@ const Polar = (() => {
             )
         }
       }
+      globe.tick(time,atlas.active)
       w.light(time, x, y, z, st.scans)
-      ren.render(scene, cam)
+      if(xr.live){
+        xr.position(y+lift)
+        ren.render(scene,xr.camera)
+      }else if(atlas.active){
+        atlas.draw(time,dt)
+        const density=scene.fog.density
+        scene.fog.density=.0024
+        ren.render(scene,atlas.camera)
+        scene.fog.density=density
+      }else ren.render(scene,cam)
       mix.tick(speed, st.riding, height, speed > 3.7)
-      if (!landing) headsUp(speed)
+      if (!landing && !atlas.active && !xr.live) headsUp(speed)
     }
     const sqrtSafe = (v) => Math.sqrt(Math.max(0, v))
     let nextDraw = -1,
@@ -1508,6 +1697,7 @@ const Polar = (() => {
       if (e.textContent !== text) e.textContent = text
     }
     function headsUp(speed) {
+      if(eye.disabled!==!!(st.riding||enter||xr.pending))updateView()
       panel.classList.toggle('onMove', speed > 1.35)
 
       refreshTarget()
@@ -1611,6 +1801,12 @@ const Polar = (() => {
         pin.style.left = (off ? 50 + side * Math.min(42,50-5500/Math.max(280,innerWidth)) : clamp(50 + projection.x * 50, 10, 90)) + '%'
         pin.style.top =
           (off ? 48 : clamp(50 - projection.y * 50 - (phone ? 5.9 : 7), phone ? 23 : 15, 68)) + '%'
+        const rightSide=projection.x>.25
+        const inset=small?(innerHeight<530?171:294):innerWidth<830?215:166
+        const above=parseFloat(pin.style.top)*innerHeight/100
+        const under=!off && rightSide && above<inset
+        pin.classList.toggle('under17',under)
+        if(under)pin.style.top=Math.min(innerHeight*.73,Math.max(inset,above+innerHeight*.07+82))+'px'
         pin.dataset.side = side > 0 ? 'right' : 'left'
         pin.setAttribute('aria-label', 'Найти Искру. ' + name(chosen) + ', ' + m + ' м')
         update('#pin b', off ? (side > 0 ? 'Искра ›' : '‹ Искра') : m + ' м')
@@ -1647,7 +1843,7 @@ const Polar = (() => {
     let ratio = 1,
       lowCount = 0
     function resize() {
-      if (!cam || disposed) return
+      if (!cam || disposed || xr?.pending || xr?.live) return
       const width = panel.clientWidth,
         height = panel.clientHeight
       phone = width / height < 0.95
@@ -1663,20 +1859,20 @@ const Polar = (() => {
       ren.shadowMap.enabled = hd
       if (ready) draw(0)
     }
-    function loop(ms) {
-      if (disposed) return
-      frame = requestAnimationFrame(loop)
-      if (paused || modal.open || document.hidden) {
+    function loop(ms,xrFrame) {
+      if (disposed || xr?.pending || !ready) return
+      if (xr?.live && !xr.update(xrFrame)){prev=0;return}
+      if (paused || modal.open || (document.hidden&&!xr.live)) {
         prev = 0
         return
       }
       let raw = prev ? (ms - prev) * 0.001 : 0.016,
-        dt = Math.min(0.146, raw)
+        dt = Math.min(xr.live ? .05 : .146, Math.max(0,raw))
       prev = ms
       time += dt
       if (raw > 0.22 && time > 0.25 && ratio > 0.66) lowCount += 8
       else if (raw > 0.058 && time > 1.3 && ratio > 0.66) lowCount++
-      if (lowCount > 14) {
+      if (lowCount > 14 && !xr.live) {
         lowCount = 0
         ratio = Math.max(0.64, ratio * (raw > 0.22 ? 0.58 : 0.81))
         ren.setPixelRatio(ratio)
@@ -1685,7 +1881,7 @@ const Polar = (() => {
           ren.shadowMap.enabled = false
         }
       }
-      let n = landing ? 0 : dt
+      let n = landing || atlas.active ? 0 : dt
       while (n > 0.000001) {
         let d = Math.min(n, 1 / 90)
         physics(d)
@@ -1727,9 +1923,14 @@ const Polar = (() => {
         bind(window, 'resize', resize)
         resize()
         ready = true
+        if(!st.riding && !landing && !old && !S.sequence) radio('Нажми на глобус или иди за Искрой')
+        setupViews()
+        const opts=new URLSearchParams(location.search)
+        if(opts.get('fp')==='1') cameraMode(true)
+        if(opts.get('map3d')==='1') chart()
         if (st.toArcade && !st.riding && chosen === 3) tell('Подойди к роверу и садись за руль.')
         draw(0)
-        frame = requestAnimationFrame(loop)
+        ren.setAnimationLoop(loop)
         boot.classList.add('loaded')
         timer = setTimeout(() => {
           if (!disposed) boot.remove()

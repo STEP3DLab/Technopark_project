@@ -160,6 +160,7 @@ const Back16 = (() => {
     if (history.state?.polus16) history.back()
   }
   function back(){
+    if(page==='world' && $('#expanse.survey17'))return $('#land17').click()
     if (modal.open) return dismiss()
     if (page==='hub') {
       if (Cabin.tab) return $('[data-w=tab0]').click()

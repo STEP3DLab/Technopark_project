@@ -732,7 +732,13 @@ document.addEventListener('click', (e) => {
 window.addEventListener('pagehide', () => {
   if (S.stage !== 'new') save()
 })
-document.addEventListener('DOMContentLoaded', home)
+document.addEventListener('DOMContentLoaded', () => {
+  const q=new URLSearchParams(location.search)
+  if(['labs','play','club','gallery','mobot','arcade'].some(k=>q.get(k)==='1') || (guest && q.get('base')==='1' && !S.sequence))return
+  if(q.get('home')==='1'||!S.six)return home()
+  if(S.sequence && S.stage==='new')return go('launch')
+  go('world')
+})
 
 const esc = (v) =>
   String(v ?? '').replace(

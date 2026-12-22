@@ -334,3 +334,124 @@
  .ws.route-hub .switch16 button{padding-inline:20px}
 }
 
+
+
+/* EVA view selectors and station overview */
+#outdoor:focus{outline:none}
+#expanse #view17{
+  position:absolute;right:var(--mx);top:calc(var(--my) + 112px);
+  display:flex;gap:7px;align-items:center;z-index:4;pointer-events:none
+}
+#expanse #view17 button,#expanse #atlas17 button{
+  min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:25px;padding:0 15px;background:rgba(7,20,35,.84);border:1px solid #c0e2ff61;
+  font:650 14px/1.16 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;
+  backdrop-filter:blur(12px);box-shadow:0 3px 14px #0003;transition:background .18s,border-color .18s
+}
+#expanse #view17 button{padding:0 13px;min-height:40px;font-size:13px;background:#091b2ecd}
+#expanse #view17 button:hover,#expanse #atlas17 button:hover{background:#18344a;border-color:#97e2ff}
+#expanse #view17 [aria-pressed="true"],#expanse #vr17.connected{background:#104455e6;border-color:#81ebff;color:#aff6ff}
+#expanse #view17 button:disabled{display:none}
+#expanse #view17 #survey17{position:absolute;right:131px;top:-54px}
+#expanse.helmet17 #aim{opacity:1;display:grid}
+#expanse.helmet17 #optics{box-shadow:inset 0 0 9vmin #0a172ddd}
+#expanse.survey17 > :not(#outdoor,#atlas17,#booting){display:none!important}
+#expanse.survey17 #outdoor{cursor:crosshair}
+#expanse #atlas17{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#040e1ed6,transparent 21%,transparent 73%,#040e1ee8),radial-gradient(ellipse,#0000 50%,#050e1b66)}
+#expanse #atlas17[hidden],#expanse #atlas17 button[hidden]{display:none!important}
+#atlas17 header{position:absolute;top:var(--my);left:var(--mx);right:var(--mx);display:flex;align-items:center;justify-content:space-between}
+#atlas17 header strong{font:700 13px/1.2 system-ui;letter-spacing:.16em;text-shadow:0 2px 6px #02060e}
+#expanse #atlas17 [data-loc]{position:absolute;translate:-50% -50%;min-height:38px;padding:0 13px;
+  border-color:var(--loc);background:#081427ed;box-shadow:0 4px 12px #0005}
+#atlas17 [data-loc] i{height:8px;width:8px;border-radius:50%;background:var(--loc);box-shadow:0 0 10px var(--loc)}
+#expanse #atlas17 [data-loc]:is(:hover,[aria-pressed="true"]),#expanse #atlas17 #track17{
+  background:var(--loc);color:#071528;border-color:var(--loc);box-shadow:0 0 0 4px #07152688,0 5px 16px #07152666}
+#expanse #atlas17 [data-loc][aria-pressed="true"] i{background:#071528}
+#expanse #atlas17 [data-loc]:disabled{opacity:.62;cursor:default}
+#trip17{position:absolute;bottom:var(--mb);left:50%;translate:-50% 0;display:flex;align-items:center;gap:12px;
+  padding:14px 18px 14px 24px;background:#071525ee;border:1px solid #cee7ff4a;border-radius:25px;
+  width:max-content;max-width:calc(100% - var(--mx)*2);box-shadow:0 8px 32px #0004;backdrop-filter:blur(15px)}
+#trip17>div{margin-right:16px;min-width:175px}
+#trip17 b,#trip17 small{display:block}
+#trip17 small{font:600 12px/1.35 system-ui;color:var(--loc);letter-spacing:.04em}
+#trip17 b{font:650 20px/1.35 system-ui;letter-spacing:-.02em}
+#expanse #atlas17 #track17{box-shadow:none}
+#expanse #atlas17 #track17:hover{background:white}
+@media(max-width:749px),(pointer:coarse){
+  #expanse #view17{top:calc(var(--my) + 166px);gap:5px;flex-direction:column;align-items:flex-end}
+  #expanse #view17 button{min-height:41px;min-width:43px;padding:0 10px;gap:5px;font-size:12px}
+  #expanse #view17 #eye17 span{display:none}
+  #expanse #view17 #survey17{position:static;order:3}
+  #expanse #view17 #survey17 span{display:none}
+  #expanse #view17 #vr17{flex-direction:column;font-size:10px;gap:0}
+}
+@media(max-width:690px),(max-height:490px){
+  #atlas17 header strong{display:none}
+  #expanse #atlas17 [data-loc]{font-size:12px;gap:5px;min-height:35px;padding:0 9px}
+  #atlas17 [data-loc] i{width:6px;height:6px}
+  #expanse #atlas17 header button{font-size:12px;min-height:38px;padding:0 12px}
+  #trip17{padding:10px 13px;gap:9px;border-radius:19px}
+  #trip17>div{min-width:0;margin-right:7px}
+  #trip17 b{font-size:16px}
+  #expanse #atlas17 #trip17 button{font-size:13px;min-height:40px;padding:0 11px}
+}
+@media(max-width:530px){
+  #trip17{flex-wrap:wrap;width:calc(100% - var(--mx)*2);gap:9px}
+  #trip17>div{flex:1 0 100%;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:8px}
+  #trip17 button{flex:1}
+  #trip17 small{font-size:11px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #expanse #view17{top:calc(var(--my) + 53px);right:calc(var(--mx) + 118px);flex-direction:row}
+  #expanse #view17 #survey17{position:static}
+  #expanse #view17 span{display:none}
+  #expanse #view17 button{min-width:40px;min-height:38px;padding:0 9px}
+  #trip17{bottom:6px;padding:5px 10px 5px 15px}
+}
+
+#expanse.xr17 > :not(#outdoor){display:none!important}
+@media(max-aspect-ratio:3/5){
+  #expanse #atlas17{background:linear-gradient(180deg,#040e1e 1%,#040e1eee 11%,transparent 32%,transparent 65%,#040e1efd 94%)}
+}
+
+
+@media(min-width:990px) and (pointer:fine) and (min-height:521px){
+  #expanse #view17{top:calc(var(--my) + 2px);right:calc(var(--mx) + 164px)}
+  #expanse #view17 #survey17{top:56px;right:-34px}
+}
+@media(max-width:749px),(pointer:coarse){
+  #expanse #view17 #survey17{display:none}
+  #expanse #vr17.connected{background:#104455e6}
+}
+@media(max-width:749px) and (max-height:650px) and (orientation:portrait){
+  #expanse #view17{flex-direction:row;top:calc(var(--my) + 143px)}
+}
+@media (max-aspect-ratio:1/2){
+  #expanse #atlas17{background:linear-gradient(180deg,#040e1e 4%,#040e1ee6 14%,transparent 30%,transparent 66%,#040e1ef7 88%)}
+}
+#expanse #view17 button:focus-visible,#expanse #atlas17 button:focus-visible{outline:2px solid #ffe6a7;outline-offset:3px}
+
+
+@media (max-width:760px){
+  #expanse #atlas17 #trip17.pair17{gap:6px}
+  #expanse #atlas17 #trip17.pair17 button{padding:0 10px;font-size:13px}
+  #trip17.pair17>div{min-width:0;margin-right:6px}
+}
+@media(max-width:530px){
+  #expanse #atlas17 #trip17.pair17{padding:10px}
+  #expanse #atlas17 #trip17.pair17 button{padding:0 8px;gap:4px}
+  #trip17.pair17 #track17 svg{display:none}
+}
+@media(max-width:360px){
+  #expanse #atlas17 #trip17.pair17 button{padding:0 5px;font-size:12px}
+}
+
+
+#expanse #pin.under17:after{display:none}
+@media(min-width:830px) and (max-width:989px) and (pointer:fine) and (min-height:521px){
+  #expanse #view17{top:calc(var(--my) + 2px);right:calc(var(--mx) + 164px)}
+  #expanse #view17 #survey17{top:56px;right:-34px}
+  #bearing{width:15vw}
+}
+

@@ -9,6 +9,7 @@ const Arcade = (() => {
     current = 0,
     volatile = false
   function open(from) {
+    if (from !== 'world' || page !== 'world' || !Polar.canPlay()) return Polar.trip(8)
     back = from
     go('arcade')
   }
@@ -24,7 +25,7 @@ const Arcade = (() => {
     const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
       n.toString(16).padStart(2, '0'),
     ).join('')
-    state.players[id] = [null, null, null]
+    state.players[id] = C.labels.map(()=>null)
     state.id = id
     persist()
   }
@@ -46,8 +47,9 @@ const Arcade = (() => {
       } catch {}
     if (!state.id) pilot()
   }
-  const deck = ['#ffd087', '#7fe6fa', '#d7a3ff']
+  const deck = ['#ffd087', '#7fe6fa', '#d7a3ff','#72f7d6']
   function screen() {
+    if (!Polar.canPlay()) return Polar.trip(8)
     profiles()
     let alive = true,
       finishRound = () => {},
@@ -77,7 +79,7 @@ const Arcade = (() => {
       nonce++
       root.innerHTML = `<main class="ws arcade">${bar('Игровая комната')}<div class="arcWrap">
      <div class="wFlex"><h1>Во что сыграем?</h1>${btn('changePilot', 'Сменить игрока')}</div>
-     <div class="arcCards">${C.labels.map((s, i) => `<button data-game="${i}" style="--card:${deck[i]}"><canvas width="520" height="208"></canvas><b>${s}</b><small>${['Сыграй белыми против Искры', 'Собери за минимум ходов', 'Соедини четыре одного цвета'][i]}</small><span>${state.players[state.id][i]?.score ? 'Рекорд · ' + state.players[state.id][i].score : 'Играть'} ${ic('play')}</span></button>`).join('')}</div>
+     <div class="arcCards">${C.labels.map((s, i) => `<button data-game="${i}" style="--card:${deck[i]}"><canvas width="520" height="208"></canvas><b>${s}</b><small>${['Сыграй белыми против Искры', 'Собери за минимум ходов', 'Соедини четыре одного цвета','Защити базу от трёх волн'][i]}</small><span>${state.players[state.id][i]?.score ? 'Рекорд · ' + state.players[state.id][i].score : 'Играть'} ${ic('play')}</span></button>`).join('')}</div>
      <section class="arcBoard"><div class="wFlex"><h2>${ic("trophy12")} Чемпионы</h2>${btn('refreshBoard', ic('restart'), '', 'aria-label="Обновить рейтинг"')}</div>
      <div class="gameTabs">${C.labels.map((s, i) => btn('rank' + i, s)).join('')}</div><div id="ranks" aria-live="polite"></div></section>
      <p class="arcInfo">${guest ? 'Гостевая игра. Локальные результаты исчезнут при перезагрузке.' : volatile ? 'Браузер не разрешил сохранение.' : 'Рекорды хранятся в этом браузере.'} В общую таблицу попадают только опубликованные рекорды. У каждого игрока свой автоматически созданный позывной.</p></div></main>`
@@ -106,11 +108,13 @@ const Arcade = (() => {
         )
       }
       $$('[data-game]').forEach((el, i) => {
-        cover(el.querySelector('canvas'), i)
+        if (i === 3) Pulse.cover(el.querySelector('canvas'))
+        else cover(el.querySelector('canvas'), i)
         el.onclick = () => start(i)
         $('#rank' + i).onclick = () => load(i)
       })
       $('#refreshBoard').onclick = () => load(current)
+      $('.arcCards').prepend($('[data-game="3"]'))
       load(current)
     }
     function windowBtn(label, key, main = false) {
@@ -187,9 +191,10 @@ const Arcade = (() => {
         ctl.abort()
         stops.forEach((fn) => fn())
       }
-      root.innerHTML = `<main class="ws arcade playing" style="--accent:${deck[i]}">${bar(C.labels[i], 'gameBack')}<div id="playZone"></div><div id="roundEnd" hidden></div></main>`
+      root.innerHTML = `<main class="ws arcade playing" style="--accent:${deck[i]}">${bar(i===3?'Игровая · Ретро-ПК':C.labels[i], 'gameBack')}<div id="playZone"></div><div id="roundEnd" hidden></div></main>`
       $('#gameBack').onclick = menu
       function won(msg, moves, level = 0) {
+        if (S.six && !S.six.played) {S.six.played = true; save()}
         const points = C.score(i, level, moves),
           p = state.players[state.id],
           record = { score: points, moves: [...moves], level }
@@ -205,7 +210,8 @@ const Arcade = (() => {
         $('#arcAgain').onclick = () => start(i)
         $('#arcRank').onclick = menu
       }
-      ;[chess, cube, fall][i]({
+      ;[chess, cube, fall, Pulse.start][i]({
+        menu,
         on,
         won,
         stop: (f) => stops.push(f),
@@ -213,7 +219,7 @@ const Arcade = (() => {
         reset: () => start(i),
       })
     }
-    menu()
+    start(3)
   }
   function cover(c, n) {
     const g = c.getContext('2d')
@@ -559,11 +565,7 @@ const Arcade = (() => {
   }
   document.addEventListener('DOMContentLoaded', () => {
     const q = new URLSearchParams(location.search)
-    if (q.get('arcade') === '1') {
-      const i = Number(q.get('game'))
-      current = [0, 1, 2].includes(i) ? i : 0
-      open(S.stage === 'new' ? 'home' : 'hub')
-    }
+    if (q.get('arcade') === '1') Polar.trip(8)
   })
   return { open, screen }
 })()

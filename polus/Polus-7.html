@@ -8622,6 +8622,132 @@ body:is([data-scene=launch],[data-scene=avatar],[data-scene=brief]) :is(.top,.ph
 }
 
 .gallery button[hidden]{display:none}
+
+/* Expedition record book. Optional travel stays separate from course credit. */
+.route-hub .wmWrap{margin-top:clamp(13px,2.4vh,26px)}
+.route-hub .bookHint{margin:.5em 0 0;line-height:1.4;color:#c0d6e6;text-wrap:pretty}
+.ws .bookTools{margin-right:auto;margin-left:10px}
+.ws .camp13,.ws .route13{min-height:35px;padding:7px 13px;gap:7px;color:var(--accent);background:#0f2133;border:1px solid color-mix(in srgb,var(--accent),transparent 67%);font:600 14px/1.2 system-ui;letter-spacing:0;border-radius:30px}
+.ws :is(.camp13,.route13) svg{width:17px;height:17px;flex:none}
+.ws .route13:hover,.ws .camp13:hover{background:#264259}
+.route-hub .wCols .wtag:after{order:1}
+.route-hub .wtag .route13{order:2}
+.route-hub .wCols.coreFour{margin-block:clamp(14px,2.4vh,25px)}
+.route-hub .wCols.coreFour section{row-gap:9px}
+.annex13{min-width:0;position:relative;display:flex;flex-direction:column;border-radius:18px;background:#112337;border:1px solid #849fb444;overflow:hidden}
+.annex13 button.hall12{width:100%;flex:1;box-shadow:none;border:none;border-radius:0}
+.annex13 .hall12 .wCap{padding-bottom:10px}
+.ws .annex13 button.route13{margin:0 10px 10px;border-radius:10px;font-size:13px;min-height:36px}
+.ws .annex13:first-child button.route13{color:#081e2b;background:#72f9d4;font-weight:750}
+.annex13 .hall12 em{display:grid;place-items:center;width:29px;height:29px;background:#76fcc2;color:#102535;position:absolute;top:10px;left:10px;border-radius:50%}
+.route-hub .deckLabel small{color:#8ae2db;font-size:12px;letter-spacing:0;text-transform:none}
+.ws .arcCards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ws .arcCards button[data-game="3"]{border-color:#64ffd3aa}
+.ws .arcCards button[data-game="3"] canvas{image-rendering:pixelated}
+.ws .arcCards button{min-width:0}
+@media (max-width:990px) and (min-width:681px){.ws .arcCards{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){
+ .ws .arcCards{grid-template-columns:1fr}
+ .ws .arcBoard .gameTabs{display:grid;grid-template-columns:1fr 1fr}
+ .ws .deckHead{gap:8px}
+ .ws .bookTools{margin-left:0}
+ .ws .camp13,.ws .route13{font-size:13px;min-height:39px}
+ .route-hub .deckLabel small{font:500 12px system-ui}
+ .route-hub .bookHint{font-size:14px}
+ .ws .annex13 button.route13{margin:2px 7px 8px;padding:6px}
+}
+@media(max-width:430px){
+ .ws .deckHead button.camp13 svg{display:none}
+ .ws .deckHead h1{font-size:26px}
+ .ws .deckHead .camp13,.ws .deckHead button.wMain{padding:8px;font-size:12px}
+ .route-hub .deckLabel{letter-spacing:.03em;gap:5px}
+}
+@media(max-width:360px){
+ .ws .deckHead .bookTools .camp13 span{display:none}
+ .ws .deckHead .bookTools .camp13 svg{display:block}
+ .ws .annex13 button.route13{font-size:12px;gap:4px}
+}
+.arcade:has(.terminal13){background:radial-gradient(ellipse at 50% 70%,#274657 0%,#12182c 48%,#080e19 89%)}
+.arcade #playZone.terminal13{width:min(96%,max(540px,116dvh - 256px),928px);margin:auto;padding:clamp(12px,2dvh,26px) 0}
+.desk13{container-type:inline-size;position:relative;max-width:100%;margin:auto;user-select:none}
+.crt13{position:relative;z-index:1;padding:2.3% 5% 1.7%;background:linear-gradient(145deg,#fff1d2 -12%,#d1c3a9 36%,#b6ae9b 82%,#d8cdb5);color:#303640;border-radius:4cqw;border:1px solid #bdb5a5;box-shadow:inset 2px 4px 3px #fffad3ab,inset -4px -5px 4px #5447367a,0 4px 0 #5a594f,0 5px 8px #0008,0 1px 80px #80ebf519}
+.plastic13,.bezel13,.ctrl13{display:flex;align-items:center;gap:2%;font:900 clamp(10px,1.85cqw,18px)/1 monospace;letter-spacing:.11em}
+.plastic13{margin:0 1% 1.7%}
+.plastic13 b{color:#ab4021}
+.plastic13 i{display:inline-block;width:3.3cqw;height:1.5cqw;background:linear-gradient(110deg,#e25221 0 27%,transparent 27% 37%,#233344 37% 64%,transparent 64% 73%,#279a90 73%);margin-right:5px}
+.plastic13 em{flex:1}
+#led13{font-size:75%;color:#404237}
+#led13:before{content:"";display:inline-block;margin:0 .8em .07em 0;width:.85em;height:.85em;border-radius:50%;background:#bbff7f;box-shadow:0 0 0 2px #253a35,0 0 9px 1px #66ebc4}
+.tube13{position:relative;background:#040b17;border:1.45cqw solid #222735;box-shadow:0 0 0 .65cqw #605c50,0 .45cqw .2cqw .65cqw #fff4d8aa,inset 0 0 15px #000;overflow:hidden;border-radius:4cqw}
+#sky13{display:block;width:100%;height:auto;aspect-ratio:5/3;touch-action:none;cursor:crosshair}
+.tube13:after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#030c2519 3px 4px),linear-gradient(150deg,#ffffff13,transparent 31%);box-shadow:inset 0 0 4cqw #000b}
+.ws #intro13{position:absolute;inset:0;padding:5% 0 0 6%;background:linear-gradient(90deg,#080d26c9 0%,#080d2655 42%,transparent 68%);text-align:left}
+.ws #intro13 h1{font:900 6.3cqw/.99 system-ui;letter-spacing:-.05em;text-transform:uppercase;margin:0;color:#fff6d9;text-shadow:0 .55cqw #713e8e}
+.ws #intro13 h1 b{font-size:7.55cqw;color:#63ffd8}
+.ws #intro13 p{font:600 2.66cqw/1.3 system-ui;margin:3.5% 0;color:#f9ecff}
+.ws #begin13,.ws #resume13{border:0;background:#ffce61;box-shadow:0 .65cqw 0 #ab402b;color:#151c30;font:bold 3.4cqw/1 monospace;letter-spacing:.015em;text-transform:uppercase;min-height:0;border-radius:1cqw;padding:2.25cqw 3.7cqw}
+.ws #resume13{position:absolute;top:50%;left:50%;translate:-50% -50%;box-shadow:0 0 0 110cqw #081226a6}
+.ws .terminal13 [hidden]{display:none!important}
+.bezel13{padding-top:2.5%;margin-inline:1%;font-size:clamp(9px,1.65cqw,15px)}
+.bezel13 span{height:3.6cqw;width:25%;border-radius:3px;background:repeating-linear-gradient(100deg,#34332e 0 .52cqw,#f9edcd 0 .7cqw,#baad96 0 1.15cqw)}
+.bezel13 b{margin-right:auto}
+.ws .bezel13 button{background:#3b4145;border:1px solid #1b232a;border-radius:50%;height:clamp(32px,4.6cqw,46px);width:clamp(32px,4.6cqw,46px);min-height:0;padding:0;color:#fff9da;font:bold 17px monospace;box-shadow:0 2px 0 #191f2a}
+.ws .bezel13 button svg{width:17px}
+.base13{background:linear-gradient(#26242b,#817569 56%,#a79d8b);width:68%;margin:auto;height:2.6cqw}
+.ctrl13{padding:1.8%;background:linear-gradient(155deg,#c9c1b1,#807c71);border-radius:1.6cqw;box-shadow:inset 0 .4cqw #fff6,0 .9cqw #5b5754,0 1.2cqw #373031,0 15px 25px #0009;letter-spacing:0}
+.ctrl13 div{flex:1;color:#292e34;text-align:center;font:bold clamp(11px,1.95cqw,17px)/1.2 system-ui}
+.ws .ctrl13 button{background:#26323e;color:#f5eacd;min-width:12%;padding:1% 2%;height:clamp(41px,6.5cqw,62px);border:0;box-shadow:inset 0 2px #ffffff40,0 .46cqw #121922;border-radius:1cqw;touch-action:none;font-size:clamp(16px,2.7cqw,25px)}
+.ws .ctrl13 button:active{translate:0 .4cqw;box-shadow:none}
+.ws #shelf13{background:#ab4129;color:white;font-size:clamp(13px,2.5cqw,21px);padding-inline:3%;white-space:nowrap;gap:7px}
+@media(max-width:570px){
+ .ws .ctrl13{padding:3%;flex-wrap:wrap;justify-content:space-between;gap:8px}
+ .ctrl13 div{order:3;flex:auto;font-size:14px}
+ .ws .ctrl13 button{flex:1;font-size:18px;min-height:49px}
+ .ws #shelf13{flex:2;font-size:14px}
+ .crt13{padding:4.5% 3% 3%}
+ .plastic13{margin-bottom:4%}
+ .bezel13{padding-top:4%}
+ .ws #intro13 p{font-size:3.1cqw}
+ .ws #begin13,.ws #resume13{font-size:4cqw;padding:2.6cqw 4cqw}
+}
+@media(max-height:550px) and (min-width:571px){
+ .arcade.playing:has(.terminal13) .wbar{min-height:38px;padding-block:4px}
+ .arcade #playZone.terminal13{width:min(94%,max(350px,115dvh - 100px));padding-top:8px}
+ .ws .ctrl13 div{display:none}
+ .ws #shelf13{margin-left:auto}
+}
+
+.ws .bezel13 button{min-width:0;aspect-ratio:1}
+.ctrl13 div{letter-spacing:0}
+@media(max-width:570px){
+ .ws .ctrl13{display:grid;grid-template-columns:1fr 1fr 2.24fr}
+ .ws .ctrl13 div{grid-column:1/-1;order:3;line-height:1.32}
+ .ws #shelf13{min-width:0;font-size:clamp(12px,3.6vw,16px);letter-spacing:0}
+ .ws #shelf13 svg{width:17px}
+ .ws .ctrl13 button{min-height:54px}
+ .ws #intro13 p{font-size:3.32cqw}
+ .ws #intro13 h1{font-size:6.6cqw}
+ .ws #begin13,.ws #resume13{font-size:4.45cqw;padding:3cqw 4cqw}
+ .ws .terminal13 .desk13{margin-top:clamp(0px,calc(27vh - 43vw),90px)}
+}
+@media(max-height:550px) and (min-width:571px){
+ .arcade #playZone.terminal13{width:min(94%,max(278px,113dvh - 133px));padding:5px 0}
+ .crt13{padding-block:1.8%}
+ .ws .ctrl13 button{height:34px;min-height:34px}
+ .ws .bezel13 button{height:25px;width:25px}
+ .ws .bezel13{padding-top:1.5%}
+}
+
+
+#bigChart{cursor:pointer}
+@media (max-height:580px) and (min-width:650px){
+ #modal:has(#bigChart){width:min(97%,1020px);max-width:none}
+ #modal:has(#bigChart) p{margin-top:.4em;margin-bottom:.6em}
+ #bigChart{width:58%;float:left;margin:0 2% 6px 0}
+ #modal .fieldLinks{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ #modal .fieldLinks .btn{line-height:1.12;padding:5px;font-size:12px;min-height:38px}
+ #modal .fieldLinks+.actions{clear:both;justify-content:flex-end;margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -10216,7 +10342,7 @@ function go(dest) {
   window.scrollTo(0, 0)
 }
 const actions = {
-  openGames: () => Arcade.open('home'),
+  openGames: () => Polar.trip(8),
   home() {
     if (editing) {
       refreshPic()
@@ -10406,18 +10532,18 @@ function home() {
  <div class="splash">
  <div class="coords"><i></i> МАРС <span>/</span> СЕВЕРНАЯ БАЗА</div>
  <h1 aria-label="Полюс-7"><svg aria-hidden="true" viewBox="0 0 6121 750" style="height:auto;width:100%;overflow:visible;stroke:none"><g transform="translate(0 750) scale(1 -1)"><path transform="translate(0 0)" fill="#fff" d="M870 750V0H652V656L750 558H187L285 656V0H68V750Z"/><path transform="translate(915 0)" fill="#fff" d="M484 -17Q349 -17 248.5 32.0Q148 81 92.0 169.5Q36 258 36 375Q36 492 92.0 580.5Q148 669 248.5 718.0Q349 767 484 767Q618 767 718.5 718.0Q819 669 875.0 580.5Q931 492 931 375Q931 258 875.0 169.5Q819 81 718.5 32.0Q618 -17 484 -17ZM484 177Q554 177 605.0 201.0Q656 225 684.0 269.5Q712 314 712 375Q712 436 684.0 480.5Q656 525 605.0 549.0Q554 573 484 573Q413 573 362.0 549.0Q311 525 283.5 480.5Q256 436 256 375Q256 314 283.5 269.5Q311 225 362.0 201.0Q413 177 484 177Z"/><path transform="translate(1860 0)" fill="#fff" d="M193 750H936V0H719V656L817 558H315L406 629Q413 565 416.0 506.5Q419 448 419 396Q419 251 392.5 160.0Q366 69 310.0 26.5Q254 -16 163 -16Q124 -16 85.0 -7.5Q46 1 14 18V198Q58 181 95 181Q159 181 187.0 238.5Q215 296 215 427Q215 491 209.5 571.0Q204 651 193 750Z"/><path transform="translate(2842 0)" fill="#fff" d="M818 -17Q685 -17 586.0 32.0Q487 81 432.0 169.5Q377 258 377 375Q377 492 432.0 580.5Q487 669 586.0 718.0Q685 767 818 767Q951 767 1051.0 718.0Q1151 669 1206.5 580.5Q1262 492 1262 375Q1262 258 1206.5 169.5Q1151 81 1051.0 32.0Q951 -17 818 -17ZM68 0V750H285V0ZM190 285V477H489V285ZM818 178Q888 178 938.0 201.5Q988 225 1015.0 269.5Q1042 314 1042 375Q1042 436 1015.0 480.5Q988 525 938.0 549.0Q888 573 818 573Q749 573 699.0 549.0Q649 525 622.0 480.5Q595 436 595 375Q595 314 622.0 269.5Q649 225 699.0 201.5Q749 178 818 178Z"/><path transform="translate(4118 0)" fill="#fff" d="M907 316Q896 217 838.5 142.0Q781 67 687.5 25.0Q594 -17 474 -17Q342 -17 244.0 32.0Q146 81 91.0 169.5Q36 258 36 375Q36 492 91.0 580.5Q146 669 244.0 718.0Q342 767 474 767Q594 767 687.5 725.0Q781 683 838.5 608.5Q896 534 907 434H688Q679 480 651.0 512.5Q623 545 578.0 562.0Q533 579 473 579Q406 579 357.0 554.5Q308 530 282.0 484.0Q256 438 256 375Q256 312 282.0 266.0Q308 220 357.0 195.5Q406 171 473 171Q533 171 578.0 187.5Q623 204 651.0 236.5Q679 269 688 316Z"/><path transform="translate(5033 0)" fill="#ff7839" d="M54 434H320V265H54Z"/><path transform="translate(5384 0)" fill="#ff7839" d="M121 0 533 639 532 579H14V750H732V577L371 0Z"/></g></svg></h1>
- <p>${guest ? 'Гостевая игра. Прогресс исчезнет после перезагрузки.' : 'Расшифруй сигнал, нарисуй эмблему и обустрой дом на Марсе. Выбирай, с чего начать.'}</p>
- <div class="startline">${activeCourse ? btn(call, 'start', true, 'play') + btn('Все занятия', 'openBays', false, 'grid') : btn('К заданиям', 'openBays', true, 'play') + btn('На Марс', 'playWorld', false, 'up')}</div>
+ <p>${guest ? 'Гостевая игра. Прогресс исчезнет после перезагрузки.' : 'Исследуй Марс на ровере или открой задания в зачётке. Для поездки в игровую следуй за Искрой.'}</p>
+ <div class="startline">${activeCourse ? btn(call, 'start', true, 'play') + btn('Зачётка', 'openBays', false, 'grid') : btn('На главную базу', 'toCamp', true, 'play') + btn('Зачётка', 'openBays', false, 'grid')}</div>
  <div class="routesNow">${activeCourse ? '<button data-act="playWorld">На Марс</button>' : ''}${!S.six ? '<button data-act="guestRun">Четыре новые пробы без сохранения</button>' : ''}${Outpost.open() ? '<button data-act="outpost">Моя база</button>' : ''}${freshStart ? '<button data-act="start">Полный курс</button>' : S.quick && !S.order.length ? '<button data-act="toFull">Полный курс</button>' : ''}${separate}<button class="miniProgress" data-act="transfer">Мой прогресс</button></div>
  </div>
  </main>
- <section class="footlabs" aria-label="Быстрый вход"><div class="sectLabel">Быстрый вход <i></i><b>Пройдено · ${tasks} / 4</b></div>
- <div class="stationlist">${[1,2,3].map(i=>`<button data-act="${i===3?'openGames':'intro'+i}"><span class="symbol">${ic(['','math','pen','gamepad'][i])}</span><span><small>${['','Тетрадь и ряды','Логотип и интерьер','Три игры и рейтинг'][i]}</small><strong>${['','Математика','Дизайн','Игровая комната'][i]}</strong></span>${ic('up')}</button>`).join('')}</div></section></div>`
+ <section class="footlabs" aria-label="Быстрый вход"><div class="sectLabel">Базы экспедиции <i></i><b>Пройдено · ${tasks} / 4</b></div>
+ <div class="stationlist">${[1,2,3].map(i=>`<button data-act="${i===3?'openGames':'intro'+i}"><span class="symbol">${ic(['','math','pen','gamepad'][i])}</span><span><small>${['','Тетрадь и ряды','Логотип и интерьер','Только на ровере'][i]}</small><strong>${['','Математика','Дизайн','Игровая комната'][i]}</strong></span>${ic('up')}</button>`).join('')}</div></section></div>`
 }
 function about() {
   dialog(
     'Экспедиция «Полюс-7»',
-    `<p>Игровой курс Технопарка РГСУ для 8–9-х классов. Открой одну из четырёх проб. Игровая комната, клуб, ангар и галерея доступны отдельно. На Марс можно выйти с главной страницы. В каждом направлении две задачи. В группе порядок направлений задаёт наставник.</p>
+    `<p>Игровой курс Технопарка РГСУ для 8–9-х классов. Открой одну из четырёх проб. В зачётке выбери задание или маршрут к базе. В игровую можно попасть только на ровере. У статуи включи ретрокомпьютер. В каждом направлении две задачи. В группе порядок направлений задаёт наставник.</p>
  <h3>Что ты получишь</h3><p>Свои работы и идеи для следующего проекта. Выбор направления зависит от твоих ответов об интересах. Можно пропускать вопросы и передумать.</p>
  <h3>Что сохраняется</h3><p>На этом устройстве остаются работы, ответы и прогресс. Публикация рекордов в игротеке добровольная. Игра запоминает найденные датчики, выбор маршрута, способ обзора, замены примеров и подсказки. Траектории мыши и рукописные штрихи не сохраняются. Никакие ответы не отправляются наставнику автоматически. На общем компьютере сохрани свой файл и удали сеанс. Не указывай имён и контактов.</p>
  <p>Методика «Проба с продолжением» проходит подготовку к апробации. Курс не определяет темперамент или пригодность к профессии.</p>
@@ -10427,14 +10553,14 @@ function about() {
 function controls() {
   dialog(
     'Управление',
-    `<p>На Марсе используй WASD или джойстик. Shift ускоряет бег. Пробел — прыжок или тормоз. E — действие. M — карта. Для обзора тяни по экрану. На телефоне удобнее повернуть экран горизонтально.</p><p>Нажми «К заданиям» или сразу открой нужную станцию внизу. На станциях выбирай предметы, рисуй и двигай детали пальцем или мышью. Кнопка со знаком вопроса открывает подсказку.</p>` +
+    `<p>На Марсе используй WASD или джойстик. Shift ускоряет бег. Пробел — прыжок или тормоз. E — действие. M — карта. Для обзора тяни по экрану. На телефоне удобнее повернуть экран горизонтально.</p><p>В зачётке нажми карточку задания для быстрого входа. Чтобы отправиться к базе, нажми «Маршрут». До игровой нужно доехать на ровере. У статуи нажми E или «Включить ПК». На станциях выбирай предметы, рисуй и двигай детали пальцем или мышью. Кнопка со знаком вопроса открывает подсказку.</p>` +
       row(btn('Понятно', 'close', true)),
   )
 }
 function guide() {
   dialog(
     'Провести занятие',
-    `<p>8–9-е классы · по одному устройству на человека. Для первого знакомства нажмите «К заданиям». Для входного опроса откройте «Полный курс». В классе выберите «С наставником» и один из маршрутов. В автономной версии введите порядок кнопкой.</p>
+    `<p>8–9-е классы · по одному устройству на человека. Для первого знакомства откройте «Зачётку». Для входного опроса откройте «Полный курс». В классе выберите «С наставником» и один из маршрутов. В автономной версии введите порядок кнопкой.</p>
  <div class="options">${orders.map((o) => `<button class="choice" data-act="link${o}">${o}</button>`).join('')}</div>
  <p class="small" id="groupLink">П — прикладная математика, Д — дизайн. Нажмите на маршрут, чтобы скопировать ссылку.</p>
  <h3>План на 45 минут</h3><p>5 минут на знакомство, по 15 на каждую пару проб и 10 на обсуждение. Можно пропустить пробу. Дайте попробовать без подсказки, затем предложите помощь. Спросите, что хотелось изменить и к чему хочется вернуться.</p>
@@ -13099,6 +13225,9 @@ const Basin = (() => {
     ...[...sites].map(([x, z]) => [0, 0, x, z]),
     [-36, -14, 0, -48],
     [0, -48, 36, -14],
+    [2.44, 11.6, 34, 5],
+    [0, 0, -11.6, -7.7],
+    [0, 16, -7.6, 21.9],
   ]
   function seg(x, z, [a, b, c, d]) {
     let u = c - a,
@@ -13775,8 +13904,8 @@ const Basin = (() => {
     tower(-10, -15, 16)
     radar(18, -11, 7.9)
     dome(-21, -27, 10.8)
-    dome(30, 14, 6.7)
-    tower(31, 22, 10.5)
+    dome(30, 17, 6.7)
+    tower(31, 26, 10.5)
     radar(-26, 30, 13)
     function solar(x, z, angle) {
       let p = fixed(x, z, angle)
@@ -13810,7 +13939,7 @@ const Basin = (() => {
       [-6, 4],
       [8, -26],
       [-26, -2],
-      [14, 4],
+      [14, 1],
       [-8, 22],
       [11, 24],
       [-42, 19],
@@ -17433,12 +17562,46 @@ const Polar = (() => {
     look: 0,
     tilt: 0.191,
     cx: 2.44,
-    cz: 8.5,
-    cyaw: -0.41,
+    cz: 11.6,
+    cyaw: 1.365,
+    toArcade: false,
+    parked: false,
+    pad13: true,
+    goal: -1,
     riding: false,
     scans: [false, false, false],
     drove: false,
   })
+  // A route changes the navigator's destination, never the player's position.
+  function trip(id) {
+    const st = S.polar ||= {...reset(), scans:[...Iskra.clean(S.six?.trek).scans]}
+    if (id === -1) Object.assign(st, reset(), {scans:st.scans})
+    else {
+      if (!st.pad13 && !st.drove && !st.riding) {
+        const {cx,cz,cyaw} = reset()
+        Object.assign(st,{cx,cz,cyaw,pad13:true})
+      }
+      st.toArcade = id === 8
+      st.goal = st.toArcade && !st.riding && !byDoor(st) ? 3 : id
+      if (!st.riding) {
+        const [x,z] = st.goal===3 ? [st.cx,st.cz] : id>=7 ? Club.doors[id-7] : sites[id]
+        st.look = atan2(x-st.x,st.z-z)
+      }
+      const log = S.six && (S.six.trek = Iskra.clean(S.six.trek))
+      if (log && log.picks.length < 24) log.picks.push(id)
+    }
+    go('world')
+  }
+  function byDoor(st) {
+    const [x,z]=Club.doors[1]
+    return !!st.parked && hypot(x-st.cx,z-st.cz)<5.31
+  }
+  function canPlay() {
+    const st = S.polar
+    if (!st || !byDoor(st)) return false
+    const [x,z] = Club.doors[1]
+    return st.riding || hypot(st.x-x,st.z-z) < 3.65
+  }
   const turn = (a, b) => atan2(sin(b - a), cos(b - a))
   const ease = (a, b, k) => a + (b - a) * k
   const unit = (t) => clamp(t, 0, 1)
@@ -17475,7 +17638,7 @@ const Polar = (() => {
  <canvas id="outdoor" aria-label="Обзор станции. Потяни по экрану, чтобы оглядеться."></canvas><div id="optics"></div><div id="visorGlow"></div>
  <div class="missionHud"><small><i></i>ПОЛЮС-7 <b>/</b> <span id="zone">СЕВЕРНЫЙ СЕКТОР</span></small>
  <button id="objective"><span id="objIcon">${ic('truck')}</span><span><strong id="task"></strong><span id="subtask"></span></span></button></div>
- <button id="toBench" aria-label="Открыть задания">${ic('cube')}${total() === required() ? 'Результаты' : 'К заданиям'}</button>
+ <button id="toBench" aria-label="Зачётка">${ic('card')}Зачётка</button>
  <div id="bearing"><div id="ticks"></div><strong></strong></div>
  <div class="quickHud">
  <button id="audioHud" title="Звук" aria-label="Звук">${ic('sound')}</button>
@@ -17515,7 +17678,10 @@ const Polar = (() => {
       small = innerWidth < 750 || matchMedia('(pointer:coarse)').matches
     const old = S.polar,
       st = old && Array.isArray(old.scans) ? old : reset()
-    if (S.six && !st.riding && st.goal === 3) st.goal = -1
+    if (!st.riding && (st.toArcade || st.goal===8) && !byDoor(st)) {
+      st.toArcade = true
+      st.goal = 3
+    }
     const log = Iskra.clean(S.six?.trek)
     if (S.six) {
       S.six.trek = log
@@ -17561,7 +17727,7 @@ const Polar = (() => {
         'track4',
         'track7',
         'track8',
-        'track9',
+        'track9', 'baseTask2','baseTask3','baseTask4','baseTask5',
       ])
         delete actions[name]
       w?.dispose()
@@ -17731,7 +17897,7 @@ const Polar = (() => {
    <p><b>За рулём</b> · W и S — газ и задний ход. A и D — руль. Пробел — тормоз. На телефоне отклони джойстик вверх и в сторону поворота.</p>
    <p><b>Камера</b> · Тяни мышью или пальцем. Колесо меняет расстояние. R поворачивает камеру к Искре. Подойди к ней, чтобы она полетела вперёд. Ровер плавно тормозит у цели. Чтобы ехать дальше, отпусти газ и нажми снова. M — карта. Esc — пауза.</p>
    <p>Найди три голубых датчика, подойди пешком и сними показания. Это дополнительное задание. Для проб заезжай к воротам лабораторий.</p>
-   </details>${row(btn('К месту высадки', 'baseCamp'), btn('На главную', 'home'))}`,
+   </details>${row(btn('На главную базу', 'baseCamp'), btn('На главную', 'home'))}`,
       )
     }
     function chart() {
@@ -17739,14 +17905,23 @@ const Polar = (() => {
       stopInput()
       log.map = true
       dialog(
-        'Карта базы',
-        `<p>Выбери, куда пойти. Искра покажет дорогу. В задания можно попасть сразу, без прогулки.</p><canvas id="bigChart" width="680" height="410"></canvas>
-  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding || S.six ? '' : btn('Ровер', 'track3')}${btn('Что? Где? Step3D!', 'track7')}${btn('Игровая комната', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
-  ${row(btn('Вернуться', 'fieldResume'), btn(Outpost.open() ? 'К отчёту' : 'Сразу к пробам', 'fieldCourse', true))}`,
+        'Карта баз',
+        `<p>Нажми на базу, и Искра покажет путь. В игровую едем на ровере.</p><canvas id="bigChart" width="680" height="410"></canvas>
+  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding || S.six ? '' : btn('Ровер', 'track3')}${btn('Что? Где? Step3D!', 'track7')}${btn('Игровая · на ровере', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
+  ${row(btn('Вернуться', 'fieldResume'),btn('Главная база','baseCamp'), btn(Outpost.open() ? 'К отчёту' : 'Зачётка', 'fieldCourse', true))}`,
       )
-      map($('#bigChart'), true)
+      const chart = $('#bigChart')
+      map(chart, true)
+      chart.onclick = e => {
+        const r=chart.getBoundingClientRect()
+        const a=(e.clientX-r.left)*chart.width/r.width-chart.width/2
+        const b=(e.clientY-r.top)*chart.height/r.height-chart.height/2
+        const hit=chart.bases.find(t=>a>=t.left && a<=t.right && Math.abs(t.y-b)<=19)
+        if (hit && active(hit.id)) actions['track'+hit.id]()
+      }
     }
     function beginCourse(i) {
+      if (i < 0 && S.six && !Outpost.open()) return actions.openBays()
       if (
         S.six &&
         !Outpost.open() &&
@@ -17825,6 +18000,7 @@ const Polar = (() => {
     })
     for (const i of [0, 1, 2, 3, 4, 7, 8, 9])
       actions['track' + i] = () => {
+        st.toArcade = i===8
         chosen =
           i === 4
             ? surveys.reduce(
@@ -17832,14 +18008,18 @@ const Polar = (() => {
                   !st.scans[n] && (a === -1 || distance(...b) < distance(...surveys[a - 4])) ? n + 4 : a,
                 -1,
               )
-            : i
+            : i === 8 && !st.riding && !byDoor(st) ? 3 : i
         resume()
+        if (!st.riding && chosen>=0) {
+          const [x,z] = point(chosen)
+          st.look = atan2(x-st.x,st.z-z)
+        }
         mix.cue('ping')
         if (chosen < 0) return radio('Все датчики опрошены')
         st.goal = chosen
         if (log.picks.length < 24) log.picks.push(i)
         storePos()
-        tell('За мной! Цель — ' + name(chosen) + '.')
+        tell(st.toArcade && chosen===3 ? 'Сначала к роверу. В игровую едем вместе!' : 'За мной! Цель — ' + name(chosen) + '.')
       }
     bind(modal, 'close', () => {
       if (!modal.open && paused && page === 'world') resume()
@@ -17868,14 +18048,39 @@ const Polar = (() => {
     function interact() {
       if (!canMove() || lift > 0.03) return
       refreshTarget()
+      if (near === 'club' && candidate === 8 && !canPlay()) {
+        actions.track8()
+        return
+      }
+      if ((near === 'lab' || near === 'club') && S.six) {
+        const visits = S.six.visited ||= []
+        if (!visits.includes(candidate)) visits.push(candidate)
+      }
       if (near === 'club') {
-        chosen = -1
-        st.goal = -1
+        st.toArcade = false
+        chosen = st.goal = -1
         storePos()
         return [Club, Arcade, Gallery][candidate - 7].open('world')
       }
       if (near === 'lab') {
+        if (S.six && candidate > 0 && ['hub','lab','result','choice'].includes(S.stage)) {
+          const i = candidate
+          stopInput()
+          storePos()
+          const options = [i*2,i*2+1].map(n=>{
+            actions['baseTask'+n] = () => {
+              st.toArcade = false
+              chosen = st.goal = -1
+              storePos()
+              Workshop.open(n)
+            }
+            return btn(['','','Тетрадь','Продолжи ряд','Логотип базы','Жилой модуль'][n] + (S.six.complete[n]?' ✓':''),'baseTask'+n,!S.six.complete[n])
+          })
+          dialog('База · '+name(i), '<p>Выбери задание для зачётки.</p>'+row(...options)+row(btn('Продолжить путь','fieldResume')))
+          return
+        }
         if (candidate === 0 && S.six) {
+          st.toArcade = false
           chosen = st.goal = -1
           storePos()
           return Mobot.open('world')
@@ -17904,6 +18109,7 @@ const Polar = (() => {
         sampleTimer = setTimeout(() => panel.classList.remove('sampleTaken'), 2500)
         storePos()
         radio(count === 3 ? '3 из 3 · Карта льда восстановлена!' : count + ' из 3 · ' + texts[candidate - 4])
+        st.toArcade = false
         chosen = closest(1, 2)
         if (chosen < 0) chosen = closest(4, 3)
         st.goal = chosen
@@ -18076,7 +18282,7 @@ const Polar = (() => {
       (i === 0 && S.six) ||
       i >= 7 ||
       (i < 3
-        ? Outpost.open() || (!S.done[i] && (!S.sequence || S.sequence[total()] === 'ИПД'[i]))
+        ? Outpost.open() || (S.six && (!S.sequence || S.sequence.indexOf('ИПД'[i]) <= total())) || (!S.done[i] && (!S.sequence || S.sequence[total()] === 'ИПД'[i]))
         : i === 3
           ? !st.riding
           : !st.scans[i - 4])
@@ -18111,7 +18317,8 @@ const Polar = (() => {
       const lab = closest(0, 3),
         scan = closest(4, 3)
       if (chosen < 0 || !active(chosen)) {
-        const next = closest(S.six ? 1 : 0, S.six ? 2 : 3)
+        let next = closest(S.six ? 1 : 0, S.six ? 2 : 3)
+        if (S.six && S.done[next] && !S.done[3-next] && active(3-next)) next = 3-next
         chosen = S.six && !st.riding
           ? (next >= 0 ? next : 8)
           : !st.scans.some(Boolean) && !st.drove && !st.riding && total() === 0
@@ -18124,15 +18331,21 @@ const Polar = (() => {
                   ? scan
                   : 7
       }
+      if (st.toArcade) chosen = st.riding || byDoor(st) ? 8 : 3
       st.goal = chosen
       const labClose = lab >= 0 && distance(...sites[lab]) < (st.riding ? 5.3 : 3.64)
       const entrance = closest(7, 3),
         atClub = distance(...point(entrance)) < (st.riding ? 5.3 : 3.64)
       const atScan = scan >= 0 && distance(...point(scan)) < (st.riding ? 5.05 : 2.79)
       const atCar = !st.riding && distance(st.cx, st.cz) < 3.81
-      near = labClose
+      if (st.riding) {
+        const inBay = distance(...point(8))<5.3
+        if (!inBay) st.parked=false
+        if (inBay && st.drove) st.parked=true
+      }
+      near = atCar && chosen===3 ? 'ride' : labClose
         ? 'lab'
-        : atClub
+        : atClub && !(entrance===8 && chosen===3)
           ? 'club'
           : atScan && !st.riding
             ? 'scan'
@@ -18222,6 +18435,15 @@ const Polar = (() => {
         g.fillRect(sx - size / 2 - 2, sz - size / 2 - 2, size + 4, size + 4)
         g.drawImage(base.sign.image, sx - size / 2, sz - size / 2, size, size)
       }
+      if (big) {
+        let [u,v] = proj(0,16)
+        g.font='bold 18px Arial'
+        g.fillStyle='#ffb96e'
+        g.textAlign='left'
+        g.fillText('Главная база',u+16,v+30)
+        g.textAlign='center'
+        canvas.bases=[]
+      }
       for (let j = 0; j < 10; j++) {
         if (!active(j) && j > 2) continue
         let [a, b] = proj(...point(j)),
@@ -18248,19 +18470,24 @@ const Polar = (() => {
           )
         }
         if (big) {
-          const left = [0, 4, 7, 9].includes(j)
+          const left = [0, 4, 7, 9, 8].includes(j)
           const center = j === 1
           let label = name(j)
           if (j === 0 && S.six) label = 'МОБОТ'
+          if (j === 8) label = 'Игровая'
           g.font = 'bold 18px Arial'
           g.save()
           g.textAlign = center ? 'center' : left ? 'right' : 'left'
           const width = g.measureText(label).width
           const dx = center ? 0 : left ? -23 : 23
           const tx = clamp(a + dx, -W / 2 + 8 + (left ? width : 0), W / 2 - 8 - (left ? 0 : width))
-          const ty = clamp(b + (center ? 33 : j === 3 ? 17 : 0), -H / 2 + 16, H / 2 - 16)
+          const ty = clamp(b + (center ? 33 : j === 3 ? -6 : 0), -H / 2 + 16, H / 2 - 16)
           g.lineWidth = 5
           g.strokeStyle = '#0c1727'
+          if(j<3 || j>=7) {
+            const l=tx-(center?width/2:left?width:0)
+            canvas.bases.push({id:j,left:a-20,right:a+20,y:b},{id:j,left:l-5,right:l+width+5,y:ty})
+          }
           g.strokeText(label, tx, ty)
           g.fillStyle = 'white'
           g.fillText(label, tx, ty)
@@ -18372,8 +18599,9 @@ const Polar = (() => {
             mix.cue('start')
             st.look = st.cyaw
             st.tilt = 0.219
-            if (chosen === 3 || chosen < 0) chosen = st.scans.some(Boolean) ? closest(1, 2) : closest(4, 3)
-            tell('За мной! Выбрать другую цель можно на карте.')
+            if (st.toArcade) chosen = st.goal = 8
+            else if (chosen === 3 || chosen < 0) chosen = st.scans.some(Boolean) ? closest(1, 2) : closest(4, 3)
+            tell(st.toArcade?(small?'Джойстик вперёд! Я помогу с поворотами.':'Удерживай W. Я помогу с поворотами!'):'За мной! Выбрать другую цель можно на карте.')
           } else {
             st.x = x
             st.z = z
@@ -18388,6 +18616,13 @@ const Polar = (() => {
       }
       if (st.riding) {
         const brake = hold.has('Space')
+        // Soft steering assistance while holding forward. A manual turn always takes priority.
+        const target = route?.path?.[0]
+        if (chosen===8 && target && north>.18 && abs(right)<.16 && !brake && !route.arrived) {
+          const delta = turn(st.cyaw,atan2(target[0]-st.cx,st.cz-target[1]))
+          right = clamp(delta*2.9,-1,1)
+          north = Math.min(north, clamp(1-abs(delta),.18,1))
+        }
         steer = ease(steer, right, fade(6, dt))
         const a = brake ? 0 : Math.abs(north) > 0.08 ? north : 0
         const limit = a < 0 ? 7 : 16.8
@@ -18430,7 +18665,7 @@ const Polar = (() => {
         ;[st.cx, st.cz] = resolve(st.cx + sin(st.cyaw) * step, st.cz - cos(st.cyaw) * step, 1.72, true)
         if (manual <= 0 && drag.id == null) {
           st.look += turn(st.look, st.cyaw) * fade(4.8, dt)
-          st.tilt = ease(st.tilt, 0.222, fade(2.7, dt))
+          st.tilt = ease(st.tilt, chosen===8 ? 0.22 - 0.154 * unit((17 - distance(...point(8))) / 11) : 0.222, fade(3.6, dt))
         }
         wheel += step
         animMove = 0
@@ -18820,6 +19055,7 @@ const Polar = (() => {
       const parkScan = st.riding && candidate >= 4 && candidate <= 6 && m < 5.35
       const mode = [
         align,
+        st.toArcade,
         parkScan,
         st.riding,
         near,
@@ -18840,7 +19076,7 @@ const Polar = (() => {
               ? 'Открыть ангар'
               : 'Войти в лабораторию'
             : near === 'club'
-              ? 'Войти · ' + name(candidate)
+              ? candidate===8 ? (canPlay()?'Включить компьютер':'Вернуться к роверу') : 'Войти · ' + name(candidate)
               : candidate >= 7
                 ? name(candidate)
                 : near === 'scan'
@@ -18866,9 +19102,9 @@ const Polar = (() => {
                 ? 'Подъедь к воротам'
                 : 'Подойди к воротам'
             : candidate >= 7
-              ? ['Что? Где? Step3D!', 'Игры и рекорды', 'Скульптура и лепка'][candidate - 7]
+              ? ['Что? Где? Step3D!', near==='club'?(canPlay()?'Игровая · ретро-ПК':'Игровая · только на ровере'):(small?'Держи джойстик вперёд':'Удерживай W · за Искрой'), 'Скульптура и лепка'][candidate - 7]
               : candidate === 3
-                ? 'Ищем датчик льда'
+                ? st.toArcade ? 'Едем в игровую' : 'Выбор маршрута на карте'
                 : align
                   ? 'Поверни камеру или нажми E'
                   : parkScan
@@ -18883,7 +19119,7 @@ const Polar = (() => {
         event.innerHTML =
           '<kbd>E</kbd>' +
           ({
-            club: 'Войти · ' + name(candidate),
+            club: candidate===8 ? (canPlay()?'Включить ПК':'К роверу') : 'Войти · ' + name(candidate),
             exit: 'Выйти',
             ride: 'Сесть за руль',
             lab: 'Войти · ' + name(candidate),
@@ -18933,7 +19169,7 @@ const Polar = (() => {
       )
       update(
         '#zone',
-        z < -26
+        hypot(x,z-15)<10 ? 'ГЛАВНАЯ БАЗА' : hypot(x-38,z-4)<12 ? 'ИГРОВАЯ' : z < -26
           ? 'УЗЕЛ СВЯЗИ'
           : x < -22
             ? 'ЗАПАДНЫЙ СКЛОН'
@@ -19012,6 +19248,7 @@ const Polar = (() => {
         car = EVA.vehicle(w)
         base = Restart.build(w, car, pilot)
         Club.place(w)
+        Pulse.road(w)
         if (S.six?.clay) Gallery.install(w)
         nav = Iskra.create(w, base.drone, st, tell)
         if (landing) {
@@ -19026,6 +19263,7 @@ const Polar = (() => {
         bind(window, 'resize', resize)
         resize()
         ready = true
+        if (st.toArcade && !st.riding && chosen === 3) tell('Подойди к роверу и садись за руль.')
         draw(0)
         frame = requestAnimationFrame(loop)
         boot.classList.add('loaded')
@@ -19038,12 +19276,13 @@ const Polar = (() => {
         fail()
       })
   }
-  return { field, reset }
+  return { field, reset, trip, canPlay }
 })()
 actions.playWorld = () => go('world')
+actions.toCamp = () => Polar.trip(-1)
 if (
   new URLSearchParams(location.search).get('play') === '1' &&
-  !new URLSearchParams(location.search).has('labs')
+  !new URLSearchParams(location.search).has('labs') && !new URLSearchParams(location.search).has('arcade')
 )
   document.addEventListener('DOMContentLoaded', () => go('world'))
 
@@ -22013,13 +22252,13 @@ const Deck = (() => {
   })
   const progress = (n) => `<div class="deckProgress" aria-label="Выполнено ${n} из 4"><b>${n} / 4</b><span>${[0,1,2,3].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span></div>`
   const halls = (x, act) => [
-    ['arcade','Игровая комната','3 игры · рейтинг','#68efd7'],
-    ['club','Что? Где? Step3D!',x.club?.answers?.length ? 'Ответов · '+x.club.answers.length+' / 6' : 'Викторина · 6 вопросов','#b6afff'],
-    ['mobot','Ангар МОБОТ','Две модели в 3D','#9acaff'],
-    ['gallery','Скульптура',x.clay ? 'Мой постамент' : 'Галерея и лепка','#ffcf99']
-  ].map(([id,name,hint,color])=> act(id,
-      `<canvas data-hall="${id}" width="520" height="300" aria-hidden="true"></canvas><span class="wCap"><span><b>${name}</b><small>${hint}</small></span>${ic('up')}</span>`,
-      'hall12', `style="--accent:${color}"`)).join('')
+    ['arcade','Игровая комната',x.played ? 'Партия сыграна' : 'Только на ровере','#68efd7',8,x.played],
+    ['club','Что? Где? Step3D!',x.club?.answers?.length ? 'Ответов · '+x.club.answers.length+' / 6' : 'Викторина · 6 вопросов','#b6afff',7,x.club?.answers?.length===6],
+    ['mobot','Ангар МОБОТ',x.mobotRun?'Маршрут пройден':'Две модели в 3D','#9acaff',0,x.mobotRun],
+    ['gallery','Скульптура',x.clay ? 'Мой постамент' : 'Галерея и лепка','#ffcf99',9,x.clay]
+  ].map(([id,name,hint,color,i,done])=> `<div class="annex13" style="--accent:${color}">${act(id,
+      `<canvas data-hall="${id}" width="520" height="300" aria-hidden="true"></canvas><span class="wCap"><span><b>${name}</b><small>${hint}</small></span>${ic(i===8?'truck':'up')}</span>${done?'<em>'+ic('check')+'</em>':''}`,
+      'hall12', i===8?'aria-label="Игровая комната · проложить маршрут к роверу"':'')}${act(i===8?'arcade':'route'+i,ic(i===8?'truck':'map')+(i===8?'На ровере':'Маршрут')+(x.visited?.includes(i)?ic('check'):''),'route13','aria-label="Маршрут · '+name+'"')}</div>`).join('')
   function draw(c) {
     const g=c.getContext('2d')
     function rect(x,y,w,h,r,fill){
@@ -22082,7 +22321,7 @@ const Deck = (() => {
       rect(0,0,520,300,0,grad(0,0,530,260,'#132c48','#106272','#14293a'))
       aura(285,100,220,'#59ffea5c')
       stars('#a6eafa99')
-      cube(245,157,.83)
+      Pulse.sprite(g,254,152,18,0)
       gem(424,85,43,'#ffe8ba','#ffa350','#ed6244')
       gem(83,196,43,'#79ffed','#2ccdc2','#026aa7')
       gem(397,224,25,'#efbfff','#bd71ee','#804db2')
@@ -22279,6 +22518,9 @@ const Workshop = (() => {
       book: Notebook.clean(x.book),
       club: Club.clean(x.club),
       trek: Iskra.clean(x.trek),
+      played: x.played === true,
+      mobotRun: x.mobotRun === true,
+      visited: [0,1,2,7,8,9].filter(i => Array.isArray(x.visited) && x.visited.includes(i)),
       lift: x.lift,
       sun: x.sun,
       pick: x.pick ?? -1,
@@ -22305,7 +22547,8 @@ const Workshop = (() => {
       club: () => Club.open('hub'),
       mobot: () => Mobot.open('hub'),
       gallery: () => Gallery.open('hub'),
-      arcade: () => Arcade.open('hub'),
+      arcade: () => Polar.trip(8),
+      camp: () => Polar.trip(-1),
       hub: () => go('hub'),
       mars: actions.playWorld,
       transfer,
@@ -22391,7 +22634,7 @@ const Workshop = (() => {
       )
       $('.wplay').insertAdjacentHTML(
         'beforeend',
-        `<section id="wWon" aria-label="Проба завершена"><div class="wMsg">${ic('check')}<b>${msg}</b></div><div class="wReactions"><small>Как тебе?</small>${interests.map((s, i) => act('rate' + i, s, '', `aria-pressed="${x.ratings[n] === i}"`)).join('')}</div><div class="wgroup">${tool('again', 'restart', 'Попробовать ещё') + (nextN != null || total() === 2 ? act('hub', 'Все пробы', 'wMars') : '')}${act('next', (nextN != null ? titles[nextN] : total() === 2 ? 'К итогам' : 'К пробам') + ic('right'), 'wMain')}</div></section>`,
+        `<section id="wWon" aria-label="Проба завершена"><div class="wMsg">${ic('check')}<b>${msg}</b></div><div class="wReactions"><small>Как тебе?</small>${interests.map((s, i) => act('rate' + i, s, '', `aria-pressed="${x.ratings[n] === i}"`)).join('')}</div><div class="wgroup">${tool('again', 'restart', 'Попробовать ещё') + (nextN != null || total() === 2 ? act('hub', 'Зачётка', 'wMars') : '')}${act('next', (nextN != null ? titles[nextN] : total() === 2 ? 'К итогам' : 'К пробам') + ic('right'), 'wMain')}</div></section>`,
       )
       $('#workbench').inert = true
       $('#wWon [data-w=next]').focus({ preventScroll: true })
@@ -22440,7 +22683,7 @@ const Workshop = (() => {
     main.classList.add('wMenu', 'route-' + dest)
     const nav = tbar(
       dest === 'result' ? 'hub' : 'home',
-      `<i></i>Полюс–7<span>${guest ? 'Гость' : dest==='hub' ? 'База' : count() + ' / 4'}</span>`,
+      `<i></i>Полюс–7<span>${guest ? 'Гость' : dest==='hub' ? 'Главная база' : count() + ' / 4'}</span>`,
       (dest === 'hub' ? act('edit', ic('pilot12') + '<span>Пилот · Ур. ' + level() + '</span>', 'wMars pilot12', 'aria-label="Настроить пилота"') : '') + tool('transfer', 'down', 'Мой прогресс', 'wPuck'),
     )
     const card = (n, sub = '') => {
@@ -22449,7 +22692,7 @@ const Workshop = (() => {
         skip = S.done[n >> 1] && !done
       const lock = !unlocked(n >> 1)
       const partial = n < 4 ? x.math[n - 2] : n === 4 ? S.art.pixels.length : x.room.length
-      const label = lock ? 'Сначала · ' + names['ИПД'.indexOf(S.sequence[0])] : skip ? 'Пропущено' : done ? 'Готово · открыть' : partial ? ['','','Решено · '+partial+'/4','Решено · '+partial+'/4','Продолжить рисунок','Мебель · '+partial+'/3'][n] : shortTips[n]
+      const label = lock ? 'Сначала · ' + names['ИПД'.indexOf(S.sequence[0])] : skip ? 'Пропущено' : done ? 'Зачтено · повторить' : partial ? ['','','Решено · '+partial+'/4','Решено · '+partial+'/4','Продолжить рисунок','Мебель · '+partial+'/3'][n] : shortTips[n]
       return act(
         'open' + n,
         `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${sub || label}</small></div>${ic('up')}</div>`,
@@ -22459,6 +22702,7 @@ const Workshop = (() => {
     }
     if (dest === 'hub') {
       const order = S.sequence ? [...S.sequence].map((s) => 'ИПД'.indexOf(s)) : [1, 2]
+      for (const i of [0, 1, 2, 7, 9]) binds['route' + i] = () => Polar.trip(i)
       binds.done = () => go(S.finish ? 'result' : 'choice')
       binds.skip = () => {
         const i = order.find((i) => !S.done[i])
@@ -22477,18 +22721,19 @@ const Workshop = (() => {
       }
       main.innerHTML =
         nav +
-        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Выбери пробу</h1>${total() === 2 ? act('done', 'Мои итоги' + ic('right'), 'wMain') : Deck.progress(count())}</div>
+        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Зачётка</h1><div class="bookTools">${act('camp',ic('map')+'<span>На базу</span>','camp13','aria-label="На главную базу"')}</div>${total() === 2 ? act('done', 'Мои итоги' + ic('right'), 'wMain') : Deck.progress(count())}</div>
+       <p class="bookHint">Нажми на задание или выбери маршрут и доберись до базы с Искрой.</p>
        <div class="wCols coreFour">${order
          .map(
            (i) =>
-             `<section style="--accent:${tone(i * 2)}">${tag(ic(i === 1 ? 'math' : glyph[i]) + names[i])}${pair(
+             `<section style="--accent:${tone(i * 2)}">${tag(ic(i === 1 ? 'math' : glyph[i]) + names[i] + (x.visited?.includes(i)?ic('check'):'') + act('route'+i,ic('map')+'Маршрут','route13',unlocked(i)?'':'disabled'))}${pair(
                i,
              )
                .map((n) => card(n))
                .join('')}</section>`,
          )
          .join('')}</div>
-       <div class="deckLabel">Свободное время<span></span></div>
+       <div class="deckLabel">Другие базы<span></span><small>Посещено на Марсе · ${x.visited?.length||0} / 6</small></div>
        <div class="halls12">${Deck.halls(x, act)}</div>
        <div class="wFlex wSub"><span>${S.sequence ? 'Сначала ' + names['ИПД'.indexOf(S.sequence[0])].toLowerCase() + ', затем ' + names['ИПД'.indexOf(S.sequence[1])].toLowerCase() : 'К любой пробе можно вернуться.'}</span>${total() < 2 ? act('skip', 'Пропустить · ' + names[order.find((i) => !S.done[i])]) : ''}</div></div>`
     } else if (dest === 'pre') {
@@ -24479,7 +24724,7 @@ function Stage(canvas) {
 const Club = (() => {
   const spots = [
     [-14.5, -10.5, 0.81, 'КЛУБ   /   STEP3D', '?', '#ffe578'],
-    [15.9, 2.7, -1.55, 'ИГРОТЕКА', '♟', '#79f9da'],
+    [38, 4.2, -1.37, 'ИГРОВАЯ', '07', '#79f9da'],
     [-11, 24, 2.13, 'ГАЛЕРЕЯ', '✦', '#f5bcfa'],
   ]
   const doors = spots.map(([x, z, r]) => [x + Math.sin(r) * 4, z + Math.cos(r) * 4])
@@ -24547,17 +24792,23 @@ const Club = (() => {
       const p = w.group(w.scene, x, Basin.ground(x, z), z)
       p.rotation.y = rot
       const glow = w.paint(tint, true)
+      if (sign === '07') {
+        Pulse.monument(w, p)
+        w.obstacles.push({x,z,r:3.15})
+        continue
+      }
+      const wall = sign === '?' ? '#7249ae' : '#ab694e'
       w.cyl(p, '#1e2444', 0, 1.52, 0, 2.79, 3.68)
       for (let i = 0; i < 16; i++) {
         const a = (i * Math.PI) / 8,
           q = w.group(p, 2.76 * Math.sin(a), 1.74, 2.76 * Math.cos(a))
         q.rotation.y = a
-        w.box(q, i % 2 ? '#7249ae' : '#3d3776', 0, 0, 0, 1.045, 3.25, 0.29, 0.08)
+        w.box(q, i % 2 ? wall : sign==='?'?'#3d3776':'#50334c', 0, 0, 0, 1.045, 3.25, 0.29, 0.08)
         w.box(q, glow, 0.48, 0.51, 0.18, 0.044, 1.72, 0.04)
       }
       w.cyl(p, '#e6ded9', 0, 3.43, 0, 3.15, 0.36)
       w.cyl(p, glow, 0, 3.26, 0, 3.09, 0.075)
-      w.cyl(p, '#7249ae', 0, 3.91, 0, 0.78, 0.65, 'y', 3.66)
+      w.cyl(p, wall, 0, 3.91, 0, 0.78, 0.65, 'y', 3.66)
       w.box(p, '#151b3c', 0, 1.43, 2.76, 2.45, 3.02, 0.51, 0.15)
       for (let s of [-1, 1]) w.box(p, glow, s, 1.46, 3.04, 0.048, 2.86, 0.044)
       w.label(p, 0, 3.41, 3.23, 3.83, 0.72, title, '#261947', tint)
@@ -24931,6 +25182,7 @@ const Mobot = (() => {
         last = 0,
         angle = 0
       function message() {
+        if (step===3 && S.six && !S.six.mobotRun) { S.six.mobotRun=true; save() }
         goal.visible = step < 3
         $('.gates12').innerHTML = route.map((_,n)=>`<span class="${n<step?'passed':n===step?'here':''}">${n<step?ic('check'):'0'+(n+1)}</span>`).join('')
         if (goal.visible) goal.position.set(route[step][0], 0, route[step][1])
@@ -25104,7 +25356,7 @@ chess.js/dist/esm/chess.js:
 <script>
 // The browser and the public score service replay the same finite challenges.
 const ArenaCore = (() => {
-  const labels = ['Шахматы', 'Кубик 3×3', 'Кристаллы']
+  const labels = ['Шахматы', 'Кубик 3×3', 'Кристаллы', 'Захватчик']
   const pilots = [
     'Астра',
     'Орион',
@@ -25251,7 +25503,68 @@ const ArenaCore = (() => {
     }
     s.over = s.n === 36 || s.cols.some((c) => c.length >= 11)
   }
+  // Fixed 24 Hz. The replay stores three horizontal targets per integer.
+  function orbit() {
+    return { t: 0, x: 120, shield: 4, swarm: [], bolts: [], points: 0, caught: 0, combo: 0, over: false }
+  }
+  function pulse(s, aim, fx) {
+    if (s.over) return
+    const t = s.t++, wave = Math.floor(t / 336), u = t % 336
+    const lanes = [120, 64, 148, 202, 86, 164, 42, 132, 190, 66, 128, 52, 113, 182, 87, 35, 150, 202, 116, 60, 172]
+    s.x += Math.max(-6, Math.min(6, aim - s.x))
+    if (!u && wave) s.shield = Math.min(4, s.shield + 1)
+    const gap = [48, 41, 36][wave], count = 6 + wave, k = Math.floor(u / gap)
+    if (!(u % gap) && k < count) {
+      const id = [0,6,13][wave] + k
+      s.swarm.push({ id, x: lanes[id], y: 10, age: 0, boss: k === count - 1, hp: k === count - 1 ? 3 : 1 })
+    }
+    if (!(t % 6)) s.bolts.push({x:s.x, y:126})
+    for (const b of s.bolts) b.y -= 6
+    for (const e of s.swarm) {
+      const life = 89 - wave * 9
+      e.y = 9 + (++e.age * 114 / life)
+      const phase = (e.age + e.id * 7) % 64
+      e.x = lanes[e.id] + (Math.abs(phase - 32) - 16) * (wave + 2) / 3
+      for (const b of s.bolts) {
+        if (b.y < 0 || !e.hp || Math.abs(e.x - b.x) > (e.boss ? 17 : 12) || Math.abs(b.y - e.y) > 9) continue
+        b.y = -100
+        if (!--e.hp) {
+          s.caught++
+          s.combo = Math.min(s.combo + 1, 5)
+          s.points += (e.boss ? 150 : 50) + 10 * s.combo
+        }
+        if (fx) fx(e, e.hp ? 'hit' : 'catch')
+      }
+      if (e.age >= life && e.hp) {
+        e.hp = 0
+        s.combo = 0
+        s.shield--
+        if (fx) fx(e, 'miss')
+      }
+    }
+    s.swarm = s.swarm.filter(e => e.hp)
+    s.bolts = s.bolts.filter(b => b.y > 0)
+    if (s.shield <= 0 || s.t === 1008) {
+      s.over = true
+      if (s.shield > 0) s.points += s.shield * 50
+    }
+  }
+  function orbitScore(moves) {
+    if (!Array.isArray(moves) || moves.length > 336) return 0
+    const s = orbit()
+    for (const word of moves) {
+      if (!Number.isInteger(word) || word < 0 || word > 0xffffff || s.over) return 0
+      for (let j = 0; j < 3; j++) {
+        const x = (word >> (8 * j)) & 255
+        if (s.over ? x !== 0 : x < 11 || x > 229) return 0
+        pulse(s, x)
+      }
+    }
+    return s.over ? s.points : 0
+  }
+
   function score(game, level, moves) {
+    if (game === 3) return level === 0 ? orbitScore(moves) : 0
     if (!Array.isArray(moves)) return 0
     if (game === 0) return chessScore(chess(moves))
     if (
@@ -25288,9 +25601,276 @@ const ArenaCore = (() => {
     shape,
     field,
     drop,
-    score,
+    orbit, pulse, score,
   }
 })()
+
+</script>
+<script>
+// PULSE 07. Original winged drone, shared by the building, terminal and simulation.
+const Pulse = (() => {
+  const pixels = [
+    '...o.........o...',
+    '....m.......m....',
+    '.....ttttttt.....',
+    '...ttmmmmmmmtt...',
+    't.mmmbbbbbbbmmm.t',
+    'tmmbbbwooowbbbmmt',
+    '.tmbbboowoobbbmt.',
+    '..tmmbwooowbmmt..',
+    '...dmmmbbbmmmd...',
+    '..dd.dmmmmmd.dd..',
+    '.o...dd...dd...o.',
+    '.....o.....o.....',
+  ]
+  const colors = {m:'#29eac3',t:'#adfff0',b:'#14233f',w:'#fff4b0',o:'#ff7c32',d:'#1683a7'}
+  function sprite(g,x,y,u,mode=0){
+    const pal=mode===1?{...colors,m:'#ba82ff',d:'#684bce',t:'#ffd0fc'}:mode===2?{...colors,m:'#ff8136',o:'#66fcfe',d:'#cd394c',t:'#ffdd90'}:colors
+    pixels.forEach((row,j)=>[...row].forEach((c,i)=>{
+      if(c==='.')return
+      g.fillStyle=pal[c]
+      g.fillRect(Math.round(x+(i-8.5)*u),Math.round(y+(j-6)*u),Math.ceil(u),Math.ceil(u))
+    }))
+  }
+  function monument(w,p){
+    const {cyl,box,paint,label,gleam,group}=w
+    const navy='#172342', plum='#583765', mint=paint('#4afad6',true),gold=paint('#ff9038',true)
+    cyl(p,navy,0,1.75,0,3.05,4,'y',1,12)
+    for(let j=0;j<12;j++){
+      const q=group(p,0,0,0)
+      q.rotation.y=j*Math.PI/6
+      box(q,plum,0,1.63,2.97,1.49,3.6,.18,.05)
+      box(q,navy,0,2.08,3.08,1.28,1.82,.09)
+      for(let k=0;k<4;k++)box(q,k===0?mint:'#40608b',0,1.48+k*.37,3.135,1.1,.108,.04)
+    }
+    for(const [y,r,h,c] of [[.12,3.3,.33,navy],[.35,3.23,.055,mint],[3.26,3.34,.18,mint],[3.58,3.48,.5,navy],[3.86,3.36,.07,gold],[4,2.8,.2,plum],[4.24,1.25,.4,navy],[4.48,1.16,.09,mint]])
+      cyl(p,c,0,y,0,r,h,'y',1,24)
+    box(p,navy,0,1.54,3.12,2.82,3.35,.53,.15)
+    for (const s of [-1,1]){
+      box(p,'#274d62',s*.575,1.52,3.391,1.12,2.83,.048)
+      box(p,mint,s*1.21,1.56,3.412,.074,3.06,.052)
+      for(let j=0;j<3;j++)box(p,gold,s*(1.72+j*.34),3.62,2.91,.12,.38,.06)
+    }
+    label(p,0,3.55,3.55,3.31,.78,'ИГРОВАЯ','#102437','#75ffde')
+    label(p,0,1.65,3.432,1.35,.45,'Р–07','#19263d','#ffb64f')
+    const u=.34
+    pixels.forEach((row,j)=>[...row].forEach((c,i)=>{
+      if(c==='.')return
+      const depth = c==='o'||c==='w'?1.03:c==='b'?.84:.75
+      box(p,['t','o','m','w'].includes(c)?paint(colors[c],true):colors[c],(i-8)*u,4.69+(11-j)*u,1.32,u*.99,u*.99,depth,.02)
+    }))
+    for(const x of [-1.02,1.02])box(p,navy,x,4.45,1.32,.14,.55,.18)
+    gleam(p,0,3.2,3.63,'#4afad6',1.3)
+    gleam(p,0,6.55,2,'#fe9d43',1.8)
+    w.batch(p)
+  }
+  function road(w){
+    const p=w.group(w.scene),cyan=w.paint('#63fce3',true),dark='#1c3041'
+    for(let j=0;j<5;j++)for(let side of [-1,1]){
+      const x=12+j*4.5+side*.57, z=9.6-j*.942+side*2.93, y=Basin.ground(x,z)
+      w.box(p,dark,x,y+.18,z,.22,.56,.22)
+      w.box(p,cyan,x,y+.47,z,.23,.089,.23)
+      w.gleam(p,x,y+.53,z,'#47fcee',.65)
+    }
+    const q=w.group(p,10.2,Basin.ground(10.2,13.43),13.43)
+    q.rotation.y=-1.48
+    w.box(q,dark,0,1.05,0,.13,2.32,.12)
+    w.box(q,dark,0,2.26,0,2.64,.85,.17,.075)
+    w.label(q,0,2.27,.089,2.5,.72,'ИГРОВАЯ  ↑','#59ffdf','#152a46')
+    w.batch(p)
+  }
+  function sky(g,t){
+    const back=g.createLinearGradient(0,0,0,576)
+    back.addColorStop(0,'#080d26');back.addColorStop(.64,'#331f53');back.addColorStop(1,'#a1385b')
+    g.fillStyle=back;g.fillRect(0,0,960,576)
+    for(let i=0;i<143;i++){
+      const x=(i*331.73)%960,y=((i*i*123.4+i*53)+t*(.35+i%3))%576
+      g.fillStyle=i%8?'#b8bfee9a':'#fff6cb'
+      g.fillRect(x,y,i%8?2:4,3)
+      if(!(i%12)){g.fillRect(x-4,y+1,12,2);g.fillRect(x+1,y-4,2,12)}
+    }
+    const disc=g.createLinearGradient(0,131,0,380)
+    disc.addColorStop(0,'#ffb165');disc.addColorStop(.48,'#ec5562');disc.addColorStop(1,'#942e70')
+    g.save()
+    g.beginPath();g.arc(748,254,126,0,Math.PI*2);g.clip()
+    g.fillStyle=disc;g.fillRect(620,124,258,260)
+    for(let i=0;i<12;i++){g.fillStyle='#422047';g.fillRect(616,207+16*i,262,i+1)}
+    g.restore()
+    for(let l=0;l<=2;l++){
+      for(let i=0;i<120;i++){
+        const x=i*8,y=8*Math.round((390+l*43+32*Math.sin(i*.122+l*1.7)+13*Math.sin(i*.57+l*4)-Math.abs(60-i)*.6)/8)
+        g.fillStyle=['#ca5774','#753964','#39234f'][l];g.fillRect(x,y,8,576-y)
+        g.fillStyle=['#85395b','#48265c','#131733'][l];g.fillRect(x,y+8,8,576-y)
+      }
+    }
+    g.strokeStyle='#994780';g.lineWidth=2
+    for(let n=-10;n<=10;n++){g.beginPath();g.moveTo(480+n*22,490);g.lineTo(480+n*105,576);g.stroke()}
+    for(let i=0;i<6;i++)g.fillRect(0,490+i*i*4,960,2)
+  }
+  function cover(c){
+    const g=c.getContext('2d')
+    g.save();g.scale(c.width/960,c.height/576);sky(g,0);sprite(g,471,294,30);g.restore()
+  }
+
+  function start({zone, on, stop, won, menu}) {
+    const audio=suitAudio(), C=ArenaCore, state=C.orbit()
+    const moves=[], keys=new Set(), sparks=[]
+    let frame,mode='ready', aim=120, prev=0, balance=0, down=null, flash=0, closed=false
+    zone.classList.add('terminal13')
+    zone.innerHTML=`<div class="desk13">
+      <div class="crt13">
+        <div class="plastic13"><span><i></i> СЕВЕР <b>07</b></span><em></em><span id="led13">ПИТАНИЕ</span></div>
+        <div class="tube13"><canvas id="sky13" width="960" height="576" aria-label="Корабль защищает станцию. Двигайся влево и вправо."></canvas>
+          <div id="intro13"><h1>Космический<br><b>захватчик</b></h1><p>Защити базу от трёх волн.<br>Корабль стреляет сам.</p>
+            <button id="begin13">▶ Старт</button></div>
+          <button id="resume13" hidden>▶ Продолжить</button>
+        </div>
+        <div class="bezel13"><span></span><b>ПОЛЮС • МК–86</b><button id="sound13" aria-label="Звук"></button><button id="pause13" aria-label="Пауза" disabled>Ⅱ</button></div>
+      </div>
+      <div class="base13"></div>
+      <div class="ctrl13"><button data-steer="-1" aria-label="Влево">◀</button><button data-steer="1" aria-label="Вправо">▶</button>
+        <div>Веди пальцем по экрану<br>или нажимай ← и →</div>
+        <button id="shelf13">${ic('gamepad')} Другие игры</button></div>
+    </div>`
+    const canvas=$('#sky13'),g=canvas.getContext('2d')
+    // Retain the static mountains and rasterize each sprite only once.
+    const layer = (w,h,draw) => {
+      const c=document.createElement('canvas')
+      c.width=w;c.height=h;draw(c.getContext('2d'))
+      return c
+    }
+    const panorama=layer(960,576,b=>sky(b,0))
+    const foes=[0,1,2].map(i=>layer(170,120,b=>sprite(b,85,60,10,i)))
+    g.imageSmoothingEnabled=false
+    const label=(s,x,y,size,c='#c4fde5',align='left')=>{
+      g.font='bold '+size+'px monospace';g.textAlign=align;g.fillStyle=c;g.fillText(s,x,y)
+    }
+    function paint(t) {
+      g.drawImage(panorama,0,0)
+      g.fillStyle='#fcffcd'
+      for(let i=0;i<20;i++)g.fillRect(23+i*47,(108*i+t*1.6)%515,2,4)
+      if(mode==='ready'){
+        g.drawImage(foes[0],545,126+Math.round(Math.sin(t*.09)*7),340,240)
+        for(let i=0;i<3;i++) {
+          g.fillStyle='#8affdc'
+          g.fillRect(630+i*78,397+((i*19+t*2)%80),8,33)
+        }
+        return
+      }
+      g.fillStyle='#08152766';g.fillRect(0,0,960,576)
+      for (const e of state.swarm) {
+        const w=e.boss?119:85, h=e.boss?84:60
+        g.drawImage(foes[e.boss?2:e.id%2],Math.round(e.x*4-w/2),Math.round(e.y*4-h/2),w,h)
+      }
+      for(const b of state.bolts){
+        g.fillStyle='#81ffee';g.fillRect(b.x*4-4,b.y*4-14,8,26)
+        g.fillStyle='#fff';g.fillRect(b.x*4-2,b.y*4-12,4,19)
+      }
+      sparks.forEach(a=>{g.fillStyle=a.c;g.fillRect(a.x,a.y,a.age/2+1,a.age/2+1)})
+      g.fillStyle=flash?'#ff6a6f':'#5affdc';g.fillRect(0,515,960,3)
+      const x=state.x*4
+      for(const side of [-1,1]){
+        g.fillStyle='#6787e8';g.fillRect(x+side*26-12,525,24,20)
+        g.fillStyle='#f0f8ff';g.fillRect(x+side*18-9,512,18,25)
+        g.fillStyle='#ff8136';g.fillRect(x+side*30-4,518,8,14)
+        g.fillStyle='#79ffee';g.fillRect(x+side*15-4,541,8,13+state.t%4*3)
+      }
+      g.fillStyle='#fdfaff';g.fillRect(x-12,502,24,36);g.fillRect(x-6,491,12,20)
+      g.fillStyle='#283377';g.fillRect(x-6,514,12,16)
+      g.fillStyle='#0a162ced';g.fillRect(0,0,960,53)
+      label('ВОЛНА '+(1+Math.min(2,Math.floor(state.t/336)))+'/3',25,38,32)
+      label(('0000'+state.points).slice(-5),480,39,38,'#ffd999','center')
+      for(let i=0;i<4;i++){
+        g.fillStyle=i<state.shield?flash?'#ff8364':'#66f4d3':'#48344c'
+        g.fillRect(772+i*42,16,34,21)
+      }
+      if(flash){g.strokeStyle='#ff694a';g.lineWidth=12;g.strokeRect(0,0,960,576)}
+    }
+    function effect(e,what){
+      if(what==='miss') flash=5
+      audio.cue(what==='miss'?'hit':what==='hit'?'step':'ping',.42)
+      if(reduce)return
+      for(let i=0;i<14;i++)sparks.push({x:e.x*4,y:e.y*4,dx:Math.cos(i*7)*7,dy:Math.sin(i*7)*7,age:12,c:i%2?'#fdb65e':'#9fefea'})
+    }
+    function step(){
+      if(keys.size) aim=clamp(state.x+((keys.has(1)?1:0)-(keys.has(-1)?1:0))*6,11,229)
+      const k=Math.floor(state.t/3)
+      moves[k]=(moves[k]||0)+(aim<<(8*(state.t%3)))
+      for(let i=sparks.length-1;i>=0;i--){const a=sparks[i];a.x+=a.dx;a.y+=a.dy;if(--a.age<=0)sparks.splice(i,1)}
+      if(flash)flash--
+      C.pulse(state,aim,effect)
+    }
+    let lastArt=0
+    function tick(now){
+      if(closed||mode==='pause')return
+      const dt=prev?Math.min(125,now-prev):0
+      prev=now
+      if(mode==='run'){
+        const before=state.t
+        balance+=dt
+        while(balance>=1000/24 && !state.over){step();balance-=1000/24}
+        if (before!==state.t || !state.t) paint(state.t)
+        if(state.over){
+          mode='end'
+          if(S.six){S.six.played=true;save()}
+          won(state.shield?'База защищена!':'Щит разряжен',moves)
+          return
+        }
+      }else if(mode==='ready' && (now===0 || now-lastArt>45)){
+        paint(reduce?0:now/45)
+        lastArt=now
+      }
+      if(!reduce||mode==='run')frame=requestAnimationFrame(tick)
+    }
+    function run(){
+      if(!['ready','pause'].includes(mode))return
+      mode='run';prev=0;audio.unlock();audio.cue('link')
+      $('#intro13').hidden=true;$('#resume13').hidden=true;$('#pause13').disabled=false
+      $('#pause13').setAttribute('aria-label','Пауза')
+      cancelAnimationFrame(frame)
+      frame=requestAnimationFrame(tick)
+    }
+    function pause(){
+      if(mode!=='run')return
+      mode='pause';keys.clear();down=null
+      cancelAnimationFrame(frame);$('#resume13').hidden=false
+      $('#pause13').setAttribute('aria-label','Продолжить')
+    }
+    const toggle=()=>mode==='run'?pause():run()
+    const sound=()=>{$('#sound13').innerHTML=ic(audio.enabled()?'sound':'muted');$('#sound13').setAttribute('aria-pressed',!!audio.enabled())}
+    sound()
+    $('#sound13').onclick=()=>{audio.toggle();sound()}
+    $('#shelf13').onclick=menu
+    $('#begin13').onclick=$('#resume13').onclick=run
+    $('#pause13').onclick=toggle
+    on(window,'blur',pause)
+    on(document,'visibilitychange',()=>{if(document.hidden)pause()})
+    const side=code=>['ArrowLeft','KeyA'].includes(code)?-1:['ArrowRight','KeyD'].includes(code)?1:0
+    on(window,'keydown',e=>{
+      if(mode==='end'||e.altKey||e.ctrlKey)return
+      if(e.code==='Space'||e.code==='KeyP'){e.preventDefault();if(!e.repeat)toggle()}
+      const dir=side(e.code)
+      if(dir){e.preventDefault();if(mode==='run')keys.add(dir)}
+    })
+    on(window,'keyup',e=>{if(side(e.code)){keys.delete(side(e.code));if(!keys.size)aim=state.x}})
+    const steer=e=>{
+      const box=canvas.getBoundingClientRect()
+      aim=clamp(Math.round(240*(e.clientX-box.left)/box.width),11,229)
+    }
+    on(canvas,'pointerdown',e=>{if(mode==='run'){down=e.pointerId;canvas.setPointerCapture(down);steer(e)}})
+    on(canvas,'pointermove',e=>{if(mode==='run'&&(e.pointerId===down||e.pointerType==='mouse'))steer(e)})
+    on(canvas,'lostpointercapture',()=>down=null)
+    for(const b of $$('[data-steer]')){
+      const dir=+b.dataset.steer
+      on(b,'pointerdown',e=>{b.setPointerCapture(e.pointerId);if(mode==='run')keys.add(dir)})
+      on(b,'lostpointercapture',()=>{keys.delete(dir);aim=state.x})
+    }
+    stop(()=>{closed=true;cancelAnimationFrame(frame);audio.dispose()})
+    tick(0)
+  }
+  return { start, cover, road, sprite, monument }
+})()
+
 
 </script>
 <script>
@@ -25305,6 +25885,7 @@ const Arcade = (() => {
     current = 0,
     volatile = false
   function open(from) {
+    if (from !== 'world' || page !== 'world' || !Polar.canPlay()) return Polar.trip(8)
     back = from
     go('arcade')
   }
@@ -25320,7 +25901,7 @@ const Arcade = (() => {
     const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
       n.toString(16).padStart(2, '0'),
     ).join('')
-    state.players[id] = [null, null, null]
+    state.players[id] = C.labels.map(()=>null)
     state.id = id
     persist()
   }
@@ -25342,8 +25923,9 @@ const Arcade = (() => {
       } catch {}
     if (!state.id) pilot()
   }
-  const deck = ['#ffd087', '#7fe6fa', '#d7a3ff']
+  const deck = ['#ffd087', '#7fe6fa', '#d7a3ff','#72f7d6']
   function screen() {
+    if (!Polar.canPlay()) return Polar.trip(8)
     profiles()
     let alive = true,
       finishRound = () => {},
@@ -25373,7 +25955,7 @@ const Arcade = (() => {
       nonce++
       root.innerHTML = `<main class="ws arcade">${bar('Игровая комната')}<div class="arcWrap">
      <div class="wFlex"><h1>Во что сыграем?</h1>${btn('changePilot', 'Сменить игрока')}</div>
-     <div class="arcCards">${C.labels.map((s, i) => `<button data-game="${i}" style="--card:${deck[i]}"><canvas width="520" height="208"></canvas><b>${s}</b><small>${['Сыграй белыми против Искры', 'Собери за минимум ходов', 'Соедини четыре одного цвета'][i]}</small><span>${state.players[state.id][i]?.score ? 'Рекорд · ' + state.players[state.id][i].score : 'Играть'} ${ic('play')}</span></button>`).join('')}</div>
+     <div class="arcCards">${C.labels.map((s, i) => `<button data-game="${i}" style="--card:${deck[i]}"><canvas width="520" height="208"></canvas><b>${s}</b><small>${['Сыграй белыми против Искры', 'Собери за минимум ходов', 'Соедини четыре одного цвета','Защити базу от трёх волн'][i]}</small><span>${state.players[state.id][i]?.score ? 'Рекорд · ' + state.players[state.id][i].score : 'Играть'} ${ic('play')}</span></button>`).join('')}</div>
      <section class="arcBoard"><div class="wFlex"><h2>${ic("trophy12")} Чемпионы</h2>${btn('refreshBoard', ic('restart'), '', 'aria-label="Обновить рейтинг"')}</div>
      <div class="gameTabs">${C.labels.map((s, i) => btn('rank' + i, s)).join('')}</div><div id="ranks" aria-live="polite"></div></section>
      <p class="arcInfo">${guest ? 'Гостевая игра. Локальные результаты исчезнут при перезагрузке.' : volatile ? 'Браузер не разрешил сохранение.' : 'Рекорды хранятся в этом браузере.'} В общую таблицу попадают только опубликованные рекорды. У каждого игрока свой автоматически созданный позывной.</p></div></main>`
@@ -25402,11 +25984,13 @@ const Arcade = (() => {
         )
       }
       $$('[data-game]').forEach((el, i) => {
-        cover(el.querySelector('canvas'), i)
+        if (i === 3) Pulse.cover(el.querySelector('canvas'))
+        else cover(el.querySelector('canvas'), i)
         el.onclick = () => start(i)
         $('#rank' + i).onclick = () => load(i)
       })
       $('#refreshBoard').onclick = () => load(current)
+      $('.arcCards').prepend($('[data-game="3"]'))
       load(current)
     }
     function windowBtn(label, key, main = false) {
@@ -25483,9 +26067,10 @@ const Arcade = (() => {
         ctl.abort()
         stops.forEach((fn) => fn())
       }
-      root.innerHTML = `<main class="ws arcade playing" style="--accent:${deck[i]}">${bar(C.labels[i], 'gameBack')}<div id="playZone"></div><div id="roundEnd" hidden></div></main>`
+      root.innerHTML = `<main class="ws arcade playing" style="--accent:${deck[i]}">${bar(i===3?'Игровая · Ретро-ПК':C.labels[i], 'gameBack')}<div id="playZone"></div><div id="roundEnd" hidden></div></main>`
       $('#gameBack').onclick = menu
       function won(msg, moves, level = 0) {
+        if (S.six && !S.six.played) {S.six.played = true; save()}
         const points = C.score(i, level, moves),
           p = state.players[state.id],
           record = { score: points, moves: [...moves], level }
@@ -25501,7 +26086,8 @@ const Arcade = (() => {
         $('#arcAgain').onclick = () => start(i)
         $('#arcRank').onclick = menu
       }
-      ;[chess, cube, fall][i]({
+      ;[chess, cube, fall, Pulse.start][i]({
+        menu,
         on,
         won,
         stop: (f) => stops.push(f),
@@ -25509,7 +26095,7 @@ const Arcade = (() => {
         reset: () => start(i),
       })
     }
-    menu()
+    start(3)
   }
   function cover(c, n) {
     const g = c.getContext('2d')
@@ -25855,11 +26441,7 @@ const Arcade = (() => {
   }
   document.addEventListener('DOMContentLoaded', () => {
     const q = new URLSearchParams(location.search)
-    if (q.get('arcade') === '1') {
-      const i = Number(q.get('game'))
-      current = [0, 1, 2].includes(i) ? i : 0
-      open(S.stage === 'new' ? 'home' : 'hub')
-    }
+    if (q.get('arcade') === '1') Polar.trip(8)
   })
   return { open, screen }
 })()

@@ -130,7 +130,7 @@ function Stage(canvas) {
 const Club = (() => {
   const spots = [
     [-14.5, -10.5, 0.81, 'КЛУБ   /   STEP3D', '?', '#ffe578'],
-    [15.9, 2.7, -1.55, 'ИГРОТЕКА', '♟', '#79f9da'],
+    [38, 4.2, -1.37, 'ИГРОВАЯ', '07', '#79f9da'],
     [-11, 24, 2.13, 'ГАЛЕРЕЯ', '✦', '#f5bcfa'],
   ]
   const doors = spots.map(([x, z, r]) => [x + Math.sin(r) * 4, z + Math.cos(r) * 4])
@@ -198,17 +198,23 @@ const Club = (() => {
       const p = w.group(w.scene, x, Basin.ground(x, z), z)
       p.rotation.y = rot
       const glow = w.paint(tint, true)
+      if (sign === '07') {
+        Pulse.monument(w, p)
+        w.obstacles.push({x,z,r:3.15})
+        continue
+      }
+      const wall = sign === '?' ? '#7249ae' : '#ab694e'
       w.cyl(p, '#1e2444', 0, 1.52, 0, 2.79, 3.68)
       for (let i = 0; i < 16; i++) {
         const a = (i * Math.PI) / 8,
           q = w.group(p, 2.76 * Math.sin(a), 1.74, 2.76 * Math.cos(a))
         q.rotation.y = a
-        w.box(q, i % 2 ? '#7249ae' : '#3d3776', 0, 0, 0, 1.045, 3.25, 0.29, 0.08)
+        w.box(q, i % 2 ? wall : sign==='?'?'#3d3776':'#50334c', 0, 0, 0, 1.045, 3.25, 0.29, 0.08)
         w.box(q, glow, 0.48, 0.51, 0.18, 0.044, 1.72, 0.04)
       }
       w.cyl(p, '#e6ded9', 0, 3.43, 0, 3.15, 0.36)
       w.cyl(p, glow, 0, 3.26, 0, 3.09, 0.075)
-      w.cyl(p, '#7249ae', 0, 3.91, 0, 0.78, 0.65, 'y', 3.66)
+      w.cyl(p, wall, 0, 3.91, 0, 0.78, 0.65, 'y', 3.66)
       w.box(p, '#151b3c', 0, 1.43, 2.76, 2.45, 3.02, 0.51, 0.15)
       for (let s of [-1, 1]) w.box(p, glow, s, 1.46, 3.04, 0.048, 2.86, 0.044)
       w.label(p, 0, 3.41, 3.23, 3.83, 0.72, title, '#261947', tint)

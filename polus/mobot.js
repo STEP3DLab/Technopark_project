@@ -178,6 +178,7 @@ const Mobot = (() => {
         last = 0,
         angle = 0
       function message() {
+        if (step===3 && S.six && !S.six.mobotRun) { S.six.mobotRun=true; save() }
         goal.visible = step < 3
         $('.gates12').innerHTML = route.map((_,n)=>`<span class="${n<step?'passed':n===step?'here':''}">${n<step?ic('check'):'0'+(n+1)}</span>`).join('')
         if (goal.visible) goal.position.set(route[step][0], 0, route[step][1])

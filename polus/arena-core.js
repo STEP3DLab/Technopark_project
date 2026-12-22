@@ -1,6 +1,6 @@
 // The browser and the public score service replay the same finite challenges.
 const ArenaCore = (() => {
-  const labels = ['Шахматы', 'Кубик 3×3', 'Кристаллы']
+  const labels = ['Шахматы', 'Кубик 3×3', 'Кристаллы', 'Захватчик']
   const pilots = [
     'Астра',
     'Орион',
@@ -147,7 +147,68 @@ const ArenaCore = (() => {
     }
     s.over = s.n === 36 || s.cols.some((c) => c.length >= 11)
   }
+  // Fixed 24 Hz. The replay stores three horizontal targets per integer.
+  function orbit() {
+    return { t: 0, x: 120, shield: 4, swarm: [], bolts: [], points: 0, caught: 0, combo: 0, over: false }
+  }
+  function pulse(s, aim, fx) {
+    if (s.over) return
+    const t = s.t++, wave = Math.floor(t / 336), u = t % 336
+    const lanes = [120, 64, 148, 202, 86, 164, 42, 132, 190, 66, 128, 52, 113, 182, 87, 35, 150, 202, 116, 60, 172]
+    s.x += Math.max(-6, Math.min(6, aim - s.x))
+    if (!u && wave) s.shield = Math.min(4, s.shield + 1)
+    const gap = [48, 41, 36][wave], count = 6 + wave, k = Math.floor(u / gap)
+    if (!(u % gap) && k < count) {
+      const id = [0,6,13][wave] + k
+      s.swarm.push({ id, x: lanes[id], y: 10, age: 0, boss: k === count - 1, hp: k === count - 1 ? 3 : 1 })
+    }
+    if (!(t % 6)) s.bolts.push({x:s.x, y:126})
+    for (const b of s.bolts) b.y -= 6
+    for (const e of s.swarm) {
+      const life = 89 - wave * 9
+      e.y = 9 + (++e.age * 114 / life)
+      const phase = (e.age + e.id * 7) % 64
+      e.x = lanes[e.id] + (Math.abs(phase - 32) - 16) * (wave + 2) / 3
+      for (const b of s.bolts) {
+        if (b.y < 0 || !e.hp || Math.abs(e.x - b.x) > (e.boss ? 17 : 12) || Math.abs(b.y - e.y) > 9) continue
+        b.y = -100
+        if (!--e.hp) {
+          s.caught++
+          s.combo = Math.min(s.combo + 1, 5)
+          s.points += (e.boss ? 150 : 50) + 10 * s.combo
+        }
+        if (fx) fx(e, e.hp ? 'hit' : 'catch')
+      }
+      if (e.age >= life && e.hp) {
+        e.hp = 0
+        s.combo = 0
+        s.shield--
+        if (fx) fx(e, 'miss')
+      }
+    }
+    s.swarm = s.swarm.filter(e => e.hp)
+    s.bolts = s.bolts.filter(b => b.y > 0)
+    if (s.shield <= 0 || s.t === 1008) {
+      s.over = true
+      if (s.shield > 0) s.points += s.shield * 50
+    }
+  }
+  function orbitScore(moves) {
+    if (!Array.isArray(moves) || moves.length > 336) return 0
+    const s = orbit()
+    for (const word of moves) {
+      if (!Number.isInteger(word) || word < 0 || word > 0xffffff || s.over) return 0
+      for (let j = 0; j < 3; j++) {
+        const x = (word >> (8 * j)) & 255
+        if (s.over ? x !== 0 : x < 11 || x > 229) return 0
+        pulse(s, x)
+      }
+    }
+    return s.over ? s.points : 0
+  }
+
   function score(game, level, moves) {
+    if (game === 3) return level === 0 ? orbitScore(moves) : 0
     if (!Array.isArray(moves)) return 0
     if (game === 0) return chessScore(chess(moves))
     if (
@@ -184,6 +245,6 @@ const ArenaCore = (() => {
     shape,
     field,
     drop,
-    score,
+    orbit, pulse, score,
   }
 })()

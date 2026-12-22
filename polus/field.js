@@ -12,12 +12,46 @@ const Polar = (() => {
     look: 0,
     tilt: 0.191,
     cx: 2.44,
-    cz: 8.5,
-    cyaw: -0.41,
+    cz: 11.6,
+    cyaw: 1.365,
+    toArcade: false,
+    parked: false,
+    pad13: true,
+    goal: -1,
     riding: false,
     scans: [false, false, false],
     drove: false,
   })
+  // A route changes the navigator's destination, never the player's position.
+  function trip(id) {
+    const st = S.polar ||= {...reset(), scans:[...Iskra.clean(S.six?.trek).scans]}
+    if (id === -1) Object.assign(st, reset(), {scans:st.scans})
+    else {
+      if (!st.pad13 && !st.drove && !st.riding) {
+        const {cx,cz,cyaw} = reset()
+        Object.assign(st,{cx,cz,cyaw,pad13:true})
+      }
+      st.toArcade = id === 8
+      st.goal = st.toArcade && !st.riding && !byDoor(st) ? 3 : id
+      if (!st.riding) {
+        const [x,z] = st.goal===3 ? [st.cx,st.cz] : id>=7 ? Club.doors[id-7] : sites[id]
+        st.look = atan2(x-st.x,st.z-z)
+      }
+      const log = S.six && (S.six.trek = Iskra.clean(S.six.trek))
+      if (log && log.picks.length < 24) log.picks.push(id)
+    }
+    go('world')
+  }
+  function byDoor(st) {
+    const [x,z]=Club.doors[1]
+    return !!st.parked && hypot(x-st.cx,z-st.cz)<5.31
+  }
+  function canPlay() {
+    const st = S.polar
+    if (!st || !byDoor(st)) return false
+    const [x,z] = Club.doors[1]
+    return st.riding || hypot(st.x-x,st.z-z) < 3.65
+  }
   const turn = (a, b) => atan2(sin(b - a), cos(b - a))
   const ease = (a, b, k) => a + (b - a) * k
   const unit = (t) => clamp(t, 0, 1)
@@ -54,7 +88,7 @@ const Polar = (() => {
  <canvas id="outdoor" aria-label="Обзор станции. Потяни по экрану, чтобы оглядеться."></canvas><div id="optics"></div><div id="visorGlow"></div>
  <div class="missionHud"><small><i></i>ПОЛЮС-7 <b>/</b> <span id="zone">СЕВЕРНЫЙ СЕКТОР</span></small>
  <button id="objective"><span id="objIcon">${ic('truck')}</span><span><strong id="task"></strong><span id="subtask"></span></span></button></div>
- <button id="toBench" aria-label="Открыть задания">${ic('cube')}${total() === required() ? 'Результаты' : 'К заданиям'}</button>
+ <button id="toBench" aria-label="Зачётка">${ic('card')}Зачётка</button>
  <div id="bearing"><div id="ticks"></div><strong></strong></div>
  <div class="quickHud">
  <button id="audioHud" title="Звук" aria-label="Звук">${ic('sound')}</button>
@@ -94,7 +128,10 @@ const Polar = (() => {
       small = innerWidth < 750 || matchMedia('(pointer:coarse)').matches
     const old = S.polar,
       st = old && Array.isArray(old.scans) ? old : reset()
-    if (S.six && !st.riding && st.goal === 3) st.goal = -1
+    if (!st.riding && (st.toArcade || st.goal===8) && !byDoor(st)) {
+      st.toArcade = true
+      st.goal = 3
+    }
     const log = Iskra.clean(S.six?.trek)
     if (S.six) {
       S.six.trek = log
@@ -140,7 +177,7 @@ const Polar = (() => {
         'track4',
         'track7',
         'track8',
-        'track9',
+        'track9', 'baseTask2','baseTask3','baseTask4','baseTask5',
       ])
         delete actions[name]
       w?.dispose()
@@ -310,7 +347,7 @@ const Polar = (() => {
    <p><b>За рулём</b> · W и S — газ и задний ход. A и D — руль. Пробел — тормоз. На телефоне отклони джойстик вверх и в сторону поворота.</p>
    <p><b>Камера</b> · Тяни мышью или пальцем. Колесо меняет расстояние. R поворачивает камеру к Искре. Подойди к ней, чтобы она полетела вперёд. Ровер плавно тормозит у цели. Чтобы ехать дальше, отпусти газ и нажми снова. M — карта. Esc — пауза.</p>
    <p>Найди три голубых датчика, подойди пешком и сними показания. Это дополнительное задание. Для проб заезжай к воротам лабораторий.</p>
-   </details>${row(btn('К месту высадки', 'baseCamp'), btn('На главную', 'home'))}`,
+   </details>${row(btn('На главную базу', 'baseCamp'), btn('На главную', 'home'))}`,
       )
     }
     function chart() {
@@ -318,14 +355,23 @@ const Polar = (() => {
       stopInput()
       log.map = true
       dialog(
-        'Карта базы',
-        `<p>Выбери, куда пойти. Искра покажет дорогу. В задания можно попасть сразу, без прогулки.</p><canvas id="bigChart" width="680" height="410"></canvas>
-  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding || S.six ? '' : btn('Ровер', 'track3')}${btn('Что? Где? Step3D!', 'track7')}${btn('Игровая комната', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
-  ${row(btn('Вернуться', 'fieldResume'), btn(Outpost.open() ? 'К отчёту' : 'Сразу к пробам', 'fieldCourse', true))}`,
+        'Карта баз',
+        `<p>Нажми на базу, и Искра покажет путь. В игровую едем на ровере.</p><canvas id="bigChart" width="680" height="410"></canvas>
+  <div class="options fieldLinks">${sites.map((s, i) => btn(i === 0 && S.six ? 'Ангар · МОБОТ' : i + (S.six ? 0 : 1) + ' · ' + names[i] + ((Outpost.open() ? base.state.ok[i] : S.done[i]) ? ' ✓' : ''), 'track' + i, false, '', !active(i) ? 'disabled' : '')).join('')}${st.riding || S.six ? '' : btn('Ровер', 'track3')}${btn('Что? Где? Step3D!', 'track7')}${btn('Игровая · на ровере', 'track8')}${btn('Галерея', 'track9')}${btn('Датчики · ' + st.scans.filter(Boolean).length + '/3', 'track4')}</div>
+  ${row(btn('Вернуться', 'fieldResume'),btn('Главная база','baseCamp'), btn(Outpost.open() ? 'К отчёту' : 'Зачётка', 'fieldCourse', true))}`,
       )
-      map($('#bigChart'), true)
+      const chart = $('#bigChart')
+      map(chart, true)
+      chart.onclick = e => {
+        const r=chart.getBoundingClientRect()
+        const a=(e.clientX-r.left)*chart.width/r.width-chart.width/2
+        const b=(e.clientY-r.top)*chart.height/r.height-chart.height/2
+        const hit=chart.bases.find(t=>a>=t.left && a<=t.right && Math.abs(t.y-b)<=19)
+        if (hit && active(hit.id)) actions['track'+hit.id]()
+      }
     }
     function beginCourse(i) {
+      if (i < 0 && S.six && !Outpost.open()) return actions.openBays()
       if (
         S.six &&
         !Outpost.open() &&
@@ -404,6 +450,7 @@ const Polar = (() => {
     })
     for (const i of [0, 1, 2, 3, 4, 7, 8, 9])
       actions['track' + i] = () => {
+        st.toArcade = i===8
         chosen =
           i === 4
             ? surveys.reduce(
@@ -411,14 +458,18 @@ const Polar = (() => {
                   !st.scans[n] && (a === -1 || distance(...b) < distance(...surveys[a - 4])) ? n + 4 : a,
                 -1,
               )
-            : i
+            : i === 8 && !st.riding && !byDoor(st) ? 3 : i
         resume()
+        if (!st.riding && chosen>=0) {
+          const [x,z] = point(chosen)
+          st.look = atan2(x-st.x,st.z-z)
+        }
         mix.cue('ping')
         if (chosen < 0) return radio('Все датчики опрошены')
         st.goal = chosen
         if (log.picks.length < 24) log.picks.push(i)
         storePos()
-        tell('За мной! Цель — ' + name(chosen) + '.')
+        tell(st.toArcade && chosen===3 ? 'Сначала к роверу. В игровую едем вместе!' : 'За мной! Цель — ' + name(chosen) + '.')
       }
     bind(modal, 'close', () => {
       if (!modal.open && paused && page === 'world') resume()
@@ -447,14 +498,39 @@ const Polar = (() => {
     function interact() {
       if (!canMove() || lift > 0.03) return
       refreshTarget()
+      if (near === 'club' && candidate === 8 && !canPlay()) {
+        actions.track8()
+        return
+      }
+      if ((near === 'lab' || near === 'club') && S.six) {
+        const visits = S.six.visited ||= []
+        if (!visits.includes(candidate)) visits.push(candidate)
+      }
       if (near === 'club') {
-        chosen = -1
-        st.goal = -1
+        st.toArcade = false
+        chosen = st.goal = -1
         storePos()
         return [Club, Arcade, Gallery][candidate - 7].open('world')
       }
       if (near === 'lab') {
+        if (S.six && candidate > 0 && ['hub','lab','result','choice'].includes(S.stage)) {
+          const i = candidate
+          stopInput()
+          storePos()
+          const options = [i*2,i*2+1].map(n=>{
+            actions['baseTask'+n] = () => {
+              st.toArcade = false
+              chosen = st.goal = -1
+              storePos()
+              Workshop.open(n)
+            }
+            return btn(['','','Тетрадь','Продолжи ряд','Логотип базы','Жилой модуль'][n] + (S.six.complete[n]?' ✓':''),'baseTask'+n,!S.six.complete[n])
+          })
+          dialog('База · '+name(i), '<p>Выбери задание для зачётки.</p>'+row(...options)+row(btn('Продолжить путь','fieldResume')))
+          return
+        }
         if (candidate === 0 && S.six) {
+          st.toArcade = false
           chosen = st.goal = -1
           storePos()
           return Mobot.open('world')
@@ -483,6 +559,7 @@ const Polar = (() => {
         sampleTimer = setTimeout(() => panel.classList.remove('sampleTaken'), 2500)
         storePos()
         radio(count === 3 ? '3 из 3 · Карта льда восстановлена!' : count + ' из 3 · ' + texts[candidate - 4])
+        st.toArcade = false
         chosen = closest(1, 2)
         if (chosen < 0) chosen = closest(4, 3)
         st.goal = chosen
@@ -655,7 +732,7 @@ const Polar = (() => {
       (i === 0 && S.six) ||
       i >= 7 ||
       (i < 3
-        ? Outpost.open() || (!S.done[i] && (!S.sequence || S.sequence[total()] === 'ИПД'[i]))
+        ? Outpost.open() || (S.six && (!S.sequence || S.sequence.indexOf('ИПД'[i]) <= total())) || (!S.done[i] && (!S.sequence || S.sequence[total()] === 'ИПД'[i]))
         : i === 3
           ? !st.riding
           : !st.scans[i - 4])
@@ -690,7 +767,8 @@ const Polar = (() => {
       const lab = closest(0, 3),
         scan = closest(4, 3)
       if (chosen < 0 || !active(chosen)) {
-        const next = closest(S.six ? 1 : 0, S.six ? 2 : 3)
+        let next = closest(S.six ? 1 : 0, S.six ? 2 : 3)
+        if (S.six && S.done[next] && !S.done[3-next] && active(3-next)) next = 3-next
         chosen = S.six && !st.riding
           ? (next >= 0 ? next : 8)
           : !st.scans.some(Boolean) && !st.drove && !st.riding && total() === 0
@@ -703,15 +781,21 @@ const Polar = (() => {
                   ? scan
                   : 7
       }
+      if (st.toArcade) chosen = st.riding || byDoor(st) ? 8 : 3
       st.goal = chosen
       const labClose = lab >= 0 && distance(...sites[lab]) < (st.riding ? 5.3 : 3.64)
       const entrance = closest(7, 3),
         atClub = distance(...point(entrance)) < (st.riding ? 5.3 : 3.64)
       const atScan = scan >= 0 && distance(...point(scan)) < (st.riding ? 5.05 : 2.79)
       const atCar = !st.riding && distance(st.cx, st.cz) < 3.81
-      near = labClose
+      if (st.riding) {
+        const inBay = distance(...point(8))<5.3
+        if (!inBay) st.parked=false
+        if (inBay && st.drove) st.parked=true
+      }
+      near = atCar && chosen===3 ? 'ride' : labClose
         ? 'lab'
-        : atClub
+        : atClub && !(entrance===8 && chosen===3)
           ? 'club'
           : atScan && !st.riding
             ? 'scan'
@@ -801,6 +885,15 @@ const Polar = (() => {
         g.fillRect(sx - size / 2 - 2, sz - size / 2 - 2, size + 4, size + 4)
         g.drawImage(base.sign.image, sx - size / 2, sz - size / 2, size, size)
       }
+      if (big) {
+        let [u,v] = proj(0,16)
+        g.font='bold 18px Arial'
+        g.fillStyle='#ffb96e'
+        g.textAlign='left'
+        g.fillText('Главная база',u+16,v+30)
+        g.textAlign='center'
+        canvas.bases=[]
+      }
       for (let j = 0; j < 10; j++) {
         if (!active(j) && j > 2) continue
         let [a, b] = proj(...point(j)),
@@ -827,19 +920,24 @@ const Polar = (() => {
           )
         }
         if (big) {
-          const left = [0, 4, 7, 9].includes(j)
+          const left = [0, 4, 7, 9, 8].includes(j)
           const center = j === 1
           let label = name(j)
           if (j === 0 && S.six) label = 'МОБОТ'
+          if (j === 8) label = 'Игровая'
           g.font = 'bold 18px Arial'
           g.save()
           g.textAlign = center ? 'center' : left ? 'right' : 'left'
           const width = g.measureText(label).width
           const dx = center ? 0 : left ? -23 : 23
           const tx = clamp(a + dx, -W / 2 + 8 + (left ? width : 0), W / 2 - 8 - (left ? 0 : width))
-          const ty = clamp(b + (center ? 33 : j === 3 ? 17 : 0), -H / 2 + 16, H / 2 - 16)
+          const ty = clamp(b + (center ? 33 : j === 3 ? -6 : 0), -H / 2 + 16, H / 2 - 16)
           g.lineWidth = 5
           g.strokeStyle = '#0c1727'
+          if(j<3 || j>=7) {
+            const l=tx-(center?width/2:left?width:0)
+            canvas.bases.push({id:j,left:a-20,right:a+20,y:b},{id:j,left:l-5,right:l+width+5,y:ty})
+          }
           g.strokeText(label, tx, ty)
           g.fillStyle = 'white'
           g.fillText(label, tx, ty)
@@ -951,8 +1049,9 @@ const Polar = (() => {
             mix.cue('start')
             st.look = st.cyaw
             st.tilt = 0.219
-            if (chosen === 3 || chosen < 0) chosen = st.scans.some(Boolean) ? closest(1, 2) : closest(4, 3)
-            tell('За мной! Выбрать другую цель можно на карте.')
+            if (st.toArcade) chosen = st.goal = 8
+            else if (chosen === 3 || chosen < 0) chosen = st.scans.some(Boolean) ? closest(1, 2) : closest(4, 3)
+            tell(st.toArcade?(small?'Джойстик вперёд! Я помогу с поворотами.':'Удерживай W. Я помогу с поворотами!'):'За мной! Выбрать другую цель можно на карте.')
           } else {
             st.x = x
             st.z = z
@@ -967,6 +1066,13 @@ const Polar = (() => {
       }
       if (st.riding) {
         const brake = hold.has('Space')
+        // Soft steering assistance while holding forward. A manual turn always takes priority.
+        const target = route?.path?.[0]
+        if (chosen===8 && target && north>.18 && abs(right)<.16 && !brake && !route.arrived) {
+          const delta = turn(st.cyaw,atan2(target[0]-st.cx,st.cz-target[1]))
+          right = clamp(delta*2.9,-1,1)
+          north = Math.min(north, clamp(1-abs(delta),.18,1))
+        }
         steer = ease(steer, right, fade(6, dt))
         const a = brake ? 0 : Math.abs(north) > 0.08 ? north : 0
         const limit = a < 0 ? 7 : 16.8
@@ -1009,7 +1115,7 @@ const Polar = (() => {
         ;[st.cx, st.cz] = resolve(st.cx + sin(st.cyaw) * step, st.cz - cos(st.cyaw) * step, 1.72, true)
         if (manual <= 0 && drag.id == null) {
           st.look += turn(st.look, st.cyaw) * fade(4.8, dt)
-          st.tilt = ease(st.tilt, 0.222, fade(2.7, dt))
+          st.tilt = ease(st.tilt, chosen===8 ? 0.22 - 0.154 * unit((17 - distance(...point(8))) / 11) : 0.222, fade(3.6, dt))
         }
         wheel += step
         animMove = 0
@@ -1399,6 +1505,7 @@ const Polar = (() => {
       const parkScan = st.riding && candidate >= 4 && candidate <= 6 && m < 5.35
       const mode = [
         align,
+        st.toArcade,
         parkScan,
         st.riding,
         near,
@@ -1419,7 +1526,7 @@ const Polar = (() => {
               ? 'Открыть ангар'
               : 'Войти в лабораторию'
             : near === 'club'
-              ? 'Войти · ' + name(candidate)
+              ? candidate===8 ? (canPlay()?'Включить компьютер':'Вернуться к роверу') : 'Войти · ' + name(candidate)
               : candidate >= 7
                 ? name(candidate)
                 : near === 'scan'
@@ -1445,9 +1552,9 @@ const Polar = (() => {
                 ? 'Подъедь к воротам'
                 : 'Подойди к воротам'
             : candidate >= 7
-              ? ['Что? Где? Step3D!', 'Игры и рекорды', 'Скульптура и лепка'][candidate - 7]
+              ? ['Что? Где? Step3D!', near==='club'?(canPlay()?'Игровая · ретро-ПК':'Игровая · только на ровере'):(small?'Держи джойстик вперёд':'Удерживай W · за Искрой'), 'Скульптура и лепка'][candidate - 7]
               : candidate === 3
-                ? 'Ищем датчик льда'
+                ? st.toArcade ? 'Едем в игровую' : 'Выбор маршрута на карте'
                 : align
                   ? 'Поверни камеру или нажми E'
                   : parkScan
@@ -1462,7 +1569,7 @@ const Polar = (() => {
         event.innerHTML =
           '<kbd>E</kbd>' +
           ({
-            club: 'Войти · ' + name(candidate),
+            club: candidate===8 ? (canPlay()?'Включить ПК':'К роверу') : 'Войти · ' + name(candidate),
             exit: 'Выйти',
             ride: 'Сесть за руль',
             lab: 'Войти · ' + name(candidate),
@@ -1512,7 +1619,7 @@ const Polar = (() => {
       )
       update(
         '#zone',
-        z < -26
+        hypot(x,z-15)<10 ? 'ГЛАВНАЯ БАЗА' : hypot(x-38,z-4)<12 ? 'ИГРОВАЯ' : z < -26
           ? 'УЗЕЛ СВЯЗИ'
           : x < -22
             ? 'ЗАПАДНЫЙ СКЛОН'
@@ -1591,6 +1698,7 @@ const Polar = (() => {
         car = EVA.vehicle(w)
         base = Restart.build(w, car, pilot)
         Club.place(w)
+        Pulse.road(w)
         if (S.six?.clay) Gallery.install(w)
         nav = Iskra.create(w, base.drone, st, tell)
         if (landing) {
@@ -1605,6 +1713,7 @@ const Polar = (() => {
         bind(window, 'resize', resize)
         resize()
         ready = true
+        if (st.toArcade && !st.riding && chosen === 3) tell('Подойди к роверу и садись за руль.')
         draw(0)
         frame = requestAnimationFrame(loop)
         boot.classList.add('loaded')
@@ -1617,11 +1726,12 @@ const Polar = (() => {
         fail()
       })
   }
-  return { field, reset }
+  return { field, reset, trip, canPlay }
 })()
 actions.playWorld = () => go('world')
+actions.toCamp = () => Polar.trip(-1)
 if (
   new URLSearchParams(location.search).get('play') === '1' &&
-  !new URLSearchParams(location.search).has('labs')
+  !new URLSearchParams(location.search).has('labs') && !new URLSearchParams(location.search).has('arcade')
 )
   document.addEventListener('DOMContentLoaded', () => go('world'))

@@ -117,6 +117,9 @@ const Workshop = (() => {
       book: Notebook.clean(x.book),
       club: Club.clean(x.club),
       trek: Iskra.clean(x.trek),
+      played: x.played === true,
+      mobotRun: x.mobotRun === true,
+      visited: [0,1,2,7,8,9].filter(i => Array.isArray(x.visited) && x.visited.includes(i)),
       lift: x.lift,
       sun: x.sun,
       pick: x.pick ?? -1,
@@ -143,7 +146,8 @@ const Workshop = (() => {
       club: () => Club.open('hub'),
       mobot: () => Mobot.open('hub'),
       gallery: () => Gallery.open('hub'),
-      arcade: () => Arcade.open('hub'),
+      arcade: () => Polar.trip(8),
+      camp: () => Polar.trip(-1),
       hub: () => go('hub'),
       mars: actions.playWorld,
       transfer,
@@ -229,7 +233,7 @@ const Workshop = (() => {
       )
       $('.wplay').insertAdjacentHTML(
         'beforeend',
-        `<section id="wWon" aria-label="Проба завершена"><div class="wMsg">${ic('check')}<b>${msg}</b></div><div class="wReactions"><small>Как тебе?</small>${interests.map((s, i) => act('rate' + i, s, '', `aria-pressed="${x.ratings[n] === i}"`)).join('')}</div><div class="wgroup">${tool('again', 'restart', 'Попробовать ещё') + (nextN != null || total() === 2 ? act('hub', 'Все пробы', 'wMars') : '')}${act('next', (nextN != null ? titles[nextN] : total() === 2 ? 'К итогам' : 'К пробам') + ic('right'), 'wMain')}</div></section>`,
+        `<section id="wWon" aria-label="Проба завершена"><div class="wMsg">${ic('check')}<b>${msg}</b></div><div class="wReactions"><small>Как тебе?</small>${interests.map((s, i) => act('rate' + i, s, '', `aria-pressed="${x.ratings[n] === i}"`)).join('')}</div><div class="wgroup">${tool('again', 'restart', 'Попробовать ещё') + (nextN != null || total() === 2 ? act('hub', 'Зачётка', 'wMars') : '')}${act('next', (nextN != null ? titles[nextN] : total() === 2 ? 'К итогам' : 'К пробам') + ic('right'), 'wMain')}</div></section>`,
       )
       $('#workbench').inert = true
       $('#wWon [data-w=next]').focus({ preventScroll: true })
@@ -278,7 +282,7 @@ const Workshop = (() => {
     main.classList.add('wMenu', 'route-' + dest)
     const nav = tbar(
       dest === 'result' ? 'hub' : 'home',
-      `<i></i>Полюс–7<span>${guest ? 'Гость' : dest==='hub' ? 'База' : count() + ' / 4'}</span>`,
+      `<i></i>Полюс–7<span>${guest ? 'Гость' : dest==='hub' ? 'Главная база' : count() + ' / 4'}</span>`,
       (dest === 'hub' ? act('edit', ic('pilot12') + '<span>Пилот · Ур. ' + level() + '</span>', 'wMars pilot12', 'aria-label="Настроить пилота"') : '') + tool('transfer', 'down', 'Мой прогресс', 'wPuck'),
     )
     const card = (n, sub = '') => {
@@ -287,7 +291,7 @@ const Workshop = (() => {
         skip = S.done[n >> 1] && !done
       const lock = !unlocked(n >> 1)
       const partial = n < 4 ? x.math[n - 2] : n === 4 ? S.art.pixels.length : x.room.length
-      const label = lock ? 'Сначала · ' + names['ИПД'.indexOf(S.sequence[0])] : skip ? 'Пропущено' : done ? 'Готово · открыть' : partial ? ['','','Решено · '+partial+'/4','Решено · '+partial+'/4','Продолжить рисунок','Мебель · '+partial+'/3'][n] : shortTips[n]
+      const label = lock ? 'Сначала · ' + names['ИПД'.indexOf(S.sequence[0])] : skip ? 'Пропущено' : done ? 'Зачтено · повторить' : partial ? ['','','Решено · '+partial+'/4','Решено · '+partial+'/4','Продолжить рисунок','Мебель · '+partial+'/3'][n] : shortTips[n]
       return act(
         'open' + n,
         `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${sub || label}</small></div>${ic('up')}</div>`,
@@ -297,6 +301,7 @@ const Workshop = (() => {
     }
     if (dest === 'hub') {
       const order = S.sequence ? [...S.sequence].map((s) => 'ИПД'.indexOf(s)) : [1, 2]
+      for (const i of [0, 1, 2, 7, 9]) binds['route' + i] = () => Polar.trip(i)
       binds.done = () => go(S.finish ? 'result' : 'choice')
       binds.skip = () => {
         const i = order.find((i) => !S.done[i])
@@ -315,18 +320,19 @@ const Workshop = (() => {
       }
       main.innerHTML =
         nav +
-        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Выбери пробу</h1>${total() === 2 ? act('done', 'Мои итоги' + ic('right'), 'wMain') : Deck.progress(count())}</div>
+        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Зачётка</h1><div class="bookTools">${act('camp',ic('map')+'<span>На базу</span>','camp13','aria-label="На главную базу"')}</div>${total() === 2 ? act('done', 'Мои итоги' + ic('right'), 'wMain') : Deck.progress(count())}</div>
+       <p class="bookHint">Нажми на задание или выбери маршрут и доберись до базы с Искрой.</p>
        <div class="wCols coreFour">${order
          .map(
            (i) =>
-             `<section style="--accent:${tone(i * 2)}">${tag(ic(i === 1 ? 'math' : glyph[i]) + names[i])}${pair(
+             `<section style="--accent:${tone(i * 2)}">${tag(ic(i === 1 ? 'math' : glyph[i]) + names[i] + (x.visited?.includes(i)?ic('check'):'') + act('route'+i,ic('map')+'Маршрут','route13',unlocked(i)?'':'disabled'))}${pair(
                i,
              )
                .map((n) => card(n))
                .join('')}</section>`,
          )
          .join('')}</div>
-       <div class="deckLabel">Свободное время<span></span></div>
+       <div class="deckLabel">Другие базы<span></span><small>Посещено на Марсе · ${x.visited?.length||0} / 6</small></div>
        <div class="halls12">${Deck.halls(x, act)}</div>
        <div class="wFlex wSub"><span>${S.sequence ? 'Сначала ' + names['ИПД'.indexOf(S.sequence[0])].toLowerCase() + ', затем ' + names['ИПД'.indexOf(S.sequence[1])].toLowerCase() : 'К любой пробе можно вернуться.'}</span>${total() < 2 ? act('skip', 'Пропустить · ' + names[order.find((i) => !S.done[i])]) : ''}</div></div>`
     } else if (dest === 'pre') {

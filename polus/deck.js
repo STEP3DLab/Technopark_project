@@ -91,6 +91,10 @@ const Deck = (() => {
   }
   function cover(c,n){
     if(n===5)return Interior.cover(c)
+    const i=n===2?0:4
+    const row=Notebook.clean(S.six.book)[i]
+    const problem=Notebook.bank[i][row.solved < 0 ? row.variant : row.solved]
+    const ans=row.solved<0 ? '?' : String(problem[1])
     c.width=720;c.height=354
     const {g,rect,grad,stars,disk,aura}=draw(c)
     g.scale(1.5,1.5)
@@ -106,9 +110,9 @@ const Deck = (() => {
       for(let i=-132;i<150;i+=28){
         disk(i,-88,6,'#254564');rect(i-4,-115,8,27,4,grad(i-4,0,i+4,0,'#34507a','#e3f9ff','#182c4e'))
       }
-      g.fillStyle='#154681';g.font='italic bold 60px Georgia';g.fillText('1 + 2 =',-129,22)
+      g.fillStyle='#154681';g.font='italic bold 60px Georgia';g.fillText(problem[0]+' =',-129,22,180)
       g.strokeStyle='#ea672f';g.lineWidth=4;g.beginPath();g.roundRect(62,-42,60,79,9);g.stroke()
-      g.fillStyle='#ea672f';g.fillText('?',76,18)
+      g.fillStyle='#ea672f';g.fillText(ans,76,18)
       g.translate(77,59);g.rotate(-.71)
       g.shadowColor='#233445aa';g.shadowBlur=12;g.shadowOffsetY=7
       rect(19,-10,191,21,4,grad(0,-10,0,10,'#ffe28e','#ff9926','#bd4e18'))
@@ -130,7 +134,7 @@ const Deck = (() => {
         rect(-38,-40,76,96,15,hot?'#a4440a':'#0c273d')
         rect(-38,-48,76,94,15,hot?'#fff2b7':'#a5fff8')
         rect(-36,-45,72,91,13,hot?grad(0,-42,0,45,'#ffbe53','#f26625'):grad(0,-42,0,45,'#347799','#153750'))
-        g.fillStyle=hot?'#27170a':'#e3fffe';g.font='bold 54px monospace';g.textAlign='center';g.fillText(['2','4','8','?'][i],0,17)
+        g.fillStyle=hot?'#27170a':'#e3fffe';g.font='bold 54px monospace';g.textAlign='center';g.fillText([...problem[0].split(', '),ans][i],0,17,64)
         g.restore()
       }
     }else{

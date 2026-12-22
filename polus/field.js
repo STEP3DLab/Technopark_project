@@ -933,8 +933,8 @@ const Polar = (() => {
           )
         }
         if (big) {
-          const left = [0, 4, 7, 9, 8].includes(j)
-          const center = j === 1
+          const left = [0, 4, 9, 8].includes(j)
+          const center = j === 1 || j === 7
           let label = name(j)
           if (j === 0 && S.six) label = 'МОБОТ'
           if (j === 8) label = 'Игровая'
@@ -945,7 +945,7 @@ const Polar = (() => {
           const width = g.measureText(label).width
           const dx = center ? 0 : left ? -23 : 23
           const tx = clamp(a + dx, -W / 2 + 8 + (left ? width : 0), W / 2 - 8 - (left ? 0 : width))
-          const ty = clamp(b + (center ? 33 : j === 3 ? -6 : 0), -H / 2 + 16, H / 2 - 16)
+          const ty = clamp(b + (j === 7 ? -48 : center ? 35 : j === 3 ? -6 : 0), -H / 2 + 16, H / 2 - 16)
           g.lineWidth = 5
           g.strokeStyle = '#0c1727'
           if(j<3 || j>=7) {

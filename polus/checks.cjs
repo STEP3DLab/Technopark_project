@@ -1,0 +1,59 @@
+// Local regression checks. No dependencies, network calls or student data.
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const vm = require('node:vm')
+const read = file => fs.readFileSync(__dirname + '/' + file, 'utf8')
+const x = {
+  complete: Array(6).fill(false), ratings: Array(6).fill(-1), math:[0,0],
+  room:[], visited:[], pick:-1
+}
+const S = {six:x, sequence:'', done:[false,false,false], pre:[-1,-1,-1], art:{pixels:[]}}
+const ctx = {S, total:()=>S.done.slice(1).filter(Boolean).length}
+const [book,folio] = vm.runInNewContext([read('logbook.js'),read('portfolio.js'),'[Logbook, Portfolio]'].join('\n;\n'), ctx)
+assert.equal(book.club,'Что? Где? Когда?')
+assert.equal(book.next(),undefined)
+S.pre[1]=4
+assert.equal(book.next(),2)
+x.last=3
+assert.equal(book.next(),3)
+S.sequence='ДП'
+assert.equal(book.next(),4)
+assert.equal(book.allowed(1),false)
+x.visited.push(2)
+assert.equal(book.count(),0)
+S.done[2]=true // skipped the whole section
+assert.equal(book.station(2).ready,false)
+assert.equal(book.count(),0)
+assert.equal(book.next(),3)
+x.complete[3]=true
+x.math[1]=4
+assert.equal(book.next(),2)
+assert.equal(book.station(1).value,1)
+S.done[1]=true // skipped the remaining task
+assert.equal(book.count(),1)
+assert.equal(book.next(),undefined)
+x.club={answers:[0,1,1]}
+assert.equal(book.station(7).value,3)
+assert.equal(book.count(),1)
+x.ratings[3]=2
+assert.equal(folio.decide(x).id,3)
+x.pick=6
+assert.equal(folio.decide(x).id,6)
+x.pick=-1
+x.complete[2]=true
+x.ratings[2]=2
+assert.equal(folio.decide(x).id,6)
+x.pick=5 // choice may differ from performance or include a skipped task
+assert.equal(folio.decide(x).id,5)
+assert.deepEqual([...folio.marks({})],[0,0,0,0,0])
+assert.deepEqual([...folio.marks({projects:[8,5,-1,'4',7]})],[0,5,0,0,7])
+const html=read('Polus-7.html')
+for(const file of ['logbook.js','portfolio.js','studio.js','field.js','club.js']) {
+  const source = read(file).replace(/(?:ridge|grit)\.webp/g, f =>
+    'data:image/webp;base64,'+fs.readFileSync(__dirname+'/'+f).toString('base64'))
+  assert.ok(html.includes(source),file+' differs from the offline bundle')
+}
+for (const file of ['README.md','Polus-7.html']) {
+  assert.doesNotMatch(read(file),/Что\?\s*Где\?\s*(Step\s*3D|Степ\s*3Д)/iu)
+}
+console.log('OK · club, routes, visits, skips, choices, project marks, offline build')

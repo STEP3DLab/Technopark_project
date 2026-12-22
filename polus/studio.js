@@ -10,14 +10,6 @@ const Workshop = (() => {
     'Выбери отделку и расставь три предмета за 100 монет или меньше.',
   ]
   const skills = [null, null, 'Математика', 'Закономерности', 'Графический дизайн', 'Дизайн интерьера']
-  const steps = [
-    null,
-    null,
-    'Придумай две задачи про запасы станции. Покажи два способа решения одной из них.',
-    'Придумай ряд из пяти чисел. Предложи другу угадать правило и придумать другое с таким же началом.',
-    'Сделай знаки для трёх помещений. Покажи их без подписей и проверь, что поймут одноклассники.',
-    'Измерь комнату, нарисуй её в масштабе и сравни два варианта расстановки. Проверь ширину прохода.',
-  ]
   const interests = ['Не моё', 'Любопытно', 'Хочу ещё']
   const pair = (i) => [i * 2, i * 2 + 1]
   const {count, allowed:unlocked} = Logbook
@@ -122,6 +114,7 @@ const Workshop = (() => {
       lift: x.lift,
       sun: x.sun,
       pick: x.pick ?? -1,
+      projects: Portfolio.marks(x),
     }
   }
   function start(dest) {
@@ -286,7 +279,7 @@ const Workshop = (() => {
       `<i></i>Полюс–7<span>${guest ? 'Гость' : dest==='hub' ? 'Главная база' : count() + ' / 4'}</span>`,
       (dest === 'hub' ? act('edit', ic('pilot12') + '<span>Пилот · Ур. ' + level() + '</span>', 'wMars pilot12', 'aria-label="Настроить пилота"') : '') + tool('transfer', 'down', 'Мой прогресс', 'wPuck'),
     )
-    const card = (n, sub = '') => {
+    const card = (n) => {
       binds['open' + n] = () => open(n)
       const done = x.complete[n],
         resume = !done && Logbook.started(n)
@@ -294,7 +287,7 @@ const Workshop = (() => {
       const label = Logbook.label(n)
       return act(
         'open' + n,
-        `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${sub || label}</small></div>${ic('up')}</div>`,
+        `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${label}</small></div>${ic('up')}</div>`,
         'wTile ' + (done ? 'finished' : resume && !lock && !Logbook.paused(n) ? 'draft14' : ''),
         `style="--accent:${tone(n)}" ${unlocked(n >> 1) ? '' : 'disabled'}`,
       )
@@ -368,7 +361,7 @@ const Workshop = (() => {
       }
       main.innerHTML =
         nav +
-        `<div class="wmWrap wSmall">${tag('Итоги экспедиции')}<h1>Что хочется продолжить?</h1><p>Выбери свой следующий проект. Можно решить позже.</p><div class="wList">${[
+        `<div class="wmWrap wSmall">${tag('Итоги экспедиции')}<h1>Что хочется продолжить?</h1><p>Выбери тему проекта или нажми «Пока не знаю», чтобы попробовать сразу две.</p><div class="wList">${[
           ...skills,
           'Пока не знаю',
         ]
@@ -388,21 +381,10 @@ const Workshop = (() => {
           })
           .join(
             '',
-          )}</div><div class="wFlex">${act('hub', 'К пробам')}${act('result', 'Посмотреть итог' + ic('right'), 'wMain')}</div></div>`
+          )}</div><div class="wFlex">${act('hub', 'К пробам')}${act('result', 'Моё портфолио' + ic('right'), 'wMain')}</div></div>`
     } else {
-      const picks =
-        x.pick >= 2 && x.pick < 6 ? [x.pick] : x.ratings.flatMap((v, n) => (n >= 2 && v === 2 ? [n] : []))
-      const k = picks[0]
-      binds.print = () => window.print()
-      binds.logo = () => saveWork('Polus-7.svg', Pixel.svg(S.art))
-      main.innerHTML =
-        nav +
-        `<div class="wmWrap"><div class="wFlex">${tag('Мои работы · ' + count() + ' из 4')}${act('results', 'Изменить выбор', 'wMars')}</div><h1>${k != null ? picks.map((n) => skills[n]).join(' · ') : 'Маршрут открыт'}</h1>
-       <p>${x.pick >= 2 && x.pick < 6 ? 'Ты выбрал это направление для следующего проекта.' : picks.length ? 'К этим пробам ты хотел вернуться.' : 'Вспомни момент, когда захотелось попробовать ещё раз. С этого можно начать.'} ${S.pre.some((v) => v === 4) ? 'До старта тебя интересовали ' + names.filter((s, i) => S.pre[i] === 4).join(', ') + '.' : ''}</p>
-       ${picks.map((n) => `<p class="wStep"><b>${skills[n]}</b> · ${steps[n]}</p>`).join('')}
-       <div class="wTiles coreFour">${titles.map((s, n) => (n < 2 ? '' : card(n, (x.complete[n] ? [null, null, '4 примера', '4 правила', S.art.pixels.length + ' клеток', Interior.cost(x.room) + ' из 100 монет'][n] : 'Пропущено') + (x.ratings[n] >= 0 ? ' · ' + interests[x.ratings[n]] : '')))).join('')}</div>
-       ${Notebook.report(x)}${Iskra.report(x)}<p>Рекомендации основаны на твоём выборе и интересе. У игры нет оценки способностей или темперамента.</p>
-       <div class="wgroup wEnd">${x.complete[4] ? act('logo', 'Скачать логотип' + ic('down'), 'wMars') : ''}${act('print', 'Печать', 'wMars') + act('hub', 'Все занятия', 'wMars')}${act('mars', 'Посмотреть базу' + ic('right'), 'wMain')}</div></div>`
+      main.innerHTML = nav + Portfolio.render(w, skills, interests, open)
+      Portfolio.paint()
     }
     $$('[data-hall]').forEach(c=>Deck.hall(c))
     $$('[data-cover]').forEach((c) => {

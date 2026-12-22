@@ -8793,6 +8793,130 @@ body:is([data-scene=launch],[data-scene=avatar],[data-scene=brief]) :is(.top,.ph
  .route-hub .hall12 canvas{height:clamp(72px,12.5dvh,106px)}
 }
 
+
+/* Learner's portfolio. The same four pieces and the project fit on one A4 sheet. */
+.ws .folio{margin-top:18px;--night:#102439;--ice:#8eeeff;--mint:#81f1ca;--soft:#bfd0e5}
+.folio header,.folioStatus,.folio .folioOpen,.folioPlan>div,.folioLead>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.folio header{justify-content:flex-start;gap:14px;margin-bottom:20px}
+.folio header .guideFace{width:76px;height:auto}
+.folio header span,.folioLead>div,.folioStatus,.folioPlan>div{font-weight:750;font-size:13px;color:var(--ice)}
+.folio header span{text-transform:uppercase;letter-spacing:.13em;font-size:11px}
+.ws .folio header h1{font-size:clamp(26px,3vw,40px);line-height:1.08;margin:4px 0 0}
+.folio header strong{font-size:15px;color:var(--mint);margin-left:auto}
+.folioGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.artifact,.folioBrief{background:linear-gradient(145deg,#17324b,#0d1e32);border:1px solid #a7c8ee38;border-radius:21px;overflow:hidden}
+.folioGrid .artifact{display:flex;flex-direction:column}
+.artifact:is(.work4,.work5){background:linear-gradient(140deg,#312952,#141f38)}
+.folioStatus{padding:12px 15px;min-height:43px;flex-wrap:wrap;font-size:12px;color:#b6cee8}
+.folioStatus span{display:inline-flex;align-items:center;gap:5px}
+.folioStatus span:has(svg){color:var(--mint)}
+.folioStatus span+span{font-weight:650;color:white}
+.folioStatus svg{width:15px;height:15px}
+.folioArt{height:clamp(128px,11.6vw,158px);display:grid;place-items:center;margin-top:auto;background:#0c172b}
+.work4 .folioArt{background:radial-gradient(circle,#dac1fc4a,#9066cc16),radial-gradient(#e5d8ff40 .8px,transparent 1px) 0 0/13px 13px}
+.folioArt #myEmblem{max-height:90%;height:90%;aspect-ratio:1;width:auto;border-radius:9px;box-shadow:0 6px 16px #090d3177}
+.folioArt #myRoom{width:100%;height:100%;object-fit:contain;background:#32274d}
+.folioArt{grid-template:100% / 100%}
+.folioPage{background:repeating-linear-gradient(to right,#357bb515 0 1px,transparent 1px 17px),repeating-linear-gradient(#357bb515 0 1px,transparent 1px 17px),#f2f4ed;color:#1b3958;padding:8px 9%;height:100%;width:100%;display:grid;grid-template-rows:repeat(4,1fr);font-weight:650;font-size:clamp(14px,1.25vw,18px);font-variant-numeric:tabular-nums}
+.folioPage>div{display:flex;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid #2970a337}
+.folioPage>div:last-child{border:0}
+.folioPage b{color:#116854;font-weight:850}
+.folioPage b:before{content:'→';padding-right:9px;color:#588098}
+.work3 .folioPage{color:#d6f8fc;background:repeating-linear-gradient(to right,#65bdd518 0 1px,transparent 1px 17px),repeating-linear-gradient(#65bdd518 0 1px,transparent 1px 17px),#0e3d54}
+.work3 .folioPage b{color:#ffca90}.work3 .folioPage b:before{color:#a1c1dd}
+.folioEmpty{display:grid;justify-items:center;gap:10px;color:var(--soft);font-size:14px}
+.folioEmpty svg{height:36px;width:36px}
+.ws .folioOpen,.ws .folioStep{width:100%;height:auto;background:none;text-align:left;white-space:normal;color:#f2f8ff;line-height:1.4}
+.ws .folioOpen{border:1px solid transparent;padding:12px 15px}
+.folioOpen b,.folioOpen small{display:block}
+.folioOpen b{font-size:17px}
+.folioOpen small{margin-top:2px;font-size:13px;color:var(--soft);font-weight:500}
+.folioOpen svg{width:18px;color:var(--ice);flex:none}
+.folio .folioBrief{display:grid;grid-template-columns:2fr 3fr;margin-top:20px;background:linear-gradient(118deg,#162f43,#101f34 72%);position:relative}
+.folioLead{padding:clamp(18px,2.1vw,34px);background:radial-gradient(ellipse at 0 0,#115d70,transparent 85%),repeating-radial-gradient(ellipse at 120% 165%,transparent 0 21px,#93cbee10 22px 23px)}
+.folioLead>div{justify-content:flex-start}
+.folioLead>div svg{width:21px}
+.folioLead h2{font-size:clamp(23px,2.05vw,33px);margin:11px 0;letter-spacing:-.04em;line-height:1.1}
+.ws .folioLead p{color:#d8e9f9;font-size:15px;line-height:1.42;max-width:50ch;margin:0}
+.ws .folioLead button{padding:8px 14px;margin:14px 7px 0 0;font-size:14px;min-height:42px}
+.folioPlan{padding:18px;align-self:center}
+.folioPlan>div{margin:0 0 10px;flex-wrap:wrap;color:var(--soft)}
+#folioMeter{color:var(--mint)}
+.ws .folioStep{display:flex;align-items:center;justify-content:flex-start;gap:11px;font-size:15px;font-weight:500;min-height:46px;padding:9px 12px;background:#92c7fc09}
+.folioStep+.folioStep{margin-top:6px}
+.folioStep>span{width:21px;height:21px;border:1px solid #b9d5ed82;border-radius:7px;display:grid;place-items:center;flex:none}
+.folioStep>span svg{width:16px;height:16px;visibility:hidden}
+.ws .folioStep[aria-pressed=true]{border-color:#7cede574;background:#65e6be1a}
+.folioStep[aria-pressed=true]>span{background:var(--mint);color:#123840}
+.folioStep[aria-pressed=true]>span svg{visibility:visible}
+.ws .folioNotes{margin:16px 0}
+.ws .folioNotes p,.ws .folioExtra{font-size:14px;color:var(--soft);line-height:1.47;margin:5px 0}
+.ws .folioExtra{margin-top:15px}
+.ws .folioNotes b{color:white}
+.folio .wEnd{margin:17px 0}
+.folio button:focus-visible{outline:3px solid var(--ice);outline-offset:-3px}
+@media screen and (max-width:1010px){
+ .folioGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .folioArt{height:clamp(130px,19vw,180px)}
+ .folioPage{font-size:16px}
+ .folio .folioBrief{grid-template-columns:3fr 4fr}
+}
+@media screen and (max-width:760px){
+ .folio .folioBrief{grid-template-columns:1fr}
+ .folioPlan{padding:14px}
+ .folio header .guideFace{width:54px}
+ .folio header{gap:8px;flex-wrap:wrap;margin-bottom:14px}
+ .folio header strong{font-size:13px}
+ .folio header span{font-size:10px}
+}
+@media screen and (max-width:540px){
+ .folioGrid{grid-template-columns:1fr;gap:12px}
+ .folioArt{height:158px}
+ .folioPage{font-size:17px}
+ .folio header .guideFace{display:none}
+ .folio header strong{font-size:12px}
+ .folio header span{letter-spacing:.05em}
+ .folioPlan>div{font-size:12px}
+ .ws .folioStep{font-size:14px}
+}
+@media print{
+ .ws.route-result,.route-result .folio{margin:0!important;padding:0!important;min-height:0!important;width:100%!important;height:auto!important;background:white!important;overflow:visible}
+ .folio .wRecord,.folio .wEnd,.folio .folioLead button,.folio .guideFace,.folio .folioOpen svg{display:none!important}
+ .folioGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .folio .artifact,.folio .folioBrief{border:1px solid #a6bccc;break-inside:avoid}
+ .folio :is(.artifact,.folioBrief,.folioLead,.folioStep),.folio .folioStep[aria-pressed=true]{background:white!important}
+ .folio :is(header strong,header span,h1,h2,.folioStatus span,.folioOpen *,.folioExtra,.folioLead div,.folioLead p,.folioPlan div,.folioPlan button,#folioMeter,.folioNotes *,.folioEmpty){color:#132f46!important}
+ .folioArt{height:124px;background:#eeeefa}
+ .folio .folioPage{font-size:14px}
+ .folio header{margin-bottom:10px}
+ .folio .folioStatus,.folio .folioOpen{padding:5px 12px;min-height:0}
+ .folio .folioOpen>span{display:flex;justify-content:space-between;width:100%;align-items:center}
+ .folio .folioOpen b{font-size:14px}
+ .folio .folioOpen small{font-size:12px}
+ .folio .folioBrief{grid-template-columns:1fr 1.7fr;margin-top:12px}
+ .folio .folioLead,.folio .folioPlan{padding:12px}
+ .folio .folioLead h2{font-size:22px}
+ .folio .folioLead p,.folio .folioNotes p,.folio .folioExtra,.folio .folioStep{font-size:12px;line-height:1.35}
+ .folio .folioStep{padding:6px;min-height:36px;border:1px solid #bed1de}
+ .folioStep>span{border:1px solid #668292}
+ .folio .folioStep[aria-pressed=true]>span:after{content:'✓';grid-area:1/1}
+ .folio .folioStep[aria-pressed=true]>span svg{display:none}
+ .folio .folioNotes{margin:10px 0 0}
+}
+
+.folioWrite,.ws .jumpProject{display:none}
+@media screen and (max-width:1010px){
+ .ws .jumpProject{width:100%;height:auto;min-height:44px;text-align:left;display:flex;justify-content:space-between;background:#154157;color:var(--ice);font-size:14px;margin-bottom:16px;line-height:1.35;white-space:normal}
+ .jumpProject svg{width:18px;flex:none}
+ #myProject{scroll-margin-top:15px}
+}
+@media print{
+ .ws .folioWrite{display:grid;gap:12px;margin-top:17px;break-inside:avoid}
+ .folioWrite b{display:block;font-size:13px;padding-bottom:52px;background:repeating-linear-gradient(transparent 0 22px,#becbd5 22px 23px);border-bottom:1px solid #becbd5}
+ .ws .folio button{outline:0!important;border-color:#c2d2df!important;filter:none!important}
+ .ws .folio .folioOpen{border:none!important}
+ .ws .folio button.folioStep[aria-pressed=true]{border-color:#5f9b91!important}
+}
 </style>
 </head>
 <body>
@@ -18628,8 +18752,8 @@ const Polar = (() => {
           )
         }
         if (big) {
-          const left = [0, 4, 7, 9, 8].includes(j)
-          const center = j === 1
+          const left = [0, 4, 9, 8].includes(j)
+          const center = j === 1 || j === 7
           let label = name(j)
           if (j === 0 && S.six) label = 'МОБОТ'
           if (j === 8) label = 'Игровая'
@@ -18640,7 +18764,7 @@ const Polar = (() => {
           const width = g.measureText(label).width
           const dx = center ? 0 : left ? -23 : 23
           const tx = clamp(a + dx, -W / 2 + 8 + (left ? width : 0), W / 2 - 8 - (left ? 0 : width))
-          const ty = clamp(b + (center ? 33 : j === 3 ? -6 : 0), -H / 2 + 16, H / 2 - 16)
+          const ty = clamp(b + (j === 7 ? -48 : center ? 35 : j === 3 ? -6 : 0), -H / 2 + 16, H / 2 - 16)
           g.lineWidth = 5
           g.strokeStyle = '#0c1727'
           if(j<3 || j>=7) {
@@ -22492,6 +22616,10 @@ const Deck = (() => {
   }
   function cover(c,n){
     if(n===5)return Interior.cover(c)
+    const i=n===2?0:4
+    const row=Notebook.clean(S.six.book)[i]
+    const problem=Notebook.bank[i][row.solved < 0 ? row.variant : row.solved]
+    const ans=row.solved<0 ? '?' : String(problem[1])
     c.width=720;c.height=354
     const {g,rect,grad,stars,disk,aura}=draw(c)
     g.scale(1.5,1.5)
@@ -22507,9 +22635,9 @@ const Deck = (() => {
       for(let i=-132;i<150;i+=28){
         disk(i,-88,6,'#254564');rect(i-4,-115,8,27,4,grad(i-4,0,i+4,0,'#34507a','#e3f9ff','#182c4e'))
       }
-      g.fillStyle='#154681';g.font='italic bold 60px Georgia';g.fillText('1 + 2 =',-129,22)
+      g.fillStyle='#154681';g.font='italic bold 60px Georgia';g.fillText(problem[0]+' =',-129,22,180)
       g.strokeStyle='#ea672f';g.lineWidth=4;g.beginPath();g.roundRect(62,-42,60,79,9);g.stroke()
-      g.fillStyle='#ea672f';g.fillText('?',76,18)
+      g.fillStyle='#ea672f';g.fillText(ans,76,18)
       g.translate(77,59);g.rotate(-.71)
       g.shadowColor='#233445aa';g.shadowBlur=12;g.shadowOffsetY=7
       rect(19,-10,191,21,4,grad(0,-10,0,10,'#ffe28e','#ff9926','#bd4e18'))
@@ -22531,7 +22659,7 @@ const Deck = (() => {
         rect(-38,-40,76,96,15,hot?'#a4440a':'#0c273d')
         rect(-38,-48,76,94,15,hot?'#fff2b7':'#a5fff8')
         rect(-36,-45,72,91,13,hot?grad(0,-42,0,45,'#ffbe53','#f26625'):grad(0,-42,0,45,'#347799','#153750'))
-        g.fillStyle=hot?'#27170a':'#e3fffe';g.font='bold 54px monospace';g.textAlign='center';g.fillText(['2','4','8','?'][i],0,17)
+        g.fillStyle=hot?'#27170a':'#e3fffe';g.font='bold 54px monospace';g.textAlign='center';g.fillText([...problem[0].split(', '),ans][i],0,17,64)
         g.restore()
       }
     }else{
@@ -22558,6 +22686,148 @@ const HallPrints = {"club":"data:image/webp;base64,UklGRkBfAABXRUJQVlA4IDRfAAAwG
 
 </script>
 <script>
+// The learner owns the choice. Only a single explicit favourite can suggest a
+// project if the choice was left blank. "Пока не знаю" always stays open.
+const Portfolio = (() => {
+  const ids = [2,3,4,5]
+  const marks = x => Array.from({length:5}, (_,i) => {
+    const value = x?.projects?.[i]
+    return Number.isInteger(value) && value >= 0 && value <= 7 ? value : 0
+  })
+  function decide(x) {
+    const more = ids.filter(n => x.complete[n] && x.ratings[n] === 2)
+    const chosen = ids.includes(x.pick)
+    const id = chosen ? x.pick : x.pick !== 6 && more.length === 1 ? more[0] : 6
+    return {more, chosen, id}
+  }
+  function project(id, x) {
+    switch (id) {
+      case 2: return ['Аналитик миссии','Заряда хватит до базы?', 'math', [
+        'Начерти шкалу на 100 единиц заряда. Оставь 20 в резерве.',
+        'На путь туда нужно 32 единицы, обратно столько же. Сколько можно потратить на связь?',
+        'Проверь расчёт на шкале. Что изменится, если дорога обратно обойдётся на 5 единиц дороже?',
+      ]]
+      case 3: return ['Аналитик данных','Сигнал из кратера','trend12', [
+        'Придумай правило для маяка. Начни с числа 2 и чередуй два разных действия.',
+        'Запиши пять чисел. Закрой пятое и предложи напарнику продолжить ряд.',
+        'Сравните правила. Получится ли другое продолжение? Объясни, как его проверить.',
+      ]]
+      case 4: return ['Графический дизайнер','Знак для скафандра','pen', [
+        x.complete[4] ? 'Возьми свою эмблему и перерисуй её на сетке 8 × 8.' : 'Нарисуй знак базы на сетке 8 × 8.',
+        'Сделай вторую версию с одной крупной деталью. Оставь только два цвета.',
+        'Отойди на три шага. Какой знак легче узнать и почему?',
+      ]]
+      case 5: return ['Дизайнер интерьера','Встречаем новый экипаж','cube', [
+        x.complete[5] ? 'Зарисуй свой модуль сверху. Сохрани набор мебели и бюджет в 100 монет.' : 'Наметь на плане вход, диван, стол и экран.',
+        'Переставь мебель на втором плане. Проведи линию от входа до дивана.',
+        'Сравни планы. Где путь свободнее и откуда лучше видно экран?',
+      ]]
+      default: return ['На стыке двух направлений','Указатель для ровера','map', [
+        'До базы 12 км. Ровер проходит 3 км за минуту. Рассчитай время в пути.',
+        'Нарисуй знак, который покажет водителю направление и время до базы.',
+        'Что хотелось улучшать дольше — расчёт или рисунок? Можно выбрать оба варианта.',
+      ]]
+    }
+  }
+  function sheet(rows, start) {
+    return rows.slice(start,start+4).map((r,j) => {
+      const i = start+j
+      const q = Notebook.bank[i][r.solved]
+      if (!q) return ''
+      const label = i === 2 ? 'Квадрат, '+q[0] : q[0]
+      const answer = i === 1 ? 'x = '+q[1] : i === 2 ? 'a = '+q[1] : q[1]
+      return `<div><span>${label}</span><b>${answer}</b></div>`
+    }).join('')
+  }
+  function artifact(n, x, rows, interests, act) {
+    const done = x.complete[n], title = Logbook.titles[n]
+    let preview = '', info = ''
+    if (n < 4) {
+      const lines = sheet(rows, (n-2)*4)
+      const num = x.math[n-2]
+      if (lines) preview = `<div class="folioPage">${lines}</div>`
+      info = (n === 2 ? 'Примеры' : 'Правила')+' · '+num+' из 4'
+    } else if (n===4 && Pixel.valid(S.art) && S.art.pixels.length) {
+      preview = '<canvas id="myEmblem" width="448" height="448" role="img" aria-label="Эмблема станции"></canvas>'
+      info = S.art.grid+' × '+S.art.grid+' · закрашено '+S.art.pixels.length
+    } else if (n===5 && x.room.length) {
+      preview = '<canvas id="myRoom" width="480" height="236" role="img" aria-label="Моя расстановка мебели"></canvas>'
+      info = 'Бюджет · '+Interior.cost(x.room)+' из 100'
+    }
+    const status = done ? 'Зачтено' : preview ? 'Черновик' : 'Пропущено'
+    const self = done && x.ratings[n]>=0 ? `<span>${interests[x.ratings[n]]}</span>` : ''
+    const empty = `<div class="folioEmpty">${ic(['','','math','trend12','pen','cube'][n])}${done?'Нет превью в сохранении':'Можно попробовать'}</div>`
+    return `<article class="artifact work${n}"><div class="folioStatus"><span>${done?ic('check'):''}${status}</span>${self}</div>
+      <div class="folioArt">${preview || empty}</div>
+      ${act('open'+n,`<span><b>${title}</b><small>${info || 'Открыть задание'}</small></span>`+ic('up'),'folioOpen','aria-label="Открыть пробу «'+title+'»"')}</article>`
+  }
+  function render({x,act,binds,fx}, skills, interests, open) {
+    const {more,chosen,id} = decide(x)
+    const [role,title,icon,tasks] = project(id,x)
+    const rows = Notebook.clean(x.book)
+    const initial = [1,2].filter(i => S.pre[i]===4).map(i=>names[i])
+    const list = more.map(n => skills[n]).join(' · ')
+    const reason = chosen ? 'Твой выбор для следующего проекта — '+skills[id].toLowerCase()+'.' :
+      id!==6 ? 'Тебе хочется продолжить пробу «'+Logbook.titles[id]+'».' :
+      x.pick===6 ? 'Можно пока не выбирать. Попробуй объединить расчёт и рисунок.' :
+      more.length>1 ? 'Тебе интересно несколько проб. Попробуй задачу на стыке двух направлений.' :
+      'Попробуй короткую задачу и реши, что захочется продолжить.'
+    for (const n of ids) binds['open'+n] = () => open(n)
+    binds.jumpProject = () => {
+      const target = $('#myProject')
+      target.focus({preventScroll:true})
+      target.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'})
+    }
+    binds.print = () => window.print()
+    binds.logo = () => saveWork('Polus-7.svg',Pixel.svg(S.art))
+    const index = id-2
+    x.projects = marks(x)
+    const checked = i => !!(x.projects[index] & (1<<i))
+    const score = () => tasks.filter((_,i)=>checked(i)).length
+    const progress = () => score()===3 ? 'Проект готов ✓' : 'Шаги · '+score()+' / 3'
+    const checklist = tasks.map((t,i)=>{
+      binds['step'+i] = el => {
+        x.projects[index] ^= 1<<i
+        el.setAttribute('aria-pressed',checked(i))
+        $('#folioMeter').textContent = progress()
+        save()
+        fx(score()===3 ? 'online' : 'ping')
+      }
+      return act('step'+i,'<span>'+ic('check')+'</span>'+t,'folioStep',`aria-pressed="${checked(i)}"`)
+    }).join('')
+    const extra = [7,0,9,8].flatMap((i,j)=>{
+      const z = Logbook.station(i)
+      return z.value ? [[Logbook.club+' · '+z.value+' из 6','Маршрут МОБОТ','Своя скульптура','Партия в игровой'][j]] : []
+    })
+    return `<div class="wmWrap folio">
+      <header>${Logbook.face}<div><span>Полюс–7 · Портфолио</span><h1>Мои работы</h1></div>
+       <strong>Зачтено · ${Logbook.count()} из 4</strong></header>
+      ${act('jumpProject','<span>Мой проект · '+title+'</span>'+ic('down'),'jumpProject','aria-controls="myProject"')}
+      <section class="folioGrid"  aria-label="Работы по пробам">${ids.map(n=>artifact(n,x,rows,interests,act)).join('')}</section>
+      ${extra.length?'<p class="folioExtra">Ещё в экспедиции &nbsp; '+extra.join(' &nbsp; / &nbsp; ')+'</p>':''}
+      <section id="myProject" class="folioBrief" tabindex="-1" aria-labelledby="myProjectTitle">
+       <div class="folioLead"><div>${ic(icon)}${role}</div><h2 id="myProjectTitle">${title}</h2><p>${reason}</p>
+       ${chosen && !x.complete[id] ? act('open'+id,'Пройти пробу'+ic('right'),'wMain') : ''}
+       ${act('results','Изменить выбор','wMars')}</div>
+       <div class="folioPlan"><div><b>На бумаге · 10–15 минут</b><span id="folioMeter" aria-live="polite">${progress()}</span></div>${checklist}</div>
+      </section>
+      <div class="folioNotes">${initial.length?'<p><b>До старта</b> · '+initial.join(' · ')+'</p>':''}
+      ${more.length?'<p><b>Хочу ещё</b> · '+list+'</p>':''}
+      <p>Проект можно менять. Он отражает твои интересы и не оценивает способности или темперамент.</p></div>
+      <aside class="folioWrite"><b>Что получилось и как это проверить?</b><b>Что я хочу попробовать в следующий раз?</b></aside>
+      <div class="wgroup wEnd">${x.complete[4] && S.art.pixels.length ? act('logo','Логотип SVG'+ic('down'),'wMars') : ''}${act('print','Печать / PDF','wMars')+act('hub','Зачётка','wMars')+act('mars','На Марс'+ic('right'),'wMain')}</div>
+      ${rows.some(r=>r.seen)?Notebook.report(x):''}${Iskra.report(x)}</div>`
+  }
+  function paint() {
+    const logo = $('#myEmblem'), room = $('#myRoom')
+    if (logo) Pixel.paint(logo.getContext('2d'),S.art,logo.width)
+    if (room) Interior.cover(room)
+  }
+  return {render,paint,marks,decide}
+})()
+
+</script>
+<script>
 // One small action per scene. Completion, self-reported interest and the final choice stay separate.
 const Workshop = (() => {
   const titles = Logbook.titles
@@ -22570,14 +22840,6 @@ const Workshop = (() => {
     'Выбери отделку и расставь три предмета за 100 монет или меньше.',
   ]
   const skills = [null, null, 'Математика', 'Закономерности', 'Графический дизайн', 'Дизайн интерьера']
-  const steps = [
-    null,
-    null,
-    'Придумай две задачи про запасы станции. Покажи два способа решения одной из них.',
-    'Придумай ряд из пяти чисел. Предложи другу угадать правило и придумать другое с таким же началом.',
-    'Сделай знаки для трёх помещений. Покажи их без подписей и проверь, что поймут одноклассники.',
-    'Измерь комнату, нарисуй её в масштабе и сравни два варианта расстановки. Проверь ширину прохода.',
-  ]
   const interests = ['Не моё', 'Любопытно', 'Хочу ещё']
   const pair = (i) => [i * 2, i * 2 + 1]
   const {count, allowed:unlocked} = Logbook
@@ -22682,6 +22944,7 @@ const Workshop = (() => {
       lift: x.lift,
       sun: x.sun,
       pick: x.pick ?? -1,
+      projects: Portfolio.marks(x),
     }
   }
   function start(dest) {
@@ -22846,7 +23109,7 @@ const Workshop = (() => {
       `<i></i>Полюс–7<span>${guest ? 'Гость' : dest==='hub' ? 'Главная база' : count() + ' / 4'}</span>`,
       (dest === 'hub' ? act('edit', ic('pilot12') + '<span>Пилот · Ур. ' + level() + '</span>', 'wMars pilot12', 'aria-label="Настроить пилота"') : '') + tool('transfer', 'down', 'Мой прогресс', 'wPuck'),
     )
-    const card = (n, sub = '') => {
+    const card = (n) => {
       binds['open' + n] = () => open(n)
       const done = x.complete[n],
         resume = !done && Logbook.started(n)
@@ -22854,7 +23117,7 @@ const Workshop = (() => {
       const label = Logbook.label(n)
       return act(
         'open' + n,
-        `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${sub || label}</small></div>${ic('up')}</div>`,
+        `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${label}</small></div>${ic('up')}</div>`,
         'wTile ' + (done ? 'finished' : resume && !lock && !Logbook.paused(n) ? 'draft14' : ''),
         `style="--accent:${tone(n)}" ${unlocked(n >> 1) ? '' : 'disabled'}`,
       )
@@ -22928,7 +23191,7 @@ const Workshop = (() => {
       }
       main.innerHTML =
         nav +
-        `<div class="wmWrap wSmall">${tag('Итоги экспедиции')}<h1>Что хочется продолжить?</h1><p>Выбери свой следующий проект. Можно решить позже.</p><div class="wList">${[
+        `<div class="wmWrap wSmall">${tag('Итоги экспедиции')}<h1>Что хочется продолжить?</h1><p>Выбери тему проекта или нажми «Пока не знаю», чтобы попробовать сразу две.</p><div class="wList">${[
           ...skills,
           'Пока не знаю',
         ]
@@ -22948,21 +23211,10 @@ const Workshop = (() => {
           })
           .join(
             '',
-          )}</div><div class="wFlex">${act('hub', 'К пробам')}${act('result', 'Посмотреть итог' + ic('right'), 'wMain')}</div></div>`
+          )}</div><div class="wFlex">${act('hub', 'К пробам')}${act('result', 'Моё портфолио' + ic('right'), 'wMain')}</div></div>`
     } else {
-      const picks =
-        x.pick >= 2 && x.pick < 6 ? [x.pick] : x.ratings.flatMap((v, n) => (n >= 2 && v === 2 ? [n] : []))
-      const k = picks[0]
-      binds.print = () => window.print()
-      binds.logo = () => saveWork('Polus-7.svg', Pixel.svg(S.art))
-      main.innerHTML =
-        nav +
-        `<div class="wmWrap"><div class="wFlex">${tag('Мои работы · ' + count() + ' из 4')}${act('results', 'Изменить выбор', 'wMars')}</div><h1>${k != null ? picks.map((n) => skills[n]).join(' · ') : 'Маршрут открыт'}</h1>
-       <p>${x.pick >= 2 && x.pick < 6 ? 'Ты выбрал это направление для следующего проекта.' : picks.length ? 'К этим пробам ты хотел вернуться.' : 'Вспомни момент, когда захотелось попробовать ещё раз. С этого можно начать.'} ${S.pre.some((v) => v === 4) ? 'До старта тебя интересовали ' + names.filter((s, i) => S.pre[i] === 4).join(', ') + '.' : ''}</p>
-       ${picks.map((n) => `<p class="wStep"><b>${skills[n]}</b> · ${steps[n]}</p>`).join('')}
-       <div class="wTiles coreFour">${titles.map((s, n) => (n < 2 ? '' : card(n, (x.complete[n] ? [null, null, '4 примера', '4 правила', S.art.pixels.length + ' клеток', Interior.cost(x.room) + ' из 100 монет'][n] : 'Пропущено') + (x.ratings[n] >= 0 ? ' · ' + interests[x.ratings[n]] : '')))).join('')}</div>
-       ${Notebook.report(x)}${Iskra.report(x)}<p>Рекомендации основаны на твоём выборе и интересе. У игры нет оценки способностей или темперамента.</p>
-       <div class="wgroup wEnd">${x.complete[4] ? act('logo', 'Скачать логотип' + ic('down'), 'wMars') : ''}${act('print', 'Печать', 'wMars') + act('hub', 'Все занятия', 'wMars')}${act('mars', 'Посмотреть базу' + ic('right'), 'wMain')}</div></div>`
+      main.innerHTML = nav + Portfolio.render(w, skills, interests, open)
+      Portfolio.paint()
     }
     $$('[data-hall]').forEach(c=>Deck.hall(c))
     $$('[data-cover]').forEach((c) => {

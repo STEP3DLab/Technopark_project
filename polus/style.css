@@ -8784,3 +8784,127 @@ body:is([data-scene=launch],[data-scene=avatar],[data-scene=brief]) :is(.top,.ph
  .route-hub .hall12 canvas{height:clamp(72px,12.5dvh,106px)}
 }
 
+
+/* Learner's portfolio. The same four pieces and the project fit on one A4 sheet. */
+.ws .folio{margin-top:18px;--night:#102439;--ice:#8eeeff;--mint:#81f1ca;--soft:#bfd0e5}
+.folio header,.folioStatus,.folio .folioOpen,.folioPlan>div,.folioLead>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.folio header{justify-content:flex-start;gap:14px;margin-bottom:20px}
+.folio header .guideFace{width:76px;height:auto}
+.folio header span,.folioLead>div,.folioStatus,.folioPlan>div{font-weight:750;font-size:13px;color:var(--ice)}
+.folio header span{text-transform:uppercase;letter-spacing:.13em;font-size:11px}
+.ws .folio header h1{font-size:clamp(26px,3vw,40px);line-height:1.08;margin:4px 0 0}
+.folio header strong{font-size:15px;color:var(--mint);margin-left:auto}
+.folioGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.artifact,.folioBrief{background:linear-gradient(145deg,#17324b,#0d1e32);border:1px solid #a7c8ee38;border-radius:21px;overflow:hidden}
+.folioGrid .artifact{display:flex;flex-direction:column}
+.artifact:is(.work4,.work5){background:linear-gradient(140deg,#312952,#141f38)}
+.folioStatus{padding:12px 15px;min-height:43px;flex-wrap:wrap;font-size:12px;color:#b6cee8}
+.folioStatus span{display:inline-flex;align-items:center;gap:5px}
+.folioStatus span:has(svg){color:var(--mint)}
+.folioStatus span+span{font-weight:650;color:white}
+.folioStatus svg{width:15px;height:15px}
+.folioArt{height:clamp(128px,11.6vw,158px);display:grid;place-items:center;margin-top:auto;background:#0c172b}
+.work4 .folioArt{background:radial-gradient(circle,#dac1fc4a,#9066cc16),radial-gradient(#e5d8ff40 .8px,transparent 1px) 0 0/13px 13px}
+.folioArt #myEmblem{max-height:90%;height:90%;aspect-ratio:1;width:auto;border-radius:9px;box-shadow:0 6px 16px #090d3177}
+.folioArt #myRoom{width:100%;height:100%;object-fit:contain;background:#32274d}
+.folioArt{grid-template:100% / 100%}
+.folioPage{background:repeating-linear-gradient(to right,#357bb515 0 1px,transparent 1px 17px),repeating-linear-gradient(#357bb515 0 1px,transparent 1px 17px),#f2f4ed;color:#1b3958;padding:8px 9%;height:100%;width:100%;display:grid;grid-template-rows:repeat(4,1fr);font-weight:650;font-size:clamp(14px,1.25vw,18px);font-variant-numeric:tabular-nums}
+.folioPage>div{display:flex;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid #2970a337}
+.folioPage>div:last-child{border:0}
+.folioPage b{color:#116854;font-weight:850}
+.folioPage b:before{content:'→';padding-right:9px;color:#588098}
+.work3 .folioPage{color:#d6f8fc;background:repeating-linear-gradient(to right,#65bdd518 0 1px,transparent 1px 17px),repeating-linear-gradient(#65bdd518 0 1px,transparent 1px 17px),#0e3d54}
+.work3 .folioPage b{color:#ffca90}.work3 .folioPage b:before{color:#a1c1dd}
+.folioEmpty{display:grid;justify-items:center;gap:10px;color:var(--soft);font-size:14px}
+.folioEmpty svg{height:36px;width:36px}
+.ws .folioOpen,.ws .folioStep{width:100%;height:auto;background:none;text-align:left;white-space:normal;color:#f2f8ff;line-height:1.4}
+.ws .folioOpen{border:1px solid transparent;padding:12px 15px}
+.folioOpen b,.folioOpen small{display:block}
+.folioOpen b{font-size:17px}
+.folioOpen small{margin-top:2px;font-size:13px;color:var(--soft);font-weight:500}
+.folioOpen svg{width:18px;color:var(--ice);flex:none}
+.folio .folioBrief{display:grid;grid-template-columns:2fr 3fr;margin-top:20px;background:linear-gradient(118deg,#162f43,#101f34 72%);position:relative}
+.folioLead{padding:clamp(18px,2.1vw,34px);background:radial-gradient(ellipse at 0 0,#115d70,transparent 85%),repeating-radial-gradient(ellipse at 120% 165%,transparent 0 21px,#93cbee10 22px 23px)}
+.folioLead>div{justify-content:flex-start}
+.folioLead>div svg{width:21px}
+.folioLead h2{font-size:clamp(23px,2.05vw,33px);margin:11px 0;letter-spacing:-.04em;line-height:1.1}
+.ws .folioLead p{color:#d8e9f9;font-size:15px;line-height:1.42;max-width:50ch;margin:0}
+.ws .folioLead button{padding:8px 14px;margin:14px 7px 0 0;font-size:14px;min-height:42px}
+.folioPlan{padding:18px;align-self:center}
+.folioPlan>div{margin:0 0 10px;flex-wrap:wrap;color:var(--soft)}
+#folioMeter{color:var(--mint)}
+.ws .folioStep{display:flex;align-items:center;justify-content:flex-start;gap:11px;font-size:15px;font-weight:500;min-height:46px;padding:9px 12px;background:#92c7fc09}
+.folioStep+.folioStep{margin-top:6px}
+.folioStep>span{width:21px;height:21px;border:1px solid #b9d5ed82;border-radius:7px;display:grid;place-items:center;flex:none}
+.folioStep>span svg{width:16px;height:16px;visibility:hidden}
+.ws .folioStep[aria-pressed=true]{border-color:#7cede574;background:#65e6be1a}
+.folioStep[aria-pressed=true]>span{background:var(--mint);color:#123840}
+.folioStep[aria-pressed=true]>span svg{visibility:visible}
+.ws .folioNotes{margin:16px 0}
+.ws .folioNotes p,.ws .folioExtra{font-size:14px;color:var(--soft);line-height:1.47;margin:5px 0}
+.ws .folioExtra{margin-top:15px}
+.ws .folioNotes b{color:white}
+.folio .wEnd{margin:17px 0}
+.folio button:focus-visible{outline:3px solid var(--ice);outline-offset:-3px}
+@media screen and (max-width:1010px){
+ .folioGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .folioArt{height:clamp(130px,19vw,180px)}
+ .folioPage{font-size:16px}
+ .folio .folioBrief{grid-template-columns:3fr 4fr}
+}
+@media screen and (max-width:760px){
+ .folio .folioBrief{grid-template-columns:1fr}
+ .folioPlan{padding:14px}
+ .folio header .guideFace{width:54px}
+ .folio header{gap:8px;flex-wrap:wrap;margin-bottom:14px}
+ .folio header strong{font-size:13px}
+ .folio header span{font-size:10px}
+}
+@media screen and (max-width:540px){
+ .folioGrid{grid-template-columns:1fr;gap:12px}
+ .folioArt{height:158px}
+ .folioPage{font-size:17px}
+ .folio header .guideFace{display:none}
+ .folio header strong{font-size:12px}
+ .folio header span{letter-spacing:.05em}
+ .folioPlan>div{font-size:12px}
+ .ws .folioStep{font-size:14px}
+}
+@media print{
+ .ws.route-result,.route-result .folio{margin:0!important;padding:0!important;min-height:0!important;width:100%!important;height:auto!important;background:white!important;overflow:visible}
+ .folio .wRecord,.folio .wEnd,.folio .folioLead button,.folio .guideFace,.folio .folioOpen svg{display:none!important}
+ .folioGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .folio .artifact,.folio .folioBrief{border:1px solid #a6bccc;break-inside:avoid}
+ .folio :is(.artifact,.folioBrief,.folioLead,.folioStep),.folio .folioStep[aria-pressed=true]{background:white!important}
+ .folio :is(header strong,header span,h1,h2,.folioStatus span,.folioOpen *,.folioExtra,.folioLead div,.folioLead p,.folioPlan div,.folioPlan button,#folioMeter,.folioNotes *,.folioEmpty){color:#132f46!important}
+ .folioArt{height:124px;background:#eeeefa}
+ .folio .folioPage{font-size:14px}
+ .folio header{margin-bottom:10px}
+ .folio .folioStatus,.folio .folioOpen{padding:5px 12px;min-height:0}
+ .folio .folioOpen>span{display:flex;justify-content:space-between;width:100%;align-items:center}
+ .folio .folioOpen b{font-size:14px}
+ .folio .folioOpen small{font-size:12px}
+ .folio .folioBrief{grid-template-columns:1fr 1.7fr;margin-top:12px}
+ .folio .folioLead,.folio .folioPlan{padding:12px}
+ .folio .folioLead h2{font-size:22px}
+ .folio .folioLead p,.folio .folioNotes p,.folio .folioExtra,.folio .folioStep{font-size:12px;line-height:1.35}
+ .folio .folioStep{padding:6px;min-height:36px;border:1px solid #bed1de}
+ .folioStep>span{border:1px solid #668292}
+ .folio .folioStep[aria-pressed=true]>span:after{content:'✓';grid-area:1/1}
+ .folio .folioStep[aria-pressed=true]>span svg{display:none}
+ .folio .folioNotes{margin:10px 0 0}
+}
+
+.folioWrite,.ws .jumpProject{display:none}
+@media screen and (max-width:1010px){
+ .ws .jumpProject{width:100%;height:auto;min-height:44px;text-align:left;display:flex;justify-content:space-between;background:#154157;color:var(--ice);font-size:14px;margin-bottom:16px;line-height:1.35;white-space:normal}
+ .jumpProject svg{width:18px;flex:none}
+ #myProject{scroll-margin-top:15px}
+}
+@media print{
+ .ws .folioWrite{display:grid;gap:12px;margin-top:17px;break-inside:avoid}
+ .folioWrite b{display:block;font-size:13px;padding-bottom:52px;background:repeating-linear-gradient(transparent 0 22px,#becbd5 22px 23px);border-bottom:1px solid #becbd5}
+ .ws .folio button{outline:0!important;border-color:#c2d2df!important;filter:none!important}
+ .ws .folio .folioOpen{border:none!important}
+ .ws .folio button.folioStep[aria-pressed=true]{border-color:#5f9b91!important}
+}

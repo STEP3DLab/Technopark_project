@@ -4,10 +4,10 @@ const Workshop = (() => {
   const tips = [
     null,
     null,
-    'Пиши в рамке или набирай ответ на клавиатуре.',
+    'Впиши цифру в рамку или набери ответ.',
     'Найди правило и впиши следующее число.',
-    'Нарисуй знак по клеткам или выбери шаблон. Он появится в жилом модуле.',
-    'Выбери отделку и расставь три предмета за 100 монет или меньше.',
+    'Рисуй по клеткам или открой «Шаблоны».',
+    'Расставь три предмета. Бюджет — 100 монет.',
   ]
   const skills = [null, null, 'Математика', 'Закономерности', 'Графический дизайн', 'Дизайн интерьера']
   const interests = ['Не моё', 'Любопытно', 'Хочу ещё']
@@ -168,6 +168,16 @@ const Workshop = (() => {
       binds,
       end: (f) => cleanups.push(f),
       keys: (f) => (keyHandler = f),
+      choose: (title, intro, choices, apply) => {
+        dialog(title, `<p>${intro}</p><div class="samples16">${choices.map(([label,art],i)=>
+          `<button type="button" data-sample="${i}">${art}<span>${label}</span></button>`).join('')}</div>
+          <p class="fine16">Если передумаешь, нажми «Отмена» на панели инструментов.</p>`)
+        $$('[data-sample]').forEach((button,i)=>button.onclick=()=>{
+          closeModal()
+          apply(i)
+          fx('link')
+        })
+      },
       note: (msg, ok = false) => {
         const s = $('#wNote')
         if (!s) return
@@ -226,7 +236,7 @@ const Workshop = (() => {
       )
       $('.wplay').insertAdjacentHTML(
         'beforeend',
-        `<section id="wWon" aria-label="Проба завершена"><div class="wMsg">${ic('check')}<b>${msg}</b></div><div class="wReactions"><small>Как тебе?</small>${interests.map((s, i) => act('rate' + i, s, '', `aria-pressed="${x.ratings[n] === i}"`)).join('')}</div><div class="wgroup">${tool('again', 'restart', 'Попробовать ещё') + (nextN != null || total() === 2 ? act('hub', 'Зачётка', 'wMars') : '')}${act('next', (nextN != null ? titles[nextN] : total() === 2 ? 'К итогам' : 'К пробам') + ic('right'), 'wMain')}</div></section>`,
+        `<section id="wWon" aria-label="Проба завершена"><div class="wMsg">${ic('check')}<b>${msg}</b></div><div class="wReactions"><small>Твой интерес</small>${interests.map((s, i) => act('rate' + i, s, '', `aria-pressed="${x.ratings[n] === i}"`)).join('')}</div><div class="wgroup">${act('again',ic('restart')+'<span>Повторить</span>','again16','aria-label="Повторить пробу"') + (nextN != null || total() === 2 ? act('hub', 'Зачётка', 'wMars') : '')}${act('next', (nextN != null ? titles[nextN] : total() === 2 ? 'К итогам' : 'К пробам') + ic('right'), 'wMain')}</div></section>`,
       )
       $('#workbench').inert = true
       $('#wWon [data-w=next]').focus({ preventScroll: true })
@@ -241,10 +251,19 @@ const Workshop = (() => {
       binds[b.dataset.w]?.(b, e)
     })
     on(window, 'keydown', (e) => {
-      if (modal.open || e.metaKey || e.ctrlKey || e.altKey) return
+      if (modal.open || e.altKey) return
+      if (e.metaKey || e.ctrlKey) {
+        if (!$('#wWon') && e.code==='KeyZ' && binds.undo) {
+          e.preventDefault()
+          if(e.shiftKey) binds.redo?.()
+          else binds.undo()
+        }
+        return
+      }
       if (e.key === 'Escape') {
         e.preventDefault()
-        go(dest === 'lab' ? 'hub' : 'home')
+        if (dest==='hub' && Cabin.tab) return binds.tab0()
+        go(['lab','result','choice'].includes(dest) ? 'hub' : 'home')
         return
       }
       if (!$('#wWon')) keyHandler?.(e)
@@ -271,27 +290,25 @@ const Workshop = (() => {
         `<div class="wtitle"><h1>${titles[n]}</h1><p>${tips[n]}</p></div>
        <div id="workbench"></div><div class="wfoot"><div id="wNote" role="status"></div><div class="wdock"><div id="wTools" class="wgroup"></div>${act('run', 'Готово', 'wMain')}</div></div>`
       ;[null, null, Notebook, Notebook, Pixel, Interior][n].start(w, n)
+      const words = {
+        undo:'Отмена',redo:'Повтор',mirror:'Зеркало',wipe:'Стереть',rotate:'Поворот',remove:'Убрать',
+        pen:'Кисть',fill:'Заливка',eraser:'Ластик',soft:'Гладко'
+      }
+      for (const b of $$('#wTools button,.brushes button')) {
+        const text=words[b.dataset.w]
+        if(text) b.insertAdjacentHTML('beforeend','<span>'+text+'</span>')
+      }
+      $('.wtitle h1').tabIndex=-1
+      $('.wtitle h1').focus({preventScroll:true})
       return
     }
     main.classList.add('wMenu', 'route-' + dest)
     const nav = tbar(
-      dest === 'result' ? 'hub' : 'home',
+      ['result','choice'].includes(dest) ? 'hub' : 'home',
       `<i></i>Полюс–7<span>${guest ? 'Гость' : dest==='hub' ? 'Главная база' : count() + ' / 4'}</span>`,
-      (dest === 'hub' ? act('edit', ic('pilot12') + '<span>Пилот · Ур. ' + level() + '</span>', 'wMars pilot12', 'aria-label="Настроить пилота"') : '') + tool('transfer', 'down', 'Мой прогресс', 'wPuck'),
+      (dest === 'hub' ? act('edit', ic('pilot12') + '<span>Пилот · Ур. ' + level() + '</span>', 'wMars pilot12', 'aria-label="Настроить пилота"') : '') + tool('transfer', 'save16', 'Мой прогресс', 'wPuck'),
     )
-    const card = (n) => {
-      binds['open' + n] = () => open(n)
-      const done = x.complete[n],
-        resume = !done && Logbook.started(n)
-      const lock = !unlocked(n >> 1)
-      const label = Logbook.label(n)
-      return act(
-        'open' + n,
-        `<div class="wArt"><canvas width="480" height="236" data-cover="${n}"></canvas><span>${lock ? ic('lock12') : done ? ic('check') : '0' + (n - 1)}</span></div><div class="wCap"><div><b>${titles[n]}</b><small>${label}</small></div>${ic('up')}</div>`,
-        'wTile ' + (done ? 'finished' : resume && !lock && !Logbook.paused(n) ? 'draft14' : ''),
-        `style="--accent:${tone(n)}" ${unlocked(n >> 1) ? '' : 'disabled'}`,
-      )
-    }
+    for (const n of [2,3,4,5]) binds['open'+n] = () => open(n)
     if (dest === 'hub') {
       const order=Logbook.sections()
       binds.resume = () => {
@@ -315,23 +332,7 @@ const Workshop = (() => {
             row(btn('Отмена', 'close'), btn('Пропустить', 'skipSix', true)),
         )
       }
-      main.innerHTML =
-        nav +
-        `<div class="wmWrap"><div class="wFlex deckHead"><h1>Зачётка</h1><div class="bookTools">${act('camp',ic('map')+'<span>На базу</span>','camp13','aria-label="На главную базу"')}</div>${Deck.progress(count())}</div>
-       ${Logbook.guide(act)}
-       <div class="wCols coreFour">${order
-         .map(
-           (i) =>
-             `<section style="--accent:${tone(i * 2)}">${tag(ic(i === 1 ? 'math' : glyph[i]) + names[i] + (x.visited?.includes(i)?ic('check'):'') + act('route'+i,ic('map')+'Маршрут','route13',unlocked(i)?'':'disabled'))}${pair(
-               i,
-             )
-               .map((n) => card(n))
-               .join('')}</section>`,
-         )
-         .join('')}</div>
-       <div class="deckLabel">Другие базы<span></span><small>Марс · ${x.visited?.length||0} из 6 баз</small></div>
-       <div class="halls12">${Deck.halls(x, act)}</div>
-       <div class="wFlex wSub"><span>${S.sequence ? 'Сначала ' + names['ИПД'.indexOf(S.sequence[0])].toLowerCase() + ', затем ' + names['ИПД'.indexOf(S.sequence[1])].toLowerCase() : 'Для итогов достаточно четырёх проб.'}</span>${total() < 2 ? act('skip', 'Пропустить · ' + names[order.find((i) => !S.done[i])]) : ''}</div></div>`
+      main.innerHTML = nav + Cabin.hub(w)
     } else if (dest === 'pre') {
       main.innerHTML =
         nav +

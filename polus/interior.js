@@ -655,7 +655,7 @@ const Interior = (() => {
       dir = 0,
       drag,
       theme = w.x.theme || 0,
-      layouts = 0,
+
       stack = []
     const { act, tool, binds } = w
     w.frame(
@@ -665,9 +665,9 @@ const Interior = (() => {
       tool('undo', 'undo', 'Отменить') +
         act(
           'plan',
-          ic('grid') + '<span>Пример</span>',
+          ic('grid') + '<span>Планы</span>',
           '',
-          'aria-label="Пример расстановки" title="Пример расстановки"',
+          'aria-label="Планы расстановки" title="Планы расстановки"',
         ) +
         tool('rotate', 'flip', 'Повернуть предмет') +
         act('variant', 'Модель', '', 'aria-label="Сменить модель"') +
@@ -721,14 +721,15 @@ const Interior = (() => {
       $('[data-w=variant]').textContent = obj
         ? (obj.v ? 'Проще −' : 'Стиль +') + (prices[sel][1] - prices[sel][0])
         : 'Модель'
+      $('[data-w=variant]').setAttribute('aria-label',obj ? 'Изменить модель · '+$('[data-w=variant]').textContent : 'Модель')
       $('[data-w=undo]').disabled = !stack.length
       w.note(
         msg ||
           (left < 0
             ? 'Выбери дорогой предмет и нажми «Проще».'
             : obj
-              ? 'Тяни предмет или коснись пола.'
-              : 'Выбери мебель внизу, затем перетащи её.'),
+              ? room.length===3?'Всё на месте. Можно двигать мебель или завершить.':'Тяни предмет или коснись пола.'
+              : 'Добавь мебель или выбери готовый план.'),
       )
     }
     function move(p, x, z) {
@@ -772,11 +773,22 @@ const Interior = (() => {
           refresh()
         }),
     )
+    function blueprint(i) {
+      const items=plan(i).map(p=>{
+        const [w,h]=dim[p.id],fill=['#ff994f','#a1f2fe','#ffe3a2'][p.id]
+        const detail=p.id===0?'<path d="M-10 3H10 M0-4V3" stroke="#aa4e25"/>' : p.id===1?'<path d="M-8 0H8" stroke="#1c5b72" stroke-width="2"/>':''
+        return `<g transform="translate(${p.x} ${p.z})rotate(${p.r*90})"><rect width="${w}" height="${h}" x="${-w/2}" y="${-h/2}" rx="1.4" fill="${fill}"/>${detail}</g>`
+      }).join('')
+      return `<svg viewBox="-32 -27 64 54" aria-hidden="true"><rect x="-30" y="-25" width="60" height="50" rx="2" stroke="#7895b0" stroke-width="1" fill="#122536"/>${items}</svg>`
+    }
     binds.plan = () => {
-      remember()
-      room = plan(layouts++ % 3)
-      sel = 0
-      refresh('Можно менять расположение и стиль мебели.')
+      w.choose('Планы комнаты','Вид сверху. В каждом плане три предмета на 80 монет.',
+        ['У окна','Напротив','В центре'].map((t,i)=>[t,blueprint(i)]), i=>{
+          remember()
+          room = plan(i)
+          sel = 0
+          refresh('Перетащи предметы или измени их стиль.')
+        })
     }
     binds.rotate = () => {
       const p = current()
@@ -867,7 +879,7 @@ const Interior = (() => {
       w.success('Комната готова! Потрачено ' + cost(room) + ' из 100 монет.')
     })
     w.hint(
-      'Нажми на диван, телевизор и стол. Выбери предмет и коснись места на полу или перетащи. Круглая стрелка у бюджета вращает камеру, внизу — мебель. «Пример» меняет всю расстановку. Можно отменить. Проверь, видно ли экран с дивана.',
+      'Нажми на диван, телевизор и стол. Выбери предмет и коснись места на полу или перетащи. Круглая стрелка у бюджета вращает камеру, внизу — мебель. «Планы» открывают три готовые расстановки. Изменения можно отменить. Проверь, видно ли экран с дивана.',
     )
     const ro = new ResizeObserver(() => {
       scene.resize()

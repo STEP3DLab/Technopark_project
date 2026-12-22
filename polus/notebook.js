@@ -338,7 +338,7 @@ const Notebook = (() => {
       auto = false
     function refresh() {
       const t = tasks[i]
-      $('.pHead strong').textContent = topics[k * 4 + i] + ' · Ур. ' + (i + 1)
+      $('.pHead strong').textContent = topics[k * 4 + i] + ' · ' + (i + 1) + ' из 4'
       $('#formulaCount').textContent = (i+1) + ' / 4'
       rec().seen = true
       $('[data-w=swap]').disabled = false
@@ -479,24 +479,32 @@ const Notebook = (() => {
     }
     w.binds.del = () => {
       if (!solved) {
-        a.value = a.value.slice(0, -1)
+        const end=a.selectionEnd??a.value.length
+        const start=Math.max(0,(a.selectionStart??end) - (a.selectionStart===end ? 1 : 0))
+        a.value=a.value.slice(0,start)+a.value.slice(end)
+        a.setSelectionRange(start,start)
         manual()
       }
     }
     function type(s) {
       if (solved) return
       if (auto && /\d/.test(s)) a.value = ''
-      a.value = (a.value + s).slice(0, 40)
+      const from=a.selectionStart??a.value.length, to=a.selectionEnd??from
+      a.value=(a.value.slice(0,from)+s+a.value.slice(to)).slice(0,40)
+      a.setSelectionRange(from+1,from+1)
       manual()
       w.fx('step')
     }
     for (let b of $$('#mathPad button')) w.binds[b.dataset.w] = () => type(b.textContent)
     w.on(a, 'input', manual)
+    w.on(a, 'keydown',e=>{
+      if (e.key==='Escape' && a.value && !solved) {e.stopPropagation();a.value='';manual()}
+    })
     w.on(a, 'focus', () => {
       if (auto) a.select()
     })
     w.keys((e) => {
-      if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') {
+      if (e.key === 'Enter' && (e.target.tagName !== 'BUTTON' || e.target.closest('#mathPad'))) {
         e.preventDefault()
         w.binds.run()
         return
@@ -513,6 +521,7 @@ const Notebook = (() => {
     })
     function check() {
       if (solved || pointer != null) return
+      if(!a.value.trim()) return w.note('Сначала напиши цифру или нажми её на клавиатуре.')
       const val = value(a.value),
         t = tasks[i]
       if (!Number.isFinite(val)) return w.note('Введи число или законченное выражение.')

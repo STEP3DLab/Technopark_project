@@ -14,9 +14,10 @@ const Deck = (() => {
     ['club',Logbook.club,x.club?.answers?.length ? 'Ответов · '+x.club.answers.length+' / 6' : 'Викторина · 6 вопросов','#b6afff',7,x.club?.answers?.length===6],
     ['mobot','Ангар МОБОТ',x.mobotRun?'Маршрут пройден':'Две модели в 3D','#9acaff',0,x.mobotRun],
     ['gallery','Скульптура',x.clay ? 'Мой постамент' : 'Галерея и лепка','#ffcf99',9,x.clay]
-  ].map(([id,name,hint,color,i,done])=> `<div class="annex13" style="--accent:${color}">${act(id,
-      `<canvas data-hall="${id}" width="520" height="300" aria-hidden="true"></canvas><span class="wCap"><span><b>${name}</b><small>${hint}</small></span>${ic(i===8?'truck':'up')}</span>${done?'<em>'+ic('check')+'</em>':''}`,
-      'hall12', i===8?'aria-label="Игровая комната · проложить маршрут к роверу"':'')}${act(i===8?'arcade':'route'+i,ic(i===8?'truck':'map')+(i===8?'На ровере':'Маршрут')+(x.visited?.includes(i)?ic('check'):''),'route13','aria-label="Маршрут · '+name+'"')}</div>`).join('')
+  ].map(([id,name,hint,color,i,done])=>act(id,
+      `<span class="poster16"><canvas data-hall="${id}" width="520" height="300" aria-hidden="true"></canvas>${done?'<span class="seal16">'+ic('check')+'</span>':''}</span>
+      <span class="desc16"><span><b>${name}</b><small>${hint}</small></span>${ic(i===8?'truck':'right')}</span>`,
+      'hall12 entry16'+(done?' checked16':''),`style="--accent:${color}" `+(i===8?'aria-label="Игровая комната · проложить маршрут к роверу"':''))).join('')
   function draw(c) {
     const g=c.getContext('2d')
     function rect(x,y,w,h,r,fill){

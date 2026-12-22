@@ -48,7 +48,7 @@ assert.equal(folio.decide(x).id,5)
 assert.deepEqual([...folio.marks({})],[0,0,0,0,0])
 assert.deepEqual([...folio.marks({projects:[8,5,-1,'4',7]})],[0,5,0,0,7])
 const html=read('Polus-7.html')
-for(const file of ['logbook.js','portfolio.js','studio.js','field.js','club.js']) {
+for(const file of ['logbook.js','portfolio.js','studio.js','field.js','club.js','cabin.js','games.js','interior.js','notebook.js']) {
   const source = read(file).replace(/(?:ridge|grit)\.webp/g, f =>
     'data:image/webp;base64,'+fs.readFileSync(__dirname+'/'+f).toString('base64'))
   assert.ok(html.includes(source),file+' differs from the offline bundle')

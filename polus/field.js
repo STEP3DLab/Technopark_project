@@ -1608,7 +1608,7 @@ const Polar = (() => {
         const off = behind || Math.abs(projection.x) > 0.86 || Math.abs(projection.y) > 0.83
         pin.hidden = !!enter || intro < 0.65 || route.arrived
         pin.classList.toggle('off', off)
-        pin.style.left = (off ? 50 + side * (phone ? 39 : 45) : clamp(50 + projection.x * 50, 10, 90)) + '%'
+        pin.style.left = (off ? 50 + side * Math.min(42,50-5500/Math.max(280,innerWidth)) : clamp(50 + projection.x * 50, 10, 90)) + '%'
         pin.style.top =
           (off ? 48 : clamp(50 - projection.y * 50 - (phone ? 5.9 : 7), phone ? 23 : 15, 68)) + '%'
         pin.dataset.side = side > 0 ? 'right' : 'left'

@@ -107,6 +107,10 @@ document.addEventListener('DOMContentLoaded', () => {
     )
       return startQuick(i)
     actions.openBays()
+    const view = params.get('view')
+    if (page==='hub' && S.six && (view==='bases' || view==='map')) {
+      $('[data-w='+(view==='map'?'tab2':'tab1')+']')?.click()
+    }
   }
 })
 function quickReport() {

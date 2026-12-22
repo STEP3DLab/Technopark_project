@@ -137,13 +137,13 @@ const Pixel = (() => {
         .join('')}</div></div></div>`,
       tool('undo', 'undo', 'Отменить') +
         tool('redo', 'redo', 'Повторить') +
-        act('example', ic('palette')+'<span>Шаблон</span>', 'template12', 'aria-label="Сменить шаблон" title="Молния, планета, ракета"') +
+        act('example', ic('palette')+'<span>Шаблоны</span>', 'template12', 'aria-label="Шаблоны" title="Молния, планета, ракета"') +
         tool('mirror', 'mirror12', 'Симметрия слева и справа') +
         tool('wipe', 'trash', 'Очистить'),
     )
     let mode = 'pen',
       mirror = false,
-      preset = 0,
+      radius = 0,
       cursor = -1,
       drag,
       last,
@@ -169,13 +169,20 @@ const Pixel = (() => {
       for (const b of $$('.brushes button'))
         b.setAttribute('aria-pressed', b.dataset.w === 'soft' ? a.smooth : b.dataset.w === mode)
       $$('#palette button').forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === a.ink))
+      for(const type of ['pen','eraser']){
+        const button=$('[data-w='+type+']')
+        button.dataset.size=radius?'3':'1'
+        const label=type==='pen'?'Кисть':'Ластик'
+        button.title=label+' · '+(radius?'3 × 3':'1 × 1')+' · нажми ещё раз для смены размера'
+        button.setAttribute('aria-label',button.title)
+      }
       $('#inkName').textContent = 'Цвет · ' + (cNames[inks[a.ink]] || inks[a.ink])
       $('[data-w=undo]').disabled = !history.length
       $('[data-w=redo]').disabled = !redo.length
     }
     function commit(done = false) {
       draw()
-      if (done && !a.pixels.length) return w.note('Закрась хотя бы одну клетку или возьми молнию за основу.')
+      if (done && !a.pixels.length) return w.note('Закрась хотя бы одну клетку или выбери шаблон.')
       if (!w.x.complete[4] || done) {
         Object.assign(S.art, a, { tones: [...a.tones], pixels: [...a.pixels] })
         w.save()
@@ -215,13 +222,17 @@ const Pixel = (() => {
       commit()
       w.note(a.smooth ? 'Углы сглажены' : 'Чёткие углы')
     }
+    const names = ['Молния','Планета','Ракета']
     binds.example = () => {
-      remember()
-      Object.assign(a, badge(preset))
-      w.note(['Молния', 'Планета', 'Ракета'][preset] + ' · нажми «Шаблон» ещё раз для смены')
-      preset = (preset + 1) % 3
-      mode = 'pen'
-      commit()
+      w.choose('Шаблоны эмблемы','Выбери основу и меняй любые клетки.',
+        names.map(t=>[t,'<canvas width="256" height="256" aria-hidden="true"></canvas>']), i=>{
+          remember()
+          Object.assign(a,badge(i))
+          mode='pen'
+          commit()
+          w.note(names[i]+' · измени цвет или добавь детали')
+        })
+      $$('.samples16 canvas').forEach((c,i)=>paint(c.getContext('2d'),badge(i),256))
     }
     binds.wipe = () => {
       remember()
@@ -231,9 +242,11 @@ const Pixel = (() => {
     ;['pen', 'fill', 'eraser'].forEach(
       (s, i) =>
         (binds[s] = () => {
+          if (mode===s && s!=='fill') radius=1-radius
           mode = s
           draw()
-          w.note(['Карандаш', 'Заливка области', 'Ластик'][i])
+          w.note(s==='fill' ? 'Коснись области, чтобы залить её цветом.' :
+            (i===0?'Кисть':'Ластик') + (radius?' · 3 × 3':' · 1 × 1')+' · нажми ещё раз для смены размера')
         }),
     )
     inks.slice(1).forEach(
@@ -246,8 +259,14 @@ const Pixel = (() => {
         }),
     )
     function dot(j) {
-      mark(j)
-      if (mirror) mark(j ^ 31)
+      const r=mode==='fill'?0:radius
+      for(let y=-r;y<=r;y++) for(let x=-r;x<=r;x++){
+        const col=(j%32)+x,row=(j>>5)+y
+        if (col<0||col>31||row<0||row>31) continue
+        const k=col+row*32
+        mark(k)
+        if(mirror) mark(k^31)
+      }
     }
     function mark(j) {
       if (mode === 'fill') {
@@ -320,10 +339,10 @@ const Pixel = (() => {
     })
     w.run('Готово', () => commit(true))
     w.hint(
-      'Рисуй карандашом. Ведёрко заполняет область одного цвета, ластик стирает, волна сглаживает края. Палитра внизу меняет шаблон. Круговая стрелка включает зеркальное рисование.',
+      'Нажми на кисть или ластик повторно для смены размера. «Заливка» меняет цвет целой области. «Гладко» скругляет углы. «Зеркало» повторяет штрихи на второй половине. Отмена — Ctrl + Z.',
     )
     draw()
-    w.note('32 × 32  ·  Выбери цвет и проведи по полю.')
+    w.note('Нажми на кисть ещё раз, чтобы сменить размер.')
   }
   return { paint, svg, start, valid, badge, cover }
 })()

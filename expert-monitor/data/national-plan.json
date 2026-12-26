@@ -164,7 +164,7 @@
     "date": "2026-12-26",
     "completedAt": "2026-12-26T08:08:56+03:00",
     "status": "partial",
-    "summary": "3 новых смежных закупок; 18 существующих карточек перечитано, 4 истекших сроков закрыто, 0 подтвержденных судебных запросов.",
+    "summary": "3 новых смежных закупки; 19 существующих карточек перечитано, 4 истекших срока закрыто, 0 подтвержденных судебных запросов.",
     "newIds": [
       "proc-SBR031-2612250008",
       "proc-SBR043-2612220036",
@@ -188,7 +188,8 @@
       "proc-0166300024726001464",
       "proc-0848300046126000481",
       "proc-5611188",
-      "proc-РН61204842"
+      "proc-РН61204842",
+      "proc-RPRZ-130-26"
     ],
     "closedIds": [
       "proc-409-630",
@@ -886,6 +887,13 @@
         "sourceUrl": "https://rostender.info/away?id=117564149&tid=97691900",
         "status": "blocked",
         "notes": "Переход недоступен."
+      },
+      {
+        "date": "2026-12-26",
+        "query": "РПРЗ ТЗ 130/26 обследование крановых путей",
+        "sourceUrl": "https://rprz.ru/tenders/na-vypolnenie-rabot-po-provedeniyu-obsledovaniya-kranovykh-putey-soglasno-tz-130-26/",
+        "status": "official_partial",
+        "notes": "Официальное объявление открыто повторно; последующая стадия и точный час не подтверждены."
       }
     ],
     "checkedUrls": [
@@ -936,7 +944,8 @@
       "https://zakupki.gov.ru/epz/order/extendedsearch/results.html",
       "https://rostender.info/away?id=117715483&tid=97784165",
       "https://rostender.info/away?id=117529211&tid=97691900",
-      "https://rostender.info/away?id=117564149&tid=97691900"
+      "https://rostender.info/away?id=117564149&tid=97691900",
+      "https://rprz.ru/tenders/na-vypolnenie-rabot-po-provedeniyu-obsledovaniya-kranovykh-putey-soglasno-tz-130-26/"
     ],
     "sheetSyncStatus": "partial"
   },
@@ -24100,7 +24109,7 @@
       "date": "2026-12-26",
       "completedAt": "2026-12-26T08:08:56+03:00",
       "status": "partial",
-      "summary": "3 новых смежных закупок; 18 существующих карточек перечитано, 4 истекших сроков закрыто, 0 подтвержденных судебных запросов.",
+      "summary": "3 новых смежных закупки; 19 существующих карточек перечитано, 4 истекших срока закрыто, 0 подтвержденных судебных запросов.",
       "newIds": [
         "proc-SBR031-2612250008",
         "proc-SBR043-2612220036",
@@ -24124,7 +24133,8 @@
         "proc-0166300024726001464",
         "proc-0848300046126000481",
         "proc-5611188",
-        "proc-РН61204842"
+        "proc-РН61204842",
+        "proc-RPRZ-130-26"
       ],
       "closedIds": [
         "proc-409-630",
@@ -24822,6 +24832,13 @@
           "sourceUrl": "https://rostender.info/away?id=117564149&tid=97691900",
           "status": "blocked",
           "notes": "Переход недоступен."
+        },
+        {
+          "date": "2026-12-26",
+          "query": "РПРЗ ТЗ 130/26 обследование крановых путей",
+          "sourceUrl": "https://rprz.ru/tenders/na-vypolnenie-rabot-po-provedeniyu-obsledovaniya-kranovykh-putey-soglasno-tz-130-26/",
+          "status": "official_partial",
+          "notes": "Официальное объявление открыто повторно; последующая стадия и точный час не подтверждены."
         }
       ],
       "checkedUrls": [
@@ -24872,7 +24889,8 @@
         "https://zakupki.gov.ru/epz/order/extendedsearch/results.html",
         "https://rostender.info/away?id=117715483&tid=97784165",
         "https://rostender.info/away?id=117529211&tid=97691900",
-        "https://rostender.info/away?id=117564149&tid=97691900"
+        "https://rostender.info/away?id=117564149&tid=97691900",
+        "https://rprz.ru/tenders/na-vypolnenie-rabot-po-provedeniyu-obsledovaniya-kranovykh-putey-soglasno-tz-130-26/"
       ],
       "sheetSyncStatus": "partial"
     }
@@ -24944,7 +24962,8 @@
       "proc-0166300024726001464",
       "proc-0848300046126000481",
       "proc-5611188",
-      "proc-РН61204842"
+      "proc-РН61204842",
+      "proc-RPRZ-130-26"
     ],
     "notes": "3 строки A332:W334 и 4 закрытия перечитаны; обновлены даты проверки; M, КП, заметки и формулы вне целевых ячеек не затронуты. Полная синхронизация остальных полей не выполнялась."
   }

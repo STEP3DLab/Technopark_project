@@ -1020,64 +1020,87 @@
       "resultMessage": "Запрос цен ТЭК-Торг №966472. Срок 10.12 10:00 МСК по вторичным карточкам. Переход на первичную площадку недоступен.",
       "lastSuccessAt": "2026-12-06T08:18:10+03:00",
       "region": "Москва"
+    },
+    {
+      "id": "research-20270101-proc-150463-ТТ",
+      "name": "01.01 — закупка 150463-ТТ",
+      "url": "https://rostender.info/region/kemerovskaya-oblast/kiselevsk/97873565-tender-vypolnenie-rabot-po-kompleksnomu-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-obekta-zdanie-abk-inv-060120277-filiala-ao",
+      "type": "secondary_procurement",
+      "status": "manual_required",
+      "notes": "Металл-ИТ: переход через агрегатор недоступен. Проверить квалификационные документы, СРО, режим доступа на промышленный объект и командировку.",
+      "automatic": false,
+      "checkedAt": "2027-01-01T08:08:59+03:00",
+      "httpStatus": null,
+      "error": "",
+      "resultMessage": "Металл-ИТ: переход через агрегатор недоступен. Проверить квалификационные документы, СРО, режим доступа на промышленный объект и командировку.",
+      "lastSuccessAt": "2027-01-01T08:08:59+03:00",
+      "region": "Кемеровская область"
+    },
+    {
+      "id": "research-20270101-proc-9832120",
+      "name": "01.01 — закупка 9832120",
+      "url": "https://rostender.info/region/altaj-respublika/97878002-tender-obsledovanie-obektov-nedvijimogo-imushchestva-nahodyashchihsya-v-granicah-territorii-respubliki-altaj",
+      "type": "secondary_procurement",
+      "status": "manual_required",
+      "notes": "SberB2B: переход через агрегатор недоступен. Проверить ТЗ КРТ, число объектов, доступ на объекты, СРО, ограничения участия и необходимость выезда.",
+      "automatic": false,
+      "checkedAt": "2027-01-01T08:08:59+03:00",
+      "httpStatus": null,
+      "error": "",
+      "resultMessage": "SberB2B: переход через агрегатор недоступен. Проверить ТЗ КРТ, число объектов, доступ на объекты, СРО, ограничения участия и необходимость выезда.",
+      "lastSuccessAt": "2027-01-01T08:08:59+03:00",
+      "region": "Республика Алтай"
+    },
+    {
+      "id": "research-20270101-proc-0347300004926000020",
+      "name": "01.01 — закупка 0347300004926000020",
+      "url": "https://synapsenet.ru/zakupki/fz44/0347300004926000020--magadanskaya-obl-vipolnenie-rabot-po-kompleksnomu",
+      "type": "secondary_procurement",
+      "status": "manual_required",
+      "notes": "Запрос ценовой информации 44-ФЗ, не конкурс на заключение контракта. ЕИС недоступна, карточка СИНАПС получена из индекса. Проверить запрос, два объёма услуг, СРО, СМП/СОНКО и стоимость выезда.",
+      "automatic": false,
+      "checkedAt": "2027-01-01T08:08:59+03:00",
+      "httpStatus": null,
+      "error": "",
+      "resultMessage": "Запрос ценовой информации 44-ФЗ, не конкурс на заключение контракта. ЕИС недоступна, карточка СИНАПС получена из индекса. Проверить запрос, два объёма услуг, СРО, СМП/СОНКО и стоимость выезда.",
+      "lastSuccessAt": "2027-01-01T08:08:59+03:00",
+      "region": "Магаданская область"
     }
   ],
   "newCandidates": [],
-  "registryRecords": 351,
+  "registryRecords": 354,
   "automaticSources": 9,
   "successfulSources": 8,
   "manualSources": 62,
   "automaticSending": false,
   "research": {
-    "date": "2026-12-31",
-    "completedAt": "2026-12-31T08:08:57+03:00",
+    "date": "2027-01-01",
+    "completedAt": "2027-01-01T08:08:59+03:00",
     "status": "partial",
-    "summary": "4 новых смежных закупок; продление 4723797; 10 закрытий по сроку; 11 индивидуальных карточек; 12 региональных попыток 4→16. Судебные запросы не подтверждены.",
+    "summary": "3 новых смежных закупок; 8 направлений поиска, 12 региональных попыток, 0 завершённых обходов; активных записей со сроком до 08.01 и newCandidates на момент чтения нет.",
     "newIds": [
-      "proc-0372200262526000133",
-      "proc-0891200000626013603",
-      "proc-4738646",
-      "proc-4738411"
+      "proc-150463-ТТ",
+      "proc-9832120",
+      "proc-0347300004926000020"
     ],
-    "changedIds": [
-      "proc-0129300011226000010",
-      "proc-0173200001426002729",
-      "proc-1281662",
-      "proc-COM18122600036",
-      "proc-0166300024726001464",
-      "proc-SBR043-2612220034",
-      "proc-SBR043-2612220035",
-      "proc-5611188",
-      "proc-SBR043-2612220036",
-      "proc-1066055",
-      "proc-4723797"
-    ],
-    "closedIds": [
-      "proc-0129300011226000010",
-      "proc-0173200001426002729",
-      "proc-1281662",
-      "proc-COM18122600036",
-      "proc-0166300024726001464",
-      "proc-SBR043-2612220034",
-      "proc-SBR043-2612220035",
-      "proc-5611188",
-      "proc-SBR043-2612220036",
-      "proc-1066055"
-    ],
-    "excludedIds": [
-      "Магадан ЦБС — агрегатор, номер первичной процедуры не установлен",
-      "015820000202600074 — предварительный отбор по ПП 615, не заказ на экспертизу"
-    ],
+    "changedIds": [],
+    "closedIds": [],
+    "excludedIds": [],
     "errors": [
-      "ЕИС и ГАС Правосудие недоступны в веб-инструменте; КАД и Банк решений доступны как формы, актуальные акты не извлечены.",
-      "Локальный git ls-remote: Could not resolve host: github.com; локальный запуск Python не выполнен."
+      "ЕИС, ГАС Правосудие недоступны; КАД/Банк решений предоставили формы, но не актуальные цепочки актов.",
+      "12 региональных попыток; ни один обход актов не завершён. Отдельная попытка НАО через АС Архангельской области.",
+      "Новые закупки подтверждены только вторичными карточками; первичная стадия и допуск не подтверждены.",
+      "Локальный git ls-remote: Could not resolve host github.com; локальный запуск validate.py/database.py невозможен; проверка через workflow после коммита.",
+      "Публичный JSON недоступен для прямого чтения."
     ],
     "sheetSyncStatus": "partial",
-    "sheetSyncNote": "Проверено повторным чтением: новые 4/4, закрытия 10/10, даты 11/11, продление 4723797 да; колонка M, заметки, формулы, КП не записывались. Дополнительные поля прежних строк не менялись. ",
+    "sheetSyncNote": "Новые записи подтверждены по ID: 3/3; записаны только A:L и N:V новых строк. M, W, КП и существующие строки не менялись. Визуальная проверка не выполнена.",
     "limitations": [
-      "Действующие судебные запросы не подтверждены; 12 регионов — попытки, а не завершенный обход.",
-      "Все новые закупки needs_review; у 4738646 прием подтвержден на ЭТП, применимость АНО не проверена.",
-      "Сроки истекших записей сверены по доступным вторичным карточкам, первичное продление не подтверждено."
+      "ЕИС, ГАС Правосудие недоступны; КАД/Банк решений предоставили формы, но не актуальные цепочки актов.",
+      "12 региональных попыток; ни один обход актов не завершён. Отдельная попытка НАО через АС Архангельской области.",
+      "Новые закупки подтверждены только вторичными карточками; первичная стадия и допуск не подтверждены.",
+      "Локальный git ls-remote: Could not resolve host github.com; локальный запуск validate.py/database.py невозможен; проверка через workflow после коммита.",
+      "Публичный JSON недоступен для прямого чтения."
     ],
     "searchedDistricts": [
       "central",
@@ -1090,37 +1113,37 @@
       "fareast"
     ],
     "districtsCompleted": [],
-    "rotationStart": 4,
-    "rotationEnd": 16,
+    "rotationStart": 16,
+    "rotationEnd": 28,
     "rotationAttemptCount": 12,
     "regionsAttempted": [
-      "Владимирская область",
-      "Воронежская область",
-      "Ивановская область",
-      "Калужская область",
-      "Костромская область",
-      "Курская область",
-      "Липецкая область",
-      "Орловская область",
-      "Рязанская область",
-      "Смоленская область",
-      "Тамбовская область",
-      "Тверская область"
+      "Тульская область",
+      "Ярославская область",
+      "Санкт-Петербург",
+      "Ленинградская область",
+      "Республика Карелия",
+      "Республика Коми",
+      "Архангельская область",
+      "Вологодская область",
+      "Калининградская область",
+      "Мурманская область",
+      "Новгородская область",
+      "Псковская область"
     ],
     "regionsSuccessful": [],
     "regionsBlocked": [
-      "Владимирская область",
-      "Воронежская область",
-      "Ивановская область",
-      "Калужская область",
-      "Костромская область",
-      "Курская область",
-      "Липецкая область",
-      "Орловская область",
-      "Рязанская область",
-      "Смоленская область",
-      "Тамбовская область",
-      "Тверская область"
+      "Тульская область",
+      "Ярославская область",
+      "Санкт-Петербург",
+      "Ленинградская область",
+      "Республика Карелия",
+      "Республика Коми",
+      "Архангельская область",
+      "Вологодская область",
+      "Калининградская область",
+      "Мурманская область",
+      "Новгородская область",
+      "Псковская область"
     ],
     "retryRegions": [
       "Москва",
@@ -1215,524 +1238,434 @@
     ],
     "regionalResults": [
       {
-        "region": "Владимирская область",
+        "region": "Тульская область",
         "districtId": "central",
-        "sourceUrl": "https://vladimir.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:vladimir.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "sourceUrl": "https://tula.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:tula.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "region": "Воронежская область",
+        "region": "Ярославская область",
         "districtId": "central",
-        "sourceUrl": "https://voronej.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:voronej.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "sourceUrl": "https://yaroslavl.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:yaroslavl.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "region": "Ивановская область",
-        "districtId": "central",
-        "sourceUrl": "https://ivanovo.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:ivanovo.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Санкт-Петербург",
+        "districtId": "northwest",
+        "sourceUrl": "https://spb.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:spb.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт общего суда Санкт-Петербурга и Ленинградской области недоступен; индексированный поиск без актуальных цепочек актов."
       },
       {
-        "region": "Калужская область",
-        "districtId": "central",
-        "sourceUrl": "https://kaluga.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:kaluga.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Ленинградская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://spb.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:spb.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт общего суда Санкт-Петербурга и Ленинградской области недоступен; индексированный поиск без актуальных цепочек актов."
       },
       {
-        "region": "Костромская область",
-        "districtId": "central",
-        "sourceUrl": "https://kostroma.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:kostroma.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Республика Карелия",
+        "districtId": "northwest",
+        "sourceUrl": "https://karelia.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:karelia.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "region": "Курская область",
-        "districtId": "central",
-        "sourceUrl": "https://kursk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:kursk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Республика Коми",
+        "districtId": "northwest",
+        "sourceUrl": "https://komi.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:komi.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "region": "Липецкая область",
-        "districtId": "central",
-        "sourceUrl": "https://lipetsk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:lipetsk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Архангельская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://arhangelsk.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:arhangelsk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "region": "Орловская область",
-        "districtId": "central",
-        "sourceUrl": "https://orel.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:orel.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Вологодская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://vologda.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:vologda.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "region": "Рязанская область",
-        "districtId": "central",
-        "sourceUrl": "https://ryazan.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:ryazan.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Калининградская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://kaliningrad.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:kaliningrad.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "region": "Смоленская область",
-        "districtId": "central",
-        "sourceUrl": "https://smolensk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:smolensk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Мурманская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://murmansk.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:murmansk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "region": "Тамбовская область",
-        "districtId": "central",
-        "sourceUrl": "https://tambov.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:tambov.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Новгородская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://novgorod.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:novgorod.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "region": "Тверская область",
-        "districtId": "central",
-        "sourceUrl": "https://tver.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:tver.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "region": "Псковская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://pskov.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:pskov.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
         "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       }
     ],
     "sourceAudit": [
       {
-        "sourceUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "Федеральный источник",
-        "status": "directory_accessible",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
         "sourceUrl": "https://kad.arbitr.ru/",
-        "query": "Федеральный источник",
-        "status": "manual_required",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "query": "site:kad.arbitr.ru \"экспертным организациям\" \"строительно-технической\" декабрь 2026",
+        "limitation": "Форма без актуальных актов",
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "status": "blocked"
       },
       {
         "sourceUrl": "https://ras.arbitr.ru/",
-        "query": "Федеральный источник",
-        "status": "manual_required",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "query": "site:ras.arbitr.ru \"экспертизы\" \"кандидатур\" декабрь 2026",
+        "limitation": "Форма без актуальных актов",
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "status": "blocked"
       },
       {
         "sourceUrl": "https://sudrf.ru/index.php?id=300",
-        "query": "Федеральный источник",
-        "status": "blocked",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "query": "site:sudrf.ru \"экспертным организациям\" \"землеустроительной\" декабрь 2026",
+        "limitation": "Недоступен",
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "status": "blocked"
       },
       {
         "sourceUrl": "https://zakupki.gov.ru/epz/order/extendedsearch/results.html",
-        "query": "Федеральный источник",
+        "query": "site:zakupki.gov.ru \"строительно-техническая экспертиза\" январь 2027",
+        "limitation": "Недоступен",
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "status": "blocked"
+      },
+      {
+        "sourceUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "арбитражные суды официальный список",
+        "limitation": "Каталог найден в индексе; дополнительные регионы уже в очереди",
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "status": "available"
+      },
+      {
+        "districtId": "central",
+        "query": "Тула Ярославль Москва обследование конструкций закупка январь 2027",
+        "sourceUrl": "https://www.google.com/search?q=%D0%A2%D1%83%D0%BB%D0%B0%20%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
+      },
+      {
+        "districtId": "northwest",
+        "query": "Санкт-Петербург Карелия Архангельск обследование зданий тендер январь 2027",
+        "sourceUrl": "https://www.google.com/search?q=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%20%D0%9A%D0%B0%D1%80%D0%B5%D0%BB%D0%B8%D1%8F%20%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
+      },
+      {
+        "districtId": "south",
+        "query": "Краснодар Ростов Волгоград обследование конструкций закупка январь 2027",
+        "sourceUrl": "https://www.google.com/search?q=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
+      },
+      {
+        "districtId": "caucasus",
+        "query": "Дагестан Ставрополь Кабардино Балкария обследование зданий тендер январь 2027",
+        "sourceUrl": "https://www.google.com/search?q=%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%20%D0%9A%D0%B0%D0%B1%D0%B0%D1%80%D0%B4%D0%B8%D0%BD%D0%BE%20%D0%91%D0%B0%D0%BB%D0%BA%D0%B0%D1%80%D0%B8%D1%8F%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
+      },
+      {
+        "districtId": "volga",
+        "query": "Казань Самара Пермь обследование конструкций закупка январь 2027",
+        "sourceUrl": "https://www.google.com/search?q=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%20%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
+      },
+      {
+        "districtId": "ural",
+        "query": "Екатеринбург Тюмень Челябинск обследование зданий тендер январь 2027",
+        "sourceUrl": "https://www.google.com/search?q=%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
+      },
+      {
+        "districtId": "siberia",
+        "query": "Алтай Красноярск Новосибирск обследование зданий закупка январь 2027",
+        "sourceUrl": "https://www.google.com/search?q=%D0%90%D0%BB%D1%82%D0%B0%D0%B9%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%20%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
+      },
+      {
+        "districtId": "fareast",
+        "query": "Магадан Сахалин Хабаровск обследование зданий закупка январь 2027",
+        "sourceUrl": "https://www.google.com/search?q=%D0%9C%D0%B0%D0%B3%D0%B0%D0%B4%D0%B0%D0%BD%20%D0%A1%D0%B0%D1%85%D0%B0%D0%BB%D0%B8%D0%BD%20%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
+      },
+      {
+        "region": "Тульская область",
+        "districtId": "central",
+        "sourceUrl": "https://tula.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:tula.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
         "status": "blocked",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "query": "Москва Владимир Тула обследование конструкций тендер январь 2027",
-        "sourceUrl": "https://www.google.com/search?q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%A2%D1%83%D0%BB%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Ярославская область",
+        "districtId": "central",
+        "sourceUrl": "https://yaroslavl.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:yaroslavl.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "query": "Санкт-Петербург обследование 0372200262526000133 СРО",
-        "sourceUrl": "https://www.google.com/search?q=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%200372200262526000133%20%D0%A1%D0%A0%D0%9E",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Санкт-Петербург",
+        "districtId": "northwest",
+        "sourceUrl": "https://spb.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:spb.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт общего суда Санкт-Петербурга и Ленинградской области недоступен; индексированный поиск без актуальных цепочек актов."
       },
       {
-        "query": "Ростов Краснодар Волгоград обследование зданий тендер январь 2027",
-        "sourceUrl": "https://www.google.com/search?q=%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Ленинградская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://spb.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:spb.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт общего суда Санкт-Петербурга и Ленинградской области недоступен; индексированный поиск без актуальных цепочек актов."
       },
       {
-        "query": "4738646 Невинномысский Азот обследование B2B",
-        "sourceUrl": "https://www.google.com/search?q=4738646%20%D0%9D%D0%B5%D0%B2%D0%B8%D0%BD%D0%BD%D0%BE%D0%BC%D1%8B%D1%81%D1%81%D0%BA%D0%B8%D0%B9%20%D0%90%D0%B7%D0%BE%D1%82%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20B2B",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Республика Карелия",
+        "districtId": "northwest",
+        "sourceUrl": "https://karelia.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:karelia.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "query": "Самара Казань Пермь обследование зданий тендер январь 2027",
-        "sourceUrl": "https://www.google.com/search?q=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%20%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%20%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Республика Коми",
+        "districtId": "northwest",
+        "sourceUrl": "https://komi.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:komi.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "query": "Урал Екатеринбург Челябинск обследование конструкций тендер январь 2027",
-        "sourceUrl": "https://www.google.com/search?q=%D0%A3%D1%80%D0%B0%D0%BB%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Архангельская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://arhangelsk.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:arhangelsk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "query": "Кемерово Новосибирск обследование строительных конструкций тендер январь 2027",
-        "sourceUrl": "https://www.google.com/search?q=%D0%9A%D0%B5%D0%BC%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%20%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Вологодская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://vologda.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:vologda.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "query": "Магадан ЦБС комплексное обследование помещений 2027 закупка",
-        "sourceUrl": "https://www.google.com/search?q=%D0%9C%D0%B0%D0%B3%D0%B0%D0%B4%D0%B0%D0%BD%20%D0%A6%D0%91%D0%A1%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B9%202027%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Калининградская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://kaliningrad.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:kaliningrad.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "query": "site:kad.arbitr.ru \"строительно-технической\" \"экспертным организациям\" декабрь 2026",
-        "sourceUrl": "https://www.google.com/search?q=site%3Akad.arbitr.ru%20%22%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE-%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%22%20%22%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%BD%D1%8B%D0%BC%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%D0%BC%22%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Мурманская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://murmansk.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:murmansk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
       },
       {
-        "query": "site:sudrf.ru \"экспертным организациям\" \"экспертиза\" декабрь 2026",
-        "sourceUrl": "https://www.google.com/search?q=site%3Asudrf.ru%20%22%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%BD%D1%8B%D0%BC%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%D0%BC%22%20%22%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%22%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "region": "Новгородская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://novgorod.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:novgorod.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
+      },
+      {
+        "region": "Псковская область",
+        "districtId": "northwest",
+        "sourceUrl": "https://pskov.arbitr.ru/",
+        "officialDirectoryUrl": "https://arbitr.ru/materials/as/assys",
+        "query": "site:pskov.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
+        "status": "blocked",
+        "successful": false,
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "limitation": "Сайт суда доступен, но адресный поиск не дал актуальной процессуальной цепочки; завершение проверки региона не подтверждено."
+      },
+      {
+        "region": "Ненецкий автономный округ",
+        "sourceUrl": "https://arhangelsk.arbitr.ru/",
+        "query": "site:arhangelsk.arbitr.ru \"Нарьян-Мар\" экспертиза декабрь 2026",
+        "checkedAt": "2027-01-01T08:08:59+03:00",
+        "status": "blocked",
+        "limitation": "Подтверждено постоянное судебное присутствие, но акты не найдены; дополнительная попытка вне ротации."
       },
       {
         "query": "закупка \"землеустроительная экспертиза\" январь 2027",
         "sourceUrl": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%22%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%22%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
       },
       {
         "query": "закупка \"строительно-техническая экспертиза\" январь 2027",
         "sourceUrl": "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%22%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE-%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%22%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-        "status": "search_attempt",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "status": "searched",
+        "checkedAt": "2027-01-01T08:08:59+03:00"
       },
       {
-        "region": "Владимирская область",
-        "districtId": "central",
-        "sourceUrl": "https://vladimir.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:vladimir.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Воронежская область",
-        "districtId": "central",
-        "sourceUrl": "https://voronej.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:voronej.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Ивановская область",
-        "districtId": "central",
-        "sourceUrl": "https://ivanovo.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:ivanovo.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Калужская область",
-        "districtId": "central",
-        "sourceUrl": "https://kaluga.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:kaluga.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Костромская область",
-        "districtId": "central",
-        "sourceUrl": "https://kostroma.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:kostroma.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Курская область",
-        "districtId": "central",
-        "sourceUrl": "https://kursk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:kursk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Липецкая область",
-        "districtId": "central",
-        "sourceUrl": "https://lipetsk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:lipetsk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Орловская область",
-        "districtId": "central",
-        "sourceUrl": "https://orel.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:orel.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Рязанская область",
-        "districtId": "central",
-        "sourceUrl": "https://ryazan.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:ryazan.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Смоленская область",
-        "districtId": "central",
-        "sourceUrl": "https://smolensk.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:smolensk.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Тамбовская область",
-        "districtId": "central",
-        "sourceUrl": "https://tambov.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:tambov.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "region": "Тверская область",
-        "districtId": "central",
-        "sourceUrl": "https://tver.arbitr.ru/",
-        "officialDirectoryUrl": "https://arbitr.ru/?arch=1&id_sec=325",
-        "query": "site:tver.arbitr.ru экспертиза запрос кандидатур декабрь 2026",
-        "status": "blocked",
-        "successful": false,
-        "checkedAt": "2026-12-31T08:08:57+03:00",
-        "limitation": "Адресный поиск выполнен, актуальная цепочка актов не извлечена; официальный каталог доступен, завершение проверки региона не подтверждено."
-      },
-      {
-        "id": "proc-0129300011226000010",
-        "query": "0129300011226000010",
-        "sourceUrl": "https://rostender.info/region/volgogradskaya-oblast/volgograd/97084051-tender-vypolnenie-rabot-po-instrumentalnomu-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-konstruktivnyh-elementov-jilyh",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-0173200001426002729",
-        "query": "0173200001426002729",
-        "sourceUrl": "https://sprosradar.ru/zakupki/44/0173200001426002729/",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-1281662",
-        "query": "1281662",
-        "sourceUrl": "https://www.komtender.ru/tender/2479401002",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-COM18122600036",
-        "query": "COM18122600036",
-        "sourceUrl": "https://rostender.info/region/moskva-gorod/97588040-tender-okazanie-uslug-po-obsledovaniyu-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-zdanij-proizvodstvennogo-korpusa-bd-korpusa-b3-zavoda-ao",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-0166300024726001464",
-        "query": "0166300024726001464",
-        "sourceUrl": "https://sprosradar.ru/zakupki/44/0166300024726001464/",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-SBR043-2612220034",
-        "query": "SBR043-2612220034",
-        "sourceUrl": "https://rostender.info/region/moskva-gorod/97691896-tender-obsledovanie-i-monitoring-tehnicheskogo-sostoyaniya-sushchestvuyushchih-zdanij-i-soorujenij-ispolzuemyh-dlya-posleduyushchego-vypolneniya-pir",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-SBR043-2612220035",
-        "query": "SBR043-2612220035",
-        "sourceUrl": "https://rostender.info/region/moskva-gorod/97691892-tender-m-k-y01-01714-2027-03-51sepd-032027-obsledovanie-i-monitoring-tehnicheskogo-sostoyaniya-sushchestvuyushchih-zdanij-i-soorujenij-ispolzuemyh",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-5611188",
-        "query": "5611188",
-        "sourceUrl": "https://www.komtender.ru/tender/2476082698",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-SBR043-2612220036",
-        "query": "SBR043-2612220036",
-        "sourceUrl": "https://rostender.info/region/moskva-gorod/97691900-tender-obsledovanie-i-monitoring-tehnicheskogo-sostoyaniya-sushchestvuyushchih-zdanij-i-soorujenij-ispolzuemyh-dlya-posleduyushchego-vypolneniya-pir",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-1066055",
-        "query": "1066055",
-        "sourceUrl": "https://rostender.info/region/moskva-gorod/97741181-tender-vypolnenie-rabot-po-kompleksnomu-obsledovaniyu-tehnicheskogo-sostoyaniya-zdanij-dok-metallicheskij-1-inv-10200022-dok-metallicheskij-2-inv",
-        "status": "closed",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-4723797",
-        "query": "4723797",
-        "sourceUrl": "https://www.b2b-center.ru/app/market-next/obsledovanie-i-otsenka-tekhnicheskogo-sostoianiia-stroitelnykh/tender-4723797/",
+        "id": "proc-150463-ТТ",
+        "query": "150463-ТТ",
+        "sourceUrl": "https://rostender.info/region/kemerovskaya-oblast/kiselevsk/97873565-tender-vypolnenie-rabot-po-kompleksnomu-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-obekta-zdanie-abk-inv-060120277-filiala-ao",
         "status": "needs_review",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "checkedAt": "2027-01-01T08:08:59+03:00"
       },
       {
-        "id": "proc-0372200262526000133",
-        "query": "0372200262526000133",
-        "sourceUrl": "https://rostender.info/region/sankt-peterburg-gorod/97856539-tender-okazanie-uslug-po-tehnicheskomu-obsledovaniyu-stroitelnyh-konstrukcij-zdaniya-sankt-peterburgskogo-gosudarstvennogo-byudjetnogo",
+        "id": "proc-9832120",
+        "query": "9832120",
+        "sourceUrl": "https://rostender.info/region/altaj-respublika/97878002-tender-obsledovanie-obektov-nedvijimogo-imushchestva-nahodyashchihsya-v-granicah-territorii-respubliki-altaj",
         "status": "needs_review",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "checkedAt": "2027-01-01T08:08:59+03:00"
       },
       {
-        "id": "proc-0891200000626013603",
-        "query": "0891200000626013603",
-        "sourceUrl": "https://sprosradar.ru/zakupki/44/0891200000626013603/",
+        "id": "proc-0347300004926000020",
+        "query": "0347300004926000020",
+        "sourceUrl": "https://synapsenet.ru/zakupki/fz44/0347300004926000020--magadanskaya-obl-vipolnenie-rabot-po-kompleksnomu",
         "status": "needs_review",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-4738646",
-        "query": "4738646",
-        "sourceUrl": "https://www.b2b-center.ru/app/market-next/runev-11899-vypolnenie-rabot-po-provedeniiu-obsledovaniia-tekhnicheskogo/tender-4738646/",
-        "status": "needs_review",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
-      },
-      {
-        "id": "proc-4738411",
-        "query": "4738411",
-        "sourceUrl": "https://synapsenet.ru/zakupki/b2b/4738411--kemerovskaya-obl-obsledovanie-i-ocenka-tehnicheskogo-sostoyaniya",
-        "status": "needs_review",
-        "checkedAt": "2026-12-31T08:08:57+03:00"
+        "checkedAt": "2027-01-01T08:08:59+03:00"
       }
     ],
     "checkedUrls": [
-      "https://arbitr.ru/?arch=1&id_sec=325",
       "https://kad.arbitr.ru/",
       "https://ras.arbitr.ru/",
       "https://sudrf.ru/index.php?id=300",
       "https://zakupki.gov.ru/epz/order/extendedsearch/results.html",
-      "https://www.google.com/search?q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%A2%D1%83%D0%BB%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-      "https://www.google.com/search?q=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%200372200262526000133%20%D0%A1%D0%A0%D0%9E",
-      "https://www.google.com/search?q=%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-      "https://www.google.com/search?q=4738646%20%D0%9D%D0%B5%D0%B2%D0%B8%D0%BD%D0%BD%D0%BE%D0%BC%D1%8B%D1%81%D1%81%D0%BA%D0%B8%D0%B9%20%D0%90%D0%B7%D0%BE%D1%82%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20B2B",
-      "https://www.google.com/search?q=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%20%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%20%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-      "https://www.google.com/search?q=%D0%A3%D1%80%D0%B0%D0%BB%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-      "https://www.google.com/search?q=%D0%9A%D0%B5%D0%BC%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%20%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-      "https://www.google.com/search?q=%D0%9C%D0%B0%D0%B3%D0%B0%D0%B4%D0%B0%D0%BD%20%D0%A6%D0%91%D0%A1%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B9%202027%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0",
-      "https://www.google.com/search?q=site%3Akad.arbitr.ru%20%22%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE-%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%22%20%22%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%BD%D1%8B%D0%BC%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%D0%BC%22%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026",
-      "https://www.google.com/search?q=site%3Asudrf.ru%20%22%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%BD%D1%8B%D0%BC%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%D0%BC%22%20%22%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%22%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C%202026",
+      "https://arbitr.ru/materials/as/assys",
+      "https://www.google.com/search?q=%D0%A2%D1%83%D0%BB%D0%B0%20%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+      "https://www.google.com/search?q=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%20%D0%9A%D0%B0%D1%80%D0%B5%D0%BB%D0%B8%D1%8F%20%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+      "https://www.google.com/search?q=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+      "https://www.google.com/search?q=%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%20%D0%9A%D0%B0%D0%B1%D0%B0%D1%80%D0%B4%D0%B8%D0%BD%D0%BE%20%D0%91%D0%B0%D0%BB%D0%BA%D0%B0%D1%80%D0%B8%D1%8F%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+      "https://www.google.com/search?q=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%20%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+      "https://www.google.com/search?q=%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+      "https://www.google.com/search?q=%D0%90%D0%BB%D1%82%D0%B0%D0%B9%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%20%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+      "https://www.google.com/search?q=%D0%9C%D0%B0%D0%B3%D0%B0%D0%B4%D0%B0%D0%BD%20%D0%A1%D0%B0%D1%85%D0%B0%D0%BB%D0%B8%D0%BD%20%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
+      "https://tula.arbitr.ru/",
+      "https://yaroslavl.arbitr.ru/",
+      "https://spb.arbitr.ru/",
+      "https://karelia.arbitr.ru/",
+      "https://komi.arbitr.ru/",
+      "https://arhangelsk.arbitr.ru/",
+      "https://vologda.arbitr.ru/",
+      "https://kaliningrad.arbitr.ru/",
+      "https://murmansk.arbitr.ru/",
+      "https://novgorod.arbitr.ru/",
+      "https://pskov.arbitr.ru/",
       "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%22%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%22%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
       "https://www.google.com/search?q=%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20%22%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE-%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%B8%D0%B7%D0%B0%22%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%202027",
-      "https://vladimir.arbitr.ru/",
-      "https://voronej.arbitr.ru/",
-      "https://ivanovo.arbitr.ru/",
-      "https://kaluga.arbitr.ru/",
-      "https://kostroma.arbitr.ru/",
-      "https://kursk.arbitr.ru/",
-      "https://lipetsk.arbitr.ru/",
-      "https://orel.arbitr.ru/",
-      "https://ryazan.arbitr.ru/",
-      "https://smolensk.arbitr.ru/",
-      "https://tambov.arbitr.ru/",
-      "https://tver.arbitr.ru/",
-      "https://rostender.info/region/volgogradskaya-oblast/volgograd/97084051-tender-vypolnenie-rabot-po-instrumentalnomu-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-konstruktivnyh-elementov-jilyh",
-      "https://sprosradar.ru/zakupki/44/0173200001426002729/",
-      "https://www.komtender.ru/tender/2479401002",
-      "https://rostender.info/region/moskva-gorod/97588040-tender-okazanie-uslug-po-obsledovaniyu-tehnicheskogo-sostoyaniya-stroitelnyh-konstrukcij-zdanij-proizvodstvennogo-korpusa-bd-korpusa-b3-zavoda-ao",
-      "https://sprosradar.ru/zakupki/44/0166300024726001464/",
-      "https://rostender.info/region/moskva-gorod/97691896-tender-obsledovanie-i-monitoring-tehnicheskogo-sostoyaniya-sushchestvuyushchih-zdanij-i-soorujenij-ispolzuemyh-dlya-posleduyushchego-vypolneniya-pir",
-      "https://rostender.info/region/moskva-gorod/97691892-tender-m-k-y01-01714-2027-03-51sepd-032027-obsledovanie-i-monitoring-tehnicheskogo-sostoyaniya-sushchestvuyushchih-zdanij-i-soorujenij-ispolzuemyh",
-      "https://www.komtender.ru/tender/2476082698",
-      "https://rostender.info/region/moskva-gorod/97691900-tender-obsledovanie-i-monitoring-tehnicheskogo-sostoyaniya-sushchestvuyushchih-zdanij-i-soorujenij-ispolzuemyh-dlya-posleduyushchego-vypolneniya-pir",
-      "https://rostender.info/region/moskva-gorod/97741181-tender-vypolnenie-rabot-po-kompleksnomu-obsledovaniyu-tehnicheskogo-sostoyaniya-zdanij-dok-metallicheskij-1-inv-10200022-dok-metallicheskij-2-inv",
-      "https://www.b2b-center.ru/app/market-next/obsledovanie-i-otsenka-tekhnicheskogo-sostoianiia-stroitelnykh/tender-4723797/",
-      "https://rostender.info/region/sankt-peterburg-gorod/97856539-tender-okazanie-uslug-po-tehnicheskomu-obsledovaniyu-stroitelnyh-konstrukcij-zdaniya-sankt-peterburgskogo-gosudarstvennogo-byudjetnogo",
-      "https://sprosradar.ru/zakupki/44/0891200000626013603/",
-      "https://www.b2b-center.ru/app/market-next/runev-11899-vypolnenie-rabot-po-provedeniiu-obsledovaniia-tekhnicheskogo/tender-4738646/",
-      "https://synapsenet.ru/zakupki/b2b/4738411--kemerovskaya-obl-obsledovanie-i-ocenka-tehnicheskogo-sostoyaniya"
+      "https://rostender.info/region/kemerovskaya-oblast/kiselevsk/97873565-tender-vypolnenie-rabot-po-kompleksnomu-obsledovaniyu-i-ocenke-tehnicheskogo-sostoyaniya-obekta-zdanie-abk-inv-060120277-filiala-ao",
+      "https://rostender.info/region/altaj-respublika/97878002-tender-obsledovanie-obektov-nedvijimogo-imushchestva-nahodyashchihsya-v-granicah-territorii-respubliki-altaj",
+      "https://synapsenet.ru/zakupki/fz44/0347300004926000020--magadanskaya-obl-vipolnenie-rabot-po-kompleksnomu"
     ]
   },
   "schedule": "Ежедневно в 07:17 МСК"
